@@ -7,6 +7,7 @@ namespace yamarket_fusion\Base;
  **/
 final class Template {
 	protected $data = array();
+	protected $dir_template = '';
 
 	public function __construct($dir_template = '') {
 		if (strlen($dir_template)) {
