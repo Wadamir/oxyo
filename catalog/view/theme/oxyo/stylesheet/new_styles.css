@@ -5230,6 +5230,114 @@ div.required .control-label:after {
 
 
 
+/************************/
+/** 5-th Block Catalog **/
+/************************/
+.xd-review-full-width {
+    padding-top: 44px;
+    padding-bottom: 126px;
+
+    background-color: var(--ui-background-color-main);
+}
+
+.xd-review-widget .panel-title {
+    font-size: var(--ui-type-h1-size);
+    font-weight: var(--ui-type-h1-weight);
+
+    color: var(--ui-color-white);
+
+    text-transform: uppercase;
+}
+
+.xd-review-widget .panel-body {
+    padding: 0;
+}
+
+.xd-review-card .xd-review-stars {
+    color: var(--ui-color-brand);
+}
+
+.xd-review-widget .xd-review-swiper-pager {
+    top: auto;
+    bottom: -55px;
+
+    gap: var(--ui-cm_block-gap);
+}
+
+.xd-review-swiper-button-prev,
+.xd-review-swiper-button-next {
+    font-size: 40px;
+
+    border-radius: var(--ui-radius);
+}
+
+
+
+/************************/
+/**** 6-th Block FAQ ****/
+/************************/
+#sixth_block {
+    padding-top: 60px;
+    padding-bottom: 60px;
+}
+
+#sixth_block .widget-title {
+    margin-bottom: 24px;
+
+    font-size: var(--ui-type-h1-size);
+    font-weight: var(--ui-type-h1-weight);
+
+    text-align: left;
+    text-transform: uppercase;
+}
+
+#sixth_block .widget-title .main-title {
+    margin: 0;
+}
+
+#sixth_block .widget-title span {
+    padding: 0;
+}
+
+#sixth_block .widget-title .widget-title-separator {
+    display: none;
+}
+
+.cm_block .accordion-item {
+    border: none;
+}
+
+.cm_block .accordion-item h2>.accordion-button,
+.cm_block .accordion-item h2>.accordion-button:focus {
+    color: var(--ui-color-white);
+
+    background-color: var(--ui-color-brand);
+    border: 2px solid var(--ui-color-brand);
+    border-radius: var(--ui-cm_block_radius);
+    box-shadow: none;
+}
+
+.cm_block .accordion-item h2>.accordion-button:not(.collapsed)::after {
+    display: inline-block;
+
+    font-family: bootstrap-icons !important;
+    font-style: normal;
+    font-weight: 400 !important;
+    font-variant: normal;
+
+    line-height: 1;
+    vertical-align: -.125em;
+
+    text-transform: none;
+    -webkit-font-smoothing: antialiased;
+
+    content: "\F63B";
+
+    background-image: none;
+
+    transform: none;
+}
+
 
 
 .grid-holder .item {

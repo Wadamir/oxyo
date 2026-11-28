@@ -1,51 +1,77 @@
+.xd-review-full-width {
+    position: relative;
+    left: 50%;
+
+    width: var(--window-width, 100%);
+
+    transform: translateX(-50%);
+}
+
 .xd-review-card {
-    height: 300px;
     display: flex;
+
     flex-direction: column;
-    margin-bottom: 12px;
+
+    height: 300px;
+
     padding: 12px;
+    margin-bottom: 12px;
+
+    background: #fff;
     border: 1px solid #e7e7e7;
     border-radius: 12px;
-    background: #fff;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 }
 
 .xd-review-card-header {
     display: flex;
+
     align-items: center;
-    min-height: 60px;
+
+    min-height: 50px;
 }
 
 .xd-review-avatar {
-    width: 60px;
-    height: 60px;
-    flex: 0 0 60px;
-    margin-right: 12px;
-    border-radius: 50%;
-    background: #eee7ff;
-    color: #5f5a73;
     display: flex;
+
+    flex: 0 0 50px;
+
     align-items: center;
     justify-content: center;
+
+    width: 50px;
+    height: 50px;
+
+    margin-right: 12px;
+
     font-size: 24px;
     font-weight: 600;
+
+    color: #5f5a73;
+
+    background: #eee7ff;
+    border-radius: 50%;
 }
 
 .xd-review-author {
-    color: #222;
     font-size: 20px;
+
+    color: #222;
 }
 
 .xd-review-stars {
-    margin-left: auto;
     padding-left: 12px;
-    white-space: nowrap;
+    margin-left: auto;
+
     color: #111;
+
+    white-space: nowrap;
 }
 
 .xd-review-stars .fa {
-    margin-left: 8px;
     gap: 12px;
+
+    margin-left: 8px;
 }
 
 .xd-review-stars .fa-star {
@@ -54,31 +80,41 @@
 
 .xd-review-text {
     height: 112px;
-    overflow: hidden;
+
     margin: 18px 0 12px;
-    color: #222;
+
+    overflow: hidden;
+
     font-size: 13px;
     font-style: italic;
+
     line-height: 1.5;
+
+    color: #222;
 }
 
 .xd-review-card-footer {
-    margin-top: auto;
     display: flex;
+
     align-items: flex-end;
+
+    margin-top: auto;
 }
 
 .xd-review-product-images {
     display: flex;
+
     gap: 16px;
 }
 
 .xd-review-product-images img {
-    width: 60px;
-    height: 60px;
+    /* width: 60px; */
+    /* height: 60px; */
+
     object-fit: cover;
-    border-radius: 8px;
+
     background: #ddd;
+    border-radius: 8px;
 }
 
 .xd-review-open {
@@ -86,11 +122,14 @@
     /* height: 40px; */
     padding: 0;
     margin-left: auto;
+
     line-height: 0;
+
+    color: #fff;
+
+    background: #111;
     border: 1px solid #111;
     border-radius: 6px;
-    background: #111;
-    color: #fff;
     /* font-size: 16px; */
     /* transform: rotate(-45deg); */
 }
@@ -119,30 +158,36 @@
 
 .xd-review-swiper-pager {
     position: absolute;
-    right: 0;
     top: -55px;
+    right: 0;
     z-index: 10;
+
     display: flex;
+
     gap: 8px;
 }
 
 .xd-review-swiper-button-prev,
 .xd-review-swiper-button-next {
-    width: 40px;
-    height: 40px;
-    border: 1px solid #ddd;
-    /* border-radius: 50%; */
-    background: #fff;
     display: flex;
+
     align-items: center;
     justify-content: center;
+
+    width: 40px;
+    height: 40px;
+
     cursor: pointer;
+    /* border-radius: 50%; */
+    background: #fff;
+    border: 1px solid #ddd;
 }
 
 .xd-review-open:hover,
 .xd-review-open:focus,
 .xd-review-open:active {
-    background: #fff;
     color: #111;
+
+    background: #fff;
     border: 1px solid #111;
 }

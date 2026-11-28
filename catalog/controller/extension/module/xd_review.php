@@ -7,10 +7,14 @@ class ControllerExtensionModuleXdReview extends Controller {
 			return '';
 		}
 
+		$this->document->addStyle('catalog/view/theme/default/stylesheet/xd_review.css');
+
 		if ($this->config->get('module_xd_review_carousel')) {
 			$this->document->addStyle('catalog/view/javascript/jquery/swiper/css/swiper.min.css');
 			$this->document->addScript('catalog/view/javascript/jquery/swiper/js/swiper.jquery.min.js');
 		}
+
+		$this->document->addScript('catalog/view/javascript/xd_review.js');
 
 		$product_id = isset($this->request->get['product_id']) ? (int)$this->request->get['product_id'] : 0;
 
@@ -31,8 +35,13 @@ class ControllerExtensionModuleXdReview extends Controller {
 			$default_title = $this->language->get('text_all_reviews');
 		}
 
-		$panel_title = trim((string)$this->config->get('module_xd_review_panel_title'));
+		$panel_titles = $this->config->get('module_xd_review_panel_title');
+		$language_id = (int)$this->config->get('config_language_id');
+		$panel_title = is_array($panel_titles)
+			? (isset($panel_titles[$language_id]) ? trim((string)$panel_titles[$language_id]) : '')
+			: trim((string)$panel_titles);
 		$data['heading_title'] = $panel_title !== '' ? htmlspecialchars($panel_title, ENT_QUOTES, 'UTF-8') : $default_title;
+		$data['full_width'] = (bool)$this->config->get('module_xd_review_full_width');
 
 		$data['error_request'] = $this->language->get('error_request');
 		$data['review_list'] = $this->load->view('extension/module/xd_review_list', $this->getReviewListData($product_id, 1));
@@ -68,12 +77,18 @@ class ControllerExtensionModuleXdReview extends Controller {
 		$carousel = (bool)$this->config->get('module_xd_review_carousel');
 		$limit = (int)$this->config->get('module_xd_review_limit');
 		$limit = ($limit >= 1 && $limit <= 100) ? $limit : 5;
+		$show_thumbnail = (bool)$this->config->get('module_xd_review_show_thumbnail');
+		$thumbnail_width = (int)$this->config->get('module_xd_review_thumbnail_width');
+		$thumbnail_height = (int)$this->config->get('module_xd_review_thumbnail_height');
+		$thumbnail_width = ($thumbnail_width >= 1 && $thumbnail_width <= 500) ? $thumbnail_width : 80;
+		$thumbnail_height = ($thumbnail_height >= 1 && $thumbnail_height <= 500) ? $thumbnail_height : 80;
+
 		$this->load->model('tool/image');
 		$this->load->model('catalog/product');
 
 		$store_logo = $this->config->get('config_logo');
 		$store_logo = $store_logo && is_file(DIR_IMAGE . $store_logo)
-			? $this->model_tool_image->resize($store_logo, 80, 80)
+			? $this->model_tool_image->resize($store_logo, $thumbnail_width, $thumbnail_height)
 			: '';
 
 		if ($product_id) {
@@ -97,9 +112,9 @@ class ControllerExtensionModuleXdReview extends Controller {
 			$product_info = $this->model_catalog_product->getProduct((int)$result['product_id']);
 			$product_images = array();
 
-			if ($product_info) {
+			if ($product_info && $show_thumbnail) {
 				if (!empty($product_info['image']) && is_file(DIR_IMAGE . $product_info['image'])) {
-					$product_images[] = $this->model_tool_image->resize($product_info['image'], 80, 80);
+					$product_images[] = $this->model_tool_image->resize($product_info['image'], $thumbnail_width, $thumbnail_height);
 				}
 
 				$additional_images = $this->model_catalog_product->getProductImages((int)$result['product_id']);
@@ -108,7 +123,7 @@ class ControllerExtensionModuleXdReview extends Controller {
 						break;
 					}
 					if (!empty($image['image']) && is_file(DIR_IMAGE . $image['image'])) {
-						$product_images[] = $this->model_tool_image->resize($image['image'], 80, 80);
+						$product_images[] = $this->model_tool_image->resize($image['image'], $thumbnail_width, $thumbnail_height);
 					}
 				}
 			}
@@ -140,6 +155,7 @@ class ControllerExtensionModuleXdReview extends Controller {
 			'reviews' => $reviews,
 			'pagination' => $pagination->render(),
 			'carousel' => $carousel,
+			'show_thumbnail' => $show_thumbnail,
 			'text_no_reviews' => $this->language->get('text_no_reviews')
 		);
 	}
