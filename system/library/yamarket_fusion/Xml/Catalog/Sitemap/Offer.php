@@ -64,7 +64,7 @@ class Offer extends \yamarket_fusion\Xml\Offer {
 	}
 
 	public function setDescription($text) {
-		$description = new XML \Node (static::tagDescription);
+		$description = new XML\Node(static::tagDescription);
 		$text = strip_tags($text);
 		$description->setRawValue($text);
 		$this->setValue($description);
@@ -75,8 +75,8 @@ class Offer extends \yamarket_fusion\Xml\Offer {
 		
 
 		foreach ($this->getImages() as $image) {
-			$imagesNode = new XML \Node(self::tagImages);
-			$imageNode = new XML \Node(self::tagImage, $image);
+			$imagesNode = new XML\Node(self::tagImages);
+			$imageNode = new XML\Node(self::tagImage, $image);
 			$imagesNode->setValue($imageNode);
 			$this->nodes[] = $imagesNode;
 		}
