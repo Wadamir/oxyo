@@ -12046,7 +12046,7 @@ ul.sitemap>li>ul>li>ul>li>a {
 .icon-earphones-alt,
 .icon-earphones,
 .icon-drop,
-.icon-drawar,
+.icon-drawer,
 .icon-docs,
 .icon-directions,
 .icon-direction,
@@ -12219,7 +12219,7 @@ ul.sitemap>li>ul>li>ul>li>a {
 .icon-shop,
 .icon-calendar,
 .icon-wallet,
-.icon-vynil,
+.icon-vinyl,
 .icon-truck,
 .icon-world,
 .global-cart,
@@ -12496,7 +12496,7 @@ ul.sitemap>li>ul>li>ul>li>a {
     content: '\e03e';
 }
 
-.icon-drawar:before {
+.icon-drawer:before {
     content: '\e03f';
 }
 
@@ -13188,7 +13188,7 @@ ul.sitemap>li>ul>li>ul>li>a {
     content: '\e92c';
 }
 
-.icon-vynil:before {
+.icon-vinyl:before {
     content: '\e92d';
 }
 
