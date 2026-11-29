@@ -1,0 +1,17 @@
+<div class="accordion-editor-item" style="border-bottom:2px solid #ddd;padding:0;margin-bottom:12px;">
+	<div class="form-group">
+		<label class="col-sm-3 control-label">{{ text_accordion_title }}</label>
+		<div class="col-sm-9">
+			<input type="text" class="form-control" name="columns[{{ column_row_expression|default(column_row) }}][data1][{{ language_id_expression|default(language_id) }}][{{ item_index_expression|default(item_index) }}][title]" value="{{ item.title|default('')|e }}"/>
+		</div>
+	</div>
+	<div class="form-group">
+		<label class="col-sm-3 control-label">{{ text_accordion_content }}</label>
+		<div class="col-sm-9">
+			<textarea class="form-control" rows="4" name="columns[{{ column_row_expression|default(column_row) }}][data1][{{ language_id_expression|default(language_id) }}][{{ item_index_expression|default(item_index) }}][content]">{{ item.content|default('')|e }}</textarea>
+		</div>
+	</div>
+	<div class="text-right" style="padding:12px;">
+		<button type="button" class="btn btn-danger btn-sm" onclick="$(this).closest('.accordion-editor-item').remove();">{{ text_remove_accordion_block }}</button>
+	</div>
+</div>

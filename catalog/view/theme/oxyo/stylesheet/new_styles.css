@@ -5309,6 +5309,8 @@ div.required .control-label:after {
 
 .cm_block .accordion-item h2>.accordion-button,
 .cm_block .accordion-item h2>.accordion-button:focus {
+    align-items: flex-start;
+
     color: var(--ui-color-white);
 
     background-color: var(--ui-color-brand);
@@ -5317,10 +5319,23 @@ div.required .control-label:after {
     box-shadow: none;
 }
 
-.cm_block .accordion-item h2>.accordion-button:not(.collapsed)::after {
+.cm_block .accordion-item h2>.accordion-button.collapsed,
+.cm_block .accordion-item h2>.accordion-button.collapsed:focus {
+    color: var(--ui-background-color-main);
+
+    background-color: transparent;
+    border-color: var(--ui-background-color-main);
+    border-radius: var(--ui-cm_block_radius);
+}
+
+.cm_block .accordion-item h2>.accordion-button::after {
     display: inline-block;
 
+    width: auto;
+    height: auto;
+
     font-family: bootstrap-icons !important;
+    font-size: 40px;
     font-style: normal;
     font-weight: 400 !important;
     font-variant: normal;
@@ -5329,13 +5344,18 @@ div.required .control-label:after {
     vertical-align: -.125em;
 
     text-transform: none;
-    -webkit-font-smoothing: antialiased;
 
     content: "\F63B";
 
     background-image: none;
 
     transform: none;
+    -webkit-font-smoothing: antialiased;
+
+}
+
+.cm_block .accordion-item h2>.accordion-button.collapsed::after {
+    content: "\F64D";
 }
 
 

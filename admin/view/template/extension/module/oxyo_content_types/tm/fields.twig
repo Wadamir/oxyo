@@ -1,0 +1,27 @@
+<legend>{{ text_title_testimonial }}</legend>
+<div class="form-group">
+	<label class="col-sm-3 control-label">{{ text_limit }}</label>
+	<div class="col-sm-9">
+		<input type="text" class="form-control" name="columns[{{ column_row_expression|default(column_row) }}][data1]" value="{% if new_mode|default(false) %}3{% else %}{{ column.data1 ? column.data1 : '3' }}{% endif %}" />
+	</div>
+</div>
+<div class="form-group">
+	<label class="col-sm-3 control-label">{{ text_tm_columns }}</label>
+	<div class="col-sm-9">
+		<select name="columns[{{ column_row_expression|default(column_row) }}][data7]" class="form-control">
+			{% for value in ['1','2','3'] %}
+				<option value="{{ value }}" {% if not new_mode|default(false) and column.data7 == value %}selected="selected"{% endif %}>{{ value }}</option>
+			{% endfor %}
+		</select>
+	</div>
+</div>
+<div class="form-group">
+	<label class="col-sm-3 control-label">{{ text_tm_style }}</label>
+	<div class="col-sm-9">
+		<select name="columns[{{ column_row_expression|default(column_row) }}][data8]" class="form-control">
+			<option value="plain" {% if not new_mode|default(false) and column.data8 == 'plain' %}selected="selected"{% endif %}>{{ text_tm_style_plain }}</option>
+			<option value="light plain" {% if not new_mode|default(false) and column.data8 == 'light plain' %}selected="selected"{% endif %}>{{ text_tm_style_plain_light }}</option>
+			<option value="block" {% if not new_mode|default(false) and column.data8 == 'block' %}selected="selected"{% endif %}>{{ text_tm_style_block }}</option>
+		</select>
+	</div>
+</div>

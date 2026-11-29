@@ -1,0 +1,47 @@
+<legend>{{ text_accordion_blocks }}</legend>
+<div class="tab-pane">
+	<div class="col-sm-offset-3 language-tabs-holder">
+		<ul class="nav nav-tabs" id="accordion-tabs-{{ column_row }}">
+			{% for language in languages %}
+				<li>
+					<a href="#accordion-tab-{{ column_row }}-{{ language.language_id }}" data-toggle="tab" class="{% if loop.first %}active{% endif %}">
+						<img src="language/{{ language.code }}/{{ language.code }}.png" title="{{ language.name }}"/> {{ language.name }}
+					</a>
+				</li>
+			{% endfor %}
+		</ul>
+	</div>
+	<div class="tab-content">
+		{% for language in languages %}
+			<div class="tab-pane{% if loop.first %} active{% endif %}" id="accordion-tab-{{ column_row }}-{{ language.language_id }}">
+				<div class="accordion-editor" id="accordion-editor-{{ column_row }}-{{ language.language_id }}">
+					{% set accordion_items = column.data1[language.language_id] ?? [] %}
+					{% if accordion_items|length == 0 %}
+						{% set accordion_items = [{'title': '', 'content': ''}] %}
+					{% endif %}
+					{% for item in accordion_items %}
+						{% include 'extension/module/oxyo_content_types/accordion/fields.twig' with {
+							'item': item,
+							'item_index': loop.index0,
+							'language_id': language.language_id,
+							'column_row_expression': column_row_expression|default(null),
+							'language_id_expression': language_id_expression|default(null)
+						} %}
+					{% endfor %}
+					<template id="accordion-item-template-{{ column_row }}-{{ language.language_id }}">
+						{% include 'extension/module/oxyo_content_types/accordion/fields.twig' with {
+							'item': {'title': '', 'content': ''},
+							'item_index_expression': '__INDEX__',
+							'language_id': language.language_id,
+							'column_row_expression': column_row_expression|default(null),
+							'language_id_expression': language_id_expression|default(null)
+						} %}
+					</template>
+				</div>
+				<div class="text-center" style="padding:12px;">
+					<button type="button" class="btn btn-block btn-primary" onclick="addAccordionBlock({{ column_row }}, {{ language.language_id }});" style="width:100%;max-width:300px;margin:0 auto;">{{ text_add_accordion_block }}</button>
+				</div>
+			</div>
+		{% endfor %}
+	</div>
+</div>
