@@ -21,9 +21,20 @@ class ControllerExtensionModuleOxyoContent extends Controller
         $data['oxyo_unsubscribe_btn'] = $this->language->get('oxyo_unsubscribe_btn');
         $data['oxyo_text_name'] = $this->language->get('oxyo_text_name');
         $data['oxyo_text_email'] = $this->language->get('oxyo_text_email');
+        $data['oxyo_text_telephone'] = $this->language->get('oxyo_text_telephone');
         $data['oxyo_text_message'] = $this->language->get('oxyo_text_message');
         $data['oxyo_text_captcha'] = $this->language->get('oxyo_text_captcha');
         $data['oxyo_text_submit'] = $this->language->get('oxyo_text_submit');
+
+        $contact_agree_status = $this->config->get('contact_agree_status');
+        if ($contact_agree_status) {
+            $this->load->model('catalog/information');
+            $information_info = $this->model_catalog_information->getInformation($contact_agree_status);
+            if ($information_info) {
+                $contact_agree_title = $information_info['title'];
+                $data['oxyo_agree_text'] = sprintf($this->language->get('oxyo_text_agree'), $this->url->link('information/information/agree', 'information_id=' . $contact_agree_status, true), $contact_agree_title);
+            }
+        }
 
         // Google map widget
         $data['oxyo_map_lat'] = $this->config->get('oxyo_map_lat');

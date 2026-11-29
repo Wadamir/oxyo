@@ -5024,7 +5024,9 @@ div.required .control-label:after {
 /****** 2-nd Block ******/
 /************************/
 #home_block_2,
-#home_block_2 .cm_block {}
+#home_block_2 .cm_block {
+    color: var(--ui-color-white);
+}
 
 #home_block_2 .cm_block .cm_content {
     padding: 60px 10px 34px 10px;
@@ -5366,6 +5368,61 @@ div.required .control-label:after {
 
 
 
+
+/*************************/
+/**** 7-th Block Form ****/
+/*************************/
+#home_block_7 {
+    padding: 30px 0 0 0;
+
+    color: var(--ui-color-white);
+
+    background-color: var(--ui-color-brand);
+}
+
+.contact_form_home {
+    color: var(--ui-color-white);
+}
+
+.contact_form_home h2 {
+    font-size: var(--ui-type-h1-size);
+    font-weight: var(--ui-type-h1-weight);
+
+    /* color: var(--ui-color-white); */
+
+    text-transform: uppercase;
+}
+
+.contact_form_home p {
+    font-size: var(--ui-type-h3-size);
+    font-weight: var(--ui-type-h3-weight);
+
+    text-transform: uppercase;
+}
+
+.contact_form_home a {
+    color: var(--ui-color-white);
+
+    text-decoration: none;
+
+    border-bottom: 1px dotted var(--ui-color-white);
+}
+
+.contact_form_home p.alert {
+    padding: 6px;
+
+    font-size: var(--ui-type-main-size);
+
+    line-height: 1;
+
+    text-transform: none;
+}
+
+#home_block_7 .banner_wrap {
+    margin: 0 -12px;
+}
+
+
 .grid-holder .item {
     display: inline-block;
 
@@ -5591,9 +5648,9 @@ div.required .control-label:after {
     margin-bottom: 0;
 }
 
-.widget {
-    /* margin-bottom: 24px; */
-}
+/* .widget {
+    margin-bottom: 24px;
+} */
 
 .widget .widget-title .main-title span {
     font-size: 0.8em;
@@ -11957,7 +12014,7 @@ ul.sitemap>li>ul>li>ul>li>a {
 .icon-eyeglass,
 .icon-envelope,
 .icon-envelope-open,
-.icon-envolope-letter,
+.icon-envelope-letter,
 .icon-energy,
 .icon-emotsmile,
 .icon-disc,
@@ -12060,7 +12117,7 @@ ul.sitemap>li>ul>li>ul>li>a {
 .icon-cloud-download,
 .icon-cloud-upload,
 .icon-doc,
-.icon-envolope,
+.icon-envelope,
 .icon-eye,
 .icon-flag,
 .icon-folder,
@@ -12100,7 +12157,7 @@ ul.sitemap>li>ul>li>ul>li>a {
 .icon-paypal,
 .icon-social-instagram,
 .icon-social-linkedin,
-.icon-social-pintarest,
+.icon-social-pinterest,
 .icon-social-github,
 .icon-social-gplus,
 .icon-social-reddit,
@@ -12175,7 +12232,6 @@ ul.sitemap>li>ul>li>ul>li>a {
     line-height: 1;
 
     text-transform: none;
-    speak: none;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     -moz-backface-visibility: hidden;
@@ -12312,7 +12368,7 @@ ul.sitemap>li>ul>li>ul>li>a {
     content: '\e01e';
 }
 
-.icon-envolope-letter:before {
+.icon-envelope-letter:before {
     content: '\e01f';
 }
 
@@ -12724,7 +12780,7 @@ ul.sitemap>li>ul>li>ul>li>a {
     content: '\e085';
 }
 
-.icon-envolope:before {
+.icon-envelope:before {
     content: '\e086';
 }
 
@@ -12884,7 +12940,7 @@ ul.sitemap>li>ul>li>ul>li>a {
     content: '\e60a';
 }
 
-.icon-social-pintarest:before {
+.icon-social-pinterest:before {
     content: '\e60b';
 }
 

@@ -1000,14 +1000,6 @@ var contact_form_send = function (form_id) {
         type: 'post',
         dataType: 'json',
         data: $('#mail_form' + form_id + '').serialize(),
-        complete: function () {
-            $('#mail_form' + form_id + ' .captchaimg').attr(
-                'src',
-                'index.php?route=extension/oxyo/oxyo_features/oxyo_captcha#' +
-                new Date().getTime(),
-            );
-            $('#mail_form' + form_id + " input[name='captcha']").val('');
-        },
         success: function (json) {
             $('#mail_form' + form_id + ' .respond').html('');
             if (json['error']) {

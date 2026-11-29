@@ -60,14 +60,16 @@ $_['oxyo_text_no_result']            = 'Ничего не найдено';
 $_['oxyo_text_category']             = 'Все категории';
 
 // Contact Form
-$_['oxyo_text_name']                 = 'Ваше имя';
-$_['oxyo_text_email']                = 'Ваш Email';
-$_['oxyo_text_message']              = 'Ваше сообщение';
+$_['oxyo_text_name']                 = 'Имя';
+$_['oxyo_text_email']                = 'Email';
+$_['oxyo_text_telephone']            = 'Телефон';
+$_['oxyo_text_message']              = 'Сообщение';
 $_['oxyo_text_agree']                = 'Нажимая на кнопку "Отправить сообщение", Вы соглашаетесь с <a href="%s" class="inline-accent-link" target="_blank">%s</a>';
 $_['oxyo_text_captcha']              = 'Ответьте на вопрос ниже';
 $_['oxyo_text_submit']               = 'Отправить сообщение';
 $_['oxyo_error_name']                = 'Имя должно содержать от 2 до 30 символов';
 $_['oxyo_error_email']               = 'Некорректный или отсутствующий email';
+$_['oxyo_error_telephone']           = 'Некорректный или отсутствующий телефон';
 $_['oxyo_error_message']             = 'Сообщение отсутствует';
 $_['oxyo_error_captcha']             = 'Неправильный ответ на проверочный вопрос';
 $_['oxyo_error_agreement']           = 'Вы должны согласиться с %s';

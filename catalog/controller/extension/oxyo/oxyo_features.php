@@ -559,17 +559,22 @@ class ControllerExtensionOxyoOxyoFeatures extends Controller
         $this->load->language('oxyo/oxyo_theme');
         $json = array();
         if ($this->request->server['REQUEST_METHOD'] == 'POST') {
-            if ((utf8_strlen($this->request->post['name']) < 2) || (utf8_strlen($this->request->post['name']) > 100)) {
+            $name = isset($this->request->post['name']) ? trim((string)$this->request->post['name']) : '';
+            $telephone = isset($this->request->post['telephone']) ? trim((string)$this->request->post['telephone']) : '';
+
+            if ((utf8_strlen($name) < 2) || (utf8_strlen($name) > 100)) {
                 $json['error'] = $this->language->get('oxyo_error_name');
             }
-            if ((utf8_strlen($this->request->post['email']) < 2) || (utf8_strlen($this->request->post['email']) > 60)) {
-                $json['error'] = $this->language->get('oxyo_error_email');
+            if ((utf8_strlen($telephone) < 2) || (utf8_strlen($telephone) > 30)) {
+                $json['error'] = $this->language->get('oxyo_error_telephone');
             }
-            if ((utf8_strlen($this->request->post['text']) < 5) || (utf8_strlen($this->request->post['text']) > 1000)) {
-                $json['error'] = $this->language->get('oxyo_error_message');
-            }
-            if (empty($this->session->data['captcha_contact_form']) || ($this->session->data['captcha_contact_form'] != $this->request->post['captcha'])) {
-                $json['error'] = $this->language->get('oxyo_error_captcha');
+            $contact_agree_status = (int)$this->config->get('contact_agree_status');
+            if ($contact_agree_status) {
+                $this->load->model('catalog/information');
+                $information_info = $this->model_catalog_information->getInformation($contact_agree_status);
+                if ($information_info && (!isset($this->request->post['agree']) || $this->request->post['agree'] !== '1')) {
+                    $json['error'] = sprintf($this->language->get('oxyo_error_agreement'), $information_info['title']);
+                }
             }
 
             if (!isset($json['error'])) {
@@ -582,10 +587,17 @@ class ControllerExtensionOxyoOxyoFeatures extends Controller
                 $mail->smtp_port = $this->config->get('config_mail_smtp_port');
                 $mail->smtp_timeout = $this->config->get('config_mail_smtp_timeout');
                 $mail->setTo($this->config->get('config_email'));
-                $mail->setFrom($this->request->post['email']);
+                $mail->setFrom($this->config->get('config_email'));
                 $mail->setSender(html_entity_decode($this->request->post['name'], ENT_QUOTES, 'UTF-8'));
-                $mail->setSubject(html_entity_decode(sprintf($this->language->get('oxyo_email_subject'), $this->request->post['name']), ENT_QUOTES, 'UTF-8'));
-                $mail->setText($this->request->post['text']);
+                $mail->setSubject(html_entity_decode(
+                    $this->language->get('oxyo_email_subject') . ' ' . $name,
+                    ENT_QUOTES,
+                    'UTF-8'
+                ));
+                $mail->setText(
+                    'Name: ' . $name . "\n" .
+                    'Telephone: ' . $telephone
+                );
                 $mail->send();
                 $json['success'] = $this->language->get('oxyo_text_success_form');
             }
