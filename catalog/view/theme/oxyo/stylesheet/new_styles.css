@@ -5304,7 +5304,13 @@ div.required .control-label:after {
 }
 
 .cm_block .accordion-item {
+    margin-bottom: var(--ui-cm_block-gap);
+
     border: none;
+}
+
+.cm_block .accordion-item:last-child {
+    margin-bottom: 0;
 }
 
 .cm_block .accordion-item h2>.accordion-button,
