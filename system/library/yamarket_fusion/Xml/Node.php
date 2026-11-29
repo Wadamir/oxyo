@@ -41,13 +41,14 @@ class Node {
 
 	public function getXml() {
 		$str = "";
+		$node_name = (string)$this->node_name;
 		
 		// todo rewrite to renderTag method
 		
-		if (strlen($this->node_name))
-			$str = "<{$this->node_name}";
+		if (strlen($node_name))
+			$str = "<{$node_name}";
 		
-		if (strlen($this->node_name)) {
+		if (strlen($node_name)) {
 			foreach ($this->attrs as $name => $value) {
 				$str .= " {$name}=\"{$value}\"";
 			}
@@ -63,8 +64,8 @@ class Node {
 			$node_value = '';
 		}
 
-		if (strlen($this->node_name)) {
-			$str .= ((!strlen($node_value) && !$this->node_pair) ? '/>' : ">{$node_value}</{$this->node_name}>");
+		if (strlen($node_name)) {
+			$str .= ((!strlen((string)$node_value) && !$this->node_pair) ? '/>' : ">{$node_value}</{$node_name}>");
 		}
 		else {
 			$str .= $node_value;
@@ -85,12 +86,13 @@ class Node {
 	}
 
 	public function setRawValue($value) {
-		$this->value = "<![CDATA[{$value}]]>";
+		$this->value = "<![CDATA[" . (string)$value . "]]>";
 	}
 
 	public static function filterValue($text) {
 		$from = array('"', '&', '>', '<', '\'');
 		$to = array('&quot;', '&amp;', '&gt;', '&lt;', '&apos;');
+		$text = (string)$text;
 		
 		// to do validate
 		$s = str_replace($from, $to, $text);
