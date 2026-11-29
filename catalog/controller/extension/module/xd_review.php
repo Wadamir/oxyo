@@ -35,11 +35,19 @@ class ControllerExtensionModuleXdReview extends Controller {
 			$default_title = $this->language->get('text_all_reviews');
 		}
 
+<<<<<<< HEAD
 		$panel_titles = $this->config->get('module_xd_review_panel_title');
 		$language_id = (int)$this->config->get('config_language_id');
 		$panel_title = is_array($panel_titles)
 			? (isset($panel_titles[$language_id]) ? trim((string)$panel_titles[$language_id]) : '')
 			: trim((string)$panel_titles);
+=======
+		$panel_title_value = $this->config->get('module_xd_review_panel_title');
+		if (is_array($panel_title_value)) {
+			$panel_title_value = isset($panel_title_value['0']) ? $panel_title_value['0'] : reset($panel_title_value);
+		}
+		$panel_title = is_scalar($panel_title_value) ? trim((string)$panel_title_value) : '';
+>>>>>>> main
 		$data['heading_title'] = $panel_title !== '' ? htmlspecialchars($panel_title, ENT_QUOTES, 'UTF-8') : $default_title;
 		$data['full_width'] = (bool)$this->config->get('module_xd_review_full_width');
 

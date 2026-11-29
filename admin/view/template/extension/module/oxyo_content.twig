@@ -715,263 +715,11 @@
 											<!-- form-group ends -->
 
 											<div id="data-holder-{{ column_row }}">
-<<<<<<< Updated upstream
-
-												{% if column.type == 'html' %}
-													<legend>{{ text_html }}</legend>
-													<div class="form-group">
-														<label class="col-sm-3 control-label">{{ text_position }}</label>
-														<div class="col-sm-9">
-															<select name="columns[{{ column_row }}][data7]" class="form-control">
-																{% for key, overlay_position in overlay_positions %}
-																	<option value="{{ key }}" {% if column.data7 == key %} selected="selected" {% endif %}>{{ overlay_position }}</option>
-																{% endfor %}
-															</select>
-														</div>
-													</div>
-													<!-- form-group ends -->
-
-													<div class="tab-pane">
-														<div class="col-sm-offset-3 language-tabs-holder">
-															<ul class="nav nav-tabs" id="tabs-{{ column_row }}">
-																{% for language in languages %}
-																	<li>
-																		<a href="#tab-{{ column_row }}-{{ language.language_id }}" data-toggle="tab"><img src="language/{{ language.code }}/{{ language.code }}.png" title="{{ language.name }}"/>
-																			{{ language.name }}</a>
-																	</li>
-																{% endfor %}
-															</ul>
-														</div>
-														<div class="tab-content">
-															{% for language in languages %}
-																<div class="tab-pane" id="tab-{{ column_row }}-{{ language.language_id }}">
-																	<div class="form-group">
-																		<label class="col-sm-3 control-label">{{ text_html_content }}<br/>
-																			<a id="enable_editor-{{ column_row }}-{{ language.language_id }}-1" class="editor-link-{{ column_row }}-1" onclick="enable_editor('{{ column_row }}', '{{ language.language_id }}', '1')">
-																				<small>{{ text_enable_editor }}</small>
-																			</a><br/>
-																			<a class="icon_list">
-																				<small>{{ text_view_icons }}</small>
-																			</a><br/>
-																			<a class="shortcode_list">
-																				<small>{{ text_view_shortcodes }}</small>
-																			</a>
-																		</label>
-																		<div class="col-sm-9">
-																			<textarea name="columns[{{ column_row }}][data1][{{ language.language_id }}]" class="form-control content-block template-reciever-{{ column_row }}-1" id="textarea-{{ column_row }}-{{ language.language_id }}-1">{{ column.data1[language.language_id] ?column.data1[language.language_id] }}</textarea>
-																		</div>
-																	</div>
-																</div>
-															{% endfor %}
-														</div>
-													</div>
-												{% endif %}
-
-
-												{% if column.type == 'tm' %}
-													<legend>{{ text_title_testimonial }}</legend>
-													<div class="form-group">
-														<label class="col-sm-3 control-label">{{ text_limit }}</label>
-														<div class="col-sm-9">
-															<input type="text" class="form-control" name="columns[{{ column_row }}][data1]" value="{{ column.data1 ? column.data1 : '3' }}"/>
-														</div>
-													</div>
-													<!-- form-group ends -->
-
-													<div class="form-group">
-														<label class="col-sm-3 control-label">{{ text_tm_columns }}</label>
-														<div class="col-sm-9">
-															<select name="columns[{{ column_row }}][data7]" class="form-control">
-																{% if column.data7 == '1' %}
-																	<option value="1" selected="selected">1</option>
-																{% else %}
-																	<option value="1">1</option>
-																{% endif %}
-																{% if column.data7 == '2' %}
-																	<option value="2" selected="selected">2</option>
-																{% else %}
-																	<option value="2">2</option>
-																{% endif %}
-																{% if column.data7 == '3' %}
-																	<option value="3" selected="selected">3</option>
-																{% else %}
-																	<option value="3">3</option>
-																{% endif %}
-															</select>
-														</div>
-													</div>
-													<!-- form-group ends -->
-
-													<div class="form-group">
-														<label class="col-sm-3 control-label">{{ text_tm_style }}</label>
-														<div class="col-sm-9">
-															<select name="columns[{{ column_row }}][data8]" class="form-control">
-																{% if column.data8 == 'plain' %}
-																	<option value="plain" selected="selected">{{ text_tm_style_plain }}</option>
-																{% else %}
-																	<option value="plain">{{ text_tm_style_plain }}</option>
-																{% endif %}
-																{% if column.data8 == 'light plain' %}
-																	<option value="light plain" selected="selected">{{ text_tm_style_plain_light }}</option>
-																{% else %}
-																	<option value="light plain">{{ text_tm_style_plain_light }}</option>
-																{% endif %}
-																{% if column.data8 == 'block' %}
-																	<option value="block" selected="selected">{{ text_tm_style_block }}</option>
-																{% else %}
-																	<option value="block">{{ text_tm_style_block }}</option>
-																{% endif %}
-															</select>
-														</div>
-													</div>
-													<!-- form-group ends -->
-
-												{% endif %}
-
-
-												{% if column.type == 'img' %}
-													<legend>{{ text_title_banner }}</legend>
-
-													<div class="form-group">
-														<label class="col-sm-3 control-label">{{ text_banner }}</label>
-														<div class="col-sm-9">
-															<a id="thumb-image{{ column_row }}" data-toggle="image" class="img-thumbnail">
-																<img src="{{ column.image ? column.image : placeholder }}" data-placeholder="{{ placeholder }}"/></a>
-															<input type="hidden" name="columns[{{ column_row }}][data2]" value="{{ column.data2 ? column.data2 }}" id="input-image{{ column_row }}"/>
-														</div>
-													</div>
-													<!-- form-group ends -->
-
-													<div class="form-group">
-														<label class="col-sm-3 control-label">{{ text_link_target }}</label>
-														<div class="col-sm-9">
-															<input type="text" class="form-control" name="columns[{{ column_row }}][data5]" value="{{ column.data5 ? column.data5 }}"/>
-														</div>
-													</div>
-													<!-- form-group ends -->
-
-													<legend class="sub">{{ text_banner_overlay }}</legend>
-
-													<div class="form-group">
-														<label class="col-sm-3 control-label">{{ text_position_banner }}</label>
-														<div class="col-sm-9">
-															<select name="columns[{{ column_row }}][data7]" class="form-control">
-																{% for key, overlay_position in overlay_positions %}
-																	<option value="{{ key }}" {% if column.data7 == key %} selected="selected" {% endif %}>{{ overlay_position }}</option>
-																{% endfor %}
-															</select>
-														</div>
-													</div>
-													<!-- form-group ends -->
-
-													<div class="tab-pane">
-														<div class="col-sm-offset-3 language-tabs-holder">
-															<ul class="nav nav-tabs" id="tabs-{{ column_row }}">
-																{% for language in languages %}
-																	<li>
-																		<a href="#tab-{{ column_row }}-{{ language.language_id }}" data-toggle="tab"><img src="language/{{ language.code }}/{{ language.code }}.png" title="{{ language.name }}"/>
-																			{{ language.name }}</a>
-																	</li>
-																{% endfor %}
-															</ul>
-														</div>
-														<div class="tab-content">
-															{% for language in languages %}
-																<div class="tab-pane" id="tab-{{ column_row }}-{{ language.language_id }}">
-																	<div class="form-group">
-																		<label class="col-sm-3 control-label">{{ text_banner_overlay }}<br/><a class="overlay_list">
-																				<small>{{ text_view_overlays }}</small>
-																			</a>
-																		</label>
-																		<div class="col-sm-9">
-																			<textarea name="columns[{{ column_row }}][data1][{{ language.language_id }}]" class="form-control content-block template-reciever-{{ column_row }}-1">{{ column.data1[language.language_id] ?column.data1[language.language_id] }}</textarea>
-																		</div>
-																	</div>
-																</div>
-															{% endfor %}
-
-														</div>
-													</div>
-
-													<a class="btn btn-primary btn-block banner-btn-{{ column_row }}" style="margin:20px 20px 10px 20px;display:{% if column.data4 %}none{% else %}block{% endif %}" onclick="add_second_banner('{{ column_row }}');">{{ text_btn_add_banner }}</a>
-
-
-													<div class="banner2-holder-{{ column_row }}">
-														{% if column.data4 %}
-															<legend>{{ text_title_banner2 }}
-																<a class="remove_second_banner" onclick="remove_second_banner('{{ column_row }}');">[{{ text_remove_banner }}]</a>
-															</legend>
-															<div class="form-group">
-																<label class="col-sm-3 control-label">{{ text_banner }}</label>
-																<div class="col-sm-9">
-																	<a id="thumb-image2{{ column_row }}" data-toggle="image" class="img-thumbnail">
-																		<img src="{{ column.image2 ? column.image2 : placeholder }}" data-placeholder="{{ placeholder }}"/></a>
-																	<input type="hidden" name="columns[{{ column_row }}][data4]" value="{{ column.data4 ? column.data4 }}" id="input-image2{{ column_row }}"/>
-																</div>
-															</div>
-															<!-- form-group ends -->
-
-															<div class="form-group">
-																<label class="col-sm-3 control-label">{{ text_link_target }}</label>
-																<div class="col-sm-9">
-																	<input type="text" class="form-control" name="columns[{{ column_row }}][data6]" value="{{ column.data6 ? column.data6 }}"/>
-																</div>
-															</div>
-															<!-- form-group ends -->
-
-															<legend class="sub">{{ text_banner_overlay }}</legend>
-
-															<div class="form-group">
-																<label class="col-sm-3 control-label">{{ text_position_banner }}</label>
-																<div class="col-sm-9">
-																	<select name="columns[{{ column_row }}][data8]" class="form-control">
-																		{% for key, overlay_position in overlay_positions %}
-																			<option value="{{ key }}" {% if column.data8 == key %} selected="selected" {% endif %}>{{ overlay_position }}</option>
-																		{% endfor %}
-																	</select>
-																</div>
-															</div>
-															<!-- form-group ends -->
-
-															<div class="tab-pane">
-																<div class="col-sm-offset-3 language-tabs-holder">
-																	<ul class="nav nav-tabs" id="tabs2-{{ column_row }}">
-																		{% for language in languages %}
-																			<li>
-																				<a href="#tab2-{{ column_row }}-{{ language.language_id }}" data-toggle="tab"><img src="language/{{ language.code }}/{{ language.code }}.png" title="{{ language.name }}"/>
-																					{{ language.name }}</a>
-																			</li>
-																		{% endfor %}
-																	</ul>
-																</div>
-																<div class="tab-content">
-																	{% for language in languages %}
-																		<div class="tab-pane" id="tab2-{{ column_row }}-{{ language.language_id }}">
-																			<div class="form-group">
-																				<label class="col-sm-3 control-label">{{ text_banner_overlay }}<br/><a class="overlay_list">
-																						<small>{{ text_view_overlays }}</small>
-																					</a>
-																				</label>
-																				<div class="col-sm-9">
-																					<textarea name="columns[{{ column_row }}][data3][{{ language.language_id }}]" class="form-control content-block template-reciever-{{ column_row }}-2">{{ column.data3[language.language_id] ? column.data3[language.language_id] }}</textarea>
-																				</div>
-																			</div>
-																		</div>
-																	{% endfor %}
-																</div>
-															</div>
-														{% endif %}
-													</div>
-												{% endif %}
-
-
-=======
 												{% for content_type in content_types %}
 													{% if column.type == content_type.id %}
 														{% include 'extension/module/oxyo_content_types/' ~ content_type.id ~ '/editor.twig' ignore missing %}
 													{% endif %}
 												{% endfor %}
->>>>>>> Stashed changes
 											</div>
 										</div>
 										<!-- tab-pane ends -->
@@ -1000,7 +748,7 @@
 								{% for template in templates %}
 									<tr>
 										<td class="name" style="width:100%">{{ template.name }}</td>
-										<td style="white-space:nowrap;">
+										<td style="white-space: nowrap;">
 											<a class="btn btn-primary" data-toggle="tooltip" title="{{ text_preview }}" onclick="template_preview({{ template.template_id }}, '{{ template.name }}');">
 												<i class="fa fa-eye"></i>
 											</a>
@@ -1196,169 +944,6 @@
         }
 
         function set_type(type, column_row) {
-<<<<<<< Updated upstream
-            let html = '';
-
-            if (type === 'html') {
-                html += `
-                    <legend>{{ text_html }}</legend>
-                    <div class="form-group">
-                        <label class="col-sm-3 control-label">{{ text_overlay_position }}</label>
-                        <div class="col-sm-9">
-                            <select name="columns[${column_row}][data7]" class="form-control">
-                                {% for key, overlay_position in overlay_positions %}
-                                    <option value="{{ key }}">{{ overlay_position }}</option>
-                                {% endfor %}
-                            </select>
-                        </div>
-                    </div>
-
-                    <div class="tab-pane">
-                        <div class="col-sm-offset-3 language-tabs-holder">
-                            <ul class="nav nav-tabs" id="tabs-${column_row}">
-                                {% for language in languages %}
-                                    <li>
-                                        <a href="#tab-${column_row}{{ language.language_id }}" data-toggle="tab">
-                                            <img src="language/{{ language.code }}/{{ language.code }}.png" title="{{ language.name }}" />
-                                            {{ language.name }}
-                                        </a>
-                                    </li>
-                                {% endfor %}
-                            </ul>
-                        </div>
-
-                        <div class="tab-content">
-                            {% for language in languages %}
-                                <div class="tab-pane" id="tab-${column_row}{{ language.language_id }}">
-                                    <div class="form-group">
-                                        <label class="col-sm-3 control-label">
-                                            {{ text_html_content }}<br />
-                                            <a id="enable_editor-${column_row}-{{ language.language_id }}-1" class="editor-link-${column_row}-1" onclick="enable_editor(${column_row}, {{ language.language_id }}, 1);">
-                                                <small>{{ text_enable_editor }}</small>
-                                            </a><br />
-                                            <a class="icon_list"><small>{{ text_view_icons }}</small></a><br />
-                                            <a class="shortcode_list"><small>{{ text_view_shortcodes }}</small></a>
-                                        </label>
-                                        <div class="col-sm-9">
-                                            <textarea name="columns[${column_row}][data1][{{ language.language_id }}]" id="textarea-${column_row}-{{ language.language_id }}-1" class="form-control content-block template-reciever-${column_row}-1"></textarea>
-                                        </div>
-                                    </div>
-                                </div>
-                            {% endfor %}
-                        </div>
-                    </div>
-                `;
-            }
-
-            if (type === 'img') {
-                html += `
-                    <legend>{{ text_title_banner }}</legend>
-                    <div class="form-group">
-                        <label class="col-sm-3 control-label">{{ text_banner }}</label>
-                        <div class="col-sm-9">
-                            <a href="" id="thumb-image${column_row}" data-toggle="image" class="img-thumbnail">
-                                <img src="{{ placeholder }}" data-placeholder="{{ placeholder }}" />
-                            </a>
-                            <input type="hidden" name="columns[${column_row}][data2]" value="" id="input-image${column_row}" />
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <label class="col-sm-3 control-label">{{ text_link_target }}</label>
-                        <div class="col-sm-9">
-                            <input type="text" class="form-control" name="columns[${column_row}][data5]" />
-                        </div>
-                    </div>
-
-                    <legend class="sub">{{ text_banner_overlay }}</legend>
-
-                    <div class="form-group">
-                        <label class="col-sm-3 control-label">{{ text_position_banner }}</label>
-                        <div class="col-sm-9">
-                            <select name="columns[${column_row}][data7]" class="form-control">
-                                {% for key, overlay_position in overlay_positions %}
-                                    <option value="{{ key }}">{{ overlay_position }}</option>
-                                {% endfor %}
-                            </select>
-                        </div>
-                    </div>
-
-                    <div class="tab-pane">
-                        <div class="col-sm-offset-3 language-tabs-holder">
-                            <ul class="nav nav-tabs" id="tabs-${column_row}">
-                                {% for language in languages %}
-                                    <li>
-                                        <a href="#tab-${column_row}{{ language.language_id }}" data-toggle="tab">
-                                            <img src="language/{{ language.code }}/{{ language.code }}.png" title="{{ language.name }}" />
-                                            {{ language.name }}
-                                        </a>
-                                    </li>
-                                {% endfor %}
-                            </ul>
-                        </div>
-
-                        <div class="tab-content">
-                            {% for language in languages %}
-                                <div class="tab-pane" id="tab-${column_row}{{ language.language_id }}">
-                                    <div class="form-group">
-                                        <label class="col-sm-3 control-label">
-                                            {{ text_banner_overlay }}<br />
-                                            <a class="overlay_list"><small>{{ text_view_overlays }}</small></a>
-                                        </label>
-                                        <div class="col-sm-9">
-                                            <textarea name="columns[${column_row}][data1][{{ language.language_id }}]" id="textarea-${column_row}-{{ language.language_id }}-1" class="form-control content-block template-reciever-${column_row}-1"></textarea>
-                                        </div>
-                                    </div>
-                                </div>
-                            {% endfor %}
-                        </div>
-                    </div>
-
-                    <a style="margin:20px 20px 10px 20px" class="btn btn-primary btn-block banner-btn-${column_row}" onclick="add_second_banner(${column_row});">
-                        {{ text_btn_add_banner }}
-                    </a>
-
-                    <div class="banner2-holder-${column_row}"></div>
-                `;
-            }
-
-            if (type === 'tm') {
-                html += `
-                    <legend>{{ text_title_testimonial }}</legend>
-                    <div class="form-group">
-                        <label class="col-sm-3 control-label">{{ text_limit }}</label>
-                        <div class="col-sm-9">
-                            <input type="text" class="form-control" name="columns[${column_row}][data1]" value="3" />
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <label class="col-sm-3 control-label">{{ text_tm_columns }}</label>
-                        <div class="col-sm-9">
-                            <select name="columns[${column_row}][data7]" class="form-control">
-                                <option value="1">1</option>
-                                <option value="2">2</option>
-                                <option value="3">3</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <label class="col-sm-3 control-label">{{ text_tm_style }}</label>
-                        <div class="col-sm-9">
-                            <select name="columns[${column_row}][data8]" class="form-control">
-                                <option value="plain">{{ text_tm_style_plain }}</option>
-                                <option value="light plain">{{ text_tm_style_plain_light }}</option>
-                                <option value="block">{{ text_tm_style_block }}</option>
-                            </select>
-                        </div>
-                    </div>
-                `;
-            }
-
-            $(`#data-holder-${column_row}`).html(html);
-            $(`#tabs-${column_row} a:first`).tab('show');
-=======
             const template = document.getElementById(`content-type-template-${type}`);
             const holder = document.getElementById(`data-holder-${column_row}`);
             if (!template || !holder) {
@@ -1382,14 +967,11 @@
             replacePlaceholders(fragment);
             holder.appendChild(fragment);
             $(`#tabs-${column_row} a:first, #accordion-tabs-${column_row} a:first`).tab('show');
->>>>>>> Stashed changes
 
             // Fix Bootstrap Tooltip
             $('[data-toggle="tooltip"]').tooltip({ container: 'body' });
         }
     </script>
-
-
 
     <script>
         // Set content type
@@ -1398,7 +980,7 @@
                 $('#textarea-' + column_row + '-{{ language.language_id }}-' + number).summernote('destroy');
             {% endfor %}
             $('.editor-link-' + column_row + '-' + number).text('{{ text_enable_editor }}').removeClass('show');
-            $('.template-reciever-' + column_row + '-' + number).val(template);
+            $('.template-receiver-' + column_row + '-' + number).val(template);
         };
 
         // Set column width
@@ -1551,7 +1133,7 @@
                                             <a class="overlay_list"><small>{{ text_view_overlays }}</small></a>
                                         </label>
                                         <div class="col-sm-9">
-                                            <textarea name="columns[${column_row}][data3][{{ language.language_id }}]" id="textarea-${column_row}-{{ language.language_id }}-2" class="form-control content-block template-reciever-${column_row}-2"></textarea>
+                                            <textarea name="columns[${column_row}][data3][{{ language.language_id }}]" id="textarea-${column_row}-{{ language.language_id }}-2" class="form-control content-block template-receiver-${column_row}-2"></textarea>
                                         </div>
                                     </div>
                                 </div>
@@ -1571,8 +1153,6 @@
             $('.banner-btn-' + column_row).show();
         };
     </script>
-
-
 
     <script>
         /* HTML templates popup */
@@ -1680,8 +1260,6 @@
         });
     </script>
 
-
-
     <script type="text/javascript">
         // <!--
         // Import ready made templates
@@ -1760,8 +1338,6 @@
         // -->
     </script>
 
-
-
     <script type="text/javascript">
         <!--
         $('#column_tabs li:first-child a').tab('show');
@@ -1776,8 +1352,6 @@
         //
         -->
     </script>
-
-
 
 </div>
 <link href="view/javascript/codemirror/lib/codemirror.css" rel="stylesheet"/>
