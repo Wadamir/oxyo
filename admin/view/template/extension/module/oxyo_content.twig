@@ -706,27 +706,16 @@
 												<label class="col-sm-3 control-label">{{ text_type }}</label>
 												<div class="col-sm-9">
 													<select name="columns[{{ column_row }}][type]" class="form-control" onchange="set_type($(this).val(),'{{ column_row }}')" id="type-select-{{ column_row }}">
-														{% if column.type == 'html' %}
-															<option value="html" selected="selected">{{ text_html }}</option>
-														{% else %}
-															<option value="html">{{ text_html }}</option>
-														{% endif %}
-														{% if column.type == 'img' %}
-															<option value="img" selected="selected">{{ text_banner }}</option>
-														{% else %}
-															<option value="img">{{ text_banner }}</option>
-														{% endif %}
-														{% if column.type == 'tm' %}
-															<option value="tm" selected="selected">{{ text_testimonial }}</option>
-														{% else %}
-															<option value="tm">{{ text_testimonial }}</option>
-														{% endif %}
+														{% for content_type in content_types %}
+															<option value="{{ content_type.id }}" {% if column.type == content_type.id %}selected="selected"{% endif %}>{{ content_type.name }}</option>
+														{% endfor %}
 													</select>
 												</div>
 											</div>
 											<!-- form-group ends -->
 
 											<div id="data-holder-{{ column_row }}">
+<<<<<<< Updated upstream
 
 												{% if column.type == 'html' %}
 													<legend>{{ text_html }}</legend>
@@ -976,6 +965,13 @@
 												{% endif %}
 
 
+=======
+												{% for content_type in content_types %}
+													{% if column.type == content_type.id %}
+														{% include 'extension/module/oxyo_content_types/' ~ content_type.id ~ '/editor.twig' ignore missing %}
+													{% endif %}
+												{% endfor %}
+>>>>>>> Stashed changes
 											</div>
 										</div>
 										<!-- tab-pane ends -->
@@ -1126,9 +1122,9 @@
                         <div class="col-sm-9">
                             <select name="columns[${column_row}][type]" onchange="set_type($(this).val(), ${column_row});" id="type-select-${column_row}" class="form-control">
                                 <option>{{ text_select_type }}</option>
-                                <option value="html">{{ text_html }}</option>
-                                <option value="img">{{ text_banner }}</option>
-                                <option value="tm">{{ text_testimonial }}</option>
+                                {% for content_type in content_types %}
+                                    <option value="{{ content_type.id }}">{{ content_type.name }}</option>
+                                {% endfor %}
                             </select>
                         </div>
                     </div>
@@ -1162,10 +1158,45 @@
         }
     </script>
 
-
+    {% for content_type in content_types %}
+        <template id="content-type-template-{{ content_type.id }}">
+            {% set column_row = '${column_row}' %}
+            {% set column_row_expression = '${column_row}' %}
+            {% if content_type.id == 'accordion' %}
+                {% include 'extension/module/oxyo_content_types/accordion/editor.twig' with {
+                    'column': content_type.defaults,
+                    'new_mode': true,
+                    'column_row': column_row,
+                    'column_row_expression': column_row_expression
+                } %}
+            {% else %}
+                {% include 'extension/module/oxyo_content_types/' ~ content_type.id ~ '/fields.twig' with {
+                    'column': content_type.defaults,
+                    'new_mode': true,
+                    'column_row': column_row,
+                    'column_row_expression': column_row_expression
+                } %}
+            {% endif %}
+        </template>
+    {% endfor %}
 
     <script>
+        function addAccordionBlock(columnRow, languageId) {
+            const editor = document.getElementById(`accordion-editor-${columnRow}-${languageId}`);
+            const template = document.getElementById(`accordion-item-template-${columnRow}-${languageId}`);
+            if (!editor || !template) {
+                return;
+            }
+            const index = editor.querySelectorAll('.accordion-editor-item').length;
+            const fragment = template.content.cloneNode(true);
+            fragment.querySelectorAll('[name]').forEach((field) => {
+                field.name = field.name.replace('__INDEX__', index);
+            });
+            editor.appendChild(fragment);
+        }
+
         function set_type(type, column_row) {
+<<<<<<< Updated upstream
             let html = '';
 
             if (type === 'html') {
@@ -1327,6 +1358,31 @@
 
             $(`#data-holder-${column_row}`).html(html);
             $(`#tabs-${column_row} a:first`).tab('show');
+=======
+            const template = document.getElementById(`content-type-template-${type}`);
+            const holder = document.getElementById(`data-holder-${column_row}`);
+            if (!template || !holder) {
+                return;
+            }
+            holder.replaceChildren();
+            const fragment = template.content.cloneNode(true);
+            const replacePlaceholders = (root) => {
+                root.querySelectorAll('*').forEach((element) => {
+                    Array.from(element.attributes).forEach((attribute) => {
+                        attribute.value = attribute.value.replaceAll('${column_row}', column_row);
+                    });
+                });
+                const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+                let node;
+                while ((node = walker.nextNode())) {
+                    node.nodeValue = node.nodeValue.replaceAll('${column_row}', column_row);
+                }
+                root.querySelectorAll('template').forEach((nestedTemplate) => replacePlaceholders(nestedTemplate.content));
+            };
+            replacePlaceholders(fragment);
+            holder.appendChild(fragment);
+            $(`#tabs-${column_row} a:first, #accordion-tabs-${column_row} a:first`).tab('show');
+>>>>>>> Stashed changes
 
             // Fix Bootstrap Tooltip
             $('[data-toggle="tooltip"]').tooltip({ container: 'body' });

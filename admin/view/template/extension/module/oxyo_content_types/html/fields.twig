@@ -1,0 +1,45 @@
+<legend>{{ text_html }}</legend>
+<div class="form-group">
+	<label class="col-sm-3 control-label">{{ text_overlay_position }}</label>
+	<div class="col-sm-9">
+		<select name="columns[{{ column_row_expression|default(column_row) }}][data7]" class="form-control">
+			{% for key, overlay_position in overlay_positions %}
+				<option value="{{ key }}" {% if not new_mode|default(false) and column.data7 == key %}selected="selected"{% endif %}>{{ overlay_position }}</option>
+			{% endfor %}
+		</select>
+	</div>
+</div>
+<div class="tab-pane">
+	<div class="col-sm-offset-3 language-tabs-holder">
+		<ul class="nav nav-tabs" id="tabs-{{ column_row_expression|default(column_row) }}">
+			{% for language in languages %}
+				<li>
+					<a href="#tab-{{ column_row_expression|default(column_row) }}-{{ language_id_expression|default(language.language_id) }}" data-toggle="tab">
+						<img src="language/{{ language.code }}/{{ language.code }}.png" title="{{ language.name }}"/> {{ language.name }}
+					</a>
+				</li>
+			{% endfor %}
+		</ul>
+	</div>
+	<div class="tab-content">
+		{% for language in languages %}
+			<div class="tab-pane" id="tab-{{ column_row_expression|default(column_row) }}-{{ language.language_id }}">
+				<div class="form-group">
+					<label class="col-sm-3 control-label">
+						{{ text_html_content }}<br />
+						{% if new_mode|default(false) %}
+							<a id="enable_editor-{{ column_row_expression|default(column_row) }}-{{ language.language_id }}-1" class="editor-link-{{ column_row_expression|default(column_row) }}-1" onclick="enable_editor({{ column_row_expression|default(column_row) }}, {{ language.language_id }}, 1);">
+								<small>{{ text_enable_editor }}</small>
+							</a><br />
+							<a class="icon_list"><small>{{ text_view_icons }}</small></a><br />
+							<a class="shortcode_list"><small>{{ text_view_shortcodes }}</small></a>
+						{% endif %}
+					</label>
+					<div class="col-sm-9">
+						<textarea name="columns[{{ column_row_expression|default(column_row) }}][data1][{{ language.language_id }}]" id="textarea-{{ column_row_expression|default(column_row) }}-{{ language.language_id }}-1" class="form-control content-block template-receiver-{{ column_row_expression|default(column_row) }}-1">{% if not new_mode|default(false) %}{{ column.data1[language.language_id] ?? '' }}{% endif %}</textarea>
+					</div>
+				</div>
+			</div>
+		{% endfor %}
+	</div>
+</div>

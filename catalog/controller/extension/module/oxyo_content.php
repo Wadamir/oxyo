@@ -126,7 +126,7 @@ class ControllerExtensionModuleOxyoContent extends Controller
             foreach ($setting['columns'] as $column) {
                 $this->load->model('tool/image');
 
-                if ($column['type'] != "testimonial") {
+                if ($column['type'] == "tm") {
 
                     $this->load->model('extension/oxyo/testimonial');
                     $results = $this->model_extension_oxyo_testimonial->getTestimonials($column['data1']);
@@ -187,27 +187,38 @@ class ControllerExtensionModuleOxyoContent extends Controller
                 }
 
                 if (isset($column['data1'][$this->config->get('config_language_id')])) {
+                    if ($column['type'] == 'accordion') {
+                        $accordion_items = array();
+                        foreach ((array)$column['data1'][$this->config->get('config_language_id')] as $accordion_item) {
+                            $accordion_items[] = array(
+                                'title' => isset($accordion_item['title']) ? html_entity_decode($accordion_item['title'], ENT_QUOTES, 'UTF-8') : '',
+                                'content' => isset($accordion_item['content']) ? html_entity_decode($accordion_item['content'], ENT_QUOTES, 'UTF-8') : ''
+                            );
+                        }
+                        $data1 = $accordion_items;
+                    } else {
 
-                    if (strpos($column['data1'][$this->config->get('config_language_id')], '[map]') !== false) {
-                        $this->document->addScript('https://maps.google.com/maps/api/js?sensor=false&libraries=geometry&v=3.24&key=' . $this->config->get('oxyo_map_api') . '');
-                        $this->document->addScript('catalog/view/theme/oxyo/js/maplace.min.js');
+                        if (strpos($column['data1'][$this->config->get('config_language_id')], '[map]') !== false) {
+                            $this->document->addScript('https://maps.google.com/maps/api/js?sensor=false&libraries=geometry&v=3.24&key=' . $this->config->get('oxyo_map_api') . '');
+                            $this->document->addScript('catalog/view/theme/oxyo/js/maplace.min.js');
+                        }
+
+                        $find = array(
+                            '[subscribe_field]',
+                            '[unsubscribe_btn]',
+                            '[contact_form]',
+                            '[map]'
+                        );
+
+                        $replace = array(
+                            $this->load->view('extension/module/content_widgets/subscribe_field', $data),
+                            $this->load->view('extension/module/content_widgets/unsubscribe_btn', $data),
+                            $this->load->view('extension/module/content_widgets/contact_form', $data),
+                            $this->load->view('extension/module/content_widgets/map', $data)
+                        );
+
+                        $data1 = html_entity_decode(str_replace($find, $replace, $column['data1'][$this->config->get('config_language_id')]), ENT_QUOTES, 'UTF-8');
                     }
-
-                    $find = array(
-                        '[subscribe_field]',
-                        '[unsubscribe_btn]',
-                        '[contact_form]',
-                        '[map]'
-                    );
-
-                    $replace = array(
-                        $this->load->view('extension/module/content_widgets/subscribe_field', $data),
-                        $this->load->view('extension/module/content_widgets/unsubscribe_btn', $data),
-                        $this->load->view('extension/module/content_widgets/contact_form', $data),
-                        $this->load->view('extension/module/content_widgets/map', $data)
-                    );
-
-                    $data1 = html_entity_decode(str_replace($find, $replace, $column['data1'][$this->config->get('config_language_id')]), ENT_QUOTES, 'UTF-8');
                 } else {
                     $data1 = false;
                 }

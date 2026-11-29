@@ -588,6 +588,11 @@
                                                         <?php } else { ?>
                                                             <option value="html"><?php echo $text_html; ?></option>
                                                         <?php } ?>
+                                                        <?php if ($column['type'] == 'accordion') { ?>
+                                                            <option value="accordion" selected="selected"><?php echo $text_accordion; ?></option>
+                                                        <?php } else { ?>
+                                                            <option value="accordion"><?php echo $text_accordion; ?></option>
+                                                        <?php } ?>
                                                         <?php if ($column['type'] == 'img') { ?>
                                                             <option value="img" selected="selected"><?php echo $text_banner; ?></option>
                                                         <?php } else { ?>
@@ -637,6 +642,43 @@
                                                                             <textarea name="columns[<?php echo $column_row; ?>][data1][<?php echo $language['language_id']; ?>]" class="form-control content-block template-reciever-<?php echo $column_row; ?>-1" id="textarea-<?php echo $column_row; ?>-<?php echo $language['language_id']; ?>-1"><?php echo isset($column['data1'][$language['language_id']]) ? $column['data1'][$language['language_id']] : ''; ?></textarea>
                                                                         </div>
                                                                     </div>
+                                                                </div>
+                                                            <?php } ?>
+                                                        </div>
+                                                    </div>
+                                                <?php } ?>
+
+
+                                                <?php if ($column['type'] == 'accordion') { ?>
+                                                    <legend><?php echo $text_accordion_blocks; ?></legend>
+                                                    <div class="tab-pane">
+                                                        <div class="col-sm-offset-3 language-tabs-holder">
+                                                            <ul class="nav nav-tabs" id="accordion-tabs-<?php echo $column_row; ?>">
+                                                                <?php foreach ($languages as $language) { ?>
+                                                                    <li><a href="#accordion-tab-<?php echo $column_row; ?>-<?php echo $language['language_id']; ?>" data-toggle="tab"><img src="language/<?php echo $language['code']; ?>/<?php echo $language['code']; ?>.png" title="<?php echo $language['name']; ?>" /> <?php echo $language['name']; ?></a></li>
+                                                                <?php } ?>
+                                                            </ul>
+                                                        </div>
+                                                        <div class="tab-content">
+                                                            <?php foreach ($languages as $language) { ?>
+                                                                <div class="tab-pane" id="accordion-tab-<?php echo $column_row; ?>-<?php echo $language['language_id']; ?>">
+                                                                    <div class="accordion-editor" id="accordion-editor-<?php echo $column_row; ?>-<?php echo $language['language_id']; ?>">
+                                                                        <?php $accordion_items = isset($column['data1'][$language['language_id']]) ? (array)$column['data1'][$language['language_id']] : array(array('title' => '', 'content' => '')); ?>
+                                                                        <?php foreach ($accordion_items as $item_index => $accordion_item) { ?>
+                                                                            <div class="accordion-editor-item" style="border:1px solid #ddd;padding:10px;margin-bottom:10px;">
+                                                                                <div class="form-group">
+                                                                                    <label class="control-label"><?php echo $text_accordion_title; ?></label>
+                                                                                    <input type="text" class="form-control" name="columns[<?php echo $column_row; ?>][data1][<?php echo $language['language_id']; ?>][<?php echo $item_index; ?>][title]" value="<?php echo isset($accordion_item['title']) ? htmlspecialchars($accordion_item['title'], ENT_QUOTES, 'UTF-8') : ''; ?>" />
+                                                                                </div>
+                                                                                <div class="form-group">
+                                                                                    <label class="control-label"><?php echo $text_accordion_content; ?></label>
+                                                                                    <textarea class="form-control" rows="4" name="columns[<?php echo $column_row; ?>][data1][<?php echo $language['language_id']; ?>][<?php echo $item_index; ?>][content]"><?php echo isset($accordion_item['content']) ? htmlspecialchars($accordion_item['content'], ENT_QUOTES, 'UTF-8') : ''; ?></textarea>
+                                                                                </div>
+                                                                                <button type="button" class="btn btn-danger btn-sm" onclick="$(this).closest('.accordion-editor-item').remove();"><?php echo $text_remove_accordion_block; ?></button>
+                                                                            </div>
+                                                                        <?php } ?>
+                                                                    </div>
+                                                                    <button type="button" class="btn btn-primary" onclick="addAccordionBlock(<?php echo $column_row; ?>, <?php echo $language['language_id']; ?>);"><?php echo $text_add_accordion_block; ?></button>
                                                                 </div>
                                                             <?php } ?>
                                                         </div>
@@ -871,6 +913,18 @@
 
     <script type="text/javascript">
         <!--
+        var addAccordionBlock = function(column_row, language_id) {
+            var editor = $('#accordion-editor-' + column_row + '-' + language_id);
+            var index = editor.find('.accordion-editor-item').length;
+            var html = '<div class="accordion-editor-item" style="border:1px solid #ddd;padding:10px;margin-bottom:10px;">';
+            html += '<div class="form-group"><label class="control-label"><?php echo $text_accordion_title; ?></label>';
+            html += '<input type="text" class="form-control" name="columns[' + column_row + '][data1][' + language_id + '][' + index + '][title]" value="" /></div>';
+            html += '<div class="form-group"><label class="control-label"><?php echo $text_accordion_content; ?></label>';
+            html += '<textarea class="form-control" rows="4" name="columns[' + column_row + '][data1][' + language_id + '][' + index + '][content]"></textarea></div>';
+            html += '<button type="button" class="btn btn-danger btn-sm" onclick="$(this).closest(\'.accordion-editor-item\').remove();"><?php echo $text_remove_accordion_block; ?></button></div>';
+            editor.append(html);
+        };
+
         // Add Column
         var column_row = <?php echo $column_row; ?>;
 
@@ -917,6 +971,7 @@
             html += '<select name="columns[' + column_row + '][type]" onchange="set_type($(this).val(),' + column_row + ');" id="type-select-' + column_row + '" class="form-control">';
             html += '<option><?php echo $text_select_type; ?></option>';
             html += '<option value="html"><?php echo $text_html; ?></option>';
+            html += '<option value="accordion"><?php echo $text_accordion; ?></option>';
             html += '<option value="img"><?php echo $text_banner; ?></option>';
             html += '<option value="tm"><?php echo $text_testimonial; ?></option>';
             html += '</select>';
@@ -981,6 +1036,30 @@
                 <?php } ?>
                 html += '</div>';
                 html += '</div>';
+            }
+
+            if (type == 'accordion') {
+                html = '<legend><?php echo $text_accordion_blocks; ?></legend>';
+                html += '<div class="tab-pane">';
+                html += '<div class="col-sm-offset-3 language-tabs-holder">';
+                html += '<ul class="nav nav-tabs" id="accordion-tabs-' + column_row + '">';
+                <?php foreach ($languages as $language) { ?>
+                    html += '<li><a href="#accordion-tab-' + column_row + '-<?php echo $language['language_id']; ?>" data-toggle="tab"><img src="language/<?php echo $language['code']; ?>/<?php echo $language['code']; ?>.png" title="<?php echo $language['name']; ?>" /> <?php echo $language['name']; ?></a></li>';
+                <?php } ?>
+                html += '</ul></div>';
+                html += '<div class="tab-content">';
+                <?php foreach ($languages as $language) { ?>
+                    html += '<div class="tab-pane" id="accordion-tab-' + column_row + '-<?php echo $language['language_id']; ?>">';
+                    html += '<div class="accordion-editor" id="accordion-editor-' + column_row + '-<?php echo $language['language_id']; ?>">';
+                    html += '<div class="accordion-editor-item" style="border:1px solid #ddd;padding:10px;margin-bottom:10px;">';
+                    html += '<div class="form-group"><label class="control-label"><?php echo $text_accordion_title; ?></label>';
+                    html += '<input type="text" class="form-control" name="columns[' + column_row + '][data1][<?php echo $language['language_id']; ?>][0][title]" value="" /></div>';
+                    html += '<div class="form-group"><label class="control-label"><?php echo $text_accordion_content; ?></label>';
+                    html += '<textarea class="form-control" rows="4" name="columns[' + column_row + '][data1][<?php echo $language['language_id']; ?>][0][content]"></textarea></div>';
+                    html += '<button type="button" class="btn btn-danger btn-sm" onclick="$(this).closest(\'.accordion-editor-item\').remove();"><?php echo $text_remove_accordion_block; ?></button></div></div>';
+                    html += '<button type="button" class="btn btn-primary" onclick="addAccordionBlock(' + column_row + ', <?php echo $language['language_id']; ?>);"><?php echo $text_add_accordion_block; ?></button></div>';
+                <?php } ?>
+                html += '</div></div>';
             }
 
             if (type == 'img') {

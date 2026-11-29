@@ -36,6 +36,21 @@ class ControllerExtensionModuleOxyoContent extends Controller
         $data['placeholder'] = $this->model_tool_image->resize('no_image.png', 100, 100);
 
         $data['languages'] = $this->model_localisation_language->getLanguages();
+        $data['content_types'] = array();
+        $content_types_path = DIR_APPLICATION . 'view/template/extension/module/oxyo_content_types';
+        $content_type_dirs = glob($content_types_path . '/*', GLOB_ONLYDIR);
+        if ($content_type_dirs) {
+            foreach ($content_type_dirs as $content_type_dir) {
+                $content_type_id = basename($content_type_dir);
+                $config_file = $content_type_dir . '/config.json';
+                $config = is_file($config_file) ? json_decode(file_get_contents($config_file), true) : array();
+                $data['content_types'][] = array(
+                    'id' => isset($config['id']) ? $config['id'] : $content_type_id,
+                    'name' => isset($config['name']) ? $config['name'] : $content_type_id,
+                    'defaults' => isset($config['defaults']) ? $config['defaults'] : array()
+                );
+            }
+        }
 
         $this->load->model($model_module_load);
 
@@ -123,6 +138,12 @@ class ControllerExtensionModuleOxyoContent extends Controller
             'text_view_shortcodes',
             'text_view_overlays',
             'text_html',
+            'text_accordion',
+            'text_accordion_blocks',
+            'text_accordion_title',
+            'text_accordion_content',
+            'text_add_accordion_block',
+            'text_remove_accordion_block',
             'text_banner',
             'text_testimonial',
             'text_title_testimonial',
