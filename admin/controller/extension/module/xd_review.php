@@ -124,7 +124,10 @@ class ControllerExtensionModuleXdReview extends Controller {
 					'moderation' => 1,
 					'guest' => 0
 				);
-				$data[$key] = ($value === null) ? $defaults[$field] : $value;
+				if (is_array($value)) {
+					$value = isset($value['0']) ? $value['0'] : reset($value);
+				}
+				$data[$key] = ($value === null) ? $defaults[$field] : (is_scalar($value) ? $value : $defaults[$field]);
 			}
 		}
 
