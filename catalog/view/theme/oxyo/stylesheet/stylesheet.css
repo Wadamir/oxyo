@@ -13126,7 +13126,7 @@ ul.sitemap>li>ul>li>ul>li>a {
 .icon-reload,
 .icon-settings,
 .icon-star,
-.icon-symble-female,
+.icon-symbol-female,
 .icon-symbol-male,
 .icon-target,
 .icon-volume-1,
@@ -13855,7 +13855,7 @@ ul.sitemap>li>ul>li>ul>li>a {
     content: '\e09b';
 }
 
-.icon-symble-female:before {
+.icon-symbol-female:before {
     content: '\e09c';
 }
 
