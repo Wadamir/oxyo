@@ -381,6 +381,7 @@
 !/catalog/model/extension/module/
 !/catalog/model/extension/module/digitalElephantFilter.php
 !/catalog/model/extension/module/hpmodel.php
+!/catalog/model/extension/module/xd_before_after.php
 
 !/catalog/model/extension/oxyo/
 !/catalog/model/extension/oxyo/**
