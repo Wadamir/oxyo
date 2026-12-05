@@ -39,8 +39,12 @@ $_['entry_items'] = 'Фото до/после';
 
 // Button
 $_['button_save'] = 'Сохранить';
+$_['button_save_continue'] = 'Сохранить без выхода';
+$_['button_save_and_cancel'] = 'Сохранить и выйти';
 $_['button_cancel'] = 'Отмена';
 $_['button_add'] = 'Добавить';
+$_['button_remove'] = 'Удалить';
+$_['button_image_add'] = 'Добавить пару фото';
 
 // Error
 $_['error_permission'] = 'Нет доступа';
@@ -51,4 +55,5 @@ $_['error_invalid_file'] = 'Недопустимый формат файла';
 $_['error_upload_failed'] = 'Ошибка загрузки файла';
 $_['error_no_file'] = 'Файл не выбран';
 $_['error_name'] = 'Название модуля должно содержать от 3 до 64 символов';
+$_['error_pair_images'] = 'Для каждой пары необходимо выбрать фото "До" и фото "После"';
 ?>

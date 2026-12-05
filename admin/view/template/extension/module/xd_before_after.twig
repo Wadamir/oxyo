@@ -3,7 +3,8 @@
   <div class="page-header">
     <div class="container-fluid">
       <div class="pull-right">
-        <button type="submit" form="form-module" data-toggle="tooltip" title="{{ button_save }}" class="btn btn-primary"><i class="fa fa-save"></i></button>
+        <button type="submit" form="form-module" name="save_continue" value="1" data-toggle="tooltip" title="{{ button_save_continue }}" class="btn btn-primary"><i class="fa fa-save"></i></button>
+        <button type="submit" form="form-module" data-toggle="tooltip" title="{{ button_save_and_cancel }}" class="btn btn-primary"><i class="fa fa-save"></i> <i class="fa fa-reply"></i></button>
         <a href="{{ cancel }}" data-toggle="tooltip" title="{{ button_cancel }}" class="btn btn-default"><i class="fa fa-reply"></i></a>
       </div>
       <h1>{{ heading_title }}</h1>
@@ -49,61 +50,83 @@
           <div class="form-group">
             <label class="col-sm-2 control-label">{{ entry_items }}</label>
             <div class="col-sm-10">
-              {% if items %}
-              <div class="well well-sm" style="height:220px; overflow:auto;">
-                {% for item in items %}
-                <div class="checkbox">
-                  <label><input type="checkbox" name="item_ids[]" value="{{ item.xd_before_after_id }}"{% if item.xd_before_after_id in selected_items %} checked="checked"{% endif %}> {{ item.title }}</label>
-                </div>
-                {% endfor %}
+              <div class="table-responsive">
+                <table id="xd-before-after-items" class="table table-striped table-bordered table-hover">
+                  <thead>
+                    <tr>
+                      <td class="text-left">{{ entry_title }}</td>
+                      <td class="text-left">{{ entry_before_image }}</td>
+                      <td class="text-left">{{ entry_after_image }}</td>
+                      <td class="text-left">{{ entry_description }}</td>
+                      <td class="text-right">{{ entry_sort_order }}</td>
+                      <td class="text-left">{{ entry_status }}</td>
+                      <td></td>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {% set item_row = 0 %}
+                    {% for item in items %}
+                    <tr id="xd-item-row{{ item_row }}">
+                      <td>
+                        <input type="hidden" name="xd_item[{{ item_row }}][xd_before_after_id]" value="{{ item.xd_before_after_id }}">
+                        <input type="text" name="xd_item[{{ item_row }}][title]" value="{{ item.title }}" placeholder="{{ entry_title }}" class="form-control">
+                      </td>
+                      <td class="text-left">
+                        <a href="" id="thumb-before{{ item_row }}" data-toggle="image" class="img-thumbnail"><img src="{{ item.before_thumb ? item.before_thumb : placeholder }}" alt="" title="" data-placeholder="{{ placeholder }}"></a>
+                        <input type="hidden" name="xd_item[{{ item_row }}][before_image]" value="{{ item.before_image }}" id="input-before{{ item_row }}">
+                      </td>
+                      <td class="text-left">
+                        <a href="" id="thumb-after{{ item_row }}" data-toggle="image" class="img-thumbnail"><img src="{{ item.after_thumb ? item.after_thumb : placeholder }}" alt="" title="" data-placeholder="{{ placeholder }}"></a>
+                        <input type="hidden" name="xd_item[{{ item_row }}][after_image]" value="{{ item.after_image }}" id="input-after{{ item_row }}">
+                      </td>
+                      <td><textarea name="xd_item[{{ item_row }}][description]" rows="3" placeholder="{{ entry_description }}" class="form-control">{{ item.description }}</textarea></td>
+                      <td class="text-right"><input type="text" name="xd_item[{{ item_row }}][sort_order]" value="{{ item.sort_order }}" placeholder="{{ entry_sort_order }}" class="form-control"></td>
+                      <td>
+                        <select name="xd_item[{{ item_row }}][status]" class="form-control">
+                          <option value="1"{% if item.status == 1 %} selected="selected"{% endif %}>{{ text_enabled }}</option>
+                          <option value="0"{% if item.status == 0 %} selected="selected"{% endif %}>{{ text_disabled }}</option>
+                        </select>
+                      </td>
+                      <td class="text-left">
+                        <button type="button" onclick="$('#xd-item-row{{ item_row }}').remove();" data-toggle="tooltip" title="{{ button_remove }}" class="btn btn-danger"><i class="fa fa-minus-circle"></i></button>
+                      </td>
+                    </tr>
+                    {% set item_row = item_row + 1 %}
+                    {% endfor %}
+                  </tbody>
+                  <tfoot>
+                    <tr>
+                      <td colspan="6"></td>
+                      <td class="text-left">
+                        <button type="button" onclick="addXdItem();" data-toggle="tooltip" title="{{ button_image_add }}" class="btn btn-primary"><i class="fa fa-plus-circle"></i></button>
+                      </td>
+                    </tr>
+                  </tfoot>
+                </table>
               </div>
-              {% else %}
-              <p class="form-control-static">{{ text_no_results }}</p>
-              {% endif %}
             </div>
           </div>
         </div>
       </div>
     </form>
-
-    <div class="panel panel-default">
-      <div class="panel-heading">
-        <h3 class="panel-title"><i class="fa fa-picture-o"></i> {{ entry_items }}</h3>
-        <div class="pull-right" style="margin-top:-7px;">
-          <a href="{{ add_item }}" class="btn btn-primary btn-xs"><i class="fa fa-plus"></i> {{ button_add }}</a>
-        </div>
-      </div>
-      <div class="panel-body">
-        {% if items %}
-        <div class="table-responsive">
-          <table class="table table-bordered table-hover">
-            <thead><tr>
-              <td>#</td><td>{{ column_title }}</td><td>{{ column_before_image }}</td><td>{{ column_after_image }}</td><td>{{ column_status }}</td><td class="text-right">{{ column_action }}</td>
-            </tr></thead>
-            <tbody>
-              {% for item in items %}
-              <tr>
-                <td>{{ item.xd_before_after_id }}</td>
-                <td>{{ item.title }}</td>
-                <td>{% if item.before_image %}<img src="{{ item.before_image }}" alt="" style="height:50px;">{% endif %}</td>
-                <td>{% if item.after_image %}<img src="{{ item.after_image }}" alt="" style="height:50px;">{% endif %}</td>
-                <td>{% if item.status %}{{ text_enabled }}{% else %}{{ text_disabled }}{% endif %}</td>
-                <td class="text-right">
-                  <a href="{{ item.edit }}" data-toggle="tooltip" title="{{ text_edit }}" class="btn btn-primary"><i class="fa fa-pencil"></i></a>
-                  <form action="{{ item.delete }}" method="post" style="display:inline;" onsubmit="return confirm('{{ text_delete|escape('js') }}');">
-                    <button type="submit" data-toggle="tooltip" title="{{ text_delete }}" class="btn btn-danger"><i class="fa fa-trash"></i></button>
-                  </form>
-                </td>
-              </tr>
-              {% endfor %}
-            </tbody>
-          </table>
-        </div>
-        {% else %}
-        <p>{{ text_no_results }}</p>
-        {% endif %}
-      </div>
-    </div>
   </div>
 </div>
+<script type="text/javascript">
+var xdItemRow = {{ items|length }};
+
+function addXdItem() {
+  html = '<tr id="xd-item-row' + xdItemRow + '">';
+  html += '<td><input type="hidden" name="xd_item[' + xdItemRow + '][xd_before_after_id]" value="0"><input type="text" name="xd_item[' + xdItemRow + '][title]" value="" placeholder="{{ entry_title|escape('js') }}" class="form-control"></td>';
+  html += '<td class="text-left"><a href="" id="thumb-before' + xdItemRow + '" data-toggle="image" class="img-thumbnail"><img src="{{ placeholder|escape('js') }}" alt="" title="" data-placeholder="{{ placeholder|escape('js') }}"></a><input type="hidden" name="xd_item[' + xdItemRow + '][before_image]" value="" id="input-before' + xdItemRow + '"></td>';
+  html += '<td class="text-left"><a href="" id="thumb-after' + xdItemRow + '" data-toggle="image" class="img-thumbnail"><img src="{{ placeholder|escape('js') }}" alt="" title="" data-placeholder="{{ placeholder|escape('js') }}"></a><input type="hidden" name="xd_item[' + xdItemRow + '][after_image]" value="" id="input-after' + xdItemRow + '"></td>';
+  html += '<td><textarea name="xd_item[' + xdItemRow + '][description]" rows="3" placeholder="{{ entry_description|escape('js') }}" class="form-control"></textarea></td>';
+  html += '<td class="text-right"><input type="text" name="xd_item[' + xdItemRow + '][sort_order]" value="0" placeholder="{{ entry_sort_order|escape('js') }}" class="form-control"></td>';
+  html += '<td><select name="xd_item[' + xdItemRow + '][status]" class="form-control"><option value="1" selected="selected">{{ text_enabled|escape('js') }}</option><option value="0">{{ text_disabled|escape('js') }}</option></select></td>';
+  html += '<td class="text-left"><button type="button" onclick="$(\'#xd-item-row' + xdItemRow + '\').remove();" data-toggle="tooltip" title="{{ button_remove|escape('js') }}" class="btn btn-danger"><i class="fa fa-minus-circle"></i></button></td>';
+  html += '</tr>';
+
+  $('#xd-before-after-items tbody').append(html);
+  xdItemRow++;
+}
+</script>
 {{ footer }}

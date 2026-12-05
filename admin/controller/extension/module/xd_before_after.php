@@ -11,13 +11,21 @@ class ControllerExtensionModuleXdBeforeAfter extends Controller {
 		$this->load->model('tool/image');
 
 		if (($this->request->server['REQUEST_METHOD'] == 'POST') && $this->validateModule()) {
+			$this->request->post['item_ids'] = $this->syncItems(isset($this->request->post['xd_item']) ? $this->request->post['xd_item'] : array());
 			if (!isset($this->request->get['module_id'])) {
 				$this->model_setting_module->addModule('xd_before_after', $this->request->post);
+				$module_id = $this->db->getLastId();
 			} else {
 				$this->model_setting_module->editModule($this->request->get['module_id'], $this->request->post);
+				$module_id = (int)$this->request->get['module_id'];
 			}
 
 			$this->session->data['success'] = $this->language->get('text_success');
+
+			if (!empty($this->request->post['save_continue'])) {
+				$this->response->redirect($this->url->link('extension/module/xd_before_after', 'user_token=' . $this->session->data['user_token'] . '&module_id=' . $module_id, true));
+			}
+
 			$this->response->redirect($this->url->link('marketplace/extension', 'user_token=' . $this->session->data['user_token'] . '&type=module', true));
 		}
 
@@ -53,26 +61,28 @@ class ControllerExtensionModuleXdBeforeAfter extends Controller {
 
 		$data['name'] = isset($this->request->post['name']) ? $this->request->post['name'] : (!empty($module_info['name']) ? $module_info['name'] : '');
 		$data['status'] = isset($this->request->post['status']) ? $this->request->post['status'] : (!empty($module_info['status']) ? $module_info['status'] : 1);
-		$data['selected_items'] = isset($this->request->post['item_ids']) ? $this->request->post['item_ids'] : (!empty($module_info['item_ids']) ? $module_info['item_ids'] : array());
-		if (!is_array($data['selected_items'])) {
-			$data['selected_items'] = array();
-		}
 
 		$data['items'] = array();
-		foreach ($this->model_extension_module_xd_before_after->getItems(array('start' => 0, 'limit' => 1000)) as $item) {
-			$data['items'][] = array(
-				'xd_before_after_id' => $item['xd_before_after_id'],
-				'title' => $item['title'],
-				'before_image' => $item['before_image'] ? $this->model_tool_image->resize($item['before_image'], 50, 50) : '',
-				'after_image' => $item['after_image'] ? $this->model_tool_image->resize($item['after_image'], 50, 50) : '',
-				'status' => $item['status'],
-				'edit' => $this->url->link('extension/module/xd_before_after/editItem', 'user_token=' . $this->session->data['user_token'] . '&xd_before_after_id=' . (int)$item['xd_before_after_id'] . (isset($this->request->get['module_id']) ? '&module_id=' . (int)$this->request->get['module_id'] : ''), true),
-				'delete' => $this->url->link('extension/module/xd_before_after/deleteItem', 'user_token=' . $this->session->data['user_token'] . '&xd_before_after_id=' . (int)$item['xd_before_after_id'] . (isset($this->request->get['module_id']) ? '&module_id=' . (int)$this->request->get['module_id'] : ''), true)
-			);
+		if (isset($this->request->post['xd_item'])) {
+			$source_items = $this->request->post['xd_item'];
+		} else {
+			$source_items = $this->model_extension_module_xd_before_after->getItems(array('start' => 0, 'limit' => 1000));
 		}
 
-		$module_id_param = isset($this->request->get['module_id']) ? '&module_id=' . (int)$this->request->get['module_id'] : '';
-		$data['add_item'] = $this->url->link('extension/module/xd_before_after/addItem', 'user_token=' . $this->session->data['user_token'] . $module_id_param, true);
+		foreach ($source_items as $item) {
+			$id = isset($item['xd_before_after_id']) ? (int)$item['xd_before_after_id'] : 0;
+			$data['items'][] = array(
+				'xd_before_after_id' => $id,
+				'title' => isset($item['title']) ? $item['title'] : '',
+				'description' => isset($item['description']) ? $item['description'] : '',
+				'before_image' => isset($item['before_image']) ? $item['before_image'] : '',
+				'before_thumb' => !empty($item['before_image']) ? $this->model_tool_image->resize($item['before_image'], 100, 100) : '',
+				'after_image' => isset($item['after_image']) ? $item['after_image'] : '',
+				'after_thumb' => !empty($item['after_image']) ? $this->model_tool_image->resize($item['after_image'], 100, 100) : '',
+				'sort_order' => isset($item['sort_order']) ? (int)$item['sort_order'] : 0,
+				'status' => isset($item['status']) ? (int)$item['status'] : 1
+			);
+		}
 
 		$data['heading_title'] = $this->language->get('heading_title');
 		$data['text_edit'] = $this->language->get('text_edit');
@@ -89,8 +99,18 @@ class ControllerExtensionModuleXdBeforeAfter extends Controller {
 		$data['column_status'] = $this->language->get('column_status');
 		$data['column_action'] = $this->language->get('column_action');
 		$data['button_save'] = $this->language->get('button_save');
+		$data['button_save_continue'] = $this->language->get('button_save_continue');
+		$data['button_save_and_cancel'] = $this->language->get('button_save_and_cancel');
 		$data['button_cancel'] = $this->language->get('button_cancel');
 		$data['button_add'] = $this->language->get('button_add');
+		$data['button_remove'] = $this->language->get('button_remove');
+		$data['button_image_add'] = $this->language->get('button_image_add');
+		$data['entry_before_image'] = $this->language->get('entry_before_image');
+		$data['entry_after_image'] = $this->language->get('entry_after_image');
+		$data['entry_sort_order'] = $this->language->get('entry_sort_order');
+		$data['entry_title'] = $this->language->get('entry_title');
+		$data['entry_description'] = $this->language->get('entry_description');
+		$data['placeholder'] = $this->model_tool_image->resize('no_image.png', 100, 100);
 
 		if (isset($this->session->data['success'])) {
 			$data['success'] = $this->session->data['success'];
@@ -104,131 +124,6 @@ class ControllerExtensionModuleXdBeforeAfter extends Controller {
 		$this->response->setOutput($this->load->view('extension/module/xd_before_after', $data));
 	}
 
-	public function addItem() {
-		$this->loadItemForm();
-	}
-
-	public function editItem() {
-		$this->loadItemForm();
-	}
-
-	public function deleteItem() {
-		$this->load->language('extension/module/xd_before_after');
-		$this->load->model('extension/module/xd_before_after');
-
-		if ($this->request->server['REQUEST_METHOD'] == 'POST' && isset($this->request->get['xd_before_after_id'])) {
-			if (!$this->user->hasPermission('modify', 'extension/module/xd_before_after')) {
-				$this->session->data['error'] = $this->language->get('error_permission');
-			} else {
-				$this->model_extension_module_xd_before_after->deleteItem((int)$this->request->get['xd_before_after_id']);
-				$this->session->data['success'] = $this->language->get('text_deleted');
-			}
-		}
-
-		$module_id_param = isset($this->request->get['module_id']) ? '&module_id=' . (int)$this->request->get['module_id'] : '';
-		$this->response->redirect($this->url->link('extension/module/xd_before_after', 'user_token=' . $this->session->data['user_token'] . $module_id_param, true));
-	}
-
-	public function upload() {
-		$this->load->language('extension/module/xd_before_after');
-		$json = array();
-
-		if (!empty($this->request->files['file'])) {
-			$file = $this->request->files['file'];
-			$allowed = array('jpg', 'jpeg', 'png', 'gif', 'webp');
-			$ext = strtolower(pathinfo($file['name'], PATHINFO_EXTENSION));
-
-			if (!in_array($ext, $allowed)) {
-				$json['error'] = $this->language->get('error_invalid_file');
-			} else {
-				$filename = 'xd_before_after_' . uniqid() . '.' . $ext;
-				$path = DIR_IMAGE . 'catalog/xd_before_after/';
-				if (!is_dir($path)) {
-					mkdir($path, 0755, true);
-				}
-				if (move_uploaded_file($file['tmp_name'], $path . $filename)) {
-					$json['success'] = $this->language->get('text_uploaded');
-					$json['image'] = 'catalog/xd_before_after/' . $filename;
-				} else {
-					$json['error'] = $this->language->get('error_upload_failed');
-				}
-			}
-	} else {
-			$json['error'] = $this->language->get('error_no_file');
-		}
-
-		$this->response->addHeader('Content-Type: application/json');
-		$this->response->setOutput(json_encode($json));
-	}
-
-	private function loadItemForm() {
-		$this->load->language('extension/module/xd_before_after');
-		$this->document->setTitle($this->language->get('heading_title'));
-		$this->load->model('extension/module/xd_before_after');
-		$this->load->model('tool/image');
-
-		if ($this->request->server['REQUEST_METHOD'] == 'POST' && $this->validateItem()) {
-			if (!isset($this->request->get['xd_before_after_id'])) {
-				$this->model_extension_module_xd_before_after->addItem($this->request->post);
-			} else {
-				$this->model_extension_module_xd_before_after->editItem((int)$this->request->get['xd_before_after_id'], $this->request->post);
-			}
-			$this->session->data['success'] = $this->language->get('text_success');
-			$module_id_param = isset($this->request->get['module_id']) ? '&module_id=' . (int)$this->request->get['module_id'] : '';
-			$this->response->redirect($this->url->link('extension/module/xd_before_after', 'user_token=' . $this->session->data['user_token'] . $module_id_param, true));
-		}
-
-		$data = array();
-		$data['heading_title'] = $this->language->get('heading_title');
-		$data['text_edit'] = $this->language->get('text_edit');
-		$data['text_add'] = $this->language->get('text_add');
-		$data['text_enabled'] = $this->language->get('text_enabled');
-		$data['text_disabled'] = $this->language->get('text_disabled');
-		$data['entry_title'] = $this->language->get('entry_title');
-		$data['entry_description'] = $this->language->get('entry_description');
-		$data['entry_before_image'] = $this->language->get('entry_before_image');
-		$data['entry_after_image'] = $this->language->get('entry_after_image');
-		$data['entry_status'] = $this->language->get('entry_status');
-		$data['entry_sort_order'] = $this->language->get('entry_sort_order');
-		$data['button_save'] = $this->language->get('button_save');
-		$data['button_cancel'] = $this->language->get('button_cancel');
-		$data['error_warning'] = isset($this->error['warning']) ? $this->error['warning'] : '';
-
-		$item = array();
-		if (isset($this->request->get['xd_before_after_id']) && $this->request->server['REQUEST_METHOD'] != 'POST') {
-			$item = $this->model_extension_module_xd_before_after->getItem((int)$this->request->get['xd_before_after_id']);
-		}
-
-		$data['title'] = isset($this->request->post['title']) ? $this->request->post['title'] : (!empty($item['title']) ? $item['title'] : '');
-		$data['description'] = isset($this->request->post['description']) ? $this->request->post['description'] : (!empty($item['description']) ? $item['description'] : '');
-		$data['before_image'] = isset($this->request->post['before_image']) ? $this->request->post['before_image'] : (!empty($item['before_image']) ? $item['before_image'] : '');
-		$data['after_image'] = isset($this->request->post['after_image']) ? $this->request->post['after_image'] : (!empty($item['after_image']) ? $item['after_image'] : '');
-		$data['sort_order'] = isset($this->request->post['sort_order']) ? (int)$this->request->post['sort_order'] : (!empty($item['sort_order']) ? (int)$item['sort_order'] : 0);
-		$data['status'] = isset($this->request->post['status']) ? (int)$this->request->post['status'] : (isset($item['status']) ? (int)$item['status'] : 1);
-		$data['before_image_thumb'] = $data['before_image'] ? $this->model_tool_image->resize($data['before_image'], 200, 200) : '';
-		$data['after_image_thumb'] = $data['after_image'] ? $this->model_tool_image->resize($data['after_image'], 200, 200) : '';
-
-		$module_id_param = isset($this->request->get['module_id']) ? '&module_id=' . (int)$this->request->get['module_id'] : '';
-		if (isset($this->request->get['xd_before_after_id'])) {
-			$data['action'] = $this->url->link('extension/module/xd_before_after/editItem', 'user_token=' . $this->session->data['user_token'] . '&xd_before_after_id=' . (int)$this->request->get['xd_before_after_id'] . $module_id_param, true);
-		} else {
-			$data['action'] = $this->url->link('extension/module/xd_before_after/addItem', 'user_token=' . $this->session->data['user_token'] . $module_id_param, true);
-		}
-		$data['cancel'] = $this->url->link('extension/module/xd_before_after', 'user_token=' . $this->session->data['user_token'] . $module_id_param, true);
-		$data['upload'] = $this->url->link('extension/module/xd_before_after/upload', 'user_token=' . $this->session->data['user_token'], true);
-
-		$data['breadcrumbs'] = array();
-		$data['breadcrumbs'][] = array('text' => $this->language->get('text_home'), 'href' => $this->url->link('common/dashboard', 'user_token=' . $this->session->data['user_token'], true));
-		$data['breadcrumbs'][] = array('text' => $this->language->get('text_extension'), 'href' => $this->url->link('marketplace/extension', 'user_token=' . $this->session->data['user_token'] . '&type=module', true));
-		$data['breadcrumbs'][] = array('text' => $this->language->get('heading_title'), 'href' => $data['cancel']);
-
-		$data['header'] = $this->load->controller('common/header');
-		$data['column_left'] = $this->load->controller('common/column_left');
-		$data['footer'] = $this->load->controller('common/footer');
-
-		$this->response->setOutput($this->load->view('extension/module/xd_before_after_form', $data));
-	}
-
 	private function validateModule() {
 		if (!$this->user->hasPermission('modify', 'extension/module/xd_before_after')) {
 			$this->error['warning'] = $this->language->get('error_permission');
@@ -236,23 +131,50 @@ class ControllerExtensionModuleXdBeforeAfter extends Controller {
 		if (!isset($this->request->post['name']) || utf8_strlen(trim($this->request->post['name'])) < 3 || utf8_strlen($this->request->post['name']) > 64) {
 			$this->error['name'] = $this->language->get('error_name');
 		}
+		if (isset($this->request->post['xd_item']) && is_array($this->request->post['xd_item'])) {
+			foreach ($this->request->post['xd_item'] as $row) {
+				if (empty($row['before_image']) || empty($row['after_image'])) {
+					$this->error['warning'] = $this->language->get('error_pair_images');
+					break;
+				}
+			}
+		}
 		return !$this->error;
 	}
 
-	private function validateItem() {
-		if (!$this->user->hasPermission('modify', 'extension/module/xd_before_after')) {
-			$this->error['warning'] = $this->language->get('error_permission');
+	private function syncItems($rows) {
+		$submitted_ids = array();
+		$item_ids = array();
+
+		foreach ($rows as $row) {
+			$id = isset($row['xd_before_after_id']) ? (int)$row['xd_before_after_id'] : 0;
+			$item = array(
+				'title' => isset($row['title']) ? $row['title'] : '',
+				'description' => isset($row['description']) ? $row['description'] : '',
+				'before_image' => isset($row['before_image']) ? $row['before_image'] : '',
+				'after_image' => isset($row['after_image']) ? $row['after_image'] : '',
+				'sort_order' => isset($row['sort_order']) ? (int)$row['sort_order'] : 0,
+				'status' => isset($row['status']) ? (int)$row['status'] : 0
+			);
+
+			if ($id) {
+				$this->model_extension_module_xd_before_after->editItem($id, $item);
+				$submitted_ids[] = $id;
+				$item_ids[] = $id;
+			} else if ($item['before_image'] && $item['after_image']) {
+				$id = $this->model_extension_module_xd_before_after->addItem($item);
+				$item_ids[] = $id;
+			}
 		}
-		if (empty($this->request->post['title'])) {
-			$this->error['warning'] = $this->language->get('error_title');
+
+		$existing_items = $this->model_extension_module_xd_before_after->getItems(array('start' => 0, 'limit' => 1000));
+		foreach ($existing_items as $existing_item) {
+			if (!in_array((int)$existing_item['xd_before_after_id'], $submitted_ids) && !in_array((int)$existing_item['xd_before_after_id'], $item_ids)) {
+				$this->model_extension_module_xd_before_after->deleteItem((int)$existing_item['xd_before_after_id']);
+			}
 		}
-		if (empty($this->request->post['before_image'])) {
-			$this->error['warning'] = $this->language->get('error_before_image');
-		}
-		if (empty($this->request->post['after_image'])) {
-			$this->error['warning'] = $this->language->get('error_after_image');
-		}
-		return !$this->error;
+
+		return $item_ids;
 	}
 
 	public function install() {
