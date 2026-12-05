@@ -5,15 +5,13 @@ class ControllerExtensionModuleXdBeforeAfter extends Controller {
 		$this->load->model('extension/module/xd_before_after');
 		$this->load->model('tool/image');
 
-		// Добавляем CSS
-		$this->document->addStyle('catalog/view/theme/' . $this->config->get('config_theme') . '/stylesheet/module/xd_before_after/xd_before_after.css');
-
-		// Добавляем JavaScript
-		$this->document->addScript('catalog/view/theme/' . $this->config->get('config_theme') . '/javascript/module/xd_before_after/xd_before_after.js');
+		$this->document->addStyle('catalog/view/javascript/xd_before_after/xd_before_after.css');
+		$this->document->addScript('catalog/view/javascript/xd_before_after/xd_before_after.js');
 
 		$data['text_before'] = $this->language->get('text_before');
 		$data['text_after'] = $this->language->get('text_after');
 		$data['text_no_results'] = $this->language->get('text_no_results');
+		$data['text_heading'] = $this->language->get('text_heading');
 
 		$item_ids = !empty($setting['item_ids']) && is_array($setting['item_ids']) ? $setting['item_ids'] : array();
 		if ($item_ids) {
