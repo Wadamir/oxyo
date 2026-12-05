@@ -1,5 +1,6 @@
+<?php if ($full_width) { ?></div><?php } ?>
 <div class="widget blog-widget<?php if ($columns != 'list') echo ' grid';
-                                if ($contrast) echo ' contrast-bg'; ?>" <?php if ($use_margin) echo 'style="margin-bottom:' . $margin . '"'; ?>>
+                                if ($contrast) echo ' contrast-bg'; ?>"<?php if ($block_id) echo ' id="' . $block_id . '"'; ?> <?php if ($use_margin) echo 'style="margin-bottom:' . $margin . '"'; ?>>
     <?php if ($block_title) { ?>
         <div class="widget-title">
             <?php if ($title_preline) { ?><p class="pre-line"><?php echo $title_preline; ?></p><?php } ?>
@@ -59,6 +60,7 @@
     <?php } ?>
     <div class="clearfix"></div>
 </div>
+<?php if ($full_width) { ?><div class="container"><?php } ?>
 
 <?php if ($carousel) { ?>
     <script>

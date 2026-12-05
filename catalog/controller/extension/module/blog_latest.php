@@ -35,6 +35,7 @@ class ControllerExtensionModuleBlogLatest extends Controller
         }
 
         $data['contrast'] = $setting['contrast'];
+        $data['full_width'] = isset($setting['full_width']) ? (int)$setting['full_width'] : 0;
         $data['characters'] = $setting['characters'];
         $data['columns'] = $setting['columns'];
         $data['thumb'] = $setting['use_thumb'];
@@ -117,36 +118,38 @@ class ControllerExtensionModuleBlogLatest extends Controller
         $data['heading_title_latest'] = $this->language->get('heading_title_latest');
         $data['text_read_more'] = $this->language->get('text_read_more');
 
-        $author_status = $this->config->get('blogsetting_author');
+        $author_status = $this->config->get('blog_setting_author');
         if (isset($author_status)) {
-            $data['author_status'] = intval($this->config->get('blogsetting_author'));
+            $data['author_status'] = intval($this->config->get('blog_setting_author'));
         } else {
             $data['author_status'] = 0;
         }
 
-        $data['date_added_status'] = $this->config->get('blogsetting_date_added');
+        $data['date_added_status'] = $this->config->get('blog_setting_date_added');
         if (isset($data['date_added_status'])) {
-            $data['date_added_status'] = intval($this->config->get('blogsetting_date_added'));
+            $data['date_added_status'] = intval($this->config->get('blog_setting_date_added'));
         } else {
             $data['date_added_status'] = 0;
         }
 
-        $data['comments_count_status'] = $this->config->get('blogsetting_comments_count');
+        $data['comments_count_status'] = $this->config->get('blog_setting_comments_count');
         if (isset($data['comments_count_status'])) {
-            $data['comments_count_status'] = intval($this->config->get('blogsetting_comments_count'));
+            $data['comments_count_status'] = intval($this->config->get('blog_setting_comments_count'));
         } else {
             $data['comments_count_status'] = 0;
         }
 
-        $data['page_view_status'] = $this->config->get('blogsetting_page_view');
+        $data['page_view_status'] = $this->config->get('blog_setting_page_view');
         if (isset($data['page_view_status'])) {
-            $data['page_view_status'] = intval($this->config->get('blogsetting_page_view'));
+            $data['page_view_status'] = intval($this->config->get('blog_setting_page_view'));
         } else {
             $data['page_view_status'] = 0;
         }
 
 
         $data['module'] = $module++;
+        $module_id = isset($setting['module_id']) ? trim((string)$setting['module_id']) : '';
+        $data['block_id'] = preg_match('/^[A-Za-z][A-Za-z0-9_-]*$/', $module_id) ? $module_id : '';
 
         if ($this->config->get('theme_default_directory') == 'oxyo')
             return $this->load->view('extension/module/blog_latest', $data);

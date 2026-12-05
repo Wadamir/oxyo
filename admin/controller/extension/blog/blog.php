@@ -381,7 +381,7 @@ class ControllerExtensionBlogBlog extends Controller
         $data['entry_layout'] = $this->language->get('entry_layout');
         $data['button_save'] = $this->language->get('button_save');
         $data['button_cancel'] = $this->language->get('button_cancel');
-        $data['allow_author_change'] = $this->config->get('blogsetting_author_change');
+        $data['allow_author_change'] = $this->config->get('blog_setting_author_change');
         $data['token'] = $this->session->data[$token_prefix];
 
         if (isset($this->error['warning'])) {
@@ -635,7 +635,8 @@ class ControllerExtensionBlogBlog extends Controller
         }
 
         foreach ($this->request->post['blog_description'] as $language_id => $value) {
-            if ((strlen(utf8_decode($value['title'])) < 3) || (strlen(utf8_decode($value['title'])) > 128)) {
+            $title_length = mb_strlen((string)$value['title'], 'UTF-8');
+            if ($title_length < 3 || $title_length > 128) {
                 $this->error['title'][$language_id] = $this->language->get('error_title');
             }
         }

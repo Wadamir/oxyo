@@ -45,6 +45,13 @@
 					</div>
 
 					<div class="form-group">
+						<label class="col-sm-2 control-label" for="input-module-id">{{ entry_module_id }}</label>
+						<div class="col-sm-10">
+							<input type="text" name="module_id" value="{{ module_id }}" placeholder="blog-latest" id="input-module-id" class="form-control"/>
+						</div>
+					</div>
+
+					<div class="form-group">
 						<label class="col-sm-2 control-label">{{ entry_status }}</label>
 						<div class="col-sm-10 toggle-btn">
 							{% if status %}
@@ -74,6 +81,19 @@
 								</label>
 								<label><input type="radio" name="contrast" value="1"/><span>{{ text_enabled }}</span>
 								</label>
+							{% endif %}
+						</div>
+					</div>
+
+					<div class="form-group">
+						<label class="col-sm-2 control-label">{{ entry_full_width }}</label>
+						<div class="col-sm-10 toggle-btn">
+							{% if full_width %}
+								<label><input type="radio" name="full_width" value="0"/><span>{{ text_disabled }}</span></label>
+								<label><input type="radio" name="full_width" value="1" checked="checked"/><span>{{ text_enabled }}</span></label>
+							{% else %}
+								<label><input type="radio" name="full_width" value="0" checked="checked"/><span>{{ text_disabled }}</span></label>
+								<label><input type="radio" name="full_width" value="1"/><span>{{ text_enabled }}</span></label>
 							{% endif %}
 						</div>
 					</div>
@@ -171,10 +191,10 @@
 
 
                     <div class="form-group">
-                        <label class="col-sm-2 control-label">{{ entry_blogsetting_date_added }}</label>
+                        <label class="col-sm-2 control-label">{{ entry_blog_setting_date_added }}</label>
                         <div class="col-sm-10">
-                            <select name="blogsetting_date_added" class="form-control">
-                                {% if blogsetting_date_added %}
+                            <select name="blog_setting_date_added" class="form-control">
+                                {% if blog_setting_date_added %}
                                     <option value="1" selected="selected">{{ text_yes }}</option>
                                     <option value="0">{{ text_no }}</option>
                                 {% else %}
@@ -186,10 +206,10 @@
                     </div>
 
                     <div class="form-group">
-                        <label class="col-sm-2 control-label">{{ entry_blogsetting_comments_count }}</label>
+                        <label class="col-sm-2 control-label">{{ entry_blog_setting_comments_count }}</label>
                         <div class="col-sm-10">
-                            <select name="blogsetting_comments_count" class="form-control">
-                                {% if blogsetting_comments_count %}
+                            <select name="blog_setting_comments_count" class="form-control">
+                                {% if blog_setting_comments_count %}
                                     <option value="1" selected="selected">{{ text_yes }}</option>
                                     <option value="0">{{ text_no }}</option>
                                 {% else %}
@@ -202,10 +222,10 @@
                     </div>
 
                     <div class="form-group">
-                        <label class="col-sm-2 control-label">{{ entry_blogsetting_page_view }}</label>
+                        <label class="col-sm-2 control-label">{{ entry_blog_setting_page_view }}</label>
                         <div class="col-sm-10">
-                            <select name="blogsetting_page_view" class="form-control">
-                                {% if blogsetting_page_view %}
+                            <select name="blog_setting_page_view" class="form-control">
+                                {% if blog_setting_page_view %}
                                     <option value="1" selected="selected">{{ text_yes }}</option>
                                     <option value="0">{{ text_no }}</option>
                                 {% else %}
@@ -217,10 +237,10 @@
                     </div>
 
                     <div class="form-group">
-                        <label class="col-sm-2 control-label">{{ entry_blogsetting_author }}</label>
+                        <label class="col-sm-2 control-label">{{ entry_blog_setting_author }}</label>
                         <div class="col-sm-10">
-                            <select name="blogsetting_author" class="form-control">
-                                {% if blogsetting_author %}
+                            <select name="blog_setting_author" class="form-control">
+                                {% if blog_setting_author %}
                                     <option value="1" selected="selected">{{ text_yes }}</option>
                                     <option value="0">{{ text_no }}</option>
                                 {% else %}

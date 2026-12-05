@@ -9,6 +9,7 @@ $_['text_edit']        = 'Edit Blog: Latest posts';
 
 // Entry
 $_['entry_name']       = 'Module Name';
+$_['entry_module_id']  = '<span data-toggle="tooltip" title="Optional HTML ID for the module wrapper">Module ID</span>';
 $_['text_use_block_title']  = '<span data-toggle="tooltip" title="Enable it if you wish to put a title above the blog posts">Block title</span>';
 $_['text_block_pre_line']      = '<span data-toggle="tooltip" title="Optional. Use this field to add any text above the title.">Title pre-line</span>';
 $_['text_block_title']      = 'Title';
@@ -25,6 +26,7 @@ $_['entry_limit']      = 'Limit';
 $_['entry_status']     = 'Status';
 $_['entry_carousel']    = 'Show As Carousel';
 $_['entry_contrast']    = '<span data-toggle="tooltip" title="Wrap the module inside a grey, full width background">Contrast Background</span>';
+$_['entry_full_width']  = '<span data-toggle="tooltip" title="Display the module outside the page container across the full viewport width">Full Width Block</span>';
 $_['entry_carousel_a']  = 'Carousel Navigation Arrows';
 $_['entry_carousel_b']  = 'Carousel Navigation Bullets';
 $_['entry_columns']     = 'Columns';
@@ -41,3 +43,4 @@ $_['error_permission'] = 'Warning: You do not have permission to modify Blog: La
 $_['error_name']       = 'Module Name must be between 3 and 64 characters!';
 $_['error_width']      = 'Width required!';
 $_['error_height']     = 'Height required!';
+$_['error_module_id']  = 'Module ID must start with a letter and contain only letters, numbers, hyphens or underscores';

@@ -1,0 +1,34 @@
+<div class="xd-before-after-module">
+	<div class="container">
+		{% if items %}
+		<div class="ba-items-wrapper">
+			{% for item in items %}
+			<div class="ba-item">
+				<div class="ba-compare-slider">
+					<div class="ba-img ba-after" style="background-image: url('{{ item.after_image }}');">
+						<span class="ba-label">{{ text_after }}</span>
+					</div>
+					<div class="ba-img ba-before" style="background-image: url('{{ item.before_image }}');">
+						<span class="ba-label">{{ text_before }}</span>
+					</div>
+					<input type="range" class="ba-slider" value="50" aria-label="Percentage of before photo shown" min="0" max="100">
+				</div>
+
+				{% if item.title %}
+				<div class="ba-item-info">
+					<h3>{{ item.title }}</h3>
+					{% if item.description %}
+					<p>{{ item.description }}</p>
+					{% endif %}
+				</div>
+				{% endif %}
+			</div>
+			{% endfor %}
+		</div>
+		{% else %}
+		<div class="alert alert-info">
+			{{ text_no_results }}
+		</div>
+		{% endif %}
+	</div>
+</div>

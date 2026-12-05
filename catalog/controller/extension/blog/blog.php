@@ -96,23 +96,23 @@ class ControllerExtensionBlogBlog extends Controller
 
             if (isset($this->request->get['blog_id'])) {
 
-                $data['post_date_added_status'] = $this->config->get('blogsetting_post_date_added');
-                $data['post_comments_count_status'] = $this->config->get('blogsetting_post_comments_count');
-                $data['post_page_view_status'] = $this->config->get('blogsetting_post_page_view');
-                $data['post_author_status'] = $this->config->get('blogsetting_post_author');
-                $data['share_status'] = $this->config->get('blogsetting_share');
-                $data['blogsetting_post_thumb'] = $this->config->get('blogsetting_post_thumb');
-                $data['date_added_status'] = $this->config->get('blogsetting_date_added');
-                $data['comments_count_status'] = $this->config->get('blogsetting_comments_count');
-                $data['page_view_status'] = $this->config->get('blogsetting_page_view');
-                $data['author_status'] = $this->config->get('blogsetting_author');
-                $data['rel_thumb_status'] = $this->config->get('blogsetting_rel_thumb');
-                $data['rel_per_row'] = $this->config->get('blogsetting_rel_blog_per_row');
-                $data['rel_prod_per_row'] = $this->config->get('blogsetting_rel_prod_per_row');
-                $rel_img_width = $this->config->get('blogsetting_rel_thumbs_w');
-                $rel_img_height = $this->config->get('blogsetting_rel_thumbs_h');
-                $rel_prod_img_height = $this->config->get('blogsetting_rel_prod_height');
-                $rel_prod_img_width = $this->config->get('blogsetting_rel_prod_width');
+                $data['post_date_added_status'] = $this->config->get('blog_setting_post_date_added');
+                $data['post_comments_count_status'] = $this->config->get('blog_setting_post_comments_count');
+                $data['post_page_view_status'] = $this->config->get('blog_setting_post_page_view');
+                $data['post_author_status'] = $this->config->get('blog_setting_post_author');
+                $data['share_status'] = $this->config->get('blog_setting_share');
+                $data['blog_setting_post_thumb'] = $this->config->get('blog_setting_post_thumb');
+                $data['date_added_status'] = $this->config->get('blog_setting_date_added');
+                $data['comments_count_status'] = $this->config->get('blog_setting_comments_count');
+                $data['page_view_status'] = $this->config->get('blog_setting_page_view');
+                $data['author_status'] = $this->config->get('blog_setting_author');
+                $data['rel_thumb_status'] = $this->config->get('blog_setting_rel_thumb');
+                $data['rel_per_row'] = $this->config->get('blog_setting_rel_blog_per_row');
+                $data['rel_prod_per_row'] = $this->config->get('blog_setting_rel_prod_per_row');
+                $rel_img_width = $this->config->get('blog_setting_rel_thumbs_w');
+                $rel_img_height = $this->config->get('blog_setting_rel_thumbs_h');
+                $rel_prod_img_height = $this->config->get('blog_setting_rel_prod_height');
+                $rel_prod_img_width = $this->config->get('blog_setting_rel_prod_width');
 
                 // Related posts
                 $data['related_blogs'] = array();
@@ -130,7 +130,7 @@ class ControllerExtensionBlogBlog extends Controller
                     $data['related_blogs'][] = array(
                         'title' => $result['title'],
                         'count_read' => $result['count_read'],
-                        'short_description' => utf8_substr(strip_tags(html_entity_decode($result['short_description'], ENT_QUOTES, 'UTF-8')), 0, $this->config->get('blogsetting_rel_characters')) . '..',
+                        'short_description' => utf8_substr(strip_tags(html_entity_decode($result['short_description'], ENT_QUOTES, 'UTF-8')), 0, $this->config->get('blog_setting_rel_characters')) . '..',
                         'tags'     => $tags,
                         'author' => $result['author'],
                         'comment_total' => $this->model_extension_blog_blog->getTotalCommentsByBlogId($result['blog_id']),
@@ -158,12 +158,12 @@ class ControllerExtensionBlogBlog extends Controller
 
             $data['short_description'] = html_entity_decode($blog_info['short_description'], ENT_QUOTES, 'UTF-8');
 
-            $data['img_width'] = $this->config->get('blogsetting_post_thumbs_w');
+            $data['img_width'] = $this->config->get('blog_setting_post_thumbs_w');
             if (empty($data['img_width'])) {
                 $data['img_width'] = 1140;
             }
 
-            $data['img_height'] = $this->config->get('blogsetting_post_thumbs_h');
+            $data['img_height'] = $this->config->get('blog_setting_post_thumbs_h');
             if (empty($data['img_height'])) {
                 $data['img_height'] = 700;
             }
@@ -402,7 +402,7 @@ class ControllerExtensionBlogBlog extends Controller
 
         $comment_total = $this->model_extension_blog_blog->getTotalCommentsByBlogId($this->request->get['blog_id']);
 
-        $limit = $this->config->get('blogsetting_comment_per_page');
+        $limit = $this->config->get('blog_setting_comment_per_page');
         if (empty($limit)) {
             $limit = 5;
         }
@@ -422,7 +422,7 @@ class ControllerExtensionBlogBlog extends Controller
         $pagination->total = $comment_total;
         $pagination->page = $page;
 
-        $pagination->limit = $this->config->get('blogsetting_comment_per_page');
+        $pagination->limit = $this->config->get('blog_setting_comment_per_page');
         if (empty($pagination->limit)) {
             $pagination->limit = 5;
         }
@@ -469,13 +469,13 @@ class ControllerExtensionBlogBlog extends Controller
 
                 $this->model_extension_blog_blog->addComment($this->request->get['blog_id'], $this->request->post);
 
-                if ($this->config->get('blogsetting_comment_approve')) {
+                if ($this->config->get('blog_setting_comment_approve')) {
                     $json['success'] = $this->language->get('text_success_approve');
                 } else {
                     $json['success'] = $this->language->get('text_success');
                 }
 
-                if ($this->config->get('blogsetting_comment_notification')) {
+                if ($this->config->get('blog_setting_comment_notification')) {
 
                     $mail = new Mail();
                     $mail->protocol = $this->config->get('config_mail_protocol');

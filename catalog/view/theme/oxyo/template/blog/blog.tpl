@@ -16,7 +16,7 @@
         <div id="content" class="<?php echo $class; ?>"><?php echo $content_top; ?>
             <div class="blog blog_post">
 
-                <?php if ($main_thumb && $blogsetting_post_thumb) { ?>
+                <?php if ($main_thumb && $blog_setting_post_thumb) { ?>
                     <div class="main_thumb">
                         <img src="<?php echo $main_thumb; ?>" alt="<?php echo $heading_title; ?>" title="<?php echo $heading_title; ?>" />
                         <?php if ($post_date_added_status) { ?>

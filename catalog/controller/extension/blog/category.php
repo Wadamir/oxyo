@@ -9,14 +9,14 @@ class ControllerExtensionBlogCategory extends Controller {
 	
 	$this->load->model('extension/blog/blog');
 
-	$limit = $this->config->get('blogsetting_blogs_per_page');
-	$img_width = $this->config->get('blogsetting_thumbs_w');
-	$img_height = $this->config->get('blogsetting_thumbs_h');
-	$data['date_added_status'] = $this->config->get('blogsetting_date_added');
-	$data['comments_count_status'] = $this->config->get('blogsetting_comments_count');
-	$data['page_view_status'] = $this->config->get('blogsetting_page_view');
-	$data['author_status'] = $this->config->get('blogsetting_author');
-	$data['list_columns'] = $this->config->get('blogsetting_layout');	
+	$limit = $this->config->get('blog_setting_blogs_per_page');
+	$img_width = $this->config->get('blog_setting_thumbs_w');
+	$img_height = $this->config->get('blog_setting_thumbs_h');
+	$data['date_added_status'] = $this->config->get('blog_setting_date_added');
+	$data['comments_count_status'] = $this->config->get('blog_setting_comments_count');
+	$data['page_view_status'] = $this->config->get('blog_setting_page_view');
+	$data['author_status'] = $this->config->get('blog_setting_author');
+	$data['list_columns'] = $this->config->get('blog_setting_layout');	
 	
 	$data['breadcrumbs'] = array();
 
@@ -144,7 +144,7 @@ class ControllerExtensionBlogCategory extends Controller {
 			$pagination = new Pagination();
 			$pagination->total = $blog_total;
 			$pagination->page = $page;
-			$pagination->limit = $this->config->get('blogsetting_blogs_per_page');
+			$pagination->limit = $this->config->get('blog_setting_blogs_per_page');
 			if (empty($pagination->limit)) {$pagination->limit = 5;}
 			$pagination->text = $this->language->get('text_pagination');
 			$pagination->url = $this->url->link('extension/blog/category', 'blogpath=' . $this->request->get['blogpath'] . '&page={page}');
