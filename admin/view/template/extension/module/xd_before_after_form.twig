@@ -1,0 +1,107 @@
+{{ header }}
+<div id="content">
+  <div class="page-header">
+    <div class="container-fluid">
+      <div class="pull-right">
+        <button type="submit" form="form-xd-before-after" data-toggle="tooltip" title="{{ button_save }}" class="btn btn-primary"><i class="fa fa-save"></i></button>
+        <a href="{{ cancel }}" data-toggle="tooltip" title="{{ button_cancel }}" class="btn btn-default"><i class="fa fa-reply"></i></a>
+      </div>
+      <h1>{{ heading_title }}</h1>
+      <ul class="breadcrumb">
+        {% for breadcrumb in breadcrumbs %}
+        <li><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+  <div class="container-fluid">
+    {% if error %}
+    <div class="alert alert-danger alert-dismissible"><i class="fa fa-exclamation-circle"></i>
+      {% for err in error %}
+      {{ err }}<br>
+      {% endfor %}
+      <button type="button" class="close" data-dismiss="alert">&times;</button>
+    </div>
+    {% endif %}
+    <div class="panel panel-default">
+      <div class="panel-heading"><h3 class="panel-title"><i class="fa fa-pencil"></i> {{ xd_before_after_id ? text_edit : text_add }}</h3></div>
+      <div class="panel-body">
+        <form action="{{ action }}" method="post" enctype="multipart/form-data" id="form-xd-before-after" class="form-horizontal">
+          <div class="form-group required">
+            <label class="col-sm-2 control-label" for="input-title">{{ entry_title }}</label>
+            <div class="col-sm-10"><input type="text" name="title" value="{{ title }}" placeholder="{{ entry_title }}" id="input-title" class="form-control"></div>
+          </div>
+          <div class="form-group">
+            <label class="col-sm-2 control-label" for="input-description">{{ entry_description }}</label>
+            <div class="col-sm-10"><textarea name="description" rows="4" placeholder="{{ entry_description }}" id="input-description" class="form-control">{{ description }}</textarea></div>
+          </div>
+          <div class="form-group required">
+            <label class="col-sm-2 control-label" for="before_image">{{ entry_before_image }}</label>
+            <div class="col-sm-10">
+              <div class="input-group">
+                <input type="text" name="before_image" id="before_image" value="{{ before_image }}" placeholder="{{ entry_before_image }}" class="form-control">
+                <span class="input-group-btn"><button type="button" class="btn btn-default" onclick="uploadImage('before_image');"><i class="fa fa-upload"></i> {{ text_add }}</button></span>
+              </div>
+              <div id="before_image_preview">{% if before_image_thumb %}<img src="{{ before_image_thumb }}" alt="" style="max-width:200px; max-height:200px; margin-top:10px;">{% endif %}</div>
+            </div>
+          </div>
+          <div class="form-group required">
+            <label class="col-sm-2 control-label" for="after_image">{{ entry_after_image }}</label>
+            <div class="col-sm-10">
+              <div class="input-group">
+                <input type="text" name="after_image" id="after_image" value="{{ after_image }}" placeholder="{{ entry_after_image }}" class="form-control">
+                <span class="input-group-btn"><button type="button" class="btn btn-default" onclick="uploadImage('after_image');"><i class="fa fa-upload"></i> {{ text_add }}</button></span>
+              </div>
+              <div id="after_image_preview">{% if after_image_thumb %}<img src="{{ after_image_thumb }}" alt="" style="max-width:200px; max-height:200px; margin-top:10px;">{% endif %}</div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="col-sm-2 control-label" for="input-sort-order">{{ entry_sort_order }}</label>
+            <div class="col-sm-10"><input type="number" name="sort_order" value="{{ sort_order }}" id="input-sort-order" class="form-control"></div>
+          </div>
+          <div class="form-group">
+            <label class="col-sm-2 control-label" for="input-status">{{ entry_status }}</label>
+            <div class="col-sm-10">
+              <select name="status" id="input-status" class="form-control">
+                <option value="1"{% if status == 1 %} selected="selected"{% endif %}>{{ text_enabled }}</option>
+                <option value="0"{% if status == 0 %} selected="selected"{% endif %}>{{ text_disabled }}</option>
+              </select>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+<script type="text/javascript">
+function uploadImage(fieldId) {
+  var input = document.createElement('input');
+  input.type = 'file';
+  input.accept = 'image/*';
+  input.onchange = function() {
+    var file = input.files[0];
+    if (!file) return;
+    var formData = new FormData();
+    formData.append('file', file);
+    $.ajax({
+      url: '{{ upload }}',
+      type: 'POST',
+      data: formData,
+      processData: false,
+      contentType: false,
+      dataType: 'json',
+      success: function(json) {
+        if (json.success) {
+          $('#' + fieldId).val(json.image);
+          location.reload();
+        } else if (json.error) {
+          alert(json.error);
+        }
+      },
+      error: function() { alert('Upload failed'); }
+    });
+  };
+  input.click();
+}
+</script>
+{{ footer }}

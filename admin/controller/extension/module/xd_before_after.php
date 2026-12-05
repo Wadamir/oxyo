@@ -29,8 +29,8 @@ class ControllerExtensionModuleXdBeforeAfter extends Controller {
 			$data['items'][] = array(
 				'xd_before_after_id' => $item['xd_before_after_id'],
 				'title' => $item['title'],
-				'before_image' => $item['before_image'],
-				'after_image' => $item['after_image'],
+				'before_image' => $item['before_image'] ? $this->model_tool_image->resize($item['before_image'], 50, 50) : '',
+				'after_image' => $item['after_image'] ? $this->model_tool_image->resize($item['after_image'], 50, 50) : '',
 				'status' => ($item['status'] ? $this->language->get('text_enabled') : $this->language->get('text_disabled')),
 				'edit' => $this->url->link('extension/module/xd_before_after/edit', 'user_token=' . $this->session->data['user_token'] . '&xd_before_after_id=' . $item['xd_before_after_id']),
 				'delete' => $this->url->link('extension/module/xd_before_after/delete', 'user_token=' . $this->session->data['user_token'] . '&xd_before_after_id=' . $item['xd_before_after_id'])
@@ -81,6 +81,9 @@ class ControllerExtensionModuleXdBeforeAfter extends Controller {
 			'href' => $this->url->link('extension/module/xd_before_after', 'user_token=' . $this->session->data['user_token']),
 			'separator' => ' :: '
 		);
+
+		$data['header'] = $this->load->controller('common/header');
+		$data['footer'] = $this->load->controller('common/footer');
 
 		$this->response->setOutput($this->load->view('extension/module/xd_before_after', $data));
 	}
@@ -163,6 +166,9 @@ class ControllerExtensionModuleXdBeforeAfter extends Controller {
 	}
 
 	protected function getForm() {
+		$this->load->model('tool/image');
+
+		$data['heading_title'] = $this->language->get('heading_title');
 		$data['text_edit'] = $this->language->get('text_edit');
 		$data['text_add'] = $this->language->get('text_add');
 		$data['text_home'] = $this->language->get('text_home');
@@ -179,6 +185,7 @@ class ControllerExtensionModuleXdBeforeAfter extends Controller {
 
 		$data['button_save'] = $this->language->get('button_save');
 		$data['button_cancel'] = $this->language->get('button_cancel');
+		$data['cancel'] = $this->url->link('extension/module/xd_before_after', 'user_token=' . $this->session->data['user_token']);
 
 		$data['error'] = $this->error;
 
@@ -202,9 +209,19 @@ class ControllerExtensionModuleXdBeforeAfter extends Controller {
 				$data['description'] = $item['description'];
 				$data['before_image'] = $item['before_image'];
 				$data['after_image'] = $item['after_image'];
+				$data['before_image_thumb'] = $item['before_image'] ? $this->model_tool_image->resize($item['before_image'], 200, 200) : '';
+				$data['after_image_thumb'] = $item['after_image'] ? $this->model_tool_image->resize($item['after_image'], 200, 200) : '';
 				$data['sort_order'] = $item['sort_order'];
 				$data['status'] = $item['status'];
 			}
+		}
+
+		if (!isset($data['before_image_thumb'])) {
+			$data['before_image_thumb'] = '';
+		}
+
+		if (!isset($data['after_image_thumb'])) {
+			$data['after_image_thumb'] = '';
 		}
 
 		$data['upload'] = $this->url->link('extension/module/xd_before_after/upload', 'user_token=' . $this->session->data['user_token']);
@@ -228,6 +245,9 @@ class ControllerExtensionModuleXdBeforeAfter extends Controller {
 			'href' => $this->url->link('extension/module/xd_before_after', 'user_token=' . $this->session->data['user_token']),
 			'separator' => ' :: '
 		);
+
+		$data['header'] = $this->load->controller('common/header');
+		$data['footer'] = $this->load->controller('common/footer');
 
 		$this->response->setOutput($this->load->view('extension/module/xd_before_after_form', $data));
 	}
