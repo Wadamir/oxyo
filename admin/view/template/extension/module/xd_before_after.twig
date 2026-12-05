@@ -33,6 +33,58 @@
                             {% if error_name %}<div class="text-danger">{{ error_name }}</div>{% endif %}
                         </div>
                     </div>
+                    {% for language in languages %}
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label" for="input-heading{{ language.language_id }}">{{ entry_heading }}</label>
+                            <div class="col-sm-10">
+                                <div class="input-group">
+                                    <span class="input-group-addon"><img src="language/{{ language.code }}/{{ language.code }}.png" title="{{ language.name }}"></span>
+                                    <input type="text" name="module_description[{{ language.language_id }}][heading]" value="{{ module_description[language.language_id] ? module_description[language.language_id].heading }}" placeholder="{{ entry_heading }} ({{ language.name }})" id="input-heading{{ language.language_id }}" class="form-control">
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                    <div class="form-group">
+                        <label class="col-sm-2 control-label" for="input-width">{{ entry_width }}</label>
+                        <div class="col-sm-10">
+                            <div class="input-group">
+                                <input type="number" name="width" value="{{ width }}" placeholder="430" id="input-width" min="100" max="2000" class="form-control">
+                                <span class="input-group-addon">px</span>
+                            </div>
+                            {% if error_width %}<div class="text-danger">{{ error_width }}</div>{% endif %}
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-sm-2 control-label" for="input-height">{{ entry_height }}</label>
+                        <div class="col-sm-10">
+                            <div class="input-group">
+                                <input type="number" name="height" value="{{ height }}" placeholder="430" id="input-height" min="100" max="2000" class="form-control">
+                                <span class="input-group-addon">px</span>
+                            </div>
+                            {% if error_height %}<div class="text-danger">{{ error_height }}</div>{% endif %}
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-sm-2 control-label" for="input-background-color">{{ entry_background_color }}</label>
+                        <div class="col-sm-10">
+                            <input type="color" name="background_color" value="{{ background_color }}" id="input-background-color" class="form-control" style="width:120px;padding:4px;">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-sm-2 control-label" for="input-text-color">{{ entry_text_color }}</label>
+                        <div class="col-sm-10">
+                            <input type="color" name="text_color" value="{{ text_color }}" id="input-text-color" class="form-control" style="width:120px;padding:4px;">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-sm-2 control-label">{{ entry_full_width }}</label>
+                        <div class="col-sm-10">
+                            <select name="full_width" class="form-control" style="max-width:200px;">
+                                <option value="1"{% if full_width == 1 %} selected="selected"{% endif %}>{{ text_enabled }}</option>
+                                <option value="0"{% if full_width == 0 %} selected="selected"{% endif %}>{{ text_disabled }}</option>
+                            </select>
+                        </div>
+                    </div>
                     <div class="form-group">
                         <label class="col-sm-2 control-label" for="input-status">{{ entry_status }}</label>
                         <div class="col-sm-10">
@@ -54,12 +106,9 @@
                                 <table id="xd-before-after-items" class="table table-striped table-bordered table-hover">
                                     <thead>
                                         <tr>
-                                            <td class="text-left">{{ entry_title }}</td>
                                             <td class="text-left">{{ entry_before_image }}</td>
                                             <td class="text-left">{{ entry_after_image }}</td>
-                                            <td class="text-left">{{ entry_description }}</td>
                                             <td class="text-right">{{ entry_sort_order }}</td>
-                                            <td class="text-left">{{ entry_status }}</td>
                                             <td></td>
                                         </tr>
                                     </thead>
@@ -67,11 +116,8 @@
                                         {% set item_row = 0 %}
                                         {% for item in items %}
                                             <tr id="xd-item-row{{ item_row }}">
-                                                <td>
-                                                    <input type="hidden" name="xd_item[{{ item_row }}][xd_before_after_id]" value="{{ item.xd_before_after_id }}">
-                                                    <input type="text" name="xd_item[{{ item_row }}][title]" value="{{ item.title }}" placeholder="{{ entry_title }}" class="form-control">
-                                                </td>
                                                 <td class="text-left">
+                                                    <input type="hidden" name="xd_item[{{ item_row }}][xd_before_after_id]" value="{{ item.xd_before_after_id }}">
                                                     <a href="" id="thumb-before{{ item_row }}" data-toggle="image" class="img-thumbnail"><img src="{{ item.before_thumb ? item.before_thumb : placeholder }}" alt="" title="" data-placeholder="{{ placeholder }}"></a>
                                                     <input type="hidden" name="xd_item[{{ item_row }}][before_image]" value="{{ item.before_image }}" id="input-before{{ item_row }}">
                                                 </td>
@@ -79,14 +125,7 @@
                                                     <a href="" id="thumb-after{{ item_row }}" data-toggle="image" class="img-thumbnail"><img src="{{ item.after_thumb ? item.after_thumb : placeholder }}" alt="" title="" data-placeholder="{{ placeholder }}"></a>
                                                     <input type="hidden" name="xd_item[{{ item_row }}][after_image]" value="{{ item.after_image }}" id="input-after{{ item_row }}">
                                                 </td>
-                                                <td><textarea name="xd_item[{{ item_row }}][description]" rows="3" placeholder="{{ entry_description }}" class="form-control">{{ item.description }}</textarea></td>
                                                 <td class="text-right"><input type="text" name="xd_item[{{ item_row }}][sort_order]" value="{{ item.sort_order }}" placeholder="{{ entry_sort_order }}" class="form-control"></td>
-                                                <td>
-                                                    <select name="xd_item[{{ item_row }}][status]" class="form-control">
-                                                        <option value="1"{% if item.status == 1 %} selected="selected"{% endif %}>{{ text_enabled }}</option>
-                                                        <option value="0"{% if item.status == 0 %} selected="selected"{% endif %}>{{ text_disabled }}</option>
-                                                    </select>
-                                                </td>
                                                 <td class="text-left">
                                                     <button type="button" onclick="$('#xd-item-row{{ item_row }}').remove();" data-toggle="tooltip" title="{{ button_remove }}" class="btn btn-danger"><i class="fa fa-minus-circle"></i></button>
                                                 </td>
@@ -96,7 +135,7 @@
                                     </tbody>
                                     <tfoot>
                                         <tr>
-                                            <td colspan="6"></td>
+                                            <td colspan="3"></td>
                                             <td class="text-left">
                                                 <button type="button" onclick="addXdItem();" data-toggle="tooltip" title="{{ button_image_add }}" class="btn btn-primary"><i class="fa fa-plus-circle"></i></button>
                                             </td>
@@ -116,12 +155,9 @@ var xdItemRow = {{ items|length }};
 
 function addXdItem() {
   html = '<tr id="xd-item-row' + xdItemRow + '">';
-  html += '<td><input type="hidden" name="xd_item[' + xdItemRow + '][xd_before_after_id]" value="0"><input type="text" name="xd_item[' + xdItemRow + '][title]" value="" placeholder="{{ entry_title|escape('js') }}" class="form-control"></td>';
-  html += '<td class="text-left"><a href="" id="thumb-before' + xdItemRow + '" data-toggle="image" class="img-thumbnail"><img src="{{ placeholder|escape('js') }}" alt="" title="" data-placeholder="{{ placeholder|escape('js') }}"></a><input type="hidden" name="xd_item[' + xdItemRow + '][before_image]" value="" id="input-before' + xdItemRow + '"></td>';
+  html += '<td class="text-left"><input type="hidden" name="xd_item[' + xdItemRow + '][xd_before_after_id]" value="0"><a href="" id="thumb-before' + xdItemRow + '" data-toggle="image" class="img-thumbnail"><img src="{{ placeholder|escape('js') }}" alt="" title="" data-placeholder="{{ placeholder|escape('js') }}"></a><input type="hidden" name="xd_item[' + xdItemRow + '][before_image]" value="" id="input-before' + xdItemRow + '"></td>';
   html += '<td class="text-left"><a href="" id="thumb-after' + xdItemRow + '" data-toggle="image" class="img-thumbnail"><img src="{{ placeholder|escape('js') }}" alt="" title="" data-placeholder="{{ placeholder|escape('js') }}"></a><input type="hidden" name="xd_item[' + xdItemRow + '][after_image]" value="" id="input-after' + xdItemRow + '"></td>';
-  html += '<td><textarea name="xd_item[' + xdItemRow + '][description]" rows="3" placeholder="{{ entry_description|escape('js') }}" class="form-control"></textarea></td>';
   html += '<td class="text-right"><input type="text" name="xd_item[' + xdItemRow + '][sort_order]" value="0" placeholder="{{ entry_sort_order|escape('js') }}" class="form-control"></td>';
-  html += '<td><select name="xd_item[' + xdItemRow + '][status]" class="form-control"><option value="1" selected="selected">{{ text_enabled|escape('js') }}</option><option value="0">{{ text_disabled|escape('js') }}</option></select></td>';
   html += '<td class="text-left"><button type="button" onclick="$(\'#xd-item-row' + xdItemRow + '\').remove();" data-toggle="tooltip" title="{{ button_remove|escape('js') }}" class="btn btn-danger"><i class="fa fa-minus-circle"></i></button></td>';
   html += '</tr>';
 

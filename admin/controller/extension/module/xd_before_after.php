@@ -31,6 +31,8 @@ class ControllerExtensionModuleXdBeforeAfter extends Controller {
 
 		$data['error_warning'] = isset($this->error['warning']) ? $this->error['warning'] : '';
 		$data['error_name'] = isset($this->error['name']) ? $this->error['name'] : '';
+		$data['error_width'] = isset($this->error['width']) ? $this->error['width'] : '';
+		$data['error_height'] = isset($this->error['height']) ? $this->error['height'] : '';
 
 		$data['breadcrumbs'] = array();
 		$data['breadcrumbs'][] = array(
@@ -61,6 +63,22 @@ class ControllerExtensionModuleXdBeforeAfter extends Controller {
 
 		$data['name'] = isset($this->request->post['name']) ? $this->request->post['name'] : (!empty($module_info['name']) ? $module_info['name'] : '');
 		$data['status'] = isset($this->request->post['status']) ? $this->request->post['status'] : (!empty($module_info['status']) ? $module_info['status'] : 1);
+		$data['width'] = isset($this->request->post['width']) ? (int)$this->request->post['width'] : (!empty($module_info['width']) ? (int)$module_info['width'] : 430);
+		$data['height'] = isset($this->request->post['height']) ? (int)$this->request->post['height'] : (!empty($module_info['height']) ? (int)$module_info['height'] : 430);
+		$data['background_color'] = isset($this->request->post['background_color']) ? $this->request->post['background_color'] : (!empty($module_info['background_color']) ? $module_info['background_color'] : '#202122');
+		$data['text_color'] = isset($this->request->post['text_color']) ? $this->request->post['text_color'] : (!empty($module_info['text_color']) ? $module_info['text_color'] : '#ffffff');
+		$data['full_width'] = isset($this->request->post['full_width']) ? (int)$this->request->post['full_width'] : (!isset($module_info['full_width']) ? 1 : (int)$module_info['full_width']);
+
+		if (isset($this->request->post['module_description'])) {
+			$data['module_description'] = $this->request->post['module_description'];
+		} elseif (!empty($module_info['module_description'])) {
+			$data['module_description'] = $module_info['module_description'];
+		} else {
+			$data['module_description'] = array();
+		}
+
+		$this->load->model('localisation/language');
+		$data['languages'] = $this->model_localisation_language->getLanguages();
 
 		$data['items'] = array();
 		if (isset($this->request->post['xd_item'])) {
@@ -73,8 +91,6 @@ class ControllerExtensionModuleXdBeforeAfter extends Controller {
 			$id = isset($item['xd_before_after_id']) ? (int)$item['xd_before_after_id'] : 0;
 			$data['items'][] = array(
 				'xd_before_after_id' => $id,
-				'title' => isset($item['title']) ? $item['title'] : '',
-				'description' => isset($item['description']) ? $item['description'] : '',
 				'before_image' => isset($item['before_image']) ? $item['before_image'] : '',
 				'before_thumb' => !empty($item['before_image']) ? $this->model_tool_image->resize($item['before_image'], 100, 100) : '',
 				'after_image' => isset($item['after_image']) ? $item['after_image'] : '',
@@ -91,6 +107,12 @@ class ControllerExtensionModuleXdBeforeAfter extends Controller {
 		$data['text_no_results'] = $this->language->get('text_no_results');
 		$data['text_delete'] = $this->language->get('text_delete');
 		$data['entry_name'] = $this->language->get('entry_name');
+		$data['entry_heading'] = $this->language->get('entry_heading');
+		$data['entry_width'] = $this->language->get('entry_width');
+		$data['entry_height'] = $this->language->get('entry_height');
+		$data['entry_background_color'] = $this->language->get('entry_background_color');
+		$data['entry_text_color'] = $this->language->get('entry_text_color');
+		$data['entry_full_width'] = $this->language->get('entry_full_width');
 		$data['entry_status'] = $this->language->get('entry_status');
 		$data['entry_items'] = $this->language->get('entry_items');
 		$data['column_title'] = $this->language->get('column_title');
@@ -108,8 +130,6 @@ class ControllerExtensionModuleXdBeforeAfter extends Controller {
 		$data['entry_before_image'] = $this->language->get('entry_before_image');
 		$data['entry_after_image'] = $this->language->get('entry_after_image');
 		$data['entry_sort_order'] = $this->language->get('entry_sort_order');
-		$data['entry_title'] = $this->language->get('entry_title');
-		$data['entry_description'] = $this->language->get('entry_description');
 		$data['placeholder'] = $this->model_tool_image->resize('no_image.png', 100, 100);
 
 		if (isset($this->session->data['success'])) {
@@ -131,6 +151,12 @@ class ControllerExtensionModuleXdBeforeAfter extends Controller {
 		if (!isset($this->request->post['name']) || utf8_strlen(trim($this->request->post['name'])) < 3 || utf8_strlen($this->request->post['name']) > 64) {
 			$this->error['name'] = $this->language->get('error_name');
 		}
+		if (empty($this->request->post['width']) || (int)$this->request->post['width'] < 100 || (int)$this->request->post['width'] > 2000) {
+			$this->error['width'] = $this->language->get('error_width');
+		}
+		if (empty($this->request->post['height']) || (int)$this->request->post['height'] < 100 || (int)$this->request->post['height'] > 2000) {
+			$this->error['height'] = $this->language->get('error_height');
+		}
 		if (isset($this->request->post['xd_item']) && is_array($this->request->post['xd_item'])) {
 			foreach ($this->request->post['xd_item'] as $row) {
 				if (empty($row['before_image']) || empty($row['after_image'])) {
@@ -149,12 +175,11 @@ class ControllerExtensionModuleXdBeforeAfter extends Controller {
 		foreach ($rows as $row) {
 			$id = isset($row['xd_before_after_id']) ? (int)$row['xd_before_after_id'] : 0;
 			$item = array(
-				'title' => isset($row['title']) ? $row['title'] : '',
-				'description' => isset($row['description']) ? $row['description'] : '',
+				'title' => '',
 				'before_image' => isset($row['before_image']) ? $row['before_image'] : '',
 				'after_image' => isset($row['after_image']) ? $row['after_image'] : '',
 				'sort_order' => isset($row['sort_order']) ? (int)$row['sort_order'] : 0,
-				'status' => isset($row['status']) ? (int)$row['status'] : 0
+				'status' => 1
 			);
 
 			if ($id) {

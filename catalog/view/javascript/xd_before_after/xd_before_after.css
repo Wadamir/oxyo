@@ -1,7 +1,12 @@
 .xd-before-after-module {
-	background: #202122;
+	background: var(--xd-background, #202122);
 	padding: 52px 0 44px;
 	overflow: hidden;
+}
+
+.xd-before-after-module.xd-full-width {
+	width: 100vw;
+	margin-left: calc(50% - 50vw);
 }
 
 .xd-before-after-inner {
@@ -11,7 +16,7 @@
 
 .xd-before-after-heading {
 	margin: 0 0 38px;
-	color: #fff;
+	color: var(--xd-text-color, #fff);
 	font-size: 40px;
 	line-height: 1.2;
 	font-weight: 700;
@@ -30,9 +35,10 @@
 
 .ba-compare-slider {
 	position: relative;
-	width: 100%;
-	max-width: 430px;
-	height: 430px;
+	width: var(--xd-width, 430px);
+	max-width: calc(100vw - 40px);
+	height: var(--xd-height, 430px);
+	max-height: calc(100vw - 40px);
 	margin: 0 auto;
 	overflow: hidden;
 	border-radius: 10px;
@@ -172,17 +178,6 @@
 		font-size: 28px;
 	}
 
-	.ba-compare-slider {
-		width: calc(100vw - 40px);
-		height: calc(100vw - 40px);
-		max-width: 430px;
-		max-height: 430px;
-	}
-
-	.ba-before .ba-img {
-		width: calc(100vw - 40px);
-		max-width: 430px;
-	}
 
 	.xd-before-after-module .slick-prev,
 	.xd-before-after-module .slick-next {

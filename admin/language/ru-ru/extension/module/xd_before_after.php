@@ -29,12 +29,17 @@ $_['column_action'] = 'Действие';
 
 // Entry
 $_['entry_title'] = 'Название';
-$_['entry_description'] = 'Описание';
 $_['entry_before_image'] = 'Фото до';
 $_['entry_after_image'] = 'Фото после';
 $_['entry_status'] = 'Статус';
 $_['entry_sort_order'] = 'Порядок сортировки';
 $_['entry_name'] = 'Название экземпляра модуля';
+$_['entry_heading'] = 'Заголовок';
+$_['entry_width'] = 'Ширина фото';
+$_['entry_height'] = 'Высота фото';
+$_['entry_background_color'] = 'Цвет фона';
+$_['entry_text_color'] = 'Цвет текста';
+$_['entry_full_width'] = 'Блок на всю ширину';
 $_['entry_items'] = 'Фото до/после';
 
 // Button
@@ -56,4 +61,6 @@ $_['error_upload_failed'] = 'Ошибка загрузки файла';
 $_['error_no_file'] = 'Файл не выбран';
 $_['error_name'] = 'Название модуля должно содержать от 3 до 64 символов';
 $_['error_pair_images'] = 'Для каждой пары необходимо выбрать фото "До" и фото "После"';
+$_['error_width'] = 'Укажите ширину фото от 100 до 2000 px';
+$_['error_height'] = 'Укажите высоту фото от 100 до 2000 px';
 ?>

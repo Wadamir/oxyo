@@ -62,7 +62,7 @@ class ModelExtensionModuleXdBeforeAfter extends Model {
 				`date_modified`
 			) VALUES (
 				'" . $this->db->escape($data['title']) . "',
-				'" . $this->db->escape($data['description']) . "',
+				'',
 				'" . $this->db->escape($data['before_image']) . "',
 				'" . $this->db->escape($data['after_image']) . "',
 				'" . (int)$data['sort_order'] . "',
@@ -79,7 +79,7 @@ class ModelExtensionModuleXdBeforeAfter extends Model {
 		$this->db->query("
 			UPDATE `" . DB_PREFIX . "xd_before_after` SET
 				`title` = '" . $this->db->escape($data['title']) . "',
-				`description` = '" . $this->db->escape($data['description']) . "',
+				`description` = '',
 				`before_image` = '" . $this->db->escape($data['before_image']) . "',
 				`after_image` = '" . $this->db->escape($data['after_image']) . "',
 				`sort_order` = '" . (int)$data['sort_order'] . "',

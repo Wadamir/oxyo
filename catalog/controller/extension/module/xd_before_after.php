@@ -12,6 +12,23 @@ class ControllerExtensionModuleXdBeforeAfter extends Controller {
 		$data['text_after'] = $this->language->get('text_after');
 		$data['text_no_results'] = $this->language->get('text_no_results');
 		$data['text_heading'] = $this->language->get('text_heading');
+		$width = !empty($setting['width']) ? (int)$setting['width'] : 430;
+		$height = !empty($setting['height']) ? (int)$setting['height'] : 430;
+		$data['width'] = max(100, min(2000, $width));
+		$data['height'] = max(100, min(2000, $height));
+		$background_color = !empty($setting['background_color']) ? $setting['background_color'] : '#202122';
+		$text_color = !empty($setting['text_color']) ? $setting['text_color'] : '#ffffff';
+		$data['background_color'] = preg_match('/^#[0-9a-f]{6}$/i', $background_color) ? $background_color : '#202122';
+		$data['text_color'] = preg_match('/^#[0-9a-f]{6}$/i', $text_color) ? $text_color : '#ffffff';
+		$data['full_width'] = !isset($setting['full_width']) || (int)$setting['full_width'] === 1 ? '1' : '0';
+
+		if (!empty($setting['module_description'][$this->config->get('config_language_id')]['heading'])) {
+			$data['text_heading'] = html_entity_decode(
+				$setting['module_description'][$this->config->get('config_language_id')]['heading'],
+				ENT_QUOTES,
+				'UTF-8'
+			);
+		}
 
 		$item_ids = !empty($setting['item_ids']) && is_array($setting['item_ids']) ? $setting['item_ids'] : array();
 		if ($item_ids) {
@@ -23,12 +40,18 @@ class ControllerExtensionModuleXdBeforeAfter extends Controller {
 		$data['items'] = array();
 
 		foreach ($items as $item) {
+			$title = $item['title'];
+			if (is_string($title) && $decoded_title = json_decode($title, true)) {
+				$title = isset($decoded_title[$this->config->get('config_language_id')])
+					? $decoded_title[$this->config->get('config_language_id')]
+					: reset($decoded_title);
+			}
+
 			$data['items'][] = array(
 				'xd_before_after_id' => $item['xd_before_after_id'],
-				'title' => $item['title'],
-				'description' => $item['description'],
-				'before_image' => $this->model_tool_image->resize($item['before_image'], 600, 600),
-				'after_image' => $this->model_tool_image->resize($item['after_image'], 600, 600),
+				'title' => $title,
+				'before_image' => $this->model_tool_image->resize($item['before_image'], $data['width'], $data['height']),
+				'after_image' => $this->model_tool_image->resize($item['after_image'], $data['width'], $data['height']),
 			);
 		}
 
