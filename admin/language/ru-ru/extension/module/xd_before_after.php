@@ -18,6 +18,7 @@ $_['text_no_results'] = 'Нет результатов';
 $_['text_success'] = 'Успешно сохранено';
 $_['text_deleted'] = 'Успешно удалено';
 $_['text_uploaded'] = 'Файл успешно загружен';
+$_['text_manage_items'] = 'Управление фотографиями';
 
 // Column
 $_['column_title'] = 'Название';
@@ -33,10 +34,13 @@ $_['entry_before_image'] = 'Фото до';
 $_['entry_after_image'] = 'Фото после';
 $_['entry_status'] = 'Статус';
 $_['entry_sort_order'] = 'Порядок сортировки';
+$_['entry_name'] = 'Название экземпляра модуля';
+$_['entry_items'] = 'Фото до/после';
 
 // Button
 $_['button_save'] = 'Сохранить';
 $_['button_cancel'] = 'Отмена';
+$_['button_add'] = 'Добавить';
 
 // Error
 $_['error_permission'] = 'Нет доступа';
@@ -46,4 +50,5 @@ $_['error_after_image'] = 'Поле "Фото после" не может быт
 $_['error_invalid_file'] = 'Недопустимый формат файла';
 $_['error_upload_failed'] = 'Ошибка загрузки файла';
 $_['error_no_file'] = 'Файл не выбран';
+$_['error_name'] = 'Название модуля должно содержать от 3 до 64 символов';
 ?>

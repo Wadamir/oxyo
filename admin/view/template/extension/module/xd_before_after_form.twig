@@ -1,4 +1,4 @@
-{{ header }}
+{{ header }}{{ column_left }}
 <div id="content">
   <div class="page-header">
     <div class="container-fluid">
@@ -15,11 +15,8 @@
     </div>
   </div>
   <div class="container-fluid">
-    {% if error %}
-    <div class="alert alert-danger alert-dismissible"><i class="fa fa-exclamation-circle"></i>
-      {% for err in error %}
-      {{ err }}<br>
-      {% endfor %}
+    {% if error_warning %}
+    <div class="alert alert-danger alert-dismissible"><i class="fa fa-exclamation-circle"></i> {{ error_warning }}
       <button type="button" class="close" data-dismiss="alert">&times;</button>
     </div>
     {% endif %}

@@ -1,9 +1,10 @@
-{{ header }}
+{{ header }}{{ column_left }}
 <div id="content">
   <div class="page-header">
     <div class="container-fluid">
       <div class="pull-right">
-        <a href="{{ add }}" data-toggle="tooltip" title="{{ button_add }}" class="btn btn-primary"><i class="fa fa-plus"></i></a>
+        <button type="submit" form="form-module" data-toggle="tooltip" title="{{ button_save }}" class="btn btn-primary"><i class="fa fa-save"></i></button>
+        <a href="{{ cancel }}" data-toggle="tooltip" title="{{ button_cancel }}" class="btn btn-default"><i class="fa fa-reply"></i></a>
       </div>
       <h1>{{ heading_title }}</h1>
       <ul class="breadcrumb">
@@ -14,40 +15,82 @@
     </div>
   </div>
   <div class="container-fluid">
+    {% if error_warning %}
+    <div class="alert alert-danger alert-dismissible"><i class="fa fa-exclamation-circle"></i> {{ error_warning }}<button type="button" class="close" data-dismiss="alert">&times;</button></div>
+    {% endif %}
     {% if success %}
-    <div class="alert alert-success alert-dismissible"><i class="fa fa-check-circle"></i> {{ success }} <button type="button" class="close" data-dismiss="alert">&times;</button></div>
+    <div class="alert alert-success alert-dismissible"><i class="fa fa-check-circle"></i> {{ success }}<button type="button" class="close" data-dismiss="alert">&times;</button></div>
     {% endif %}
-    {% if error %}
-    <div class="alert alert-danger alert-dismissible"><i class="fa fa-exclamation-circle"></i> {{ error }} <button type="button" class="close" data-dismiss="alert">&times;</button></div>
-    {% endif %}
+    <form action="{{ action }}" method="post" enctype="multipart/form-data" id="form-module" class="form-horizontal">
+      <div class="panel panel-default">
+        <div class="panel-heading"><h3 class="panel-title"><i class="fa fa-pencil"></i> {{ text_edit }}</h3></div>
+        <div class="panel-body">
+          <div class="form-group">
+            <label class="col-sm-2 control-label" for="input-name">{{ entry_name }}</label>
+            <div class="col-sm-10">
+              <input type="text" name="name" value="{{ name }}" placeholder="{{ entry_name }}" id="input-name" class="form-control">
+              {% if error_name %}<div class="text-danger">{{ error_name }}</div>{% endif %}
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="col-sm-2 control-label" for="input-status">{{ entry_status }}</label>
+            <div class="col-sm-10">
+              <select name="status" id="input-status" class="form-control">
+                {% if status %}
+                <option value="1" selected="selected">{{ text_enabled }}</option>
+                <option value="0">{{ text_disabled }}</option>
+                {% else %}
+                <option value="1">{{ text_enabled }}</option>
+                <option value="0" selected="selected">{{ text_disabled }}</option>
+                {% endif %}
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="col-sm-2 control-label">{{ entry_items }}</label>
+            <div class="col-sm-10">
+              {% if items %}
+              <div class="well well-sm" style="height:220px; overflow:auto;">
+                {% for item in items %}
+                <div class="checkbox">
+                  <label><input type="checkbox" name="item_ids[]" value="{{ item.xd_before_after_id }}"{% if item.xd_before_after_id in selected_items %} checked="checked"{% endif %}> {{ item.title }}</label>
+                </div>
+                {% endfor %}
+              </div>
+              {% else %}
+              <p class="form-control-static">{{ text_no_results }}</p>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </form>
+
     <div class="panel panel-default">
-      <div class="panel-heading"><h3 class="panel-title"><i class="fa fa-list"></i> {{ heading_title }}</h3></div>
+      <div class="panel-heading">
+        <h3 class="panel-title"><i class="fa fa-picture-o"></i> {{ entry_items }}</h3>
+        <div class="pull-right" style="margin-top:-7px;">
+          <a href="{{ add_item }}" class="btn btn-primary btn-xs"><i class="fa fa-plus"></i> {{ button_add }}</a>
+        </div>
+      </div>
       <div class="panel-body">
         {% if items %}
         <div class="table-responsive">
           <table class="table table-bordered table-hover">
-            <thead>
-              <tr>
-                <td class="text-left">#</td>
-                <td class="text-left">{{ column_title }}</td>
-                <td class="text-left">{{ column_before_image }}</td>
-                <td class="text-left">{{ column_after_image }}</td>
-                <td class="text-left">{{ column_status }}</td>
-                <td class="text-right">{{ column_action }}</td>
-              </tr>
-            </thead>
+            <thead><tr>
+              <td>#</td><td>{{ column_title }}</td><td>{{ column_before_image }}</td><td>{{ column_after_image }}</td><td>{{ column_status }}</td><td class="text-right">{{ column_action }}</td>
+            </tr></thead>
             <tbody>
               {% for item in items %}
               <tr>
-                <td class="text-left">{{ item.xd_before_after_id }}</td>
-                <td class="text-left">{{ item.title }}</td>
-                <td class="text-left">{% if item.before_image %}<a href="{{ item.before_image }}" target="_blank"><img src="{{ item.before_image }}" alt="" style="height:50px;" /></a>{% endif %}</td>
-                <td class="text-left">{% if item.after_image %}<a href="{{ item.after_image }}" target="_blank"><img src="{{ item.after_image }}" alt="" style="height:50px;" /></a>{% endif %}</td>
-                <td class="text-left">{{ item.status }}</td>
+                <td>{{ item.xd_before_after_id }}</td>
+                <td>{{ item.title }}</td>
+                <td>{% if item.before_image %}<img src="{{ item.before_image }}" alt="" style="height:50px;">{% endif %}</td>
+                <td>{% if item.after_image %}<img src="{{ item.after_image }}" alt="" style="height:50px;">{% endif %}</td>
+                <td>{% if item.status %}{{ text_enabled }}{% else %}{{ text_disabled }}{% endif %}</td>
                 <td class="text-right">
                   <a href="{{ item.edit }}" data-toggle="tooltip" title="{{ text_edit }}" class="btn btn-primary"><i class="fa fa-pencil"></i></a>
                   <form action="{{ item.delete }}" method="post" style="display:inline;" onsubmit="return confirm('{{ text_delete|escape('js') }}');">
-                    <input type="hidden" name="user_token" value="{{ user_token }}">
                     <button type="submit" data-toggle="tooltip" title="{{ text_delete }}" class="btn btn-danger"><i class="fa fa-trash"></i></button>
                   </form>
                 </td>

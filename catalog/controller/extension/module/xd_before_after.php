@@ -1,6 +1,6 @@
 <?php
 class ControllerExtensionModuleXdBeforeAfter extends Controller {
-	public function index() {
+	public function index($setting = array()) {
 		$this->load->language('extension/module/xd_before_after');
 		$this->load->model('extension/module/xd_before_after');
 		$this->load->model('tool/image');
@@ -15,8 +15,12 @@ class ControllerExtensionModuleXdBeforeAfter extends Controller {
 		$data['text_after'] = $this->language->get('text_after');
 		$data['text_no_results'] = $this->language->get('text_no_results');
 
-		// Получаем активные элементы
-		$items = $this->model_extension_module_xd_before_after->getActiveItems();
+		$item_ids = !empty($setting['item_ids']) && is_array($setting['item_ids']) ? $setting['item_ids'] : array();
+		if ($item_ids) {
+			$items = $this->model_extension_module_xd_before_after->getItemsByIds($item_ids);
+		} else {
+			$items = $this->model_extension_module_xd_before_after->getActiveItems();
+		}
 
 		$data['items'] = array();
 
