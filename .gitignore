@@ -709,3 +709,7 @@
 !/catalog/view/theme/default/stylesheet/xd_review.css
 !/catalog/view/theme/default/template/extension/module/xd_review.twig
 !/catalog/view/theme/default/template/extension/module/xd_review_list.twig
+
+# XD Before After files
+!/catalog/view/javascript/xd_before_after/xd_before_after.css
+!/catalog/view/javascript/xd_before_after/xd_before_after.js

@@ -32,6 +32,11 @@
 			updateSlider(slider);
 			slider.addEventListener('input', function () { updateSlider(slider); });
 			slider.addEventListener('change', function () { updateSlider(slider); });
+			['mousedown', 'touchstart', 'pointerdown'].forEach(function (eventName) {
+				slider.addEventListener(eventName, function (event) {
+					event.stopPropagation();
+				});
+			});
 		});
 
 		document.querySelectorAll('.ba-before .ba-img, .ba-after').forEach(function (image) {
@@ -53,10 +58,33 @@
 		jQuery('.xd-before-after-module .ba-items-wrapper').each(function () {
 			var slider = jQuery(this);
 
+			function updateSlickSlides() {
+				slider.find('.slick-slide').each(function () {
+					var slide = jQuery(this);
+					var compare = slide.find('.ba-compare-slider');
+					var range = slide.find('.ba-slider');
+
+					if (slide.hasClass('slick-center')) {
+						compare.css({
+							transform: 'scale(1)',
+							transformOrigin: 'center bottom'
+						});
+						range.css('pointer-events', '');
+					} else {
+						compare.css({
+							transform: 'scale(0.78)',
+							transformOrigin: 'center bottom'
+						});
+						range.css('pointer-events', 'none');
+					}
+				});
+			}
+
 			slider.on('init', function () {
 				slider.find('.ba-slider').each(function () {
 					updateSlider(this);
 				});
+				updateSlickSlides();
 			});
 
 			slider.on('afterChange reInit', function () {
@@ -64,11 +92,12 @@
 					slider.find('.ba-slider').each(function () {
 						updateSlider(this);
 					});
+					updateSlickSlides();
 				});
 			});
 
 			slider.slick({
-				infinite: true,
+				infinite: false,
 				centerMode: true,
 				centerPadding: '0',
 				slidesToShow: 3,
@@ -76,12 +105,15 @@
 				arrows: true,
 				dots: false,
 				adaptiveHeight: false,
+				swipe: false,
+				draggable: false,
+				touchMove: false,
 				responsive: [
 					{
 						breakpoint: 768,
 						settings: {
 							centerMode: true,
-							centerPadding: '0',
+							centerPadding: '18%',
 							slidesToShow: 1
 						}
 					}
