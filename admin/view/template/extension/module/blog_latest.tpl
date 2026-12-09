@@ -25,7 +25,6 @@
       </div>
       <div class="panel-body">
         <form action="<?php echo $action; ?>" method="post" enctype="multipart/form-data" id="form-blog_latest" class="form-horizontal">
-          
           <div class="form-group">
             <label class="col-sm-2 control-label" for="input-name"><?php echo $entry_name; ?></label>
             <div class="col-sm-10">
@@ -33,6 +32,12 @@
               <?php if ($error_name) { ?>
               <div class="text-danger"><?php echo $error_name; ?></div>
               <?php } ?>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="col-sm-2 control-label" for="input-module-id"><?php echo $entry_module_id; ?></label>
+            <div class="col-sm-10">
+              <input type="text" name="module_id" value="<?php echo $module_id; ?>" placeholder="blog-latest" id="input-module-id" class="form-control" />
             </div>
           </div>
           
@@ -60,6 +65,19 @@
             <label><input type="radio" name="contrast" value="1" /><span><?php echo $text_enabled; ?></span></label>
             <?php } ?>
             </div>                   
+            </div>
+
+            <div class="form-group">
+            <label class="col-sm-2 control-label"><?php echo $entry_full_width; ?></label>
+            <div class="col-sm-10 toggle-btn">
+            <?php if (!empty($full_width)) { ?>
+            <label><input type="radio" name="full_width" value="0" /><span><?php echo $text_disabled; ?></span></label>
+            <label><input type="radio" name="full_width" value="1" checked="checked" /><span><?php echo $text_enabled; ?></span></label>
+            <?php } else { ?>
+            <label><input type="radio" name="full_width" value="0" checked="checked" /><span><?php echo $text_disabled; ?></span></label>
+            <label><input type="radio" name="full_width" value="1" /><span><?php echo $text_enabled; ?></span></label>
+            <?php } ?>
+            </div>
             </div>
             
             <div class="form-group">

@@ -1,9 +1,10 @@
-<div class="widget blog-widget grid{% if contrast %} contrast-bg{% endif %}" {% if use_margin %}style="margin-bottom:{{ margin }}"{% endif %}>
+{% if full_width %}</div>{% endif %}
+<div class="widget blog-widget grid{% if contrast %} contrast-bg{% endif %}"{% if block_id %} id="{{ block_id }}"{% endif %} {% if use_margin %}style="margin-bottom:{{ margin }}"{% endif %}>
     {% if block_title %}
         <div class="widget-title">
             {% if title_preline %}<p class="pre-line">{{ title_preline }}</p>{% endif %}
             {% if title %}
-                <p class="main-title"><span>{{ title }}</span></p>
+                <h2>{{ title }}</h2>
                 <p class="widget-title-separator"><i class="icon-line-cross"></i></p>
             {% endif %}
             {% if title_subline %}
@@ -73,6 +74,7 @@
 
     <div class="clearfix"></div>
 </div>
+{% if full_width %}<div class="container">{% endif %}
 
 {% if carousel %}
     <script>

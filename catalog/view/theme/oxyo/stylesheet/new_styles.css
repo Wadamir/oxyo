@@ -5368,61 +5368,6 @@ div.required .control-label:after {
 
 
 
-
-/*************************/
-/**** 7-th Block Form ****/
-/*************************/
-#home_block_7 {
-    padding: 30px 0 0 0;
-
-    color: var(--ui-color-white);
-
-    background-color: var(--ui-color-brand);
-}
-
-.contact_form_home {
-    color: var(--ui-color-white);
-}
-
-.contact_form_home h2 {
-    font-size: var(--ui-type-h1-size);
-    font-weight: var(--ui-type-h1-weight);
-
-    /* color: var(--ui-color-white); */
-
-    text-transform: uppercase;
-}
-
-.contact_form_home p {
-    font-size: var(--ui-type-h3-size);
-    font-weight: var(--ui-type-h3-weight);
-
-    text-transform: uppercase;
-}
-
-.contact_form_home a {
-    color: var(--ui-color-white);
-
-    text-decoration: none;
-
-    border-bottom: 1px dotted var(--ui-color-white);
-}
-
-.contact_form_home p.alert {
-    padding: 6px;
-
-    font-size: var(--ui-type-main-size);
-
-    line-height: 1;
-
-    text-transform: none;
-}
-
-#home_block_7 .banner_wrap {
-    margin: 0 -12px;
-}
-
-
 .grid-holder .item {
     display: inline-block;
 

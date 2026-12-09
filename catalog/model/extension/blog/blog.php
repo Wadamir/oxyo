@@ -131,7 +131,7 @@ class ModelExtensionBlogBlog extends Model {
 
 	public function addComment($blog_id, $data) {
 		
-		if($this->config->get('blogsetting_comment_approve')){
+		if($this->config->get('blog_setting_comment_approve')){
 		$comment_status = '0';
 		}else{
 		$comment_status = '1';
