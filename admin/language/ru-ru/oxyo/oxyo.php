@@ -453,6 +453,10 @@ $_['text_yandex_scheme_instruction']    = '<p>Перейдите на <a href="h
 $_['text_footer_settings']                      = 'Настройки футера';
 $_['text_footer_custom_block_top']              = 'Верхний кастомный блок футера';
 $_['text_footer_custom_block_top_tooltip']      = 'Этот блок отображается в верхней части футера на всех страницах сайта.';
+$_['text_footer_block_1_background_image']      = 'Фоновое изображение блока';
+$_['text_footer_block_1_display']               = 'Отображать';
+$_['text_footer_block_1_display_home']          = 'Только на главной странице';
+$_['text_footer_block_1_display_all']           = 'На всех страницах';
 $_['text_footer_custom_block_bottom']           = 'Нижний кастомный блок футера';
 $_['text_footer_custom_block_bottom_tooltip']   = 'Этот блок отображается в нижней части футера на всех страницах сайта.';
 $_['text_footer_custom_block_right']            = 'Правый кастомный блок футера';

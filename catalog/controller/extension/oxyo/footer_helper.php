@@ -45,6 +45,8 @@ $footer_block_title = $this->config->get('footer_block_title');
 $oxyo_copyright = $this->config->get('oxyo_copyright');
 $data['footer_block_1'] = '';
 $data['footer_block_2'] = '';
+$data['footer_block_1_bg_url'] = '';
+$data['footer_block_1_visible'] = true;
 $data['footer_infoline_1'] = '';
 $data['footer_infoline_2'] = '';
 $data['footer_infoline_3'] = '';
@@ -52,6 +54,19 @@ $data['footer_block_title'] = '';
 $data['oxyo_copyright'] = '';
 if (isset($footer_block_1[$lang_id]))
     $data['footer_block_1'] = html_entity_decode($footer_block_1[$lang_id], ENT_QUOTES, 'UTF-8');
+if ($this->config->get('footer_block_1_display') == 'home') {
+    $route = isset($this->request->get['route']) ? $this->request->get['route'] : 'common/home';
+    $data['footer_block_1_visible'] = ($route == 'common/home');
+}
+$footer_block_1_bg_image = $this->config->get('footer_block_1_bg_image');
+if ($footer_block_1_bg_image && is_file(DIR_IMAGE . $footer_block_1_bg_image)) {
+    if ($this->request->server['HTTPS']) {
+        $server = $this->config->get('config_ssl');
+    } else {
+        $server = $this->config->get('config_url');
+    }
+    $data['footer_block_1_bg_url'] = $server . 'image/' . $footer_block_1_bg_image;
+}
 if (isset($footer_block_2[$lang_id]))
     $data['footer_block_2'] = html_entity_decode($footer_block_2[$lang_id], ENT_QUOTES, 'UTF-8');
 if (isset($footer_infoline_1[$lang_id]))
