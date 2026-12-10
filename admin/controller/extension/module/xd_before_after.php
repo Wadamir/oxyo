@@ -4,7 +4,7 @@ class ControllerExtensionModuleXdBeforeAfter extends Controller {
 
 	public function index() {
 		$this->load->language('extension/module/xd_before_after');
-		$this->document->setTitle($this->language->get('heading_title'));
+		$this->document->setTitle($this->language->get('heading_name'));
 		$this->document->addStyle('view/javascript/oxyo/css/bootstrap-colorpicker.min.css');
 		$this->document->addScript('view/javascript/oxyo/js/bootstrap-colorpicker.min.js');
 		$this->document->addStyle('view/javascript/xd_modules/css/bootstrap.min.css');
@@ -53,7 +53,7 @@ class ControllerExtensionModuleXdBeforeAfter extends Controller {
 			'href' => $this->url->link('marketplace/extension', 'user_token=' . $this->session->data['user_token'] . '&type=module', true)
 		);
 		$data['breadcrumbs'][] = array(
-			'text' => $this->language->get('heading_title'),
+			'text' => $this->language->get('heading_name'),
 			'href' => $this->url->link('extension/module/xd_before_after', 'user_token=' . $this->session->data['user_token'], true)
 		);
 

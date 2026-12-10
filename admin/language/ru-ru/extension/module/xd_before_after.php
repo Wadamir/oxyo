@@ -1,6 +1,7 @@
 <?php
 // Heading
-$_['heading_title'] = 'XD Фото до и после';
+$_['heading_name'] = 'XD Фото до и после v.1.0';
+$_['heading_title'] = '<span style="font-weight:800; color:#0066cc; text-align:left; font-size:1.25em">XD</span>&nbsp;&nbsp;<i class="fa fa-bolt" style="color:#990000; text-align:left; font-size:1.25em" aria-hidden="true"></i>&nbsp;&nbsp;<span style="font-weight:800; text-align:left; font-size:1.25em"><span style="color:#003366;">Фото до и после</span> v.1.0</span>';
 
 // Text
 $_['text_home'] = 'Главная';
