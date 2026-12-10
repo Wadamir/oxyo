@@ -47,6 +47,8 @@ $data['footer_block_1'] = '';
 $data['footer_block_2'] = '';
 $data['footer_block_1_bg_url'] = '';
 $data['footer_block_1_visible'] = true;
+$data['footer_block_1_full_width'] = ($this->config->get('footer_block_1_full_width') == '1');
+$data['footer_block_1_content_full_width'] = ($this->config->get('footer_block_1_content_full_width') == '1');
 $data['footer_infoline_1'] = '';
 $data['footer_infoline_2'] = '';
 $data['footer_infoline_3'] = '';

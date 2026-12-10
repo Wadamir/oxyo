@@ -5,12 +5,22 @@
     <?php echo $position_bottom; ?>
 </div>
 <div id="footer">
-    <div class="container">
-        <?php if ($footer_block_1_visible && $footer_block_1 && $footer_block_1 != '<p><br></p>') { ?>
+    <?php if ($footer_block_1_visible && $footer_block_1 && $footer_block_1 != '<p><br></p>') { ?>
+        <?php if ($footer_block_1_full_width) { ?>
             <div class="footer-top-block"<?php if ($footer_block_1_bg_url) { ?> style="background-image:url('<?php echo $footer_block_1_bg_url; ?>');background-position:center;background-size:cover;"<?php } ?>>
+                <?php if (!$footer_block_1_content_full_width) { ?><div class="container"><?php } ?>
                 <?php echo $footer_block_1; ?>
+                <?php if (!$footer_block_1_content_full_width) { ?></div><?php } ?>
+            </div>
+        <?php } else { ?>
+            <div class="container">
+                <div class="footer-top-block"<?php if ($footer_block_1_bg_url) { ?> style="background-image:url('<?php echo $footer_block_1_bg_url; ?>');background-position:center;background-size:cover;"<?php } ?>>
+                    <?php echo $footer_block_1; ?>
+                </div>
             </div>
         <?php } ?>
+    <?php } ?>
+    <div class="container">
         <div class="row links-holder">
             <div class="col-xs-12 col-sm-8">
                 <div class="row">

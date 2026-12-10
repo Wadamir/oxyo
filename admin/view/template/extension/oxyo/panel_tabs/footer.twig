@@ -23,6 +23,22 @@
 	</div>
 </div>
 
+<div class="form-group">
+	<label class="col-sm-2 control-label">{{ text_footer_block_1_full_width }}</label>
+	<div class="col-sm-10 toggle-btn">
+		<label><input type="radio" name="settings[oxyo][footer_block_1_full_width]" value="0" {% if footer_block_1_full_width != '1' %}checked="checked"{% endif %} /><span>{{ text_no }}</span></label>
+		<label><input type="radio" name="settings[oxyo][footer_block_1_full_width]" value="1" {% if footer_block_1_full_width == '1' %}checked="checked"{% endif %} /><span>{{ text_yes }}</span></label>
+	</div>
+</div>
+
+<div class="form-group">
+	<label class="col-sm-2 control-label">{{ text_footer_block_1_content_full_width }}</label>
+	<div class="col-sm-10 toggle-btn">
+		<label><input type="radio" name="settings[oxyo][footer_block_1_content_full_width]" value="0" {% if footer_block_1_content_full_width != '1' %}checked="checked"{% endif %} /><span>{{ text_no }}</span></label>
+		<label><input type="radio" name="settings[oxyo][footer_block_1_content_full_width]" value="1" {% if footer_block_1_content_full_width == '1' %}checked="checked"{% endif %} /><span>{{ text_yes }}</span></label>
+	</div>
+</div>
+
 <ul class="nav nav-tabs language-tabs">
 	{% for language in languages %}
         <li>
