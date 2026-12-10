@@ -1,4 +1,4 @@
-<section class="xd-before-after-module{% if full_width == '1' %} xd-full-width{% endif %}" style="--xd-width: {{ width }}px; --xd-height: {{ height }}px; --xd-background: {% if background_color_enabled == '1' %}{{ background_color }}{% else %}transparent{% endif %}; --xd-text-color: {{ text_color }};{% if background_image_enabled == '1' and background_image_url %} --xd-background-image: url('{{ background_image_url|escape('css') }}');{% endif %}">
+<section class="xd-before-after-module{% if full_width == '1' %} xd-full-width{% endif %}" style="--xd-width: {{ width }}px; --xd-height: {{ height }}px;{% if background_color %} --xd-background: {{ background_color }};{% endif %}{% if text_color %} --xd-text-color: {{ text_color }};{% endif %}{% if background_image_enabled == '1' and background_image_url %} --xd-background-image: url('{{ background_image_url|escape('css') }}');{% endif %}">
 	<div class="xd-before-after-inner{% if content_full_width == '1' %} xd-content-full-width{% else %} container{% endif %}">
 		<h2 class="xd-before-after-heading">{{ text_heading }}</h2>
 

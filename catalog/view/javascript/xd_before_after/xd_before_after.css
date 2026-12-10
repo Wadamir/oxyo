@@ -3,7 +3,7 @@
 
     overflow: hidden;
 
-    background: var(--xd-background, #202122);
+    background: var(--xd-background, transparent);
     background-image: var(--xd-background-image, none);
     background-position: center;
     background-repeat: no-repeat;
@@ -30,7 +30,7 @@
 
     line-height: 1.2;
 
-    color: var(--xd-text-color, #fff);
+    color: var(--xd-text-color, inherit);
 
     text-align: center;
     text-transform: uppercase;

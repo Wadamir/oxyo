@@ -5,6 +5,15 @@ class ControllerExtensionModuleXdBeforeAfter extends Controller {
 	public function index() {
 		$this->load->language('extension/module/xd_before_after');
 		$this->document->setTitle($this->language->get('heading_title'));
+		$this->document->addStyle('view/javascript/oxyo/css/bootstrap-colorpicker.min.css');
+		$this->document->addScript('view/javascript/oxyo/js/bootstrap-colorpicker.min.js');
+		$this->document->addStyle('view/javascript/xd_modules/css/bootstrap.min.css');
+		$this->document->addStyle('view/javascript/xd_modules/css/tabler.min.css');
+		$this->document->addStyle('view/javascript/xd_modules/css/tabler-vendors.min.css');
+		$this->document->addStyle('view/javascript/xd_modules/css/tabler-icons.min.css');
+		$this->document->addStyle('view/javascript/xd_modules/css/xd_variables.css');
+		$this->document->addStyle('view/javascript/xd_modules/css/xd_bootstrap5.css');
+		$this->document->addScript('view/javascript/xd_modules/js/xd_bootstrap5.js');
 
 		$this->load->model('setting/module');
 		$this->load->model('extension/module/xd_before_after');
@@ -65,8 +74,8 @@ class ControllerExtensionModuleXdBeforeAfter extends Controller {
 		$data['status'] = isset($this->request->post['status']) ? $this->request->post['status'] : (!empty($module_info['status']) ? $module_info['status'] : 1);
 		$data['width'] = isset($this->request->post['width']) ? (int)$this->request->post['width'] : (!empty($module_info['width']) ? (int)$module_info['width'] : 430);
 		$data['height'] = isset($this->request->post['height']) ? (int)$this->request->post['height'] : (!empty($module_info['height']) ? (int)$module_info['height'] : 430);
-		$data['background_color'] = isset($this->request->post['background_color']) ? $this->request->post['background_color'] : (!empty($module_info['background_color']) ? $module_info['background_color'] : '#202122');
-		$data['text_color'] = isset($this->request->post['text_color']) ? $this->request->post['text_color'] : (!empty($module_info['text_color']) ? $module_info['text_color'] : '#ffffff');
+		$data['background_color'] = isset($this->request->post['background_color']) ? trim($this->request->post['background_color']) : (isset($module_info['background_color']) ? trim($module_info['background_color']) : '');
+		$data['text_color'] = isset($this->request->post['text_color']) ? trim($this->request->post['text_color']) : (isset($module_info['text_color']) ? trim($module_info['text_color']) : '');
 		$data['full_width'] = isset($this->request->post['full_width']) ? (int)$this->request->post['full_width'] : (!isset($module_info['full_width']) ? 1 : (int)$module_info['full_width']);
 		$data['background_color_enabled'] = isset($this->request->post['background_color_enabled']) ? (int)$this->request->post['background_color_enabled'] : (!isset($module_info['background_color_enabled']) ? 1 : (int)$module_info['background_color_enabled']);
 		$data['background_image_enabled'] = isset($this->request->post['background_image_enabled']) ? (int)$this->request->post['background_image_enabled'] : (!empty($module_info['background_image_enabled']) ? 1 : 0);
@@ -115,14 +124,21 @@ class ControllerExtensionModuleXdBeforeAfter extends Controller {
 		$data['entry_heading'] = $this->language->get('entry_heading');
 		$data['entry_width'] = $this->language->get('entry_width');
 		$data['entry_height'] = $this->language->get('entry_height');
+		$data['entry_photo_sizes'] = $this->language->get('entry_photo_sizes');
 		$data['entry_background_color'] = $this->language->get('entry_background_color');
 		$data['entry_background_color_enabled'] = $this->language->get('entry_background_color_enabled');
 		$data['entry_background_image_enabled'] = $this->language->get('entry_background_image_enabled');
 		$data['entry_background_image'] = $this->language->get('entry_background_image');
+		$data['entry_colors'] = $this->language->get('entry_colors');
+		$data['entry_background_color_short'] = $this->language->get('entry_background_color_short');
 		$data['entry_content_full_width'] = $this->language->get('entry_content_full_width');
 		$data['entry_text_color'] = $this->language->get('entry_text_color');
 		$data['entry_full_width'] = $this->language->get('entry_full_width');
+		$data['entry_stretch'] = $this->language->get('entry_stretch');
 		$data['entry_status'] = $this->language->get('entry_status');
+		$data['entry_module_status'] = $this->language->get('entry_module_status');
+		$data['text_module_enabled'] = $this->language->get('text_module_enabled');
+		$data['text_module_disabled'] = $this->language->get('text_module_disabled');
 		$data['entry_items'] = $this->language->get('entry_items');
 		$data['column_title'] = $this->language->get('column_title');
 		$data['column_before_image'] = $this->language->get('column_before_image');
@@ -135,6 +151,7 @@ class ControllerExtensionModuleXdBeforeAfter extends Controller {
 		$data['button_cancel'] = $this->language->get('button_cancel');
 		$data['button_add'] = $this->language->get('button_add');
 		$data['button_remove'] = $this->language->get('button_remove');
+		$data['button_reset_color'] = $this->language->get('button_reset_color');
 		$data['button_image_add'] = $this->language->get('button_image_add');
 		$data['entry_before_image'] = $this->language->get('entry_before_image');
 		$data['entry_after_image'] = $this->language->get('entry_after_image');
