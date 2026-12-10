@@ -6,8 +6,8 @@
 </div>
 <div id="footer">
     <div class="container">
-        <?php if ($footer_block_1 && $footer_block_1 != '<p><br></p>') { ?>
-            <div class="footer-top-block">
+        <?php if ($footer_block_1_visible && $footer_block_1 && $footer_block_1 != '<p><br></p>') { ?>
+            <div class="footer-top-block"<?php if ($footer_block_1_bg_url) { ?> style="background-image:url('<?php echo $footer_block_1_bg_url; ?>');background-position:center;background-size:cover;"<?php } ?>>
                 <?php echo $footer_block_1; ?>
             </div>
         <?php } ?>

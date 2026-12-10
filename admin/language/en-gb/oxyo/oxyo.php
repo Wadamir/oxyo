@@ -454,6 +454,10 @@ $_['text_yandex_scheme_instruction']    = '<p>Go to <a href="https://yandex.ru/m
 $_['text_footer_settings']                          = 'Footer Settings';
 $_['text_footer_custom_block_top']                  = 'Footer Custom Block (top)';
 $_['text_footer_custom_block_top_tooltip']          = 'This block appears at the top of the footer on all site pages.';
+$_['text_footer_block_1_background_image']          = 'Block background image';
+$_['text_footer_block_1_display']                   = 'Display';
+$_['text_footer_block_1_display_home']              = 'Only on the home page';
+$_['text_footer_block_1_display_all']               = 'On all pages';
 $_['text_footer_custom_block_bottom']               = 'Footer Custom Block (bottom)';
 $_['text_footer_custom_block_bottom_tooltip']       = 'This block appears at the bottom of the footer on all site pages.';
 $_['text_footer_custom_block_right']                = 'Footer Custom Block (right)';
