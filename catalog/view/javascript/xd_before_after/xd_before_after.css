@@ -4,6 +4,10 @@
     overflow: hidden;
 
     background: var(--xd-background, #202122);
+    background-image: var(--xd-background-image, none);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
 }
 
 .xd-before-after-module.xd-full-width {

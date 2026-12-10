@@ -21,6 +21,13 @@ class ControllerExtensionModuleXdBeforeAfter extends Controller {
 		$data['background_color'] = preg_match('/^#[0-9a-f]{6}$/i', $background_color) ? $background_color : '#202122';
 		$data['text_color'] = preg_match('/^#[0-9a-f]{6}$/i', $text_color) ? $text_color : '#ffffff';
 		$data['full_width'] = !isset($setting['full_width']) || (int)$setting['full_width'] === 1 ? '1' : '0';
+		$data['background_color_enabled'] = !isset($setting['background_color_enabled']) || (int)$setting['background_color_enabled'] === 1 ? '1' : '0';
+		$data['background_image_enabled'] = !empty($setting['background_image_enabled']) ? '1' : '0';
+		$data['background_image'] = !empty($setting['background_image']) ? $setting['background_image'] : '';
+		$data['background_image_url'] = $data['background_image']
+			? ($this->config->get('config_secure') ? HTTPS_CATALOG : HTTP_CATALOG) . 'image/' . $data['background_image']
+			: '';
+		$data['content_full_width'] = !isset($setting['content_full_width']) || (int)$setting['content_full_width'] === 1 ? '1' : '0';
 
 		if (!empty($setting['module_description'][$this->config->get('config_language_id')]['heading'])) {
 			$data['text_heading'] = html_entity_decode(

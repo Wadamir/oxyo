@@ -68,6 +68,11 @@ class ControllerExtensionModuleXdBeforeAfter extends Controller {
 		$data['background_color'] = isset($this->request->post['background_color']) ? $this->request->post['background_color'] : (!empty($module_info['background_color']) ? $module_info['background_color'] : '#202122');
 		$data['text_color'] = isset($this->request->post['text_color']) ? $this->request->post['text_color'] : (!empty($module_info['text_color']) ? $module_info['text_color'] : '#ffffff');
 		$data['full_width'] = isset($this->request->post['full_width']) ? (int)$this->request->post['full_width'] : (!isset($module_info['full_width']) ? 1 : (int)$module_info['full_width']);
+		$data['background_color_enabled'] = isset($this->request->post['background_color_enabled']) ? (int)$this->request->post['background_color_enabled'] : (!isset($module_info['background_color_enabled']) ? 1 : (int)$module_info['background_color_enabled']);
+		$data['background_image_enabled'] = isset($this->request->post['background_image_enabled']) ? (int)$this->request->post['background_image_enabled'] : (!empty($module_info['background_image_enabled']) ? 1 : 0);
+		$data['content_full_width'] = isset($this->request->post['content_full_width']) ? (int)$this->request->post['content_full_width'] : (!isset($module_info['content_full_width']) ? 1 : (int)$module_info['content_full_width']);
+		$data['background_image'] = isset($this->request->post['background_image']) ? $this->request->post['background_image'] : (!empty($module_info['background_image']) ? $module_info['background_image'] : '');
+		$data['background_image_thumb'] = $data['background_image'] ? $this->model_tool_image->resize($data['background_image'], 100, 100) : $this->model_tool_image->resize('no_image.png', 100, 100);
 
 		if (isset($this->request->post['module_description'])) {
 			$data['module_description'] = $this->request->post['module_description'];
@@ -111,6 +116,10 @@ class ControllerExtensionModuleXdBeforeAfter extends Controller {
 		$data['entry_width'] = $this->language->get('entry_width');
 		$data['entry_height'] = $this->language->get('entry_height');
 		$data['entry_background_color'] = $this->language->get('entry_background_color');
+		$data['entry_background_color_enabled'] = $this->language->get('entry_background_color_enabled');
+		$data['entry_background_image_enabled'] = $this->language->get('entry_background_image_enabled');
+		$data['entry_background_image'] = $this->language->get('entry_background_image');
+		$data['entry_content_full_width'] = $this->language->get('entry_content_full_width');
 		$data['entry_text_color'] = $this->language->get('entry_text_color');
 		$data['entry_full_width'] = $this->language->get('entry_full_width');
 		$data['entry_status'] = $this->language->get('entry_status');
