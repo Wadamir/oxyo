@@ -1,9 +1,10 @@
 <link href="catalog/view/theme/default/stylesheet/xd_review.css" rel="stylesheet">
-<div class="panel panel-default xd-review-widget" data-error-request="{{ error_request }}">
+{% if full_width == '1' %}</div>{% endif %}
+<div class="panel panel-default xd-review-widget" data-error-request="{{ error_request }}"{% if background_color or text_color %} style="{% if background_color %}--xd-review-background: {{ background_color|escape('css') }};{% endif %}{% if text_color %} --xd-review-text: {{ text_color|escape('css') }};{% endif %}"{% endif %}>
     <div class="panel-heading">
         <h3 class="panel-title">{{ heading_title }}</h3>
     </div>
-    <div class="panel-body">
+    <div class="panel-body{% if content_full_width != '1' %} container{% endif %}">
         <div class="xd-review-list">{{ review_list }}</div>
         <div class="alert alert-dismissible xd-review-message" style="display: none;"></div>
     </div>
@@ -66,3 +67,4 @@
         });
     })(jQuery);
 </script>
+{% if full_width == '1' %}<div class="container">{% endif %}

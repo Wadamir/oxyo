@@ -2,12 +2,23 @@
 class ControllerExtensionModuleXdReview extends Controller {
 	public function index($setting = array()) {
 		$setting = is_array($setting) ? $setting : array();
+		$settings = $this->config->get('xd_review');
+		$settings = is_array($settings) ? $settings : array();
+		$data['full_width'] = !empty($settings['full_width']) ? '1' : '0';
+		$data['content_full_width'] = isset($settings['content_full_width'])
+			? ((int)$settings['content_full_width'] === 1 ? '1' : '0')
+			: '1';
+		$background_color = isset($settings['background_color']) ? trim($settings['background_color']) : '';
+		$text_color = isset($settings['text_color']) ? trim($settings['text_color']) : '';
+		$valid_color = '/^(?:#[0-9a-f]{6}|rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}(?:\s*,\s*(?:0|1|0?\.\d+))?\s*\))$/i';
+		$data['background_color'] = $background_color !== '' && preg_match($valid_color, $background_color) ? $background_color : '';
+		$data['text_color'] = $text_color !== '' && preg_match($valid_color, $text_color) ? $text_color : '';
 
 		if (!$this->isReviewEnabled()) {
 			return '';
 		}
 
-		if ($this->config->get('module_xd_review_carousel')) {
+		if (!empty($settings['carousel'])) {
 			$this->document->addStyle('catalog/view/javascript/jquery/swiper/css/swiper.min.css');
 			$this->document->addScript('catalog/view/javascript/jquery/swiper/js/swiper.jquery.min.js');
 		}
@@ -31,10 +42,9 @@ class ControllerExtensionModuleXdReview extends Controller {
 			$default_title = $this->language->get('text_all_reviews');
 		}
 
-		$panel_title_value = $this->config->get('module_xd_review_panel_title');
-		if (is_array($panel_title_value)) {
-			$panel_title_value = isset($panel_title_value['0']) ? $panel_title_value['0'] : reset($panel_title_value);
-		}
+		$panel_title_value = isset($settings['panel_title']) && is_array($settings['panel_title'])
+			? (isset($settings['panel_title'][$this->config->get('config_language_id')]) ? $settings['panel_title'][$this->config->get('config_language_id')] : '')
+			: '';
 		$panel_title = is_scalar($panel_title_value) ? trim((string)$panel_title_value) : '';
 		$data['heading_title'] = $panel_title !== '' ? htmlspecialchars($panel_title, ENT_QUOTES, 'UTF-8') : $default_title;
 
@@ -69,9 +79,11 @@ class ControllerExtensionModuleXdReview extends Controller {
 	}
 
 	private function getReviewListData($product_id, $page) {
-		$carousel = (bool)$this->config->get('module_xd_review_carousel');
-		$limit = (int)$this->config->get('module_xd_review_limit');
-		$limit = ($limit >= 1 && $limit <= 100) ? $limit : 5;
+		$settings = $this->config->get('xd_review');
+		$settings = is_array($settings) ? $settings : array();
+		$carousel = !empty($settings['carousel']);
+		$limit = (int)(isset($settings['limit']) ? $settings['limit'] : 5);
+		$limit = ($limit >= 1 && $limit <= 12) ? $limit : 5;
 		$this->load->model('tool/image');
 		$this->load->model('catalog/product');
 
@@ -149,9 +161,10 @@ class ControllerExtensionModuleXdReview extends Controller {
 	}
 
 	private function isReviewEnabled() {
-		$status = $this->config->get('module_xd_review_status');
+		$settings = $this->config->get('xd_review');
+		$status = is_array($settings) ? (isset($settings['status']) ? $settings['status'] : 1) : 1;
 
-		return $status === null ? true : (bool)$status;
+		return (bool)$status;
 	}
 
 	private function truncateReview($text, $length) {
