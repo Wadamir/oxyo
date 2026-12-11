@@ -3,8 +3,8 @@
     <div class="page-header xd-page-header">
         <div class="container-fluid">
             <div class="float-end xd-page-actions">
-                <button type="submit" form="form-module" name="save_continue" value="1" data-toggle="tooltip" data-bs-toggle="tooltip" data-placement="top" title="{{ button_save_continue }}" class="btn btn-primary"><i class="ti ti-device-floppy"></i></button>
-                <button type="submit" form="form-module" data-toggle="tooltip" data-bs-toggle="tooltip" data-placement="top" title="{{ button_save_and_cancel }}" class="btn btn-primary"><i class="ti ti-device-floppy"></i> <i class="ti ti-arrow-back"></i></button>
+                <button type="submit" form="form-module" name="save_continue" value="1" data-toggle="tooltip" data-bs-toggle="tooltip" data-placement="top" title="{{ button_save_continue }}" class="btn btn-success"><i class="ti ti-device-floppy"></i></button>
+                <button type="submit" form="form-module" name="save" value="1" data-toggle="tooltip" data-bs-toggle="tooltip" data-placement="top" title="{{ button_save_and_cancel }}" class="btn btn-primary"><i class="ti ti-device-floppy"></i> <i class="ti ti-arrow-back"></i></button>
                 <a href="{{ cancel }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-placement="top" title="{{ button_cancel }}" class="btn btn-secondary"><i class="ti ti-arrow-back"></i></a>
             </div>
             <h1>{{ heading_title }}</h1>
@@ -22,67 +22,68 @@
         {% if success %}
             <div class="alert alert-success alert-dismissible" role="alert"><i class="ti ti-circle-check me-2"></i>{{ success }}<button type="button" class="btn-close" data-dismiss="alert" data-bs-dismiss="alert" aria-label="Close"></button></div>
         {% endif %}
-        <form action="{{ action }}" method="post" enctype="multipart/form-data" id="form-module">
-            <div class="card xd-settings-card">
-                <div class="card-header"><h3 class="card-title"><i class="ti ti-pencil me-2"></i>{{ text_edit }}</h3></div>
-                <div class="card-body">
-                    <div class="row mb-3">
+
+        <div class="card xd-settings-card">
+            <div class="card-header"><h3 class="card-title"><i class="ti ti-pencil me-2"></i>{{ text_edit }}</h3></div>
+            <div class="card-body">
+                <form action="{{ action }}" method="post" enctype="multipart/form-data" id="form-module">
+                    <div class="row mb-4">
                         <label class="col-sm-2 col-form-label" for="input-name">{{ entry_name }}</label>
                         <div class="col-sm-10">
-                            <input type="text" name="name" value="{{ name }}" placeholder="{{ entry_name }}" id="input-name" class="form-control">
+                            <input type="text" name="xd_before_after[name]" value="{{ name }}" placeholder="{{ entry_name }}" id="input-name" class="form-control">
                             {% if error_name %}<div class="text-danger">{{ error_name }}</div>{% endif %}
                         </div>
                     </div>
-                    <div class="row mb-3">
+                    <div class="row mb-4">
                         <label class="col-sm-2 col-form-label" for="input-status">{{ entry_module_status }}</label>
                         <div class="col-sm-10">
-                            <input type="hidden" name="status" value="0">
-                            <div class="form-check form-switch d-flex align-items-center gap-3">
-                                <input type="checkbox" name="status" value="1" id="input-status" class="form-check-input"{% if status == 1 %} checked{% endif %}>
+                            <input type="hidden" name="xd_before_after[status]" value="0">
+                            <div class="form-check form-switch d-flex align-items-center gap-3 ps-0">
+                                <input type="checkbox" name="xd_before_after[status]" value="1" id="input-status" class="form-check-input"{% if status == 1 %} checked{% endif %}>
                                 <label class="form-check-label" for="input-status" id="status-label">{% if status == 1 %}{{ text_module_enabled }}{% else %}{{ text_module_disabled }}{% endif %}</label>
                             </div>
                         </div>
                     </div>
                     {% for language in languages %}
-                        <div class="row mb-3">
+                        <div class="row mb-4">
                             <label class="col-sm-2 col-form-label" for="input-heading{{ language.language_id }}">{{ entry_heading }}</label>
                             <div class="col-sm-10">
                                 <div class="input-group">
                                     <span class="input-group-text"><img src="language/{{ language.code }}/{{ language.code }}.png" title="{{ language.name }}"></span>
-                                    <input type="text" name="module_description[{{ language.language_id }}][heading]" value="{{ module_description[language.language_id] ? module_description[language.language_id].heading }}" placeholder="{{ entry_heading }} ({{ language.name }})" id="input-heading{{ language.language_id }}" class="form-control">
+                                    <input type="text" name="xd_before_after[module_description][{{ language.language_id }}][heading]" value="{{ module_description[language.language_id] ? module_description[language.language_id].heading }}" placeholder="{{ entry_heading }} ({{ language.name }})" id="input-heading{{ language.language_id }}" class="form-control">
                                 </div>
                             </div>
                         </div>
                     {% endfor %}
-                    <div class="row mb-3">
+                    <div class="row mb-4">
                         <label class="col-sm-2 col-form-label">{{ entry_stretch }}</label>
                         <div class="col-sm-10">
                             <div class="row g-3">
                                 <div class="col-sm-6">
-                                    <div class="form-check form-switch d-flex align-items-center gap-3">
-                                        <input type="hidden" name="full_width" value="0">
-                                        <input type="checkbox" name="full_width" value="1" id="full-width-enabled" class="form-check-input"{% if full_width == 1 %} checked{% endif %}>
+                                    <div class="form-check form-switch d-flex align-items-center gap-3 ps-0">
+                                        <input type="hidden" name="xd_before_after[full_width]" value="0">
+                                        <input type="checkbox" name="xd_before_after[full_width]" value="1" id="full-width-enabled" class="form-check-input"{% if full_width == 1 %} checked{% endif %}>
                                         <label class="form-check-label" for="full-width-enabled">{{ entry_full_width }}</label>
                                     </div>
                                 </div>
                                 <div class="col-sm-6">
-                                    <div class="form-check form-switch d-flex align-items-center gap-3">
-                                        <input type="hidden" name="content_full_width" value="0">
-                                        <input type="checkbox" name="content_full_width" value="1" id="content-full-width-enabled" class="form-check-input"{% if content_full_width == 1 %} checked{% endif %}>
+                                    <div class="form-check form-switch d-flex align-items-center gap-3 ps-0">
+                                        <input type="hidden" name="xd_before_after[content_full_width]" value="0">
+                                        <input type="checkbox" name="xd_before_after[content_full_width]" value="1" id="content-full-width-enabled" class="form-check-input"{% if content_full_width == 1 %} checked{% endif %}>
                                         <label class="form-check-label" for="content-full-width-enabled">{{ entry_content_full_width }}</label>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
-                    <div class="row mb-3">
+                    <div class="row mb-4">
                         <label class="col-sm-2 col-form-label">{{ entry_photo_sizes }}</label>
                         <div class="col-sm-10">
                             <div class="row g-3">
                                 <div class="col-sm-6">
                                     <div class="input-group">
                                         <span class="input-group-text">{{ entry_width }}</span>
-                                        <input type="number" name="width" value="{{ width }}" placeholder="430" id="input-width" min="100" max="2000" class="form-control">
+                                        <input type="number" name="xd_before_after[width]" value="{{ width }}" placeholder="430" id="input-width" min="100" max="2000" class="form-control">
                                         <span class="input-group-text">px</span>
                                     </div>
                                     {% if error_width %}<div class="text-danger">{{ error_width }}</div>{% endif %}
@@ -90,7 +91,7 @@
                                 <div class="col-sm-6">
                                     <div class="input-group">
                                         <span class="input-group-text">{{ entry_height }}</span>
-                                        <input type="number" name="height" value="{{ height }}" placeholder="430" id="input-height" min="100" max="2000" class="form-control">
+                                        <input type="number" name="xd_before_after[height]" value="{{ height }}" placeholder="430" id="input-height" min="100" max="2000" class="form-control">
                                         <span class="input-group-text">px</span>
                                     </div>
                                     {% if error_height %}<div class="text-danger">{{ error_height }}</div>{% endif %}
@@ -98,54 +99,46 @@
                             </div>
                         </div>
                     </div>
-                    <div class="row mb-3">
+                    <div class="row mb-4">
                         <label class="col-sm-2 col-form-label">{{ entry_colors }}</label>
                         <div class="col-sm-10">
+                            <input type="hidden" name="xd_before_after[background_color_enabled]" value="1">
                             <div class="row g-3">
                                 <div class="col-sm-6">
                                     <div class="d-flex align-items-center gap-3">
-                                        <label class="form-label mb-0" for="input-background-color">{{ entry_background_color_short }}</label>
                                         <div class="input-group xd-color-picker" data-format="rgba">
                                             <span class="input-group-text xd-color-swatch" role="button" tabindex="0" aria-label="{{ entry_background_color }}"></span>
-                                            <input type="text" name="background_color" value="{{ background_color }}" id="input-background-color" class="form-control xd-color-value" spellcheck="false" autocomplete="off">
+                                            <input type="text" name="xd_before_after[background_color]" value="{{ background_color }}" id="input-background-color" class="form-control xd-color-value" spellcheck="false" autocomplete="off">
                                             <button type="button" class="btn btn-danger xd-reset-color" data-target="#input-background-color" data-toggle="tooltip" data-bs-toggle="tooltip" data-placement="top" title="{{ button_reset_color }}">
                                                 <i class="ti ti-trash"></i>
                                             </button>
                                         </div>
+                                        <label class="form-label mb-0" for="input-background-color">{{ entry_background_color_short }}</label>
                                     </div>
                                 </div>
                                 <div class="col-sm-6">
                                     <div class="d-flex align-items-center gap-3">
-                                        <label class="form-label mb-0" for="input-text-color">{{ entry_text_color }}</label>
                                         <div class="input-group xd-color-picker" data-format="rgba">
                                             <span class="input-group-text xd-color-swatch" role="button" tabindex="0" aria-label="{{ entry_text_color }}"></span>
-                                            <input type="text" name="text_color" value="{{ text_color }}" id="input-text-color" class="form-control xd-color-value" spellcheck="false" autocomplete="off">
+                                            <input type="text" name="xd_before_after[text_color]" value="{{ text_color }}" id="input-text-color" class="form-control xd-color-value" spellcheck="false" autocomplete="off">
                                             <button type="button" class="btn btn-danger xd-reset-color" data-target="#input-text-color" data-toggle="tooltip" data-bs-toggle="tooltip" data-placement="top" title="{{ button_reset_color }}">
                                                 <i class="ti ti-trash"></i>
                                             </button>
                                         </div>
+                                        <label class="form-label mb-0" for="input-text-color">{{ entry_text_color }}</label>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
-                    <div class="row mb-3">
-                        <label class="col-sm-2 col-form-label">{{ entry_background_image_enabled }}</label>
-                        <div class="col-sm-10">
-                            <input type="hidden" name="background_image_enabled" value="0">
-                            <div class="form-check form-switch">
-                                <input type="checkbox" name="background_image_enabled" value="1" id="background-image-enabled" class="form-check-input"{% if background_image_enabled == 1 %} checked{% endif %}>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="row mb-3" id="background-image-field"{% if background_image_enabled == 0 %} style="display:none"{% endif %}>
+                    <div class="row mb-4" id="background-image-field">
                         <label class="col-sm-2 col-form-label">{{ entry_background_image }}</label>
                         <div class="col-sm-10">
                             <a href="" id="thumb-background-image" data-toggle="image" class="img-thumbnail"><img src="{{ background_image_thumb }}" alt="" title="" data-placeholder="{{ placeholder }}"></a>
-                            <input type="hidden" name="background_image" value="{{ background_image }}" id="input-background-image">
+                            <input type="hidden" name="xd_before_after[background_image]" value="{{ background_image }}" id="input-background-image">
                         </div>
                     </div>
-                    <div class="row mb-3">
+                    <div class="row mb-4">
                         <label class="col-sm-2 col-form-label">{{ entry_items }}</label>
                         <div class="col-sm-10">
                             <div class="table-responsive">
@@ -164,14 +157,14 @@
                                             <tr id="xd-item-row{{ item_row }}">
                                                 <td class="text-start">
                                                     <a href="" id="thumb-before{{ item_row }}" data-toggle="image" class="img-thumbnail"><img src="{{ item.before_thumb ? item.before_thumb : placeholder }}" alt="" title="" data-placeholder="{{ placeholder }}"></a>
-                                                    <input type="hidden" name="xd_item[{{ item_row }}][before_image]" value="{{ item.before_image }}" id="input-before{{ item_row }}">
-                                                    <input type="hidden" name="xd_item[{{ item_row }}][xd_before_after_id]" value="{{ item.xd_before_after_id }}">
+                                                    <input type="hidden" name="xd_before_after[items][{{ item_row }}][before_image]" value="{{ item.before_image }}" id="input-before{{ item_row }}">
+                                                    <input type="hidden" name="xd_before_after[items][{{ item_row }}][xd_before_after_id]" value="{{ item.xd_before_after_id }}">
                                                 </td>
                                                 <td class="text-start">
                                                     <a href="" id="thumb-after{{ item_row }}" data-toggle="image" class="img-thumbnail"><img src="{{ item.after_thumb ? item.after_thumb : placeholder }}" alt="" title="" data-placeholder="{{ placeholder }}"></a>
-                                                    <input type="hidden" name="xd_item[{{ item_row }}][after_image]" value="{{ item.after_image }}" id="input-after{{ item_row }}">
+                                                    <input type="hidden" name="xd_before_after[items][{{ item_row }}][after_image]" value="{{ item.after_image }}" id="input-after{{ item_row }}">
                                                 </td>
-                                                <td class="text-end"><input type="text" name="xd_item[{{ item_row }}][sort_order]" value="{{ item.sort_order }}" placeholder="{{ entry_sort_order }}" class="form-control"></td>
+                                                <td class="text-end"><input type="text" name="xd_before_after[items][{{ item_row }}][sort_order]" value="{{ item.sort_order }}" placeholder="{{ entry_sort_order }}" class="form-control"></td>
                                                 <td class="text-start">
                                                     <button type="button" onclick="$('#xd-item-row{{ item_row }}').remove();" data-toggle="tooltip" data-bs-toggle="tooltip" data-placement="top" title="{{ button_remove }}" class="btn btn-danger"><i class="ti ti-minus"></i></button>
                                                 </td>
@@ -191,9 +184,9 @@
                             </div>
                         </div>
                     </div>
-                </div>
+                </form>
             </div>
-        </form>
+        </div>
     </div>
 </div>
 <script type="text/javascript">
@@ -330,15 +323,11 @@ $('#input-status').on('change', function() {
     $('#status-label').text($(this).is(':checked') ? '{{ text_module_enabled|escape('js') }}' : '{{ text_module_disabled|escape('js') }}');
 });
 
-$('#background-image-enabled').on('change', function() {
-    $('#background-image-field').toggle($(this).is(':checked'));
-});
-
 function addXdItem() {
   html = '<tr id="xd-item-row' + xdItemRow + '">';
-  html += '<td class="text-start"><a href="" id="thumb-before' + xdItemRow + '" data-toggle="image" class="img-thumbnail"><img src="{{ placeholder|escape('js') }}" alt="" title="" data-placeholder="{{ placeholder|escape('js') }}"></a><input type="hidden" name="xd_item[' + xdItemRow + '][before_image]" value="" id="input-before' + xdItemRow + '"><input type="hidden" name="xd_item[' + xdItemRow + '][xd_before_after_id]" value="0"></td>';
-  html += '<td class="text-start"><a href="" id="thumb-after' + xdItemRow + '" data-toggle="image" class="img-thumbnail"><img src="{{ placeholder|escape('js') }}" alt="" title="" data-placeholder="{{ placeholder|escape('js') }}"></a><input type="hidden" name="xd_item[' + xdItemRow + '][after_image]" value="" id="input-after' + xdItemRow + '"></td>';
-  html += '<td class="text-end"><input type="text" name="xd_item[' + xdItemRow + '][sort_order]" value="0" placeholder="{{ entry_sort_order|escape('js') }}" class="form-control"></td>';
+  html += '<td class="text-start"><a href="" id="thumb-before' + xdItemRow + '" data-toggle="image" class="img-thumbnail"><img src="{{ placeholder|escape('js') }}" alt="" title="" data-placeholder="{{ placeholder|escape('js') }}"></a><input type="hidden" name="xd_before_after[items][' + xdItemRow + '][before_image]" value="" id="input-before' + xdItemRow + '"><input type="hidden" name="xd_before_after[items][' + xdItemRow + '][xd_before_after_id]" value="0"></td>';
+  html += '<td class="text-start"><a href="" id="thumb-after' + xdItemRow + '" data-toggle="image" class="img-thumbnail"><img src="{{ placeholder|escape('js') }}" alt="" title="" data-placeholder="{{ placeholder|escape('js') }}"></a><input type="hidden" name="xd_before_after[items][' + xdItemRow + '][after_image]" value="" id="input-after' + xdItemRow + '"></td>';
+  html += '<td class="text-end"><input type="text" name="xd_before_after[items][' + xdItemRow + '][sort_order]" value="0" placeholder="{{ entry_sort_order|escape('js') }}" class="form-control"></td>';
   html += '<td class="text-start"><button type="button" onclick="$(\'#xd-item-row' + xdItemRow + '\').remove();" data-toggle="tooltip" data-bs-toggle="tooltip" data-placement="top" title="{{ button_remove|escape('js') }}" class="btn btn-danger"><i class="ti ti-minus"></i></button></td>';
   html += '</tr>';
 

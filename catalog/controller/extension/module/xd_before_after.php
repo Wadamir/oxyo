@@ -4,6 +4,9 @@ class ControllerExtensionModuleXdBeforeAfter extends Controller {
 		$this->load->language('extension/module/xd_before_after');
 		$this->load->model('extension/module/xd_before_after');
 		$this->load->model('tool/image');
+		$setting = isset($setting['xd_before_after']) && is_array($setting['xd_before_after'])
+			? $setting['xd_before_after']
+			: $setting;
 
 		$this->document->addStyle('catalog/view/javascript/xd_before_after/xd_before_after.css');
 		$this->document->addScript('catalog/view/javascript/xd_before_after/xd_before_after.js');
@@ -23,7 +26,6 @@ class ControllerExtensionModuleXdBeforeAfter extends Controller {
 		$data['text_color'] = $text_color === '' || preg_match($valid_color, $text_color) ? $text_color : '';
 		$data['full_width'] = !isset($setting['full_width']) || (int)$setting['full_width'] === 1 ? '1' : '0';
 		$data['background_color_enabled'] = '1';
-		$data['background_image_enabled'] = !empty($setting['background_image_enabled']) ? '1' : '0';
 		$data['background_image'] = !empty($setting['background_image']) ? $setting['background_image'] : '';
 		$server = $this->config->get('config_ssl');
 		if (!$this->config->get('config_secure')) {

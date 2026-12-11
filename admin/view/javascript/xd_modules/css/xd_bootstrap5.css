@@ -11,6 +11,17 @@ body {
     color: #545454;
 }
 
+/* XD module alerts must not inherit OpenCart's overflow: auto. */
+.xd-admin .alert {
+    max-width: 100%;
+
+    overflow: hidden;
+}
+
+.xd-admin .alert-dismissible .btn-close {
+    padding: 8px;
+}
+
 #header,
 #column-left,
 #footer {
@@ -482,6 +493,19 @@ body>.popover.fade.bottom.show {
 
 #modal-image.modal.fade.in,
 #modal-image.modal.fade.show {
+    opacity: 1;
+}
+
+/* tabs: Bootstrap 5 controls visibility in the XD namespace. */
+.card-body>.tab-content>.tab-pane {
+    display: none;
+}
+
+.card-body>.tab-content>.tab-pane.active {
+    display: block;
+}
+
+.card-body>.tab-content>.tab-pane.fade {
     opacity: 1;
 }
 
