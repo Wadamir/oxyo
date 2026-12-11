@@ -9,40 +9,6 @@ html {
 
 :root {
     /* OpenCart shell */
-    --xd-card-title-font-size: 16px;
-    --xd-card-title-font-weight: 600;
-    --xd-card-title-line-height: 1.25;
-    --xd-card-title-color: #545454;
-    --xd-card-title-margin: 0;
-
-    --xd-form-switch-width: calc(var(--tblr-body-font-size) * 3.333333);
-    --xd-form-switch-height: calc(var(--tblr-body-font-size) * 1.666667);
-    --xd-form-switch-min-height: calc(var(--tblr-body-font-size) * 1.25);
-    --xd-form-switch-gap: calc(var(--tblr-body-font-size) * 0.416667);
-    --xd-form-switch-knob-offset: calc(var(--tblr-body-font-size) * 0.083333);
-    --xd-form-switch-bg: #adb5bd;
-    --xd-form-switch-bg-checked: #1e91cf;
-    --xd-form-switch-bg-disabled: #e9ecef;
-    --xd-form-switch-knob-bg: #ffffff;
-    --xd-form-switch-border-radius: calc(var(--xd-form-switch-height) / 2);
-
-    --xd-label-font-size: 12px;
-    --xd-input-font-size: 12px;
-    --xd-select-font-size: 12px;
-    --xd-label-font-weight: 600;
-    --xd-label-line-height: 1.25;
-    --xd-label-margin: 0;
-
-    --xd-tooltip-font-size: 12px;
-    --xd-tooltip-line-height: 1.4285714286;
-    --xd-tooltip-max-width: 200px;
-    --xd-tooltip-padding-x: 8px;
-    --xd-tooltip-padding-y: 3px;
-    --xd-tooltip-border-radius: 3px;
-    --xd-tooltip-bg: #000000;
-    --xd-tooltip-color: #ffffff;
-    --xd-tooltip-opacity: 0.9;
-
     --xd-header-height: 60px;
     --xd-header-bg: #ffffff;
     --xd-header-border: #d8d8d8;
@@ -188,6 +154,68 @@ html {
     --tblr-tooltip-bg: var(--xd-tooltip-bg);
     --tblr-tooltip-border-radius: var(--xd-tooltip-border-radius);
     --tblr-tooltip-opacity: var(--xd-tooltip-opacity);
+
+    /* Card */
+    --xd-card-title-font-size: 16px;
+    --xd-card-title-font-weight: 600;
+    --xd-card-title-line-height: 1.25;
+    --xd-card-title-color: #545454;
+    --xd-card-title-margin: 0;
+
+    /* Form Switch */
+    --xd-form-switch-width: 40px;
+    --xd-form-switch-height: calc(var(--xd-form-switch-width) / 1.7);
+    --xd-form-switch-min-height: calc(var(--tblr-body-font-size) * 1.25);
+    --xd-form-switch-gap: calc(var(--tblr-body-font-size) * 0.5);
+
+    --xd-form-switch-knob-size: calc(var(--xd-form-switch-height) - var(--xd-form-switch-gap) * 2);
+    --xd-form-switch-knob-offset: calc(var(--tblr-body-font-size) * 0.083333);
+
+    --xd-form-switch-bg: #adb5bd;
+    --xd-form-switch-bg-checked: #1e91cf;
+    --xd-form-switch-bg-disabled: #e9ecef;
+    --xd-form-switch-knob-bg: #ffffff;
+    --xd-form-switch-border-radius: calc(var(--xd-form-switch-height) / 2);
+
+    /* Form check input */
+    --xd-form-check-input-width: calc(var(--tblr-body-font-size) * 1.5);
+    --xd-form-check-input-height: calc(var(--tblr-body-font-size) * 1.5);
+    --xd-form-check-input-bg-checked: #1e91cf;
+    --xd-form-check-input-bg-disabled: #e9ecef;
+    --xd-form-check-input-border-radius: calc(var(--tblr-body-font-size) * 0.25);
+    --xd-form-check-input-border-width: 1px;
+
+    /* Labels and form controls */
+    --xd-label-font-size: 12px;
+    --xd-input-font-size: 12px;
+    --xd-select-font-size: 12px;
+    --xd-label-font-weight: 600;
+    --xd-label-line-height: 1.25;
+    --xd-label-margin: 0;
+
+    /* Tooltip */
+    --xd-tooltip-font-size: 12px;
+    --xd-tooltip-line-height: 1.4285714286;
+    --xd-tooltip-max-width: 200px;
+    --xd-tooltip-padding-x: 8px;
+    --xd-tooltip-padding-y: 3px;
+    --xd-tooltip-border-radius: 3px;
+    --xd-tooltip-bg: #000000;
+    --xd-tooltip-color: #ffffff;
+    --xd-tooltip-opacity: 0.9;
+
+    /* Badge */
+    --xd-badge-font-size: 12px;
+    --xd-badge-font-weight: 600;
+    --xd-badge-padding-x: 0.5em;
+    --xd-badge-padding-y: 0.25em;
+    --xd-badge-line-height: 1.25;
+    --xd-badge-border-radius: 4px;
+    --xd-badge-text-align: center;
+    --xd-badge-white-space: nowrap;
+    --xd-badge-vertical-align: baseline;
+    --xd-badge-color: #545454;
+    --xd-badge-success-color: #ffffff;
 }
 
 .tooltip {
@@ -211,7 +239,8 @@ html {
 .xd-admin .col-form-label,
 .xd-admin .form-label,
 .xd-admin label {
-    margin: var(--xd-label-margin);
+    margin-bottom: 0;
+    /* margin: var(--xd-label-margin); */
 
     font-size: var(--xd-label-font-size);
     font-weight: var(--xd-label-font-weight);
@@ -244,28 +273,33 @@ html {
     margin-bottom: calc(var(--tblr-btn-input-padding-y) + var(--tblr-border-width));
 }
 
-.xd-admin .form-switch .form-check-input {
-    --tblr-form-switch-knob-offset: var(--xd-form-switch-knob-offset);
-    --tblr-form-switch-knob-size: calc(var(--xd-form-switch-height) - var(--xd-form-switch-knob-offset) * 2);
-    --tblr-form-switch-color: var(--xd-form-switch-knob-bg);
+/* Form check input */
+.xd-admin .form-check-input {
+    position: relative;
 
+    width: var(--xd-form-check-input-width);
+    height: var(--xd-form-check-input-height);
+
+    margin: 0;
+
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.xd-admin .form-check-input::after,
+.xd-admin .form-check-input:checked::after {
+    content: none;
+}
+
+.xd-admin .form-check-input:checked {
+    background: var(--xd-form-check-input-bg-checked);
+    border-color: var(--xd-form-check-input-bg-checked);
+}
+
+/* Form switches */
+.xd-admin .form-switch>.form-check-input {
     width: var(--xd-form-switch-width);
     height: var(--xd-form-switch-height);
-
-    /* margin-top: calc(var(--tblr-btn-input-padding-y) + var(--tblr-border-width)); */
-    /* margin-bottom: calc(var(--tblr-btn-input-padding-y) + var(--tblr-border-width)); */
-    /* margin-top: calc((var(--xd-form-switch-min-height) - var(--xd-form-switch-height)) / 2); */
-    margin-top: 0;
-}
-
-.xd-admin .form-switch .form-check-input:checked {
-    --tblr-form-switch-bg: var(--xd-form-switch-bg-checked);
-    background-color: var(--xd-form-switch-bg-checked);
-    border-color: var(--xd-form-switch-bg-checked);
-}
-
-.xd-admin .form-switch .form-check-input:checked:after {
-    content: none;
 }
 
 /* Navigation */
@@ -307,7 +341,9 @@ html {
 .xd-admin .xd-color-swatch {
     width: 42px;
     min-width: 42px;
+
     cursor: pointer;
+
     background-image: linear-gradient(45deg, #ccc 25%, transparent 25%), linear-gradient(-45deg, #ccc 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #ccc 75%), linear-gradient(-45deg, transparent 75%, #ccc 75%);
     background-position: 0 0, 0 5px, 5px -5px, -5px 0;
     background-size: 10px 10px;
@@ -334,23 +370,25 @@ html {
 .btn {
     --tblr-btn-padding-x: 6px;
     --tblr-btn-padding-y: 6px;
-    --tblr-btn-font-size: 16px;
-    --tblr-btn-font-weight: 400;
+    --tblr-btn-font-size: 12px;
+    --tblr-btn-font-weight: 600;
     --tblr-btn-line-height: var(--tblr-body-line-height);
     --tblr-btn-border-width: var(--tblr-border-width);
     --tblr-btn-border-radius: 4px;
 }
 
 .btn-sm {
-    --tblr-btn-padding-x: 10px;
-    --tblr-btn-padding-y: 5px;
     --tblr-btn-font-size: 12px;
 }
 
 .btn-lg {
-    --tblr-btn-padding-x: 16px;
-    --tblr-btn-padding-y: 10px;
+    --tblr-btn-padding-x: 12px;
+    --tblr-btn-padding-y: 12px;
     --tblr-btn-font-size: 16px;
+}
+
+.btn>.ti {
+    font-size: 16px;
 }
 
 /* Cards and panels */
@@ -378,6 +416,44 @@ html {
     line-height: var(--xd-card-title-line-height);
 
     color: var(--xd-card-title-color);
+}
+
+/* Badges */
+.xd-admin .badge {
+    --bs-badge-padding-x: var(--xd-badge-padding-x);
+    --bs-badge-padding-y: var(--xd-badge-padding-y);
+    --bs-badge-font-size: var(--xd-badge-font-size);
+    --bs-badge-font-weight: var(--xd-badge-font-weight);
+    --bs-badge-color: var(--xd-badge-color);
+    --bs-badge-border-radius: var(--xd-badge-border-radius);
+    --tblr-badge-padding-x: var(--xd-badge-padding-x);
+    --tblr-badge-padding-y: var(--xd-badge-padding-y);
+    --tblr-badge-font-size: var(--xd-badge-font-size);
+    --tblr-badge-font-weight: var(--xd-badge-font-weight);
+    --tblr-badge-color: var(--xd-badge-color);
+
+    display: inline-block;
+
+    padding: var(--xd-badge-padding-y) var(--xd-badge-padding-x);
+
+    font-size: var(--xd-badge-font-size);
+    font-weight: var(--xd-badge-font-weight);
+
+    line-height: var(--xd-badge-line-height);
+    vertical-align: var(--xd-badge-vertical-align);
+
+    color: var(--xd-badge-color);
+
+    text-align: var(--xd-badge-text-align);
+    white-space: var(--xd-badge-white-space);
+
+    border-radius: var(--xd-badge-border-radius);
+}
+
+.xd-admin .badge.bg-success {
+    --bs-badge-color: var(--xd-badge-success-color);
+    --tblr-badge-color: var(--xd-badge-success-color);
+    color: var(--xd-badge-success-color) !important;
 }
 
 /* Tables */
