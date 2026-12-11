@@ -3,8 +3,11 @@
 	<div class="page-header xd-page-header">
 		<div class="container-fluid">
 			<div class="float-end xd-page-actions">
-				<button type="submit" form="form-module" data-toggle="tooltip" data-bs-toggle="tooltip" data-placement="top" title="{{ button_save }}" class="btn btn-primary">
+				<button type="submit" form="form-module" name="save_continue" value="1" data-toggle="tooltip" data-bs-toggle="tooltip" data-placement="top" title="{{ button_save_continue }}" class="btn btn-success">
 					<i class="ti ti-device-floppy"></i>
+				</button>
+				<button type="submit" form="form-module" name="save" value="1" data-toggle="tooltip" data-bs-toggle="tooltip" data-placement="top" title="{{ button_save_and_exit }}" class="btn btn-primary">
+					<i class="ti ti-device-floppy"></i> <i class="ti ti-arrow-back"></i>
 				</button>
 				<a href="{{ cancel }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-placement="top" title="{{ button_cancel }}" class="btn btn-secondary">
 					<i class="ti ti-arrow-back"></i>
@@ -26,19 +29,26 @@
 				<button type="button" class="btn-close" data-dismiss="alert" data-bs-dismiss="alert" aria-label="Close"></button>
 			</div>
 		{% endif %}
+		{% if success %}
+			<div class="alert alert-success alert-dismissible" role="alert">
+				<i class="ti ti-circle-check me-2"></i>
+				{{ success }}
+				<button type="button" class="btn-close" data-dismiss="alert" data-bs-dismiss="alert" aria-label="Close"></button>
+			</div>
+		{% endif %}
 		<form action="{{ action }}" method="post" enctype="multipart/form-data" id="form-module">
 			<div class="card xd-settings-card">
 				<div class="card-header">
 					<h3 class="card-title"><i class="ti ti-pencil me-2"></i>{{ text_edit }}</h3>
 				</div>
 				<div class="card-body">
-					<div class="row mb-3">
+					<div class="row mb-4">
 						<label class="col-sm-2 col-form-label" for="input-status">{{ entry_status }}</label>
 						<div class="col-sm-10">
-							<input type="hidden" name="module_xd_attribute_value_status" value="0">
-							<div class="form-check form-switch d-flex align-items-center gap-3">
-								<input type="checkbox" name="module_xd_attribute_value_status" value="1" id="input-status" class="form-check-input"{% if module_xd_attribute_value_status == 1 %} checked{% endif %}>
-								<label class="form-check-label" for="input-status" id="status-label">{% if module_xd_attribute_value_status == 1 %}{{ text_enabled }}{% else %}{{ text_disabled }}{% endif %}</label>
+							<input type="hidden" name="xd_attribute_value[status]" value="0">
+							<div class="form-check form-switch d-flex align-items-center gap-3 ps-0">
+								<input type="checkbox" name="xd_attribute_value[status]" value="1" id="input-status" class="form-check-input"{% if xd_attribute_value_status == 1 %} checked{% endif %}>
+								<label class="form-check-label" for="input-status" id="status-label">{% if xd_attribute_value_status == 1 %}{{ text_enabled }}{% else %}{{ text_disabled }}{% endif %}</label>
 							</div>
 						</div>
 					</div>
