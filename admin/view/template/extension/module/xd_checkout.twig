@@ -1,1036 +1,1101 @@
-{{ header }}
-{{ column_left }}
-<div id="content">
-	<div class="page-header">
-		<div class="container-fluid">
-			<div class="pull-right">
-				<button type="submit" form="form" data-toggle="tooltip" title="{{ button_save }}" class="btn btn-success">
-					<i class="fa fa-save"></i>
-				</button>
-				<a onclick="$('#form').attr('action', '{{ continue }}');$('#form').submit();" data-toggle="tooltip" title="{{ button_continue }}" class="btn btn-primary">
-					<i class="fa fa-check"></i>
-				</a>
-				<a href="{{ cancel }}" data-toggle="tooltip" title="{{ button_cancel }}" class="btn btn-default">
-					<i class="fa fa-reply"></i>
-				</a>
-			</div>
-			<h1>{{ heading_title }}</h1>
-			<ul class="breadcrumb">
-				{% for breadcrumb in breadcrumbs %}
-					<li>
-						<a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a>
-					</li>
-				{% endfor %}
-			</ul>
-		</div>
-	</div>
-	<div class="container-fluid">
-		{% if success %}
-			<div class="alert alert-success">
-				<i class="fa fa-check-circle"></i> {{ success }}
-				<button type="button" class="close" data-dismiss="alert">&times;</button>
-			</div>
-		{% endif %}
-		{% if error_warning %}
-			<div class="alert alert-danger">
-				<i class="fa fa-exclamation-circle"></i> {{ error_warning }}
-				<button type="button" class="close" data-dismiss="alert">&times;</button>
-			</div>
-		{% endif %}
-		<div class="panel panel-default">
-			<div class="panel-heading">
-				<h3 class="panel-title"><i class="fa fa-pencil"></i> {{ text_edit }}</h3>
-			</div>
-			<div class="panel-body">
-				<form action="{{ action }}" method="post" enctype="multipart/form-data" id="form" class="form-horizontal">
-					<ul class="nav nav-tabs">
-						<li class="hidden"><a href="#tab-home" data-toggle="tab"><i data-toggle="tooltip" title="{{ tab_home }}" class="fa fa-home"></i></a></li>
-						<li class="active"><a href="#tab-general" data-toggle="tab"><i data-toggle="tooltip" title="{{ tab_general }}" class="fa fa-gear"></i> {{ tab_general }}</a></li>
-						<li class="hidden"><a href="#tab-design" data-toggle="tab"><i data-toggle="tooltip" title="{{ tab_design }}" class="fa fa-television"></i> {{ tab_design }}</a></li>
-						<li><a href="#tab-field" data-toggle="tab"><i data-toggle="tooltip" title="{{ tab_field }}" class="fa fa-bars"></i> {{ tab_field }}</a></li>
-						<li><a href="#tab-module" data-toggle="tab"><i data-toggle="tooltip" title="{{ tab_module }}" class="fa fa-puzzle-piece"></i> {{ tab_module }}</a></li>
-						<li><a href="#tab-payment" data-toggle="tab"><i data-toggle="tooltip" title="{{ tab_payment }}" class="fa fa-credit-card"></i> {{ tab_payment }}</a></li>
-						<li><a href="#tab-shipping" data-toggle="tab"><i data-toggle="tooltip" title="{{ tab_shipping }}" class="fa fa-ship"></i> {{ tab_shipping }}</a></li>
-						<li class="hidden"><a href="#tab-survey" data-toggle="tab"><i data-toggle="tooltip" title="{{ tab_survey }}" class="fa fa-edit"></i></a></li>
-						<li class="hidden"><a href="#tab-delivery" data-toggle="tab"><i data-toggle="tooltip" title="{{ tab_delivery }}" class="fa fa-truck"></i></a></li>
-						<li class="hidden"><a href="#tab-countdown" data-toggle="tab"><i data-toggle="tooltip" title="{{ tab_countdown }}" class="fa fa-clock-o"></i></a></li>
-						<!--<li><a href="#tab-analytics" data-toggle="tab"><i data-toggle="tooltip" title="{{ tab_analytics }}" class="fa fa-line-chart"></i></a></li>-->
-                        <li><a href="#tab-cities" data-toggle="tab"><i data-toggle="tooltip" title="{{ tab_cities }}" class="fa fa-building"></i> {{ tab_cities }}</a></li>
-					</ul>
-					<div class="tab-content">
-						<div class="tab-pane hidden" id="tab-home">
-							<div class="row">
-								<div class="col-xs-4 text-center">
-									<a href="#tab-general" data-toggle="tab" onclick="show('#tab-general');">
-										<i title="{{ text_general }}" data-toggle="tooltip" class="fa fa-gear fa-5x fa-fw"></i>
-									</a>
-								</div>
-								<div class="col-xs-4 text-center">
-									<a href="#tab-design" data-toggle="tab" onclick="show('#tab-design');">
-										<i title="{{ text_design }}" data-toggle="tooltip" class="fa fa-television fa-5x fa-fw"></i>
-									</a>
-								</div>
-								<div class="col-xs-4 text-center">
-									<a href="#tab-field" data-toggle="tab" onclick="show('#tab-field')">
-										<i title="{{ text_field }}" data-toggle="tooltip" class="fa fa-bars fa-5x fa-fw"></i>
-									</a>
-								</div>
-							</div><br/>
-							<div class="row">
-								<div class="col-xs-4 text-center">
-									<a href="#tab-module" data-toggle="tab" onclick="show('#tab-module')">
-										<i title="{{ text_module_home }}" data-toggle="tooltip" class="fa fa-puzzle-piece fa-5x fa-fw"></i>
-									</a>
-								</div>
-								<div class="col-xs-4 text-center">
-									<a href="#tab-payment" data-toggle="tab" onclick="show('#tab-payment')">
-										<i title="{{ text_payment }}" data-toggle="tooltip" class="fa fa-credit-card fa-5x fa-fw"></i>
-									</a>
-								</div>
-								<div class="col-xs-4 text-center">
-									<a href="#tab-shipping" data-toggle="tab" onclick="show('#tab-shipping')">
-										<i title="{{ text_shipping }}" data-toggle="tooltip" class="fa fa-ship fa-5x fa-fw"></i>
-									</a>
-								</div>
-							</div><br/>
-							<div class="row">
-								<div class="col-xs-4 text-center">
-									<a href="#tab-survey" data-toggle="tab" onclick="show('#tab-survey')">
-										<i title="{{ text_survey }}" data-toggle="tooltip" class="fa fa-edit fa-5x fa-fw"></i>
-									</a>
-								</div>
-								<div class="col-xs-4 text-center">
-									<a href="#tab-delivery" data-toggle="tab" onclick="show('#tab-delivery')">
-										<i title="{{ text_delivery }}" data-toggle="tooltip" class="fa fa-truck fa-5x fa-fw"></i>
-									</a>
-								</div>
-								<div class="col-xs-4 text-center">
-									<a href="#tab-countdown" data-toggle="tab" onclick="show('#tab-countdown')">
-										<i title="{{ text_countdown }}" data-toggle="tooltip" class="fa fa-clock-o fa-5x fa-fw"></i>
-									</a>
-								</div>
-							</div><br/>
-							<div class="row">
-								<div class="col-xs-4 text-center">
-									<a href="#tab-analytics" data-toggle="tab" onclick="show('#tab-analytics')">
-										<i title="{{ text_analytics }}" data-toggle="tooltip" class="fa fa-line-chart fa-5x fa-fw"></i>
-									</a>
-								</div>
-								<div class="col-xs-4 text-center">
-									<a href="#tab-about" data-toggle="tab" onclick="show('#tab-about')">
-										<i title="About Quick Checkout" data-toggle="tooltip" class="fa fa-question-circle fa-5x fa-fw"></i>
-									</a>
-								</div>
-							</div>
-						</div>
-						<div class="tab-pane active" id="tab-general">
-							<div class="row">
-								<div class="form-group col-sm-6">
-									<label class="col-sm-4 control-label" for="input-status">
-										<span title="{{ help_status }}" data-toggle="tooltip">{{ entry_status }}</span>
-									</label>
-									<div class="col-sm-8">
-										<select name="xd_checkout[status]" id="input-status" class="form-control">
-											<option value="1" {{ xd_checkout.status ? ' selected="selected"' : '' }}>{{ text_enabled }}</option>
-											<option value="0" {{ xd_checkout.status ? '' : ' selected="selected"' }}>{{ text_disabled }}</option>
-										</select>
-									</div>
-								</div>
-								<div class="form-group col-sm-6 hidden d-none">
-									<label class="col-sm-4 control-label" for="input-minimum-order">
-										<span title="{{ help_minimum_order }}" data-toggle="tooltip">{{ entry_minimum_order }}</span>
-									</label>
-									<div class="col-sm-8">
-										<input type="text" name="xd_checkout[minimum_order]" value="{{ xd_checkout.minimum_order }}" class="form-control"/>
-									</div>
-								</div>
-							</div>
-							<div class="row">
-								<div class="form-group col-sm-6">
-									<label class="col-sm-4 control-label" for="input-debug">
-										<span title="{{ help_debug }}" data-toggle="tooltip">{{ entry_debug }}</span>
-									</label>
-									<div class="col-sm-8">
-										<select name="xd_checkout[debug]" id="input-debug" class="form-control">
-											<option value="1" {{ xd_checkout.debug ? ' selected="selected"' : '' }}>{{ text_enabled }}</option>
-											<option value="0" {{ xd_checkout.debug ? '' : ' selected="selected"' }}>{{ text_disabled }}</option>
-										</select>
-									</div>
-								</div>
-								<div class="form-group col-sm-6">
-									<label class="col-sm-4 control-label" for="input-confirmation-page">
-										<span title="{{ help_confirmation_page }}" data-toggle="tooltip">{{ entry_confirmation_page }}</span>
-									</label>
-									<div class="col-sm-8">
-										<select name="xd_checkout[confirmation_page]" id="input-confirmation-page" class="form-control">
-											<option value="1" {{ xd_checkout.confirmation_page ? ' selected="selected"' : '' }}>{{ text_enabled }}</option>
-											<option value="0" {{ xd_checkout.confirmation_page ? '' : ' selected="selected"' }}>{{ text_disabled }}</option>
-										</select>
-									</div>
-								</div>
-							</div>
-							<div class="row hidden d-none">
-								<div class="form-group col-sm-6 hidden d-none">
-									<label class="col-sm-4 control-label" for="input-save-data">
-										<span title="{{ help_save_data }}" data-toggle="tooltip">{{ entry_save_data }}</span>
-									</label>
-									<div class="col-sm-8">
-										<select name="xd_checkout[save_data]" id="input-save-data" class="form-control">
-											<option value="1" {{ xd_checkout.save_data ? ' selected="selected"' : '' }}>{{ text_enabled }}</option>
-											<option value="0" {{ xd_checkout.save_data ? '' : ' selected="selected"' }}>{{ text_disabled }}</option>
-										</select>
-									</div>
-								</div>
-								<div class="form-group col-sm-6 hidden d-none">
-									<label class="col-sm-4 control-label" for="input-edit-cart">
-										<span title="{{ help_edit_cart }}" data-toggle="tooltip">{{ entry_edit_cart }}</span>
-									</label>
-									<div class="col-sm-8">
-										<select name="xd_checkout[edit_cart]" id="input-edit-cart" class="form-control">
-											<option value="1" {{ xd_checkout.edit_cart ? ' selected="selected"' : '' }}>{{ text_enabled }}</option>
-											<option value="0" {{ xd_checkout.edit_cart ? '' : ' selected="selected"' }}>{{ text_disabled }}</option>
-										</select>
-									</div>
-								</div>
-							</div>
-							<div class="row hidden d-none">
-								<div class="form-group col-sm-6 hidden d-none">
-									<label class="col-sm-4 control-label" for="input-highlight-error">
-										<span title="{{ help_highlight_error }}" data-toggle="tooltip">{{ entry_highlight_error }}</span>
-									</label>
-									<div class="col-sm-8">
-										<select name="xd_checkout[highlight_error]" id="input-highlight-error" class="form-control">
-											<option value="1" {{ xd_checkout.highlight_error ? ' selected="selected"' : '' }}>{{ text_enabled }}</option>
-											<option value="0" {{ xd_checkout.highlight_error ? '' : ' selected="selected"' }}>{{ text_disabled }}</option>
-										</select>
-									</div>
-								</div>
-								<div class="form-group col-sm-6 hidden d-none">
-									<label class="col-sm-4 control-label" for="input-text-error">
-										<span title="{{ help_text_error }}" data-toggle="tooltip">{{ entry_text_error }}</span>
-									</label>
-									<div class="col-sm-8">
-										<select name="xd_checkout[text_error]" id="input-text-error" class="form-control">
-											<option value="1" {{ xd_checkout.text_error ? ' selected="selected"' : '' }}>{{ text_enabled }}</option>
-											<option value="0" {{ xd_checkout.text_error ? '' : ' selected="selected"' }}>{{ text_disabled }}</option>
-										</select>
-									</div>
-								</div>
-							</div>
-							<div class="row">
-								<div class="form-group col-sm-6">
-									<label class="col-sm-4 control-label" for="input-auto-submit">
-										<span title="{{ help_auto_submit }}" data-toggle="tooltip">{{ entry_auto_submit }}</span>
-									</label>
-									<div class="col-sm-8">
-										<select name="xd_checkout[auto_submit]" id="input-auto-submit" class="form-control">
-											<option value="1" {{ xd_checkout.auto_submit ? ' selected="selected"' : '' }}>{{ text_enabled }}</option>
-											<option value="0" {{ xd_checkout.auto_submit ? '' : ' selected="selected"' }}>{{ text_disabled }}</option>
-										</select>
-									</div>
-								</div>
-								<div class="form-group col-sm-6">
-									<label class="col-sm-4 control-label" for="input-payment-target">
-										<span title="{{ help_payment_target }}" data-toggle="tooltip">{{ entry_payment_target }}</span>
-									</label>
-									<div class="col-sm-8">
-										<input type="text" name="xd_checkout[payment_target]" id="input-payment-target" class="form-control" value="{{ xd_checkout.payment_target }}"/>
-									</div>
-								</div>
-							</div>
-							<div class="row hidden d-none">
-								<div class="form-group col-sm-6 hidden d-none">
-									<label class="col-sm-4 control-label" for="input-proceed-button-text">
-										<span title="{{ help_proceed_button_text }}" data-toggle="tooltip">{{ entry_proceed_button_text }}</span>
-									</label>
-									<div class="col-sm-8">
-										{% for language in languages %}
-											<div class="input-group">
-												<span class="input-group-addon"><img src="language/{{ language.code }}/{{ language.code }}.png" title="{{ language.name }}"/></span>
-												<input type="text" name="xd_checkout[proceed_button_text][{{ language.language_id }}]" value="{{ xd_checkout.proceed_button_text[language.language_id] }}" class="form-control"/>
-											</div>
-										{% endfor %}
-									</div>
-								</div>
-							</div>
-                            <hr />
-							<div class="row">
-								<div class="form-group col-sm-6">
-									<label class="col-sm-4 control-label" for="input-load-screen">
-										<span title="{{ help_load_screen }}" data-toggle="tooltip">{{ entry_load_screen }}</span>
-									</label>
-									<div class="col-sm-8">
-										<select name="xd_checkout[load_screen]" id="input-load-screen" class="form-control">
-											<option value="1" {{ xd_checkout.load_screen ? ' selected="selected"' : '' }}>{{ text_enabled }}</option>
-											<option value="0" {{ xd_checkout.load_screen ? '' : ' selected="selected"' }}>{{ text_disabled }}</option>
-										</select>
-									</div>
-								</div>
-								<div class="form-group col-sm-6">
-									<label class="col-sm-4 control-label" for="input-loading-display">
-										<span title="{{ help_loading_display }}" data-toggle="tooltip">{{ entry_loading_display }}</span>
-									</label>
-									<div class="col-sm-8">
-										<select name="xd_checkout[loading_display]" id="input-loading-display" class="form-control">
-											<option value="1" {{ xd_checkout.loading_display ? ' selected="selected"' : '' }}>{{ text_spinner }}</option>
-											<option value="0" {{ xd_checkout.loading_display ? '' : ' selected="selected"' }}>{{ text_overlay }}</option>
-										</select>
-									</div>
-								</div>
-							</div>                                          
-						</div>
-						<div class="tab-pane" id="tab-design">
-							<div class="row hidden d-none">
-								<div class="form-group col-sm-6 hidden d-none">
-									<label class="col-sm-4 control-label" for="input-layout">
-										<span title="{{ help_layout }}" data-toggle="tooltip">{{ entry_layout }}</span>
-									</label>
-									<div class="col-sm-8">
-										<select name="xd_checkout[layout]" id="input-layout" class="form-control">
-											<option value="1" {{ xd_checkout.layout == '1' ? ' selected="selected"' : '' }}>{{ text_one_column }}</option>
-											<option value="2" {{ xd_checkout.layout == '2' ? ' selected="selected"' : '' }}>{{ text_two_column }}</option>
-											<option value="3" {{ xd_checkout.layout == '3' ? ' selected="selected"' : '' }}>{{ text_three_column }}</option>
-										</select>
-									</div>
-								</div>
-								<div class="form-group col-sm-6 hidden d-none">
-									<label class="col-sm-4 control-label" for="input-responsive">
-										<span title="{{ help_responsive }}" data-toggle="tooltip">{{ entry_responsive }}</span>
-									</label>
-									<div class="col-sm-8">
-										<select name="xd_checkout[responsive]" id="input-responsive" class="form-control">
-											<option value="1" {{ xd_checkout.responsive ? ' selected="selected"' : '' }}>{{ text_enabled }}</option>
-										</select>
-									</div>
-								</div>
-							</div>
-							<div class="row hidden d-none">
-								<div class="form-group col-sm-6 hidden d-none">
-									<label class="col-sm-4 control-label" for="input-slide-effect">
-										<span title="{{ help_slide_effect }}" data-toggle="tooltip">{{ entry_slide_effect }}</span>
-									</label>
-									<div class="col-sm-8">
-										<select name="xd_checkout[slide_effect]" id="input-slide-effect" class="form-control">
-											<option value="1" {{ xd_checkout.slide_effect ? ' selected="selected"' : '' }}>{{ text_enabled }}</option>
-											<option value="0" {{ xd_checkout.slide_effect ? '' : ' selected="selected"' }}>{{ text_disabled }}</option>
-										</select>
-									</div>
-								</div>
-								<div class="form-group col-sm-6 hidden d-none">
-									<label class="col-sm-4 control-label" for="input-custom-css">{{ entry_custom_css }}</label>
-									<div class="col-sm-8">
-										<textarea name="xd_checkout[custom_css]" id="input-custom-css" class="form-control" rows="5">{{ xd_checkout.custom_css }}</textarea>
-									</div>
-								</div>
-							</div>                            
-						</div>
-						<div class="tab-pane table-responsive" id="tab-field">
-							<table class="table table-bordered table-hover table-striped">
-								<tr>
-									<td></td>
-									<td class="text-center">{{ text_display }}</td>
-									<td class="text-center">{{ text_required }}</td>
-									<td>{{ text_default }}</td>
-									<td>{{ text_placeholder }}</td>
-									<td>{{ text_sort_order }}</td>
-								</tr>
-								{% for field in fields %}
-                                    {% set field_name = 'field_' ~ field %}
-									{% if field == 'country' %}
-										<tr>
-											<td>{{ attribute(_context, 'entry_' ~ field_name) }}</td>
-											<td class="text-center"><input type="checkbox" name="xd_checkout[{{ field_name }}][display]" {{ xd_checkout[field_name].display ? ' checked' }}/></td>
-											<td class="text-center"><input type="checkbox" name="xd_checkout[{{ field_name }}][required]" {{ xd_checkout[field_name].required ? ' checked' }}/></td>
-											<td>
-												<select name="xd_checkout[{{ field_name }}][default]" class="form-control">
-													<option value="">{{ text_select }}</option>
-													{% for country in countries %}
-														{% if xd_checkout[field_name].default and xd_checkout[field_name].default == country.country_id %}
-															<option value="{{ country.country_id }}" selected="selected">{{ country.name }}</option>
-														{% else %}
-															<option value="{{ country.country_id }}">{{ country.name }}</option>
-														{% endif %}
-													{% endfor %}
-												</select>
-											</td>
-											<td class="text-center">NA</td>
-											<td><input type="text" name="xd_checkout[{{ field_name }}][sort_order]" value="{{ xd_checkout[field_name].sort_order }}" class="form-control"/></td>
-										</tr>
-									{% elseif field  == 'zone' %}
-										<tr>
-											<td>{{ attribute(_context, 'entry_field_' ~ field) }}</td>
-											<td class="text-center"><input type="checkbox" name="xd_checkout[{{ field_name }}][display]" {{ xd_checkout[field_name].display ? ' checked' }}/></td>
-											<td class="text-center"><input type="checkbox" name="xd_checkout[{{ field_name }}][required]" {{ xd_checkout[field_name].required ? ' checked' }}/></td>
-											<td>
-												<select name="xd_checkout[{{ field_name }}][default]" class="form-control"></select>
-											</td>
-											<td class="text-center">NA</td>
-											<td><input type="text" name="xd_checkout[{{ field_name }}][sort_order]" value="{{ xd_checkout[field_name].sort_order }}" class="form-control"/></td>
-										</tr>
-									{% elseif field == 'customer_group' %}
-										<tr>
-											<td>{{ attribute(_context, 'entry_field_' ~ field) }}<br /><small><i>({{ help_customer_group }})</i></small></td>
-											<td class="text-center"><input type="checkbox" name="xd_checkout[{{ field_name }}][display]" {{ xd_checkout[field_name].display ? ' checked' }}/></td>
-											<td class="text-center"><input type="checkbox" name="xd_checkout[{{ field_name }}][required]" {{ xd_checkout[field_name].required ? ' checked' }}/></td>
-											<td class="text-center">
-                                                <select name="xd_checkout[{{ field_name }}][default]" class="form-control">
-                                                    {% for customer_group in customer_groups %}
-                                                        {% if xd_checkout[field_name].default and xd_checkout[field_name].default == customer_group.customer_group_id %}
-                                                            <option value="{{ customer_group.customer_group_id }}" selected="selected">{{ customer_group.name }}</option>
-                                                        {% else %}
-                                                            <option value="{{ customer_group.customer_group_id }}">{{ customer_group.name }}</option>
-                                                        {% endif %}
+{{ header }}{{ column_left }}
+<div id="content" class="xd-admin xd-checkout-admin">
+    <div class="page-header xd-page-header">
+        <div class="container-fluid">
+            <div class="float-end xd-page-actions">
+                <button type="submit" form="form-module" name="save_continue" value="1" data-toggle="tooltip" data-bs-toggle="tooltip" data-placement="top" title="{{ button_save_continue }}" class="btn btn-success">
+                    <i class="ti ti-device-floppy"></i>
+                </button>
+                <button type="submit" form="form-module" name="save" value="1" data-toggle="tooltip" data-bs-toggle="tooltip" data-placement="top" title="{{ button_save_and_exit }}" class="btn btn-primary">
+                    <i class="ti ti-device-floppy"></i> <i class="ti ti-arrow-back"></i>
+                </button>
+                <a href="{{ cancel }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-placement="top" title="{{ button_cancel }}" class="btn btn-secondary">
+                    <i class="ti ti-arrow-back"></i>
+                </a>
+            </div>
+            <h1>{{ heading_title }}</h1>
+            <ol class="breadcrumb xd-breadcrumb">
+                {% for breadcrumb in breadcrumbs %}
+                    <li>
+                        <a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a>
+                    </li>
+                {% endfor %}
+            </ol>
+        </div>
+    </div>
+    <div class="container-fluid">
+        {% if error_warning %}
+            <div class="alert alert-danger alert-dismissible" role="alert">
+                <i class="ti ti-alert-circle me-2"></i>{{ error_warning }}
+                <button type="button" class="btn-close" data-dismiss="alert" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        {% endif %}
+        {% if success %}
+            <div class="alert alert-success alert-dismissible" role="alert">
+                <i class="ti ti-circle-check me-2"></i>{{ success }}
+                <button type="button" class="btn-close" data-dismiss="alert" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        {% endif %}
+        <div class="card xd-module-tabs-card">
+            <div class="card-header d-flex align-items-center justify-content-between gap-3">
+                <ul class="nav nav-tabs card-header-tabs" role="tablist">
+                    <li class="nav-item hidden" role="presentation">
+                        <a href="#tab-home" id="tab-home-btn" class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-home" role="tab" aria-controls="tab-home" aria-selected="false" tabindex="-1"><i data-toggle="tooltip" title="{{ tab_home }}" class="ti ti-home"></i></a>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <a href="#tab-general" id="tab-general-btn" class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab-general" role="tab" aria-controls="tab-general" aria-selected="true"><i data-toggle="tooltip" title="{{ tab_general }}" class="ti ti-adjustments"></i> {{ tab_general }}</a>
+                    </li>
+                    <li class="nav-item hidden" role="presentation">
+                        <a href="#tab-design" id="tab-design-btn" class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-design" role="tab" aria-controls="tab-design" aria-selected="false" tabindex="-1"><i data-toggle="tooltip" title="{{ tab_design }}" class="ti ti-palette"></i> {{ tab_design }}</a>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <a href="#tab-field" id="tab-field-btn" class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-field" role="tab" aria-controls="tab-field" aria-selected="false" tabindex="-1"><i data-toggle="tooltip" title="{{ tab_field }}" class="ti ti-list-details"></i> {{ tab_field }}</a>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <a href="#tab-module" id="tab-module-btn" class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-module" role="tab" aria-controls="tab-module" aria-selected="false" tabindex="-1"><i data-toggle="tooltip" title="{{ tab_module }}" class="ti ti-puzzle"></i> {{ tab_module }}</a>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <a href="#tab-payment" id="tab-payment-btn" class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-payment" role="tab" aria-controls="tab-payment" aria-selected="false" tabindex="-1"><i data-toggle="tooltip" title="{{ tab_payment }}" class="ti ti-credit-card"></i> {{ tab_payment }}</a>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <a href="#tab-shipping" id="tab-shipping-btn" class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-shipping" role="tab" aria-controls="tab-shipping" aria-selected="false" tabindex="-1"><i data-toggle="tooltip" title="{{ tab_shipping }}" class="ti ti-truck-delivery"></i> {{ tab_shipping }}</a>
+                    </li>
+                    <li class="nav-item hidden" role="presentation">
+                        <a href="#tab-survey" id="tab-survey-btn" class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-survey" role="tab" aria-controls="tab-survey" aria-selected="false" tabindex="-1"><i data-toggle="tooltip" title="{{ tab_survey }}" class="ti ti-message-circle-question"></i></a>
+                    </li>
+                    <li class="nav-item hidden" role="presentation">
+                        <a href="#tab-delivery" id="tab-delivery-btn" class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-delivery" role="tab" aria-controls="tab-delivery" aria-selected="false" tabindex="-1"><i data-toggle="tooltip" title="{{ tab_delivery }}" class="ti ti-truck"></i></a>
+                    </li>
+                    <li class="nav-item hidden" role="presentation">
+                        <a href="#tab-countdown" id="tab-countdown-btn" class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-countdown" role="tab" aria-controls="tab-countdown" aria-selected="false" tabindex="-1"><i data-toggle="tooltip" title="{{ tab_countdown }}" class="ti ti-clock"></i></a>
+                    </li>
+                    <li class="nav-item hidden" role="presentation">
+                        <a href="#tab-analytics" id="tab-analytics-btn" class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-analytics" role="tab" aria-controls="tab-analytics" aria-selected="false" tabindex="-1"><i data-toggle="tooltip" title="{{ tab_analytics }}" class="ti ti-chart-line"></i></a>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <a href="#tab-cities" id="tab-cities-btn" class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-cities" role="tab" aria-controls="tab-cities" aria-selected="false" tabindex="-1"><i data-toggle="tooltip" title="{{ tab_cities }}" class="ti ti-building"></i> {{ tab_cities }}</a>
+                    </li>
+                </ul>
+            </div>
+            <div class="card-body">
+                <form action="{{ action }}" method="post" enctype="multipart/form-data" id="form-module">
+                    <div class="tab-content">
+                        <div class="tab-pane hidden" id="tab-home" role="tabpanel" aria-labelledby="tab-home-btn">
+                            <div class="card xd-settings-card">
+                                <div class="card-header"><h3 class="card-title"><i class="ti ti-home me-2"></i>{{ text_tab_home_heading }}</h3></div>
+                                <div class="card-body">
+                                    <div class="row mb-4">
+                                        <div class="col-xs-4 text-center">
+                                            <a href="#tab-general" onclick="show('#tab-general');">
+                                                <i title="{{ text_tab_general_heading }}" data-toggle="tooltip" class="ti ti-adjustments"></i>
+                                            </a>
+                                        </div>
+                                        <div class="col-xs-4 text-center">
+                                            <a href="#tab-design" onclick="show('#tab-design');">
+                                                <i title="{{ text_tab_design_heading }}" data-toggle="tooltip" class="ti ti-palette"></i>
+                                            </a>
+                                        </div>
+                                        <div class="col-xs-4 text-center">
+                                            <a href="#tab-field" onclick="show('#tab-field')">
+                                                <i title="{{ text_tab_field_heading }}" data-toggle="tooltip" class="ti ti-list-details"></i>
+                                            </a>
+                                        </div>
+                                    </div><br/>
+                                    <div class="row mb-4">
+                                        <div class="col-xs-4 text-center">
+                                            <a href="#tab-module" onclick="show('#tab-module')">
+                                                <i title="{{ text_tab_module_heading }}" data-toggle="tooltip" class="ti ti-puzzle"></i>
+                                            </a>
+                                        </div>
+                                        <div class="col-xs-4 text-center">
+                                            <a href="#tab-payment" onclick="show('#tab-payment')">
+                                                <i title="{{ text_tab_payment_heading }}" data-toggle="tooltip" class="ti ti-credit-card"></i>
+                                            </a>
+                                        </div>
+                                        <div class="col-xs-4 text-center">
+                                            <a href="#tab-shipping" onclick="show('#tab-shipping')">
+                                                <i title="{{ text_tab_shipping_heading }}" data-toggle="tooltip" class="ti ti-truck-delivery"></i>
+                                            </a>
+                                        </div>
+                                    </div><br/>
+                                    <div class="row mb-4">
+                                        <div class="col-xs-4 text-center">
+                                            <a href="#tab-survey" onclick="show('#tab-survey')">
+                                                <i title="{{ text_tab_survey_heading }}" data-toggle="tooltip" class="ti ti-message-circle-question"></i>
+                                            </a>
+                                        </div>
+                                        <div class="col-xs-4 text-center">
+                                            <a href="#tab-delivery" onclick="show('#tab-delivery')">
+                                                <i title="{{ text_tab_delivery_heading }}" data-toggle="tooltip" class="ti ti-truck"></i>
+                                            </a>
+                                        </div>
+                                        <div class="col-xs-4 text-center">
+                                            <a href="#tab-countdown" onclick="show('#tab-countdown')">
+                                                <i title="{{ text_tab_countdown_heading }}" data-toggle="tooltip" class="ti ti-clock"></i>
+                                            </a>
+                                        </div>
+                                    </div><br/>
+                                    <div class="row mb-4">
+                                        <div class="col-xs-4 text-center">
+                                            <a href="#tab-analytics" onclick="show('#tab-analytics')">
+                                                <i title="{{ text_tab_analytics_heading }}" data-toggle="tooltip" class="ti ti-chart-line"></i>
+                                            </a>
+                                        </div>
+                                        <div class="col-xs-4 text-center">
+                                            <a href="#tab-about" onclick="show('#tab-about')">
+                                                <i title="About Quick Checkout" data-toggle="tooltip" class="ti ti-help-circle"></i>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-pane active" id="tab-general" role="tabpanel" aria-labelledby="tab-general-btn">
+                            <div class="card xd-settings-card">
+                                <div class="card-header"><h3 class="card-title"><i class="ti ti-adjustments me-2"></i>{{ text_tab_general_heading }}</h3></div>
+                                <div class="card-body">
+                                    <div class="row mb-4">
+                                        <label class="col-sm-2 col-form-label">{{ entry_status }}</label>
+                                        <div class="col-sm-10">
+                                            <input type="hidden" name="xd_checkout[status]" value="0">
+                                            <div class="form-check form-switch d-flex align-items-center gap-3 ps-0">
+                                                <input type="checkbox" name="xd_checkout[status]" value="1" id="input-status" class="form-check-input"{% if xd_checkout.status == 1 %} checked{% endif %}>
+                                                <label class="form-check-label" for="input-status" id="status-label">{% if xd_checkout.status == 1 %}{{ text_enabled }}{% else %}{{ text_disabled }}{% endif %}</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row mb-4">
+                                        <label class="col-sm-2 col-form-label">
+                                            <span
+                                                title="{{ help_debug }}"
+                                                data-toggle="tooltip"
+                                                data-bs-toggle="tooltip"
+                                                data-bs-placement="top"
+                                                data-placement="top"
+                                                class="xd-help-tooltip"
+                                            >{{ entry_debug }}
+                                                <span class="xd-help-badge ms-1" aria-label="Help">?</span>
+                                            </span>
+                                        </label>
+                                        <div class="col-sm-10">
+                                            <input type="hidden" name="xd_checkout[debug]" value="0">
+                                            <div class="form-check form-switch d-flex align-items-center gap-3 ps-0">
+                                                <input type="checkbox" name="xd_checkout[debug]" value="1" id="input-debug" class="form-check-input"{% if xd_checkout.debug == 1 %} checked{% endif %}>
+                                                <label class="form-check-label" for="input-debug" id="debug-label">{% if xd_checkout.debug == 1 %}{{ text_enabled }}{% else %}{{ text_disabled }}{% endif %}</label>
+                                            </div>
+                                        </div>
+                                    </div>                                  
+                                    <hr/>  
+                                    <div class="row mb-4">
+                                        <label class="col-sm-2 col-form-label">{{ entry_confirmation_page }}</label>
+                                        <div class="col-sm-10">
+                                            <div class="row g-3">
+                                                <div class="col-sm-6">
+                                                    <div class="form-check form-switch d-flex align-items-center gap-3 ps-0">
+                                                        <input type="hidden" name="xd_checkout[confirmation_page]" value="0">
+                                                        <input type="checkbox" name="xd_checkout[confirmation_page]" value="1" id="input-confirmation-page" class="form-check-input"{% if xd_checkout.confirmation_page == 1 %} checked{% endif %}>
+                                                        <label class="form-check-label" for="input-confirmation-page">{% if xd_checkout.confirmation_page == 1 %}{{ text_enabled }}{% else %}{{ text_disabled }}{% endif %}</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>                                    
+                                    <div class="row mb-4">
+                                        <label class="col-sm-2 col-form-label">
+                                            <span title="{{ help_save_data }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_save_data }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                        </label>
+                                        <div class="col-sm-4">
+                                            <input type="hidden" name="xd_checkout[save_data]" value="0">
+                                            <div class="form-check form-switch d-flex align-items-center gap-3 ps-0">
+                                                <input type="checkbox" name="xd_checkout[save_data]" value="1" id="input-save-data" class="form-check-input"{% if xd_checkout.save_data == 1 %} checked{% endif %}>
+                                                <label class="form-check-label" for="input-save-data">{% if xd_checkout.save_data == 1 %}{{ text_enabled }}{% else %}{{ text_disabled }}{% endif %}</label>
+                                            </div>
+                                        </div>
+                                        <label class="col-sm-2 col-form-label">
+                                            <span title="{{ help_edit_cart }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_edit_cart }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                        </label>
+                                        <div class="col-sm-4">
+                                            <input type="hidden" name="xd_checkout[edit_cart]" value="0">
+                                            <div class="form-check form-switch d-flex align-items-center gap-3 ps-0">
+                                                <input type="checkbox" name="xd_checkout[edit_cart]" value="1" id="input-edit-cart" class="form-check-input"{% if xd_checkout.edit_cart == 1 %} checked{% endif %}>
+                                                <label class="form-check-label" for="input-edit-cart">{% if xd_checkout.edit_cart == 1 %}{{ text_enabled }}{% else %}{{ text_disabled }}{% endif %}</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row mb-4">
+                                        <label class="col-sm-2 col-form-label">
+                                            <span title="{{ help_highlight_error }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_highlight_error }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                        </label>
+                                        <div class="col-sm-4">
+                                            <input type="hidden" name="xd_checkout[highlight_error]" value="0">
+                                            <div class="form-check form-switch d-flex align-items-center gap-3 ps-0">
+                                                <input type="checkbox" name="xd_checkout[highlight_error]" value="1" id="input-highlight-error" class="form-check-input"{% if xd_checkout.highlight_error == 1 %} checked{% endif %}>
+                                                <label class="form-check-label" for="input-highlight-error">{% if xd_checkout.highlight_error == 1 %}{{ text_enabled }}{% else %}{{ text_disabled }}{% endif %}</label>
+                                            </div>
+                                        </div>
+                                        <label class="col-sm-2 col-form-label">
+                                            <span title="{{ help_text_error }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_text_error }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                        </label>
+                                        <div class="col-sm-4">
+                                            <input type="hidden" name="xd_checkout[text_error]" value="0">
+                                            <div class="form-check form-switch d-flex align-items-center gap-3 ps-0">
+                                                <input type="checkbox" name="xd_checkout[text_error]" value="1" id="input-text-error" class="form-check-input"{% if xd_checkout.text_error == 1 %} checked{% endif %}>
+                                                <label class="form-check-label" for="input-text-error">{% if xd_checkout.text_error == 1 %}{{ text_enabled }}{% else %}{{ text_disabled }}{% endif %}</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row mb-4">
+                                        <label class="col-sm-2 col-form-label">
+                                            <span title="{{ help_auto_submit }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_auto_submit }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                        </label>
+                                        <div class="col-sm-4">
+                                            <input type="hidden" name="xd_checkout[auto_submit]" value="0">
+                                            <div class="form-check form-switch d-flex align-items-center gap-3 ps-0">
+                                                <input type="checkbox" name="xd_checkout[auto_submit]" value="1" id="input-auto-submit" class="form-check-input"{% if xd_checkout.auto_submit == 1 %} checked{% endif %}>
+                                                <label class="form-check-label" for="input-auto-submit">{% if xd_checkout.auto_submit == 1 %}{{ text_enabled }}{% else %}{{ text_disabled }}{% endif %}</label>
+                                            </div>
+                                        </div>
+                                        <label class="col-sm-2 col-form-label" for="input-payment-target">
+                                            <span title="{{ help_payment_target }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_payment_target }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                        </label>
+                                        <div class="col-sm-4">
+                                            <input type="text" name="xd_checkout[payment_target]" id="input-payment-target" class="form-control" value="{{ xd_checkout.payment_target }}"/>
+                                        </div>
+                                    </div>
+                                    <div class="row mb-4">
+                                        <label class="col-sm-2 col-form-label" for="input-proceed-button-text">
+                                            <span title="{{ help_proceed_button_text }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_proceed_button_text }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                        </label>
+                                        <div class="col-sm-10">
+                                            {% for language in languages %}
+                                                <div class="input-group">
+                                                    <span class="input-group-addon"><img src="language/{{ language.code }}/{{ language.code }}.png" title="{{ language.name }}"/></span>
+                                                    <input type="text" name="xd_checkout[proceed_button_text][{{ language.language_id }}]" value="{{ xd_checkout.proceed_button_text[language.language_id] }}" class="form-control"/>
+                                                </div>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                    <hr/>
+                                    <div class="row mb-4">
+                                        <label class="col-sm-2 col-form-label">
+                                            <span title="{{ help_load_screen }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_load_screen }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                        </label>
+                                        <div class="col-sm-4">
+                                            <input type="hidden" name="xd_checkout[load_screen]" value="0">
+                                            <div class="form-check form-switch d-flex align-items-center gap-3 ps-0">
+                                                <input type="checkbox" name="xd_checkout[load_screen]" value="1" id="input-load-screen" class="form-check-input"{% if xd_checkout.load_screen == 1 %} checked{% endif %}>
+                                                <label class="form-check-label" for="input-load-screen">{% if xd_checkout.load_screen == 1 %}{{ text_enabled }}{% else %}{{ text_disabled }}{% endif %}</label>
+                                            </div>
+                                        </div>
+                                        <label class="col-sm-2 col-form-label" for="input-loading-display">
+                                            <span title="{{ help_loading_display }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_loading_display }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                        </label>
+                                        <div class="col-sm-4">
+                                            <select name="xd_checkout[loading_display]" id="input-loading-display" class="form-control">
+                                                <option value="1" {{ xd_checkout.loading_display ? ' selected="selected"' : '' }}>{{ text_spinner }}</option>
+                                                <option value="0" {{ xd_checkout.loading_display ? '' : ' selected="selected"' }}>{{ text_overlay }}</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-pane" id="tab-design" role="tabpanel" aria-labelledby="tab-design-btn">
+                            <div class="card xd-settings-card">
+                                <div class="card-header"><h3 class="card-title"><i class="ti ti-palette me-2"></i>{{ text_tab_design_heading }}</h3></div>
+                                <div class="card-body">
+                                    <div class="row mb-4">
+                                        <label class="col-sm-2 col-form-label" for="input-layout">
+                                            <span title="{{ help_layout }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_layout }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                        </label>
+                                        <div class="col-sm-4">
+                                            <select name="xd_checkout[layout]" id="input-layout" class="form-control">
+                                                <option value="1" {{ xd_checkout.layout == '1' ? ' selected="selected"' : '' }}>{{ text_one_column }}</option>
+                                                <option value="2" {{ xd_checkout.layout == '2' ? ' selected="selected"' : '' }}>{{ text_two_column }}</option>
+                                                <option value="3" {{ xd_checkout.layout == '3' ? ' selected="selected"' : '' }}>{{ text_three_column }}</option>
+                                            </select>
+                                        </div>
+                                        <label class="col-sm-2 col-form-label">
+                                            <span title="{{ help_responsive }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_responsive }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                        </label>
+                                        <div class="col-sm-4">
+                                            <input type="hidden" name="xd_checkout[responsive]" value="0">
+                                            <div class="form-check form-switch d-flex align-items-center gap-3 ps-0">
+                                                <input type="checkbox" name="xd_checkout[responsive]" value="1" id="input-responsive" class="form-check-input"{% if xd_checkout.responsive == 1 %} checked{% endif %}>
+                                                <label class="form-check-label" for="input-responsive">{% if xd_checkout.responsive == 1 %}{{ text_enabled }}{% else %}{{ text_disabled }}{% endif %}</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row mb-4">
+                                        <label class="col-sm-2 col-form-label">
+                                            <span title="{{ help_slide_effect }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_slide_effect }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                        </label>
+                                        <div class="col-sm-4">
+                                            <input type="hidden" name="xd_checkout[slide_effect]" value="0">
+                                            <div class="form-check form-switch d-flex align-items-center gap-3 ps-0">
+                                                <input type="checkbox" name="xd_checkout[slide_effect]" value="1" id="input-slide-effect" class="form-check-input"{% if xd_checkout.slide_effect == 1 %} checked{% endif %}>
+                                                <label class="form-check-label" for="input-slide-effect">{% if xd_checkout.slide_effect == 1 %}{{ text_enabled }}{% else %}{{ text_disabled }}{% endif %}</label>
+                                            </div>
+                                        </div>
+                                        <label class="col-sm-2 col-form-label" for="input-custom-css">{{ entry_custom_css }}</label>
+                                        <div class="col-sm-4">
+                                            <textarea name="xd_checkout[custom_css]" id="input-custom-css" class="form-control" rows="5">{{ xd_checkout.custom_css }}</textarea>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-pane table-responsive" id="tab-field" role="tabpanel" aria-labelledby="tab-field-btn">
+                            <div class="card xd-settings-card">
+                                <div class="card-header"><h3 class="card-title"><i class="ti ti-list-details me-2"></i>{{ text_tab_field_heading }}</h3></div>
+                                <div class="card-body table-responsive">
+                                    <table class="table table-bordered table-hover table-striped">
+                                        <tr>
+                                            <td></td>
+                                            <td class="text-center">{{ text_display }}</td>
+                                            <td class="text-center">{{ text_required }}</td>
+                                            <td>{{ text_default }}</td>
+                                            <td>{{ text_placeholder }}</td>
+                                            <td>{{ text_sort_order }}</td>
+                                        </tr>
+                                        {% for field in fields %}
+                                            {% set field_name = 'field_' ~ field %}
+                                            {% if field == 'country' %}
+                                                <tr>
+                                                    <td>{{ attribute(_context, 'entry_' ~ field_name) }}</td>
+                                                    <td class="text-center"><input type="checkbox" name="xd_checkout[{{ field_name }}][display]" {{ xd_checkout[field_name].display ? ' checked' }}/></td>
+                                                    <td class="text-center"><input type="checkbox" name="xd_checkout[{{ field_name }}][required]" {{ xd_checkout[field_name].required ? ' checked' }}/></td>
+                                                    <td>
+                                                        <select name="xd_checkout[{{ field_name }}][default]" class="form-control">
+                                                            <option value="">{{ text_select }}</option>
+                                                            {% for country in countries %}
+                                                                {% if xd_checkout[field_name].default and xd_checkout[field_name].default == country.country_id %}
+                                                                    <option value="{{ country.country_id }}" selected="selected">{{ country.name }}</option>
+                                                                {% else %}
+                                                                    <option value="{{ country.country_id }}">{{ country.name }}</option>
+                                                                {% endif %}
+                                                            {% endfor %}
+                                                        </select>
+                                                    </td>
+                                                    <td class="text-center">NA</td>
+                                                    <td><input type="text" name="xd_checkout[{{ field_name }}][sort_order]" value="{{ xd_checkout[field_name].sort_order }}" class="form-control"/></td>
+                                                </tr>
+                                            {% elseif field == 'zone' %}
+                                                <tr>
+                                                    <td>{{ attribute(_context, 'entry_field_' ~ field) }}</td>
+                                                    <td class="text-center"><input type="checkbox" name="xd_checkout[{{ field_name }}][display]" {{ xd_checkout[field_name].display ? ' checked' }}/></td>
+                                                    <td class="text-center"><input type="checkbox" name="xd_checkout[{{ field_name }}][required]" {{ xd_checkout[field_name].required ? ' checked' }}/></td>
+                                                    <td>
+                                                        <select name="xd_checkout[{{ field_name }}][default]" class="form-control"></select>
+                                                    </td>
+                                                    <td class="text-center">NA</td>
+                                                    <td><input type="text" name="xd_checkout[{{ field_name }}][sort_order]" value="{{ xd_checkout[field_name].sort_order }}" class="form-control"/></td>
+                                                </tr>
+                                            {% elseif field == 'customer_group' %}
+                                                <tr>
+                                                    <td>{{ attribute(_context, 'entry_field_' ~ field) }}<br/><small><i>({{ help_customer_group }})</i></small></td>
+                                                    <td class="text-center"><input type="checkbox" name="xd_checkout[{{ field_name }}][display]" {{ xd_checkout[field_name].display ? ' checked' }}/></td>
+                                                    <td class="text-center"><input type="checkbox" name="xd_checkout[{{ field_name }}][required]" {{ xd_checkout[field_name].required ? ' checked' }}/></td>
+                                                    <td class="text-center">
+                                                        <select name="xd_checkout[{{ field_name }}][default]" class="form-control">
+                                                            {% for customer_group in customer_groups %}
+                                                                {% if xd_checkout[field_name].default and xd_checkout[field_name].default == customer_group.customer_group_id %}
+                                                                    <option value="{{ customer_group.customer_group_id }}" selected="selected">{{ customer_group.name }}</option>
+                                                                {% else %}
+                                                                    <option value="{{ customer_group.customer_group_id }}">{{ customer_group.name }}</option>
+                                                                {% endif %}
+                                                            {% endfor %}
+                                                        </select>
+                                                    </td>
+                                                    <td class="text-center">NA</td>
+                                                    <td><input type="text" name="xd_checkout[{{ field_name }}][sort_order]" value="{{ xd_checkout[field_name].sort_order }}" class="form-control"/></td>
+                                                </tr>
+                                            {% elseif field == 'register' or field == 'newsletter' %}
+                                                <tr>
+                                                    <td>{{ attribute(_context, 'entry_field_' ~ field) }}</td>
+                                                    <td class="text-center"><input type="checkbox" name="xd_checkout[{{ field_name }}][display]" {{ xd_checkout[field_name].display ? ' checked' }}/></td>
+                                                    <td class="text-center"><input type="checkbox" name="xd_checkout[{{ field_name }}][required]" {{ xd_checkout[field_name].required ? ' checked' }}/></td>
+                                                    <td class="text-center"><input type="checkbox" name="xd_checkout[{{ field_name }}][default]" {{ xd_checkout[field_name].default ? ' checked' }}/></td>
+                                                    <td class="text-center">NA</td>
+                                                    <td><input type="text" name="xd_checkout[{{ field_name }}][sort_order]" value="{{ xd_checkout[field_name].sort_order }}" class="form-control"/></td>
+                                                </tr>
+                                            {% else %}
+                                                <tr>
+                                                    <td>{{ attribute(_context, 'entry_field_' ~ field) }}</td>
+                                                    <td class="text-center"><input type="checkbox" name="xd_checkout[{{ field_name }}][display]" {{ xd_checkout[field_name].display ? ' checked' }}/></td>
+                                                    <td class="text-center"><input type="checkbox" name="xd_checkout[{{ field_name }}][required]" {{ xd_checkout[field_name].required ? ' checked' }}/></td>
+                                                    <td>
+                                                        {% for language in languages %}
+                                                            <div class="input-group">
+                                                                <span class="input-group-addon"><img src="language/{{ language.code }}/{{ language.code }}.png" title="{{ language.name }}"/></span>
+                                                                <input type="text" name="xd_checkout[{{ field_name }}][default][{{ language.language_id }}]" value="{{ xd_checkout[field_name].default[language.language_id] }}" class="form-control"/>
+                                                            </div>
+                                                        {% endfor %}
+                                                    </td>
+                                                    <td>
+                                                        {% for language in languages %}
+                                                            <div class="input-group">
+                                                                <span class="input-group-addon"><img src="language/{{ language.code }}/{{ language.code }}.png" title="{{ language.name }}"/></span>
+                                                                <input type="text" name="xd_checkout[{{ field_name }}][placeholder][{{ language.language_id }}]" value="{{ xd_checkout[field_name].placeholder[language.language_id] }}" class="form-control"/>
+                                                            </div>
+                                                        {% endfor %}
+                                                    </td>
+                                                    <td><input type="text" name="xd_checkout[{{ field_name }}][sort_order]" value="{{ xd_checkout[field_name].sort_order }}" class="form-control"/></td>
+                                                </tr>
+                                            {% endif %}
+                                        {% endfor %}
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-pane" id="tab-module" role="tabpanel" aria-labelledby="tab-module-btn">
+                            <div class="card xd-settings-card">
+                                <div class="card-header"><h3 class="card-title"><i class="ti ti-puzzle me-2"></i>{{ text_tab_module_heading }}</h3></div>
+                                <div class="card-body">
+                                    <div class="row mb-4">
+                                        <label class="col-sm-2 col-form-label">
+                                            <span title="{{ help_login_module }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_login_module }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                        </label>
+                                        <div class="col-sm-4">
+                                            <input type="hidden" name="xd_checkout[login_module]" value="0">
+                                            <div class="form-check form-switch d-flex align-items-center gap-3 ps-0">
+                                                <input type="checkbox" name="xd_checkout[login_module]" value="1" id="input-login-module" class="form-check-input"{% if xd_checkout.login_module == 1 %} checked{% endif %}>
+                                                <label class="form-check-label" for="input-login-module">{% if xd_checkout.login_module == 1 %}{{ text_enabled }}{% else %}{{ text_disabled }}{% endif %}</label>
+                                            </div>
+                                        </div>
+
+                                        <label class="col-sm-2 col-form-label">
+                                            <span title="{{ help_cart }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_cart }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                        </label>
+                                        <div class="col-sm-4">
+                                            <input type="hidden" name="xd_checkout[cart_module]" value="0">
+                                            <div class="form-check form-switch d-flex align-items-center gap-3 ps-0">
+                                                <input type="checkbox" name="xd_checkout[cart_module]" value="1" id="input-cart" class="form-check-input"{% if xd_checkout.cart_module == 1 %} checked{% endif %}>
+                                                <label class="form-check-label" for="input-cart">{% if xd_checkout.cart_module == 1 %}{{ text_enabled }}{% else %}{{ text_disabled }}{% endif %}</label>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                    <div class="row mb-4">
+                                        <label class="col-sm-2 col-form-label">
+                                            <span title="{{ help_coupon }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_coupon }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                        </label>
+                                        <div class="col-sm-4">
+                                            <input type="hidden" name="xd_checkout[coupon_module]" value="0">
+                                            <div class="form-check form-switch d-flex align-items-center gap-3 ps-0">
+                                                <input type="checkbox" name="xd_checkout[coupon_module]" value="1" id="input-coupon" class="form-check-input"{% if xd_checkout.coupon_module == 1 %} checked{% endif %}>
+                                                <label class="form-check-label" for="input-coupon">{% if xd_checkout.coupon_module == 1 %}{{ text_enabled }}{% else %}{{ text_disabled }}{% endif %}</label>
+                                            </div>
+                                        </div>
+
+                                        <label class="col-sm-2 col-form-label">
+                                            <span title="{{ help_voucher }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_voucher }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                        </label>
+                                        <div class="col-sm-4">
+                                            <input type="hidden" name="xd_checkout[voucher_module]" value="0">
+                                            <div class="form-check form-switch d-flex align-items-center gap-3 ps-0">
+                                                <input type="checkbox" name="xd_checkout[voucher_module]" value="1" id="input-voucher" class="form-check-input"{% if xd_checkout.voucher_module == 1 %} checked{% endif %}>
+                                                <label class="form-check-label" for="input-voucher">{% if xd_checkout.voucher_module == 1 %}{{ text_enabled }}{% else %}{{ text_disabled }}{% endif %}</label>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                    <div class="row mb-4">
+                                        <label class="col-sm-2 col-form-label">
+                                            <span title="{{ help_reward }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_reward }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                        </label>
+                                        <div class="col-sm-4">
+                                            <input type="hidden" name="xd_checkout[reward_module]" value="0">
+                                            <div class="form-check form-switch d-flex align-items-center gap-3 ps-0">
+                                                <input type="checkbox" name="xd_checkout[reward_module]" value="1" id="input-reward" class="form-check-input"{% if xd_checkout.reward_module == 1 %} checked{% endif %}>
+                                                <label class="form-check-label" for="input-reward">{% if xd_checkout.reward_module == 1 %}{{ text_enabled }}{% else %}{{ text_disabled }}{% endif %}</label>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                    <div class="row mb-4">
+                                        <label class="col-sm-2 col-form-label" for="input-html-header">
+                                            <span title="{{ help_html_header }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_html_header }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                        </label>
+                                        <div class="col-sm-4">
+                                            {% for language in languages %}
+                                                <div class="input-group">
+                                                    <span class="input-group-addon"><img src="language/{{ language.code }}/{{ language.code }}.png" title="{{ language.name }}"/></span>
+                                                    <textarea name="xd_checkout[html_header][{{ language.language_id }}]" rows="7" cols="30" class="form-control">{{ xd_checkout.html_header[language.language_id] }}</textarea>
+                                                </div>
+                                            {% endfor %}
+                                        </div>
+
+                                        <label class="col-sm-2 col-form-label" for="input-html-footer">
+                                            <span title="{{ help_html_footer }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_html_footer }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                        </label>
+                                        <div class="col-sm-4">
+                                            {% for language in languages %}
+                                                <div class="input-group">
+                                                    <span class="input-group-addon"><img src="language/{{ language.code }}/{{ language.code }}.png" title="{{ language.name }}"/></span>
+                                                    <textarea name="xd_checkout[html_footer][{{ language.language_id }}]" rows="7" cols="30" class="form-control">{{ xd_checkout.html_footer[language.language_id] }}</textarea>
+                                                </div>
+                                            {% endfor %}
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-pane" id="tab-payment" role="tabpanel" aria-labelledby="tab-payment-btn">
+                            <div class="card xd-settings-card">
+                                <div class="card-header"><h3 class="card-title"><i class="ti ti-credit-card me-2"></i>{{ text_tab_payment_heading }}</h3></div>
+                                <div class="card-body">
+                                    <div class="row mb-4">
+                                        <label class="col-sm-2 col-form-label">
+                                            <span title="{{ help_payment_module }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_payment_module }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                        </label>
+                                        <div class="col-sm-4">
+                                            <input type="hidden" name="xd_checkout[payment_module]" value="0">
+                                            <div class="form-check form-switch d-flex align-items-center gap-3 ps-0">
+                                                <input type="checkbox" name="xd_checkout[payment_module]" value="1" id="input-payment-module" class="form-check-input"{% if xd_checkout.payment_module == 1 %} checked{% endif %}>
+                                                <label class="form-check-label" for="input-payment-module">{% if xd_checkout.payment_module == 1 %}{{ text_enabled }}{% else %}{{ text_disabled }}{% endif %}</label>
+                                            </div>
+                                        </div>
+
+                                        <label class="col-sm-2 col-form-label">
+                                            <span title="{{ help_payment_reload }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_payment_reload }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                        </label>
+                                        <div class="col-sm-4">
+                                            <input type="hidden" name="xd_checkout[payment_reload]" value="0">
+                                            <div class="form-check form-switch d-flex align-items-center gap-3 ps-0">
+                                                <input type="checkbox" name="xd_checkout[payment_reload]" value="1" id="input-payment-reload" class="form-check-input"{% if xd_checkout.payment_reload == 1 %} checked{% endif %}>
+                                                <label class="form-check-label" for="input-payment-reload">{% if xd_checkout.payment_reload == 1 %}{{ text_enabled }}{% else %}{{ text_disabled }}{% endif %}</label>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                    <div class="row mb-4">
+                                        <label class="col-sm-2 col-form-label" for="input-payment">
+                                            <span title="{{ help_payment }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_payment }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                        </label>
+                                        <div class="col-sm-4">
+                                            <select name="xd_checkout[payment]" id="input-payment" class="form-control">
+                                                <option value="1" {{ xd_checkout.payment ? ' selected="selected"' : '' }}>{{ text_radio_type }}</option>
+                                                <option value="0" {{ xd_checkout.payment ? '' : ' selected="selected"' }}>{{ text_select_type }}</option>
+                                            </select>
+                                        </div>
+
+                                        <label class="col-sm-2 col-form-label" for="input-payment-default">
+                                            <span title="{{ help_payment_default }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_payment_default }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                        </label>
+                                        <div class="col-sm-4">
+                                            <select name="xd_checkout[payment_default]" id="input-payment-default" class="form-control">
+                                                {% for payment_module in payment_modules %}
+                                                    <option value="{{ payment_module.code }}" {{ xd_checkout.payment_default == payment_module.code ? ' selected="selected"' : '' }}>{{ payment_module.name }}</option>
+                                                {% endfor %}
+                                            </select>
+                                        </div>
+
+                                    </div>
+                                    <table class="table table-bordered table-striped table-hover">
+                                        <tr>
+                                            <th></th>
+                                            <th>
+                                                <span
+                                                    title="{{ help_payment_logo }}"
+                                                    data-toggle="tooltip"
+                                                    data-bs-toggle="tooltip"
+                                                    data-bs-placement="top"
+                                                    data-placement="top"
+                                                    class="xd-help-tooltip"
+                                                >{{ entry_payment_logo }}
+                                                    <span class="xd-help-badge ms-1" aria-label="Help">?</span>
+                                                </span>
+                                            </th>
+                                        </tr>
+                                        {% for payment_module in payment_modules %}
+                                            <tr>
+                                                <td>{{ payment_module.name }}</td>
+                                                <td><input type="text" name="xd_checkout[payment_logo][{{ payment_module.code }}]" value="{{ xd_checkout.payment_logo[payment_module.code] }}" class="form-control"/></td>
+                                            </tr>
+                                        {% endfor %}
+                                        <tr>
+                                            <td colspan="2" class="text-center">{{ help_display_more }}</td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-pane" id="tab-shipping" role="tabpanel" aria-labelledby="tab-shipping-btn">
+                            <div class="card xd-settings-card">
+                                <div class="card-header"><h3 class="card-title"><i class="ti ti-truck-delivery me-2"></i>{{ text_tab_shipping_heading }}</h3></div>
+                                <div class="card-body">
+                                    <div class="row mb-4">
+                                        <label class="col-sm-2 col-form-label">
+                                            <span title="{{ help_shipping_module }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_shipping_module }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                        </label>
+                                        <div class="col-sm-4">
+                                            <input type="hidden" name="xd_checkout[shipping_module]" value="0">
+                                            <div class="form-check form-switch d-flex align-items-center gap-3 ps-0">
+                                                <input type="checkbox" name="xd_checkout[shipping_module]" value="1" id="input-shipping-module" class="form-check-input"{% if xd_checkout.shipping_module == 1 %} checked{% endif %}>
+                                                <label class="form-check-label" for="input-shipping-module">{% if xd_checkout.shipping_module == 1 %}{{ text_enabled }}{% else %}{{ text_disabled }}{% endif %}</label>
+                                            </div>
+                                        </div>
+
+                                        <label class="col-sm-2 col-form-label">
+                                            <span title="{{ help_shipping_reload }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_shipping_reload }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                        </label>
+                                        <div class="col-sm-4">
+                                            <input type="hidden" name="xd_checkout[shipping_reload]" value="0">
+                                            <div class="form-check form-switch d-flex align-items-center gap-3 ps-0">
+                                                <input type="checkbox" name="xd_checkout[shipping_reload]" value="1" id="input-shipping-reload" class="form-check-input"{% if xd_checkout.shipping_reload == 1 %} checked{% endif %}>
+                                                <label class="form-check-label" for="input-shipping-reload">{% if xd_checkout.shipping_reload == 1 %}{{ text_enabled }}{% else %}{{ text_disabled }}{% endif %}</label>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                    <div class="row mb-4">
+                                        <label class="col-sm-2 col-form-label" for="input-shipping">
+                                            <span title="{{ help_shipping }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_shipping }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                        </label>
+                                        <div class="col-sm-4">
+                                            <select name="xd_checkout[shipping]" id="input-shipping" class="form-control">
+                                                <option value="1" {{ xd_checkout.shipping ? ' selected="selected"' : '' }}>{{ text_radio_type }}</option>
+                                                <option value="0" {{ xd_checkout.shipping ? '' : ' selected="selected"' }}>{{ text_select_type }}</option>
+                                            </select>
+                                        </div>
+
+                                        <label class="col-sm-2 col-form-label" for="input-shipping-default">
+                                            <span title="{{ help_shipping_default }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_shipping_default }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                        </label>
+                                        <div class="col-sm-4">
+                                            <select name="xd_checkout[shipping_default]" id="input-shipping-default" class="form-control">
+                                                {% for shipping_module in shipping_modules %}
+                                                    <option value="{{ shipping_module.code }}" {{ xd_checkout_shipping_default == shipping_module.code ? ' selected="selected"' : '' }}>{{ shipping_module.name }}</option>
+                                                {% endfor %}
+                                            </select>
+                                        </div>
+
+                                    </div>
+                                    <table class="table table-bordered table-striped table-hover">
+                                        <tr>
+                                            <th></th>
+                                            <th>
+                                                <span
+                                                    title="{{ help_shipping_logo }}"
+                                                    data-toggle="tooltip"
+                                                    data-bs-toggle="tooltip"
+                                                    data-bs-placement="top"
+                                                    data-placement="top"
+                                                    class="xd-help-tooltip"
+                                                >{{ entry_shipping_logo }}
+                                                    <span class="xd-help-badge ms-1" aria-label="Help">?</span>
+                                                </span>
+                                            </th>
+                                        </tr>
+                                        {% for shipping_module in shipping_modules %}
+                                            <tr>
+                                                <td>{{ shipping_module.name }}</td>
+                                                <td><input type="text" name="xd_checkout[shipping_logo][{{ shipping_module.code }}]" value="{{ xd_checkout.shipping_logo[shipping_module.code] }}" class="form-control"/></td>
+                                            </tr>
+                                        {% endfor %}
+                                        <tr>
+                                            <td colspan="2" class="text-center">{{ help_display_more }}</td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-pane" id="tab-survey" role="tabpanel" aria-labelledby="tab-survey-btn">
+                            <div class="card xd-settings-card">
+                                <div class="card-header"><h3 class="card-title"><i class="ti ti-message-circle-question me-2"></i>{{ text_tab_survey_heading }}</h3></div>
+                                <div class="card-body">
+                                    <div class="row mb-4">
+                                        <label class="col-sm-2 col-form-label">{{ entry_survey }}</label>
+                                        <div class="col-sm-4">
+                                            <input type="hidden" name="xd_checkout[survey]" value="0">
+                                            <div class="form-check form-switch d-flex align-items-center gap-3 ps-0">
+                                                <input type="checkbox" name="xd_checkout[survey]" value="1" id="input-survey" class="form-check-input"{% if xd_checkout.survey == 1 %} checked{% endif %}>
+                                                <label class="form-check-label" for="input-survey">{% if xd_checkout.survey == 1 %}{{ text_enabled }}{% else %}{{ text_disabled }}{% endif %}</label>
+                                            </div>
+                                        </div>
+
+                                        <label class="col-sm-2 col-form-label">
+                                            <span title="{{ help_survey_required }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_survey_required }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                        </label>
+                                        <div class="col-sm-4">
+                                            <input type="hidden" name="xd_checkout[survey_required]" value="0">
+                                            <div class="form-check form-switch d-flex align-items-center gap-3 ps-0">
+                                                <input type="checkbox" name="xd_checkout[survey_required]" value="1" id="input-survey-required" class="form-check-input"{% if xd_checkout.survey_required == 1 %} checked{% endif %}>
+                                                <label class="form-check-label" for="input-survey-required">{% if xd_checkout.survey_required == 1 %}{{ text_enabled }}{% else %}{{ text_disabled }}{% endif %}</label>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                    <div class="row mb-4">
+                                        <label class="col-sm-2 col-form-label" for="input-survey-text">
+                                            <span title="{{ help_survey_text }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_survey_text }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                        </label>
+                                        <div class="col-sm-4">
+                                            {% for language in languages %}
+                                                <div class="input-group">
+                                                    <span class="input-group-addon"><img src="language/{{ language.code }}/{{ language.code }}.png" title="{{ language.name }}"/></span>
+                                                    <input type="text" name="xd_checkout[survey_text][{{ language.language_id }}]" value="{{ xd_checkout.survey_text[language.language_id] }}" class="form-control"/>
+                                                </div>
+                                            {% endfor %}
+                                        </div>
+
+                                        <label class="col-sm-2 col-form-label" for="input-survey-type">
+                                            <span title="{{ help_survey_type }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_survey_type }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                        </label>
+                                        <div class="col-sm-4">
+                                            <select name="xd_checkout[survey_type]" id="input-survey-type" class="form-control">
+                                                <option value="1" {{ xd_checkout.survey_type ? ' selected="selected"' : '' }}>{{ text_select_type }}</option>
+                                                <option value="0" {{ xd_checkout.survey_type ? '' : ' selected="selected"' }}>{{ text_text_type }}</option>
+                                            </select>
+                                        </div>
+
+                                    </div>
+                                    <div class="table-responsive">
+                                        <table id="survey-answer" class="table table-hover table-bordered">
+                                            <thead>
+                                                <tr>
+                                                    <td class="text-left" colspan="2">{{ entry_survey_answer }}</td>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                {% set survey_answer_row = 0 %}
+                                                {% for survey_answer in xd_checkout_survey_answers %}
+                                                    <tr id="survey-answer-{{ survey_answer_row }}">
+                                                        <td class="text-left">
+                                                            {% for language in languages %}
+                                                                <div class="input-group">
+                                                                    <span class="input-group-addon"><img src="language/{{ language.code }}/{{ language.code }}.png" title="{{ language.name }}"/></span>
+                                                                    <input type="text" name="xd_checkout[survey_answers][{{ survey_answer_row }}][{{ language.language_id }}]" value="{{ survey_answer[language.language_id] }}" class="form-control"/>
+                                                                </div>
+                                                            {% endfor %}
+                                                        </td>
+                                                        <td class="text-right">
+                                                            <a class="btn btn-danger" onclick="$('#survey-answer-{{ survey_answer_row }}').remove();">{{ button_remove }}</a>
+                                                        </td>
+                                                        {% set survey_answer_row = survey_answer_row + 1 %}
+                                                    </tr>
+                                                {% endfor %}
+                                            </tbody>
+                                            <tfoot>
+                                                <tr>
+                                                    <td class="text-right" colspan="2">
+                                                        <a class="btn btn-success" onclick="addAnswer();">{{ button_add }}</a>
+                                                    </td>
+                                                </tr>
+                                            </tfoot>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-pane" id="tab-delivery" role="tabpanel" aria-labelledby="tab-delivery-btn">
+                            <div class="card xd-settings-card">
+                                <div class="card-header"><h3 class="card-title"><i class="ti ti-truck me-2"></i>{{ text_tab_delivery_heading }}</h3></div>
+                                <div class="card-body">
+                                    <div class="row mb-4">
+                                        <label class="col-sm-2 col-form-label">
+                                            <span title="{{ help_delivery }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_delivery }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                        </label>
+                                        <div class="col-sm-4">
+                                            <input type="hidden" name="xd_checkout[delivery]" value="0">
+                                            <div class="form-check form-switch d-flex align-items-center gap-3 ps-0">
+                                                <input type="checkbox" name="xd_checkout[delivery]" value="1" id="input-delivery" class="form-check-input"{% if xd_checkout.delivery == 1 %} checked{% endif %}>
+                                                <label class="form-check-label" for="input-delivery">{% if xd_checkout.delivery == 1 %}{{ text_enabled }}{% else %}{{ text_disabled }}{% endif %}</label>
+                                            </div>
+                                        </div>
+
+                                        <label class="col-sm-2 col-form-label" for="input-delivery-time">
+                                            <span title="{{ help_delivery_time }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_delivery_time }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                        </label>
+                                        <div class="col-sm-4">
+                                            <select name="xd_checkout[delivery_time]" id="input-delivery-time" class="form-control">
+                                                <option value="1" {{ xd_checkout.delivery_time == 1 ? ' selected="selected"' : '' }}>{{ text_choose }}</option>
+                                                <option value="2" {{ xd_checkout.delivery_time == 2 ? ' selected="selected"' : '' }}>{{ text_estimate }}</option>
+                                                <option value="3" {{ xd_checkout.delivery_time == 3 ? ' selected="selected"' : '' }}>{{ text_select_type }}</option>
+                                                <option value="0" {{ xd_checkout.delivery_time == 0 ? ' selected="selected"' : '' }}>{{ text_disabled }}</option>
+                                            </select>
+                                        </div>
+
+                                    </div>
+                                    <div class="row mb-4">
+                                        <label class="col-sm-2 col-form-label">
+                                            <span title="{{ help_delivery_required }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_delivery_required }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                        </label>
+                                        <div class="col-sm-4">
+                                            <input type="hidden" name="xd_checkout[delivery_required]" value="0">
+                                            <div class="form-check form-switch d-flex align-items-center gap-3 ps-0">
+                                                <input type="checkbox" name="xd_checkout[delivery_required]" value="1" id="input-delivery-required" class="form-check-input"{% if xd_checkout.delivery_required == 1 %} checked{% endif %}>
+                                                <label class="form-check-label" for="input-delivery-required">{% if xd_checkout.delivery_required == 1 %}{{ text_enabled }}{% else %}{{ text_disabled }}{% endif %}</label>
+                                            </div>
+                                        </div>
+
+                                        <label class="col-sm-2 col-form-label" for="input-delivery-unavailable">
+                                            <span title="{{ help_delivery_unavailable }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_delivery_unavailable }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                        </label>
+                                        <div class="col-sm-4">
+                                            <textarea name="xd_checkout[delivery_unavailable]" rows="5" class="form-control">{{ xd_checkout.delivery_unavailable }}</textarea>
+                                        </div>
+
+                                    </div>
+                                    <div class="row mb-4">
+                                        <label class="col-sm-2 col-form-label" for="input-delivery-min">
+                                            <span title="{{ help_delivery_min }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_delivery_min }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                        </label>
+                                        <div class="col-sm-4">
+                                            <input type="text" name="xd_checkout[delivery_min]" value="{{ xd_checkout.delivery_min }}" class="form-control"/>
+                                        </div>
+
+                                        <label class="col-sm-2 col-form-label" for="input-delivery-max">
+                                            <span title="{{ help_delivery_max }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_delivery_max }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                        </label>
+                                        <div class="col-sm-4">
+                                            <input type="text" name="xd_checkout[delivery_max]" value="{{ xd_checkout.delivery_max }}" class="form-control"/>
+                                        </div>
+
+                                    </div>
+                                    <div class="row mb-4">
+                                        <label class="col-sm-2 col-form-label" for="input-delivery-min-hour">
+                                            <span title="{{ help_delivery_min_hour }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_delivery_min_hour }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                        </label>
+                                        <div class="col-sm-4">
+                                            <input type="text" name="xd_checkout[delivery_min_hour]" value="{{ xd_checkout.delivery_min_hour }}" class="form-control"/>
+                                        </div>
+
+                                        <label class="col-sm-2 col-form-label" for="input-delivery-max-hour">
+                                            <span title="{{ help_delivery_max_hour }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_delivery_max_hour }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                        </label>
+                                        <div class="col-sm-4">
+                                            <input type="text" name="xd_checkout[delivery_max_hour]" value="{{ xd_checkout.delivery_max_hour }}" class="form-control"/>
+                                        </div>
+
+                                    </div>
+                                    <div class="row mb-4">
+                                        <label class="col-sm-2 col-form-label" for="input-delivery-days-of-week">
+                                            <span title="{{ help_delivery_days_of_week }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_delivery_days_of_week }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                        </label>
+                                        <div class="col-sm-4">
+                                            <input type="text" name="xd_checkout[delivery_days_of_week]" value="{{ xd_checkout.delivery_days_of_week }}" class="form-control"/>
+                                        </div>
+
+                                    </div>
+                                    <div class="table-responsive">
+                                        <table id="delivery-time" class="table table-bordered table-hover">
+                                            <thead>
+                                                <tr>
+                                                    <td class="text-left" colspan="2">{{ entry_delivery_times }}</td>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                {% set delivery_time_row = 0 %}
+                                                {% for delivery_time in xd_checkout_delivery_times %}
+                                                    <tr id="delivery-time-{{ delivery_time_row }}">
+                                                        <td class="text-left">
+                                                            {% for language in languages %}
+                                                                <div class="input-group">
+                                                                    <span class="input-group-addon"><img src="language/{{ language.code }}/{{ language.code }}.png" title="{{ language.name }}"/></span>
+                                                                    <input type="text" name="xd_checkout[delivery_times][{{ delivery_time_row }}][{{ language.language_id }}]" value="{{ delivery_time[language.language_id] }}" class="form-control"/>
+                                                                </div>
+                                                            {% endfor %}
+                                                        </td>
+                                                        <td class="text-right">
+                                                            <a class="btn btn-danger" onclick="$('#delivery-time-{{ delivery_time_row }}').remove();">{{ button_remove }}</a>
+                                                        </td>
+                                                        {% set delivery_time_row = delivery_time_row + 1 %}
+                                                    </tr>
+                                                {% endfor %}
+                                            </tbody>
+                                            <tfoot>
+                                                <tr>
+                                                    <td class="text-right" colspan="2">
+                                                        <a class="btn btn-success" onclick="addTime();">{{ button_add }}</a>
+                                                    </td>
+                                                </tr>
+                                            </tfoot>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-pane" id="tab-countdown" role="tabpanel" aria-labelledby="tab-countdown-btn">
+                            <div class="card xd-settings-card">
+                                <div class="card-header"><h3 class="card-title"><i class="ti ti-clock me-2"></i>{{ text_tab_countdown_heading }}</h3></div>
+                                <div class="card-body">
+                                    <div class="row mb-4">
+                                        <label class="col-sm-2 col-form-label">
+                                            <span title="{{ help_countdown }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_countdown }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                        </label>
+                                        <div class="col-sm-4">
+                                            <input type="hidden" name="xd_checkout[countdown]" value="0">
+                                            <div class="form-check form-switch d-flex align-items-center gap-3 ps-0">
+                                                <input type="checkbox" name="xd_checkout[countdown]" value="1" id="input-countdown" class="form-check-input"{% if xd_checkout.countdown == 1 %} checked{% endif %}>
+                                                <label class="form-check-label" for="input-countdown">{% if xd_checkout.countdown == 1 %}{{ text_enabled }}{% else %}{{ text_disabled }}{% endif %}</label>
+                                            </div>
+                                        </div>
+
+                                        <label class="col-sm-2 col-form-label" for="input-countdown-start">
+                                            <span title="{{ help_countdown_start }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_countdown_start }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                        </label>
+                                        <div class="col-sm-4">
+                                            <select name="xd_checkout[countdown_start]" id="input-countdown-start" class="form-control">
+                                                <option value="1" {{ xd_checkout.countdown_start ? ' selected="selected"' : '' }}>{{ text_day }}</option>
+                                                <option value="0" {{ xd_checkout.countdown_start ? '' : ' selected="selected"' }}>{{ text_specific }}</option>
+                                            </select>
+                                        </div>
+
+                                    </div>
+                                    <div class="row mb-4" id="countdown-date">
+                                        <label class="col-sm-2 col-form-label" for="input-countdown-date-start">
+                                            <span title="{{ help_countdown_date_start }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_countdown_date_start }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                        </label>
+                                        <div class="col-sm-4">
+                                            <input type="text" name="xd_checkout[countdown_date_start]" value="{{ xd_checkout.countdown_date_start }}" class="date form-control" data-date-format="YYYY-MM-DD HH:mm:ss"/>
+                                        </div>
+
+                                        <label class="col-sm-2 col-form-label" for="input-countdown-date-end">
+                                            <span title="{{ help_countdown_date_end }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_countdown_date_end }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                        </label>
+                                        <div class="col-sm-4">
+                                            <input type="text" name="xd_checkout[countdown_date_end]" value="{{ xd_checkout.countdown_date_end }}" class="date form-control" data-date-format="YYYY-MM-DD HH:mm:ss"/>
+                                        </div>
+
+                                    </div>
+                                    <div class="row mb-4" id="countdown-time">
+                                        <div class="form-group col-sm-12">
+                                        <label class="col-sm-2 col-form-label" for="input-countdown-time">
+                                                <span title="{{ help_countdown_time }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_countdown_time }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                            </label>
+                                            <div class="col-sm-10">
+                                                <input type="text" name="xd_checkout[countdown_time]" value="{{ xd_checkout.countdown_time }}" class="form-control"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row mb-4">
+                                        <div class="form-group col-sm-12">
+                                        <label class="col-sm-2 col-form-label" for="input-countdown-text">
+                                                <span title="{{ help_countdown_text }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_countdown_text }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                            </label>
+                                            <div class="col-sm-10">
+                                                {% for language in languages %}
+                                                    <div class="input-group">
+                                                        <span class="input-group-addon"><img src="language/{{ language.code }}/{{ language.code }}.png" title="{{ language.name }}"/></span>
+                                                        <textarea name="xd_checkout[countdown_text][{{ language.language_id }}]" class="form-control" rows="5">{{ xd_checkout.countdown_text[language.language_id] }}</textarea>
+                                                    </div>
+                                                {% endfor %}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-pane text-center" id="tab-analytics" role="tabpanel" aria-labelledby="tab-analytics-btn">
+                            <div class="card xd-settings-card">
+                                <div class="card-header"><h3 class="card-title"><i class="ti ti-chart-line me-2"></i>{{ text_tab_analytics_heading }}</h3></div>
+                                <div class="card-body">
+                                    {% if analytics %}
+                                        <a href="{{ analytics }}" class="btn btn-lg btn-success">{{ text_recover_abandoned_cart }}</a>
+                                    {% else %}
+                                        <p>{{ text_purchase_analytics }}</p>
+                                        <a href="https://www.marketinsg.com/recover-abandoned-carts" class="btn btn-lg btn-warning" target="_blank">{{ text_more_information }}</a>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-pane" id="tab-cities" role="tabpanel" aria-labelledby="tab-cities-btn">
+                            <div class="card xd-settings-card">
+                                <div class="card-header"><h3 class="card-title"><i class="ti ti-building me-2"></i>{{ text_tab_cities_heading }}</h3></div>
+                                <div class="card-body">
+                                    <div class="row mb-4">
+                                        <label class="col-sm-2 col-form-label" for="input-cdek-client-id">
+                                            {{ entry_cdek_client_id }}
+                                        </label>
+                                        <div class="col-sm-4">
+                                            <input type="text" name="xd_checkout[cdek_client_id]" id="input-cdek-client-id" class="form-control" value="{{ xd_checkout.cdek_client_id|default(xd_checkout.cdek_api_client_id|default('')) }}" autocomplete="off"/>
+                                        </div>
+
+                                        <label class="col-sm-2 col-form-label" for="input-cdek-client-secret">
+                                            {{ entry_cdek_client_secret }}
+                                        </label>
+                                        <div class="col-sm-4">
+                                            <input type="password" name="xd_checkout[cdek_client_secret]" id="input-cdek-client-secret" class="form-control" value="{{ xd_checkout.cdek_client_secret|default(xd_checkout.cdek_api_client_secret|default('')) }}" autocomplete="new-password"/>
+                                        </div>
+
+                                    </div>
+                                    <div class="row mb-4">
+                                        <label class="col-sm-2 col-form-label" for="input-cdek-api-environment">
+                                            {{ entry_cdek_api_environment }}
+                                        </label>
+                                        <div class="col-sm-4">
+                                            <select name="xd_checkout[cdek_api_environment]" id="input-cdek-api-environment" class="form-control">
+                                                <option value="prod" {{ xd_checkout.cdek_api_environment|default('prod') == 'prod' ? ' selected="selected"' : '' }}>{{ text_cdek_api_environment_prod }}</option>
+                                                <option value="test" {{ xd_checkout.cdek_api_environment|default('prod') == 'test' ? ' selected="selected"' : '' }}>{{ text_cdek_api_environment_test }}</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="col-sm-6 text-right">
+                                            <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#uploadCitiesModal">
+                                                <i title="{{ entry_upload_cities }}" data-toggle="tooltip" class="ti ti-info-circle"></i> {{ entry_upload_cities }}
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <hr/>
+                                    <div class="row mb-4">
+                                        <div class="col-sm-4">
+                                            <div class="form-group" style="margin-left: 0; margin-right: 0;">
+                                                <label class="col-form-label" for="cities-filter-country">{{ entry_field_country }}</label>
+                                                <select id="cities-filter-country" class="form-control">
+                                                    <option value="">{{ text_select }}</option>
+                                                    {% for country in countries %}
+                                                        <option value="{{ country.country_id }}">{{ country.name }}</option>
                                                     {% endfor %}
                                                 </select>
-                                            </td>
-											<td class="text-center">NA</td>
-											<td><input type="text" name="xd_checkout[{{ field_name }}][sort_order]" value="{{ xd_checkout[field_name].sort_order }}" class="form-control"/></td>
-										</tr>
-									{% elseif  field == 'register' or field == 'newsletter' %}
-										<tr>
-											<td>{{ attribute(_context, 'entry_field_' ~ field) }}</td>
-											<td class="text-center"><input type="checkbox" name="xd_checkout[{{ field_name }}][display]" {{ xd_checkout[field_name].display ? ' checked' }}/></td>
-											<td class="text-center"><input type="checkbox" name="xd_checkout[{{ field_name }}][required]" {{ xd_checkout[field_name].required ? ' checked' }}/></td>
-											<td class="text-center"><input type="checkbox" name="xd_checkout[{{ field_name }}][default]" {{ xd_checkout[field_name].default ? ' checked' }}/></td>
-											<td class="text-center">NA</td>
-											<td><input type="text" name="xd_checkout[{{ field_name }}][sort_order]" value="{{ xd_checkout[field_name].sort_order }}" class="form-control"/></td>
-										</tr>
-									{% else %}
-										<tr>
-											<td>{{ attribute(_context, 'entry_field_' ~ field) }}</td>
-											<td class="text-center"><input type="checkbox" name="xd_checkout[{{ field_name }}][display]" {{ xd_checkout[field_name].display ? ' checked' }}/></td>
-											<td class="text-center"><input type="checkbox" name="xd_checkout[{{ field_name }}][required]" {{ xd_checkout[field_name].required ? ' checked' }}/></td>
-											<td>
-												{% for language in languages %}
-													<div class="input-group">
-														<span class="input-group-addon"><img src="language/{{ language.code }}/{{ language.code }}.png" title="{{ language.name }}"/></span>
-														<input type="text" name="xd_checkout[{{ field_name }}][default][{{ language.language_id }}]" value="{{ xd_checkout[field_name].default[language.language_id] }}" class="form-control"/>
-													</div>
-												{% endfor %}
-											</td>
-											<td>
-												{% for language in languages %}
-													<div class="input-group">
-														<span class="input-group-addon"><img src="language/{{ language.code }}/{{ language.code }}.png" title="{{ language.name }}"/></span>
-														<input type="text" name="xd_checkout[{{ field_name }}][placeholder][{{ language.language_id }}]" value="{{ xd_checkout[field_name].placeholder[language.language_id] }}" class="form-control"/>
-													</div>
-												{% endfor %}
-											</td>
-											<td><input type="text" name="xd_checkout[{{ field_name }}][sort_order]" value="{{ xd_checkout[field_name].sort_order }}" class="form-control"/></td>
-										</tr>
-									{% endif %}
-								{% endfor %}
-							</table>
-						</div>
-						<div class="tab-pane" id="tab-module">
-							<div class="row">
-								<div class="form-group col-sm-6">
-									<label class="col-sm-4 control-label" for="input-login-module">
-										<span title="{{ help_login_module }}" data-toggle="tooltip">{{ entry_login_module }}</span>
-									</label>
-									<div class="col-sm-8">
-										<select name="xd_checkout[login_module]" id="input-login-module" class="form-control">
-											<option value="1" {{ xd_checkout.login_module ? ' selected="selected"' : '' }}>{{ text_enabled }}</option>
-											<option value="0" {{ xd_checkout.login_module ? '' : ' selected="selected"' }}>{{ text_disabled }}</option>
-										</select>
-									</div>
-								</div>
-								<div class="form-group col-sm-6">
-									<label class="col-sm-4 control-label" for="input-cart">
-										<span title="{{ help_cart }}" data-toggle="tooltip">{{ entry_cart }}</span>
-									</label>
-									<div class="col-sm-8">
-										<select name="xd_checkout[cart_module]" id="input-cart" class="form-control">
-											<option value="1" {{ xd_checkout.cart_module ? ' selected="selected"' : '' }}>{{ text_enabled }}</option>
-											<option value="0" {{ xd_checkout.cart_module ? '' : ' selected="selected"' }}>{{ text_disabled }}</option>
-										</select>
-									</div>
-								</div>                                
-							</div>                        
-							<div class="row">
-								<div class="form-group col-sm-6">
-									<label class="col-sm-4 control-label" for="input-coupon">
-										<span title="{{ help_coupon }}" data-toggle="tooltip">{{ entry_coupon }}</span>
-									</label>
-									<div class="col-sm-8">
-										<select name="xd_checkout[coupon_module]" id="input-coupon" class="form-control">
-											<option value="1" {{ xd_checkout.coupon_module ? ' selected="selected"' : '' }}>{{ text_enabled }}</option>
-											<option value="0" {{ xd_checkout.coupon_module ? '' : ' selected="selected"' }}>{{ text_disabled }}</option>
-										</select>
-									</div>
-								</div>
-								<div class="form-group col-sm-6">
-									<label class="col-sm-4 control-label" for="input-voucher">
-										<span title="{{ help_voucher }}" data-toggle="tooltip">{{ entry_voucher }}</span>
-									</label>
-									<div class="col-sm-8">
-										<select name="xd_checkout[voucher_module]" id="input-voucher" class="form-control">
-											<option value="1" {{ xd_checkout.voucher_module ? ' selected="selected"' : '' }}>{{ text_enabled }}</option>
-											<option value="0" {{ xd_checkout.voucher_module ? '' : ' selected="selected"' }}>{{ text_disabled }}</option>
-										</select>
-									</div>
-								</div>
-							</div>
-							<div class="row">
-								<div class="form-group col-sm-6">
-									<label class="col-sm-4 control-label" for="input-reward">
-										<span title="{{ help_reward }}" data-toggle="tooltip">{{ entry_reward }}</span>
-									</label>
-									<div class="col-sm-8">
-										<select name="xd_checkout[reward_module]" id="input-reward" class="form-control">
-											<option value="1" {{ xd_checkout.reward_module ? ' selected="selected"' : '' }}>{{ text_enabled }}</option>
-											<option value="0" {{ xd_checkout.reward_module ? '' : ' selected="selected"' }}>{{ text_disabled }}</option>
-										</select>
-									</div>
-								</div>
-							</div>
-							<div class="row">
-								<div class="form-group col-sm-6">
-									<label class="col-sm-4 control-label" for="input-html-header">
-										<span title="{{ help_html_header }}" data-toggle="tooltip">{{ entry_html_header }}</span>
-									</label>
-									<div class="col-sm-8">
-										{% for language in languages %}
-											<div class="input-group">
-												<span class="input-group-addon"><img src="language/{{ language.code }}/{{ language.code }}.png" title="{{ language.name }}"/></span>
-												<textarea name="xd_checkout[html_header][{{ language.language_id }}]" rows="7" cols="30" class="form-control">{{ xd_checkout.html_header[language.language_id] }}</textarea>
-											</div>
-										{% endfor %}
-									</div>
-								</div>
-								<div class="form-group col-sm-6">
-									<label class="col-sm-4 control-label" for="input-html-footer">
-										<span title="{{ help_html_footer }}" data-toggle="tooltip">{{ entry_html_footer }}</span>
-									</label>
-									<div class="col-sm-8">
-										{% for language in languages %}
-											<div class="input-group">
-												<span class="input-group-addon"><img src="language/{{ language.code }}/{{ language.code }}.png" title="{{ language.name }}"/></span>
-												<textarea name="xd_checkout[html_footer][{{ language.language_id }}]" rows="7" cols="30" class="form-control">{{ xd_checkout.html_footer[language.language_id] }}</textarea>
-											</div>
-										{% endfor %}
-									</div>
-								</div>
-							</div>
-						</div>
-						<div class="tab-pane" id="tab-payment">
-							<div class="row">
-								<div class="form-group col-sm-6">
-									<label class="col-sm-4 control-label" for="input-payment-module">
-										<span title="{{ help_payment_module }}" data-toggle="tooltip">{{ entry_payment_module }}</span>
-									</label>
-									<div class="col-sm-8">
-										<select name="xd_checkout[payment_module]" id="input-payment-module" class="form-control">
-											<option value="1" {{ xd_checkout.payment_module ? ' selected="selected"' : '' }}>{{ text_enabled }}</option>
-											<option value="0" {{ xd_checkout.payment_module ? '' : ' selected="selected"' }}>{{ text_disabled }}</option>
-										</select>
-									</div>
-								</div>
-								<div class="form-group col-sm-6">
-									<label class="col-sm-4 control-label" for="input-payment-reload">
-										<span title="{{ help_payment_reload }}" data-toggle="tooltip">{{ entry_payment_reload }}</span>
-									</label>
-									<div class="col-sm-8">
-										<select name="xd_checkout[payment_reload]" id="input-payment-reload" class="form-control">
-											<option value="1" {{ xd_checkout.payment_reload ? ' selected="selected"' : '' }}>{{ text_enabled }}</option>
-											<option value="0" {{ xd_checkout.payment_reload ? '' : ' selected="selected"' }}>{{ text_disabled }}</option>
-										</select>
-									</div>
-								</div>
-							</div>
-							<div class="row">
-								<div class="form-group col-sm-6">
-									<label class="col-sm-4 control-label" for="input-payment">
-										<span title="{{ help_payment }}" data-toggle="tooltip">{{ entry_payment }}</span>
-									</label>
-									<div class="col-sm-8">
-										<select name="xd_checkout[payment]" id="input-payment" class="form-control">
-											<option value="1" {{ xd_checkout.payment ? ' selected="selected"' : '' }}>{{ text_radio_type }}</option>
-											<option value="0" {{ xd_checkout.payment ? '' : ' selected="selected"' }}>{{ text_select_type }}</option>
-										</select>
-									</div>
-								</div>
-								<div class="form-group col-sm-6">
-									<label class="col-sm-4 control-label" for="input-payment-default">
-										<span title="{{ help_payment_default }}" data-toggle="tooltip">{{ entry_payment_default }}</span>
-									</label>
-									<div class="col-sm-8">
-										<select name="xd_checkout[payment_default]" id="input-payment-default" class="form-control">
-											{% for payment_module in payment_modules %}
-												<option value="{{ payment_module.code }}" {{ xd_checkout.payment_default == payment_module.code ? ' selected="selected"' : '' }}>{{ payment_module.name }}</option>
-											{% endfor %}
-										</select>
-									</div>
-								</div>
-							</div>
-							<table class="table table-bordered table-striped table-hover">
-								<tr>
-									<th></th>
-									<th>
-										<span title="{{ help_payment_logo }}" data-toggle="tooltip">{{ entry_payment_logo }}
-											<i class="fa fa-question-circle"></i>
-										</span>
-									</th>
-								</tr>
-								{% for payment_module in payment_modules %}
-									<tr>
-										<td>{{ payment_module.name }}</td>
-										<td><input type="text" name="xd_checkout[payment_logo][{{ payment_module.code }}]" value="{{ xd_checkout.payment_logo[payment_module.code] }}" class="form-control"/></td>
-									</tr>
-								{% endfor %}
-								<tr>
-									<td colspan="2" class="text-center">{{ help_display_more }}</td>
-								</tr>
-							</table>
-						</div>
-						<div class="tab-pane" id="tab-shipping">
-							<div class="row">
-								<div class="form-group col-sm-6">
-									<label class="col-sm-4 control-label" for="input-shipping-module">
-										<span title="{{ help_shipping_module }}" data-toggle="tooltip">{{ entry_shipping_module }}</span>
-									</label>
-									<div class="col-sm-8">
-										<select name="xd_checkout[shipping_module]" id="input-shipping-module" class="form-control">
-											<option value="1" {{ xd_checkout.shipping_module ? ' selected="selected"' : '' }}>{{ text_enabled }}</option>
-											<option value="0" {{ xd_checkout.shipping_module ? '' : ' selected="selected"' }}>{{ text_disabled }}</option>
-										</select>
-									</div>
-								</div>
-								<div class="form-group col-sm-6">
-									<label class="col-sm-4 control-label" for="input-shipping-reload">
-										<span title="{{ help_shipping_reload }}" data-toggle="tooltip">{{ entry_shipping_reload }}</span>
-									</label>
-									<div class="col-sm-8">
-										<select name="xd_checkout[shipping_reload]" id="input-shipping-reload" class="form-control">
-											<option value="1" {{ xd_checkout.shipping_reload ? ' selected="selected"' : '' }}>{{ text_enabled }}</option>
-											<option value="0" {{ xd_checkout.shipping_reload ? '' : ' selected="selected"' }}>{{ text_disabled }}</option>
-										</select>
-									</div>
-								</div>
-							</div>
-							<div class="row">
-								<div class="form-group col-sm-6">
-									<label class="col-sm-4 control-label" for="input-shipping">
-										<span title="{{ help_shipping }}" data-toggle="tooltip">{{ entry_shipping }}</span>
-									</label>
-									<div class="col-sm-8">
-										<select name="xd_checkout[shipping]" id="input-shipping" class="form-control">
-											<option value="1" {{ xd_checkout.shipping ? ' selected="selected"' : '' }}>{{ text_radio_type }}</option>
-											<option value="0" {{ xd_checkout.shipping ? '' : ' selected="selected"' }}>{{ text_select_type }}</option>
-										</select>
-									</div>
-								</div>
-								<div class="form-group col-sm-6">
-									<label class="col-sm-4 control-label" for="input-shipping-default">
-										<span title="{{ help_shipping_default }}" data-toggle="tooltip">{{ entry_shipping_default }}</span>
-									</label>
-									<div class="col-sm-8">
-										<select name="xd_checkout[shipping_default]" id="input-shipping-default" class="form-control">
-											{% for shipping_module in shipping_modules %}
-												<option value="{{ shipping_module.code }}" {{ xd_checkout_shipping_default == shipping_module.code ? ' selected="selected"' : '' }}>{{ shipping_module.name }}</option>
-											{% endfor %}
-										</select>
-									</div>
-								</div>
-							</div>
-							<table class="table table-bordered table-striped table-hover">
-								<tr>
-									<th></th>
-									<th>
-										<span title="{{ help_shipping_logo }}" data-toggle="tooltip">{{ entry_shipping_logo }}
-											<i class="fa fa-question-circle"></i>
-										</span>
-									</th>
-								</tr>
-								{% for shipping_module in shipping_modules %}
-									<tr>
-										<td>{{ shipping_module.name }}</td>
-										<td><input type="text" name="xd_checkout[shipping_logo][{{ shipping_module.code }}]" value="{{ xd_checkout.shipping_logo[shipping_module.code] }}" class="form-control"/></td>
-									</tr>
-								{% endfor %}
-								<tr>
-									<td colspan="2" class="text-center">{{ help_display_more }}</td>
-								</tr>
-							</table>
-						</div>
-						<div class="tab-pane" id="tab-survey">
-							<div class="row">
-								<div class="form-group col-sm-6">
-									<label class="col-sm-4 control-label" for="input-survey">{{ entry_survey }}</label>
-									<div class="col-sm-8">
-										<select name="xd_checkout[survey]" id="input-survey" class="form-control">
-											<option value="1" {{ xd_checkout.survey ? ' selected="selected"' : '' }}>{{ text_enabled }}</option>
-											<option value="0" {{ xd_checkout.survey ? '' : ' selected="selected"' }}>{{ text_disabled }}</option>
-										</select>
-									</div>
-								</div>
-								<div class="form-group col-sm-6">
-									<label class="col-sm-4 control-label" for="input-survey-required">
-										<span title="{{ help_survey_required }}" data-toggle="tooltip">{{ entry_survey_required }}</span>
-									</label>
-									<div class="col-sm-8">
-										<select name="xd_checkout[survey_required]" id="input-survey-required" class="form-control">
-											<option value="1" {{ xd_checkout.survey_required ? ' selected="selected"' : '' }}>{{ text_enabled }}</option>
-											<option value="0" {{ xd_checkout.survey_required ? '' : ' selected="selected"' }}>{{ text_disabled }}</option>
-										</select>
-									</div>
-								</div>
-							</div>
-							<div class="row">
-								<div class="form-group col-sm-6">
-									<label class="col-sm-4 control-label" for="input-survey-text">
-										<span title="{{ help_survey_text }}" data-toggle="tooltip">{{ entry_survey_text }}</span>
-									</label>
-									<div class="col-sm-8">
-										{% for language in languages %}
-											<div class="input-group">
-												<span class="input-group-addon"><img src="language/{{ language.code }}/{{ language.code }}.png" title="{{ language.name }}"/></span>
-												<input type="text" name="xd_checkout[survey_text][{{ language.language_id }}]" value="{{ xd_checkout.survey_text[language.language_id] }}" class="form-control"/>
-											</div>
-										{% endfor %}
-									</div>
-								</div>
-								<div class="form-group col-sm-6">
-									<label class="col-sm-4 control-label" for="input-survey-type">
-										<span title="{{ help_survey_type }}" data-toggle="tooltip">{{ entry_survey_type }}</span>
-									</label>
-									<div class="col-sm-8">
-										<select name="xd_checkout[survey_type]" id="input-survey-type" class="form-control">
-											<option value="1" {{ xd_checkout.survey_type ? ' selected="selected"' : '' }}>{{ text_select_type }}</option>
-											<option value="0" {{ xd_checkout.survey_type ? '' : ' selected="selected"' }}>{{ text_text_type }}</option>
-										</select>
-									</div>
-								</div>
-							</div>
-							<div class="table-responsive">
-								<table id="survey-answer" class="table table-hover table-bordered">
-									<thead>
-										<tr>
-											<td class="text-left" colspan="2">{{ entry_survey_answer }}</td>
-										</tr>
-									</thead>
-									<tbody>
-										{% set survey_answer_row = 0 %}
-										{% for survey_answer in xd_checkout_survey_answers %}
-											<tr id="survey-answer-{{ survey_answer_row }}">
-												<td class="text-left">
-													{% for language in languages %}
-														<div class="input-group">
-															<span class="input-group-addon"><img src="language/{{ language.code }}/{{ language.code }}.png" title="{{ language.name }}"/></span>
-															<input type="text" name="xd_checkout[survey_answers][{{ survey_answer_row }}][{{ language.language_id }}]" value="{{ survey_answer[language.language_id] }}" class="form-control"/>
-														</div>
-													{% endfor %}
-												</td>
-												<td class="text-right">
-													<a class="btn btn-danger" onclick="$('#survey-answer-{{ survey_answer_row }}').remove();">{{ button_remove }}</a>
-												</td>
-												{% set survey_answer_row = survey_answer_row + 1 %}
-											</tr>
-										{% endfor %}
-									</tbody>
-									<tfoot>
-										<tr>
-											<td class="text-right" colspan="2">
-												<a class="btn btn-success" onclick="addAnswer();">{{ button_add }}</a>
-											</td>
-										</tr>
-									</tfoot>
-								</table>
-							</div>
-						</div>
-						<div class="tab-pane" id="tab-delivery">
-							<div class="row">
-								<div class="form-group col-sm-6">
-									<label class="col-sm-4 control-label" for="input-delivery">
-										<span title="{{ help_delivery }}" data-toggle="tooltip">{{ entry_delivery }}</span>
-									</label>
-									<div class="col-sm-8">
-										<select name="xd_checkout[delivery]" id="input-delivery" class="form-control">
-											<option value="1" {{ xd_checkout.delivery ? ' selected="selected"' : '' }}>{{ text_enabled }}</option>
-											<option value="0" {{ xd_checkout.delivery ? '' : ' selected="selected"' }}>{{ text_disabled }}</option>
-										</select>
-									</div>
-								</div>
-								<div class="form-group col-sm-6">
-									<label class="col-sm-4 control-label" for="input-delivery-time">
-										<span title="{{ help_delivery_time }}" data-toggle="tooltip">{{ entry_delivery_time }}</span>
-									</label>
-									<div class="col-sm-8">
-										<select name="xd_checkout[delivery_time]" id="input-delivery-time" class="form-control">
-											<option value="1" {{ xd_checkout.delivery_time == 1 ? ' selected="selected"' : '' }}>{{ text_choose }}</option>
-											<option value="2" {{ xd_checkout.delivery_time == 2 ? ' selected="selected"' : '' }}>{{ text_estimate }}</option>
-											<option value="3" {{ xd_checkout.delivery_time == 3 ? ' selected="selected"' : '' }}>{{ text_select_type }}</option>
-											<option value="0" {{ xd_checkout.delivery_time == 0 ? ' selected="selected"' : '' }}>{{ text_disabled }}</option>
-										</select>
-									</div>
-								</div>
-							</div>
-							<div class="row">
-								<div class="form-group col-sm-6">
-									<label class="col-sm-4 control-label" for="input-delivery-required">
-										<span title="{{ help_delivery_required }}" data-toggle="tooltip">{{ entry_delivery_required }}</span>
-									</label>
-									<div class="col-sm-8">
-										<select name="xd_checkout[delivery_required]" id="input-delivery-required" class="form-control">
-											<option value="1" {{ xd_checkout.delivery_required ? ' selected="selected"' : '' }}>{{ text_enabled }}</option>
-											<option value="0" {{ xd_checkout.delivery_required ? '' : ' selected="selected"' }}>{{ text_disabled }}</option>
-										</select>
-									</div>
-								</div>
-								<div class="form-group col-sm-6">
-									<label class="col-sm-4 control-label" for="input-delivery-unavailable">
-										<span title="{{ help_delivery_unavailable }}" data-toggle="tooltip">{{ entry_delivery_unavailable }}</span>
-									</label>
-									<div class="col-sm-8">
-										<textarea name="xd_checkout[delivery_unavailable]" rows="5" class="form-control">{{ xd_checkout.delivery_unavailable }}</textarea>
-									</div>
-								</div>
-							</div>
-							<div class="row">
-								<div class="form-group col-sm-6">
-									<label class="col-sm-4 control-label" for="input-delivery-min">
-										<span title="{{ help_delivery_min }}" data-toggle="tooltip">{{ entry_delivery_min }}</span>
-									</label>
-									<div class="col-sm-8">
-										<input type="text" name="xd_checkout[delivery_min]" value="{{ xd_checkout.delivery_min }}" class="form-control"/>
-									</div>
-								</div>
-								<div class="form-group col-sm-6">
-									<label class="col-sm-4 control-label" for="input-delivery-max">
-										<span title="{{ help_delivery_max }}" data-toggle="tooltip">{{ entry_delivery_max }}</span>
-									</label>
-									<div class="col-sm-8">
-										<input type="text" name="xd_checkout[delivery_max]" value="{{ xd_checkout.delivery_max }}" class="form-control"/>
-									</div>
-								</div>
-							</div>
-							<div class="row">
-								<div class="form-group col-sm-6">
-									<label class="col-sm-4 control-label" for="input-delivery-min-hour">
-										<span title="{{ help_delivery_min_hour }}" data-toggle="tooltip">{{ entry_delivery_min_hour }}</span>
-									</label>
-									<div class="col-sm-8">
-										<input type="text" name="xd_checkout[delivery_min_hour]" value="{{ xd_checkout.delivery_min_hour }}" class="form-control"/>
-									</div>
-								</div>
-								<div class="form-group col-sm-6">
-									<label class="col-sm-4 control-label" for="input-delivery-max-hour">
-										<span title="{{ help_delivery_max_hour }}" data-toggle="tooltip">{{ entry_delivery_max_hour }}</span>
-									</label>
-									<div class="col-sm-8">
-										<input type="text" name="xd_checkout[delivery_max_hour]" value="{{ xd_checkout.delivery_max_hour }}" class="form-control"/>
-									</div>
-								</div>
-							</div>
-							<div class="row">
-								<div class="form-group col-sm-6">
-									<label class="col-sm-4 control-label" for="input-delivery-days-of-week">
-										<span title="{{ help_delivery_days_of_week }}" data-toggle="tooltip">{{ entry_delivery_days_of_week }}</span>
-									</label>
-									<div class="col-sm-8">
-										<input type="text" name="xd_checkout[delivery_days_of_week]" value="{{ xd_checkout.delivery_days_of_week }}" class="form-control"/>
-									</div>
-								</div>
-							</div>
-							<div class="table-responsive">
-								<table id="delivery-time" class="table table-bordered table-hover">
-									<thead>
-										<tr>
-											<td class="text-left" colspan="2">{{ entry_delivery_times }}</td>
-										</tr>
-									</thead>
-									<tbody>
-										{% set delivery_time_row = 0 %}
-										{% for delivery_time in xd_checkout_delivery_times %}
-											<tr id="delivery-time-{{ delivery_time_row }}">
-												<td class="text-left">
-													{% for language in languages %}
-														<div class="input-group">
-															<span class="input-group-addon"><img src="language/{{ language.code }}/{{ language.code }}.png" title="{{ language.name }}"/></span>
-															<input type="text" name="xd_checkout[delivery_times][{{ delivery_time_row }}][{{ language.language_id }}]" value="{{ delivery_time[language.language_id] }}" class="form-control"/>
-														</div>
-													{% endfor %}
-												</td>
-												<td class="text-right">
-													<a class="btn btn-danger" onclick="$('#delivery-time-{{ delivery_time_row }}').remove();">{{ button_remove }}</a>
-												</td>
-												{% set delivery_time_row = delivery_time_row + 1 %}
-											</tr>
-										{% endfor %}
-									</tbody>
-									<tfoot>
-										<tr>
-											<td class="text-right" colspan="2">
-												<a class="btn btn-success" onclick="addTime();">{{ button_add }}</a>
-											</td>
-										</tr>
-									</tfoot>
-								</table>
-							</div>
-						</div>
-						<div class="tab-pane" id="tab-countdown">
-							<div class="row">
-								<div class="form-group col-sm-6">
-									<label class="col-sm-4 control-label" for="input-countdown">
-										<span title="{{ help_countdown }}" data-toggle="tooltip">{{ entry_countdown }}</span>
-									</label>
-									<div class="col-sm-8">
-										<select name="xd_checkout[countdown]" id="input-countdown" class="form-control">
-											<option value="1" {{ xd_checkout.countdown ? ' selected="selected"' : '' }}>{{ text_enabled }}</option>
-											<option value="0" {{ xd_checkout.countdown ? '' : ' selected="selected"' }}>{{ text_disabled }}</option>
-										</select>
-									</div>
-								</div>
-								<div class="form-group col-sm-6">
-									<label class="col-sm-4 control-label" for="input-countdown-start">
-										<span title="{{ help_countdown_start }}" data-toggle="tooltip">{{ entry_countdown_start }}</span>
-									</label>
-									<div class="col-sm-8">
-										<select name="xd_checkout[countdown_start]" id="input-countdown-start" class="form-control">
-											<option value="1" {{ xd_checkout.countdown_start ? ' selected="selected"' : '' }}>{{ text_day }}</option>
-											<option value="0" {{ xd_checkout.countdown_start ? '' : ' selected="selected"' }}>{{ text_specific }}</option>
-										</select>
-									</div>
-								</div>
-							</div>
-							<div class="row" id="countdown-date">
-								<div class="form-group col-sm-6">
-									<label class="col-sm-4 control-label" for="input-countdown-date-start">
-										<span title="{{ help_countdown_date_start }}" data-toggle="tooltip">{{ entry_countdown_date_start }}</span>
-									</label>
-									<div class="col-sm-8">
-										<input type="text" name="xd_checkout[countdown_date_start]" value="{{ xd_checkout.countdown_date_start }}" class="date form-control" data-date-format="YYYY-MM-DD HH:mm:ss"/>
-									</div>
-								</div>
-								<div class="form-group col-sm-6">
-									<label class="col-sm-4 control-label" for="input-countdown-date-end">
-										<span title="{{ help_countdown_date_end }}" data-toggle="tooltip">{{ entry_countdown_date_end }}</span>
-									</label>
-									<div class="col-sm-8">
-										<input type="text" name="xd_checkout[countdown_date_end]" value="{{ xd_checkout.countdown_date_end }}" class="date form-control" data-date-format="YYYY-MM-DD HH:mm:ss"/>
-									</div>
-								</div>
-							</div>
-							<div class="row" id="countdown-time">
-								<div class="form-group col-sm-12">
-									<label class="col-sm-2 control-label" for="input-countdown-time">
-										<span title="{{ help_countdown_time }}" data-toggle="tooltip">{{ entry_countdown_time }}</span>
-									</label>
-									<div class="col-sm-10">
-										<input type="text" name="xd_checkout[countdown_time]" value="{{ xd_checkout.countdown_time }}" class="form-control"/>
-									</div>
-								</div>
-							</div>
-							<div class="row">
-								<div class="form-group col-sm-12">
-									<label class="col-sm-2 control-label" for="input-countdown-text">
-										<span title="{{ help_countdown_text }}" data-toggle="tooltip">{{ entry_countdown_text }}</span>
-									</label>
-									<div class="col-sm-10">
-										{% for language in languages %}
-											<div class="input-group">
-												<span class="input-group-addon"><img src="language/{{ language.code }}/{{ language.code }}.png" title="{{ language.name }}"/></span>
-												<textarea name="xd_checkout[countdown_text][{{ language.language_id }}]" class="form-control" rows="5">{{ xd_checkout.countdown_text[language.language_id] }}</textarea>
-											</div>
-										{% endfor %}
-									</div>
-								</div>
-							</div>
-						</div>
-						<div class="tab-pane text-center" id="tab-analytics">
-							{% if analytics %}
-								<a href="{{ analytics }}" class="btn btn-lg btn-success">Recover Abandoned Cart</a>
-							{% else %}
-								<p>{{ text_purchase_analytics }}</p>
-								<a href="https://www.marketinsg.com/recover-abandoned-carts" class="btn btn-lg btn-warning" target="_blank">More Information</a>
-							{% endif %}
-						</div>
-                        <div class="tab-pane" id="tab-cities">
-							<div class="row">
-								<div class="form-group col-sm-6">
-									<label class="col-sm-4 control-label" for="input-cdek-client-id">
-										{{ entry_cdek_client_id }}
-									</label>
-									<div class="col-sm-8">
-										<input type="text" name="xd_checkout[cdek_client_id]" id="input-cdek-client-id" class="form-control" value="{{ xd_checkout.cdek_client_id|default(xd_checkout.cdek_api_client_id|default('')) }}" autocomplete="off"/>
-									</div>
-								</div>
-								<div class="form-group col-sm-6">
-									<label class="col-sm-4 control-label" for="input-cdek-client-secret">
-										{{ entry_cdek_client_secret }}
-									</label>
-									<div class="col-sm-8">
-										<input type="password" name="xd_checkout[cdek_client_secret]" id="input-cdek-client-secret" class="form-control" value="{{ xd_checkout.cdek_client_secret|default(xd_checkout.cdek_api_client_secret|default('')) }}" autocomplete="new-password"/>
-									</div>
-								</div>                              
-							</div>                            
-							<div class="row">
-								<div class="form-group col-sm-6">
-									<label class="col-sm-4 control-label" for="input-cdek-api-environment">
-										{{ entry_cdek_api_environment }}
-									</label>
-									<div class="col-sm-8">
-										<select name="xd_checkout[cdek_api_environment]" id="input-cdek-api-environment" class="form-control">
-											<option value="prod" {{ xd_checkout.cdek_api_environment|default('prod') == 'prod' ? ' selected="selected"' : '' }}>{{ text_cdek_api_environment_prod }}</option>
-											<option value="test" {{ xd_checkout.cdek_api_environment|default('prod') == 'test' ? ' selected="selected"' : '' }}>{{ text_cdek_api_environment_test }}</option>
-										</select>
-									</div>
-								</div>
-                                <div class="form-group col-sm-6 text-right">
-                                    <div class="col-sm-8 col-sm-offset-4">
-                                        <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#uploadCitiesModal">
-                                            <i title="{{ entry_upload_cities }}" data-toggle="tooltip" class="fa fa-info-circle fa-lg"></i> {{ entry_upload_cities }}
-                                        </button>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-4">
+                                            <div class="form-group" style="margin-left: 0; margin-right: 0;">
+                                                <label class="col-form-label" for="cities-filter-zone">{{ entry_field_zone }}</label>
+                                                <select id="cities-filter-zone" class="form-control" disabled="disabled">
+                                                    <option value="">{{ text_select }}</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-4">
+                                            <div class="form-group" style="margin-left: 0; margin-right: 0; margin-bottom: 0;">
+                                                <label class="col-form-label" for="cities-capital-search">{{ text_cities_region_capital }}</label>
+                                                <div class="cities-capital-controls">
+                                                    <div class="input-group">
+                                                        <input type="text" id="cities-capital-search" class="form-control" placeholder="{{ text_cities_capital_placeholder|e('html_attr') }}" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="cities-capital-suggestions" aria-expanded="false"/>
+                                                        <button type="button" id="cities-capital-set" class="btn btn-primary" disabled="disabled">
+                                                            <i class="ti ti-map-pin me-1"></i>{{ text_cities_set_capital }}
+                                                        </button>
+                                                    </div>
+                                                    <ul id="cities-capital-suggestions" class="cities-capital-suggestions hidden" role="listbox"></ul>
+                                                </div>
+                                                <label class="col-form-label" for="cities-output">{{ entry_field_locality }}</label>
+                                                <div id="cities-output" class="cities-output-box">
+                                                    <div class="cities-output-placeholder">{{ text_upload_cities_ready }}</div>
+                                                </div>
+                                            </div>
+                                        </div>
                                     </div>
-                                </div>                                  
-							</div>  
-                            <hr />
-							<div class="row">
-								<div class="col-sm-4">
-									<div class="form-group" style="margin-left: 0; margin-right: 0;">
-										<label class="control-label" for="cities-filter-country">{{ entry_field_country }}</label>
-										<select id="cities-filter-country" class="form-control">
-											<option value="">{{ text_select }}</option>
-											{% for country in countries %}
-												<option value="{{ country.country_id }}">{{ country.name }}</option>
-											{% endfor %}
-										</select>
-									</div>
-								</div>
-								<div class="col-sm-4">
-									<div class="form-group" style="margin-left: 0; margin-right: 0;">
-										<label class="control-label" for="cities-filter-zone">{{ entry_field_zone }}</label>
-										<select id="cities-filter-zone" class="form-control" disabled="disabled">
-											<option value="">{{ text_select }}</option>
-										</select>
-									</div>
-								</div>
-								<div class="col-sm-4">
-									<div class="form-group" style="margin-left: 0; margin-right: 0; margin-bottom: 0;">
-										<label class="control-label" for="cities-capital-search">Столица региона</label>
-										<div class="cities-capital-controls">
-											<div class="input-group">
-												<input type="text" id="cities-capital-search" class="form-control" placeholder="Введите минимум 2 символа" autocomplete="off"/>
-												<span class="input-group-btn">
-													<button type="button" id="cities-capital-set" class="btn btn-primary" disabled="disabled">Сделать столицей</button>
-												</span>
-											</div>
-											<ul id="cities-capital-suggestions" class="cities-capital-suggestions hidden"></ul>
-										</div>
-										<label class="control-label" for="cities-output">{{ entry_field_locality }}</label>
-										<div id="cities-output" class="cities-output-box">
-											<div class="cities-output-placeholder">{{ text_upload_cities_ready }}</div>
-										</div>
-									</div>
-								</div>
-							</div>
+                                </div>
+                            </div>
                         </div>
-					</div>
-				</form>
-			</div>
-		</div>
-	</div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
 </div>
+<script>
+$('.xd-module-tabs-card .form-switch input[type="checkbox"]').on('change', function() {
+	var $checkbox = $(this);
+	var $label = $checkbox.closest('.form-switch').find('.form-check-label').first();
+
+	$label.text($checkbox.is(':checked') ? '{{ text_enabled|escape('js') }}' : '{{ text_disabled|escape('js') }}');
+});
+</script>
 <div class="modal fade" id="uploadCitiesModal" tabindex="-1" role="dialog" aria-labelledby="uploadCitiesModalTitle">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
@@ -1039,135 +1104,154 @@
                 <h4 class="modal-title" id="uploadCitiesModalTitle">{{ entry_upload_cities }}</h4>
             </div>
             <div class="modal-body">
-				<p class="text-muted">{{ text_upload_cities_country_hint }}</p>
-				<div class="checkbox" style="margin-top: 0;">
-					<label style="margin-right: 16px;">
-						<input type="checkbox" class="upload-cities-country" value="RU" checked="checked"/> {{ text_upload_cities_country_ru }}
-					</label>
-					<label style="margin-right: 16px;">
-						<input type="checkbox" class="upload-cities-country" value="BY" checked="checked"/> {{ text_upload_cities_country_by }}
-					</label>
-					<label>
-						<input type="checkbox" class="upload-cities-country" value="KZ"/> {{ text_upload_cities_country_kz }}
-					</label>
-				</div>
-				<hr style="margin-top: 10px; margin-bottom: 10px;"/>
-				<div class="checkbox" style="margin-top: 0;">
-					<label>
-						<input type="checkbox" id="upload-cities-use-api" value="1"/> {{ text_upload_cities_use_api_label }}
-					</label>
-				</div>
-				<p class="help-block" style="margin-top: 0;">{{ text_upload_cities_use_api_help }}</p>
-				<p id="upload-cities-status" class="text-muted">{{ text_upload_cities_ready }}</p>
-				<div id="upload-cities-progress-wrap" class="progress">
-					<div id="upload-cities-progress" class="progress-bar progress-bar-success progress-bar-striped" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" style="width: 0%;">0%</div>
+                <p class="text-muted">{{ text_upload_cities_country_hint }}</p>
+                <div class="checkbox" style="margin-top: 0;">
+                    <label class="col-form-label" style="margin-right: 16px;">
+                        <input type="checkbox" class="upload-cities-country" value="RU" checked="checked"/> {{ text_upload_cities_country_ru }}
+                    </label>
+                    <label class="col-form-label" style="margin-right: 16px;">
+                        <input type="checkbox" class="upload-cities-country" value="BY" checked="checked"/> {{ text_upload_cities_country_by }}
+                    </label>
+                    <label class="col-form-label">
+                        <input type="checkbox" class="upload-cities-country" value="KZ"/> {{ text_upload_cities_country_kz }}
+                    </label>
                 </div>
-				<div id="upload-cities-progress-summary" class="well well-sm" style="margin-bottom: 0;">
+                <hr style="margin-top: 10px; margin-bottom: 10px;"/>
+                <div class="checkbox" style="margin-top: 0;">
+                    <label class="col-form-label">
+                        <input type="checkbox" id="upload-cities-use-api" value="1"/> {{ text_upload_cities_use_api_label }}
+                    </label>
+                </div>
+                <p class="help-block" style="margin-top: 0;">{{ text_upload_cities_use_api_help }}</p>
+                <p id="upload-cities-status" class="text-muted">{{ text_upload_cities_ready }}</p>
+                <div id="upload-cities-progress-wrap" class="progress">
+                    <div id="upload-cities-progress" class="progress-bar progress-bar-success progress-bar-striped" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" style="width: 0%;">0%</div>
+                </div>
+                <div id="upload-cities-progress-summary" class="well well-sm" style="margin-bottom: 0;">
                     {{ text_upload_cities_progress }}: <strong id="upload-cities-current">0</strong> {{ text_upload_cities_out_of }} <strong id="upload-cities-total">0</strong>
                 </div>
-				<p id="upload-cities-background-status" class="help-block hidden" style="margin-top: 8px; margin-bottom: 0;"></p>
+                <p id="upload-cities-background-status" class="help-block hidden" style="margin-top: 8px; margin-bottom: 0;"></p>
             </div>
             <div class="modal-footer">
-				<button type="button" id="upload-cities-start" class="btn btn-primary">{{ button_upload_cities_start }}</button>
-				<button type="button" id="upload-cities-close" class="btn btn-default" data-dismiss="modal">{{ button_cancel }}</button>
+                <button type="button" id="upload-cities-start" class="btn btn-primary">{{ button_upload_cities_start }}</button>
+                <button type="button" id="upload-cities-close" class="btn btn-default" data-dismiss="modal">{{ button_cancel }}</button>
             </div>
         </div>
     </div>
 </div>
 <style type="text/css">
-	.form-group + .form-group {
-		border: none;
-	}
+    .form-group + .form-group {
+        border: none;
+    }
 
-	#upload-cities-status.upload-cities-status-strong,
-	#upload-cities-background-status.upload-cities-status-strong {
-		font-weight: 700;
-		color: #3c763d;
-	}
+    #upload-cities-status.upload-cities-status-strong,
+    #upload-cities-background-status.upload-cities-status-strong {
+        font-weight: 700;
+        color: #3c763d;
+    }
 
-	#upload-cities-status.upload-cities-status-bold {
-		font-weight: 700;
-	}
+    #upload-cities-status.upload-cities-status-bold {
+        font-weight: 700;
+    }
 
-	.cities-output-box {
-		height: 280px;
-		overflow-y: auto;
-		border: 1px solid #d9d9d9;
-		border-radius: 4px;
-		padding: 8px 10px;
-		background: #fff;
-	}
+    .cities-output-box {
+        height: 280px;
+        overflow-y: auto;
+        border: 1px solid #d9d9d9;
+        border-radius: 4px;
+        padding: 8px 10px;
+        background: #fff;
+    }
 
-	.cities-output-list {
-		margin: 0;
-		padding-left: 6px;
-	}
+    .cities-output-list {
+        margin: 0;
+        padding-left: 6px;
+    }
 
-	.cities-output-list li {
-		display: flex;
-		align-items: center;
-		justify-content: flex-start;
-		gap: 0;
-	}
+    .cities-output-list li {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 0;
+    }
 
-	.cities-output-list li.city-capital {
-		color: #c9302c;
-		font-weight: 700;
-	}
+    .cities-output-list li.city-capital {
+        color: #c9302c;
+        font-weight: 700;
+    }
 
-	.cities-capital-controls {
-		position: relative;
-		margin-bottom: 8px;
-	}
+    .cities-capital-controls {
+        position: relative;
+        margin-bottom: 8px;
+    }
 
-	#cities-capital-search {
-		border-top-right-radius: 0;
-		border-bottom-right-radius: 0;
-	}
+    #cities-capital-set {
+        white-space: nowrap;
+    }
 
-	#cities-capital-set {
-		white-space: nowrap;
-	}
+    .cities-capital-suggestions {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 100%;
+        z-index: 20;
+        margin: 2px 0 0;
+        padding: 0;
+        list-style: none;
+        max-height: 220px;
+        overflow-y: auto;
+        background: var(--tblr-bg-surface, #fff);
+        border: var(--tblr-border-width, 1px) solid var(--tblr-border-color, #d9d9d9);
+        border-radius: var(--tblr-border-radius, 4px);
+        box-shadow: var(--tblr-box-shadow, 0 4px 10px rgba(0, 0, 0, 0.08));
+    }
 
-	.cities-capital-suggestions {
-		position: absolute;
-		left: 0;
-		right: 0;
-		top: 100%;
-		z-index: 20;
-		margin: 2px 0 0;
-		padding: 0;
-		list-style: none;
-		max-height: 220px;
-		overflow-y: auto;
-		background: #fff;
-		border: 1px solid #d9d9d9;
-		border-radius: 4px;
-		box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
-	}
+    .cities-capital-suggestions li {
+        padding: 8px 10px;
+        cursor: pointer;
+    }
 
-	.cities-capital-suggestions li {
-		padding: 8px 10px;
-		cursor: pointer;
-	}
+    .cities-capital-suggestions li:hover,
+    .cities-capital-suggestions li.active {
+        background: var(--tblr-bg-surface-secondary, #f5f5f5);
+    }
 
-	.cities-capital-suggestions li:hover {
-		background: #f5f5f5;
-	}
-
-	.cities-output-placeholder {
-		color: #777;
-	}
+    .cities-output-placeholder {
+        color: #777;
+    }
 </style>
 <script>
+    function activateCheckoutTab(element) {
+        var target = typeof element === 'string' ? element : (element.getAttribute('data-bs-target') || element.getAttribute('href'));
+        if (!target) {
+            return;
+        }
+
+        var $link = $('.xd-module-tabs-card [data-bs-toggle="tab"][data-bs-target="' + target + '"], .xd-module-tabs-card [data-bs-toggle="tab"][href="' + target + '"]').first();
+        var $links = $('.xd-module-tabs-card [data-bs-toggle="tab"]');
+        var $panes = $('.xd-module-tabs-card .tab-pane');
+
+        $links.removeClass('active').attr('aria-selected', 'false').attr('tabindex', '-1');
+        $panes.removeClass('active').removeClass('show');
+
+        if ($link.length) {
+            $link.addClass('active').attr('aria-selected', 'true').removeAttr('tabindex');
+        }
+
+        $(target).addClass('active show');
+    }
+
     function show(element) {
-        $(element).tab('show');
-        $('a[href=\'' + element + '\']').parent('li').siblings().removeClass('active');
-        $('a[href=\'' + element + '\']').parent('li').addClass('active');
+        activateCheckoutTab(element);
         return false;
     }
 
     $(document).ready(function () {
+        $('.xd-module-tabs-card [data-bs-toggle="tab"]').on('click', function(event) {
+            event.preventDefault();
+            activateCheckoutTab(this);
+        });
+
         $('.date').datetimepicker();
 
         console.log('country default: ' + '{{ xd_checkout.field_country.default }}');
@@ -1378,6 +1462,7 @@
 
 		function hideCapitalSuggestions() {
 			$('#cities-capital-suggestions').addClass('hidden').empty();
+			$('#cities-capital-search').attr('aria-expanded', 'false');
 			currentCapitalSuggestions = [];
 		}
 
@@ -1385,7 +1470,7 @@
 			var html = [];
 
 			for (var i = 0; i < items.length; i++) {
-				html.push('<li data-city="' + escapeHtml(items[i]) + '">' + escapeHtml(items[i]) + '</li>');
+				html.push('<li role="option" data-city="' + escapeHtml(items[i]) + '">' + escapeHtml(items[i]) + '</li>');
 			}
 
 			if (!html.length) {
@@ -1394,6 +1479,7 @@
 			}
 
 			$('#cities-capital-suggestions').html(html.join('')).removeClass('hidden');
+			$('#cities-capital-search').attr('aria-expanded', 'true');
 		}
 
 		function updateCapitalSuggestions() {
@@ -1891,13 +1977,13 @@
 			}
 
 			if (!currentCitiesByNormalized[normalized]) {
-				window.alert('Выберите город из списка для установки столицы.');
+				window.alert('{{ text_cities_select_capital|e('js') }}');
 				return;
 			}
 
 			cityName = currentCitiesByNormalized[normalized];
 
-			if (!window.confirm('Вы хотите установить этот город столицей региона?')) {
+			if (!window.confirm('{{ text_cities_confirm_capital|e('js') }}')) {
 				return;
 			}
 
