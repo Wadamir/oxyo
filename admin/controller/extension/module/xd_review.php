@@ -4,7 +4,18 @@ class ControllerExtensionModuleXdReview extends Controller {
 
 	public function index() {
 		$this->load->language('extension/module/xd_review');
-		$this->document->setTitle($this->language->get('heading_title'));
+		$this->document->setTitle($this->language->get('heading_name'));
+		$this->document->addStyle('view/javascript/oxyo/css/bootstrap-colorpicker.min.css');
+		$this->document->addScript('view/javascript/oxyo/js/bootstrap-colorpicker.min.js');
+		$this->document->addStyle('view/javascript/xd_modules/css/bootstrap.min.css');
+		$this->document->addStyle('view/javascript/xd_modules/css/tabler.min.css');
+		$this->document->addStyle('view/javascript/xd_modules/css/tabler-vendors.min.css');
+		$this->document->addStyle('view/javascript/xd_modules/css/tabler-icons.min.css');
+		$this->document->addStyle('view/javascript/xd_modules/css/xd_variables.css');
+		$this->document->addStyle('view/javascript/xd_modules/css/xd_bootstrap5.css');
+		$this->document->addStyle('view/javascript/xd_modules/css/xd_review.css');
+		$this->document->addScript('view/javascript/xd_modules/js/bootstrap.bundle.min.js');
+		$this->document->addScript('view/javascript/xd_modules/js/xd_bootstrap5.js');
 		$this->load->model('setting/setting');
 		$this->load->model('setting/module');
 
@@ -57,9 +68,15 @@ class ControllerExtensionModuleXdReview extends Controller {
 		}
 
 		if (($this->request->server['REQUEST_METHOD'] == 'POST') && (!isset($this->request->post['tab']) || $this->request->post['tab'] != 'reviews') && $this->validate()) {
-			$this->model_setting_setting->editSetting('module_xd_review', $this->request->post);
+			$xd_review_settings = isset($this->request->post['xd_review']) && is_array($this->request->post['xd_review'])
+				? $this->request->post['xd_review']
+				: array();
+			$this->model_setting_setting->editSetting('xd_review', array('xd_review' => $xd_review_settings));
 			$this->session->data['success'] = $this->language->get('text_success');
-			$this->response->redirect($this->url->link('extension/module/xd_review', 'user_token=' . $this->session->data['user_token'], true));
+			if (!empty($this->request->post['save_continue'])) {
+				$this->response->redirect($this->url->link('extension/module/xd_review', 'user_token=' . $this->session->data['user_token'], true));
+			}
+			$this->response->redirect($this->url->link('marketplace/extension', 'user_token=' . $this->session->data['user_token'] . '&type=module', true));
 		}
 
 		$data['success'] = isset($this->session->data['success']) ? $this->session->data['success'] : '';
@@ -76,7 +93,7 @@ class ControllerExtensionModuleXdReview extends Controller {
 			'href' => $this->url->link('marketplace/extension', 'user_token=' . $this->session->data['user_token'] . '&type=module', true)
 		);
 		$data['breadcrumbs'][] = array(
-			'text' => $this->language->get('heading_title'),
+			'text' => $this->language->get('heading_name'),
 			'href' => $this->url->link('extension/module/xd_review', 'user_token=' . $this->session->data['user_token'], true)
 		);
 
@@ -93,63 +110,54 @@ class ControllerExtensionModuleXdReview extends Controller {
 		$data['text_yes'] = $this->language->get('text_yes');
 		$data['text_no'] = $this->language->get('text_no');
 		$data['button_save'] = $this->language->get('button_save');
+		$data['button_save_continue'] = $this->language->get('button_save_continue');
+		$data['button_save_and_exit'] = $this->language->get('button_save_and_exit');
 		$data['button_cancel'] = $this->language->get('button_cancel');
 		$data['tab_settings'] = $this->language->get('tab_settings');
 		$data['tab_reviews'] = $this->language->get('tab_reviews');
 		$data['heading_title'] = $this->language->get('heading_title');
-		$data['text_edit'] = $this->language->get('text_edit');
+		$data['text_settings'] = $this->language->get('text_settings');
 		$data['entry_status'] = $this->language->get('entry_status');
-		$data['entry_moderation'] = $this->language->get('entry_moderation');
-		$data['entry_guest'] = $this->language->get('entry_guest');
-		$data['entry_min_length'] = $this->language->get('entry_min_length');
 		$data['entry_panel_title'] = $this->language->get('entry_panel_title');
 		$data['entry_limit'] = $this->language->get('entry_limit');
+		$data['entry_reviews'] = $this->language->get('entry_reviews');
+		$data['entry_decrease'] = $this->language->get('entry_decrease');
+		$data['entry_increase'] = $this->language->get('entry_increase');
 		$data['entry_carousel'] = $this->language->get('entry_carousel');
+		$data['entry_stretch'] = $this->language->get('entry_stretch');
 		$data['entry_full_width'] = $this->language->get('entry_full_width');
-		$data['entry_show_thumbnail'] = $this->language->get('entry_show_thumbnail');
-		$data['entry_thumbnail_width'] = $this->language->get('entry_thumbnail_width');
-		$data['entry_thumbnail_height'] = $this->language->get('entry_thumbnail_height');
-		$data['help_min_length'] = $this->language->get('help_min_length');
+		$data['entry_content_full_width'] = $this->language->get('entry_content_full_width');
+		$data['entry_colors'] = $this->language->get('entry_colors');
+		$data['entry_background_color'] = $this->language->get('entry_background_color');
+		$data['entry_background_color_short'] = $this->language->get('entry_background_color_short');
+		$data['entry_text_color'] = $this->language->get('entry_text_color');
+		$data['button_reset_color'] = $this->language->get('button_reset_color');
 		$data['help_widget_layout'] = $this->language->get('help_widget_layout');
+
+		if (isset($this->request->post['xd_review']) && is_array($this->request->post['xd_review'])) {
+			$settings = $this->request->post['xd_review'];
+		} else {
+			$settings = $this->config->get('xd_review');
+		}
+		$settings = is_array($settings) ? $settings : array();
+
+		$defaults = array(
+			'status' => 1,
+			'panel_title' => array(),
+			'limit' => 5,
+			'carousel' => 0,
+			'full_width' => 0,
+			'content_full_width' => 1,
+			'background_color' => '',
+			'text_color' => '',
+		);
+		$settings = array_merge($defaults, $settings);
+		foreach ($defaults as $field => $default) {
+			$data['xd_review_' . $field] = $settings[$field];
+		}
 
 		$this->load->model('localisation/language');
 		$data['languages'] = $this->model_localisation_language->getLanguages();
-
-		$fields = array('status', 'moderation', 'guest', 'min_length', 'panel_title', 'limit', 'carousel', 'full_width', 'show_thumbnail', 'thumbnail_width', 'thumbnail_height');
-		foreach ($fields as $field) {
-			$key = 'module_xd_review_' . $field;
-			if (isset($this->request->post[$key])) {
-				$data[$key] = $this->request->post[$key];
-			} else {
-				$value = $this->config->get($key);
-				$defaults = array(
-					'min_length' => 10,
-					'panel_title' => array(),
-					'limit' => 5,
-					'carousel' => 0,
-					'full_width' => 0,
-					'show_thumbnail' => 1,
-					'thumbnail_width' => 80,
-					'thumbnail_height' => 80,
-					'status' => 1,
-					'moderation' => 1,
-					'guest' => 0
-				);
-				if (is_array($value)) {
-					$value = isset($value['0']) ? $value['0'] : reset($value);
-				}
-				$data[$key] = ($value === null) ? $defaults[$field] : (is_scalar($value) ? $value : $defaults[$field]);
-			}
-		}
-
-		if (!is_array($data['module_xd_review_panel_title'])) {
-			$legacy_panel_title = (string)$data['module_xd_review_panel_title'];
-			$data['module_xd_review_panel_title'] = array();
-
-			foreach ($data['languages'] as $language) {
-				$data['module_xd_review_panel_title'][$language['language_id']] = $legacy_panel_title;
-			}
-		}
 
 		$this->load->model('catalog/review');
 
@@ -265,9 +273,9 @@ class ControllerExtensionModuleXdReview extends Controller {
 				'rating'      => $result['rating'],
 				'status'      => $result['status'],
 				'date_added'  => date($this->language->get('date_format_short'), strtotime($result['date_added'])),
-				'approve'     => $this->url->link('extension/module/xd_review/approve', 'user_token=' . $this->session->data['user_token'] . '&review_id=' . $result['review_id'], true),
-				'reject'      => $this->url->link('extension/module/xd_review/reject', 'user_token=' . $this->session->data['user_token'] . '&review_id=' . $result['review_id'], true),
-				'delete'      => $this->url->link('extension/module/xd_review/delete', 'user_token=' . $this->session->data['user_token'] . '&review_id=' . $result['review_id'], true)
+				'approve'     => $this->url->link('extension/module/xd_review/approve', 'user_token=' . $this->session->data['user_token'] . '&review_id=' . $result['review_id'] . '&tab=reviews', true),
+				'reject'      => $this->url->link('extension/module/xd_review/reject', 'user_token=' . $this->session->data['user_token'] . '&review_id=' . $result['review_id'] . '&tab=reviews', true),
+				'delete'      => $this->url->link('extension/module/xd_review/delete', 'user_token=' . $this->session->data['user_token'] . '&review_id=' . $result['review_id'] . '&tab=reviews', true)
 			);
 		}
 		$data['column_left'] = $this->load->controller('common/column_left');
@@ -320,6 +328,7 @@ class ControllerExtensionModuleXdReview extends Controller {
 		$data['text_pending'] = $this->language->get('text_pending');
 		$data['text_deleted'] = $this->language->get('text_deleted');
 		$data['text_no_results'] = $this->language->get('text_no_results');
+		$data['text_filter'] = $this->language->get('text_filter');
 		$data['text_pagination'] = $this->language->get('text_pagination');
 		$data['entry_author'] = $this->language->get('entry_author');
 		$data['entry_filter_product'] = $this->language->get('entry_filter_product');
@@ -330,6 +339,7 @@ class ControllerExtensionModuleXdReview extends Controller {
 		$data['button_delete'] = $this->language->get('button_delete');
 		$data['button_filter'] = $this->language->get('button_filter');
 		$data['button_action'] = $this->language->get('button_action');
+		$data['button_submit'] = $this->language->get('button_submit');
 		$data['column_product'] = $this->language->get('column_product');
 		$data['column_author'] = $this->language->get('column_author');
 		$data['column_text'] = $this->language->get('column_text');
@@ -347,24 +357,9 @@ class ControllerExtensionModuleXdReview extends Controller {
 			$this->error['warning'] = $this->language->get('error_permission');
 		}
 
-		$min_length = isset($this->request->post['module_xd_review_min_length']) ? (int)$this->request->post['module_xd_review_min_length'] : 0;
-		if ($min_length < 1 || $min_length > 1000) {
-			$this->error['warning'] = $this->language->get('error_min_length');
-		}
-
-		$limit = isset($this->request->post['module_xd_review_limit']) ? (int)$this->request->post['module_xd_review_limit'] : 0;
-		if ($limit < 1 || $limit > 100) {
+		$limit = isset($this->request->post['xd_review']['limit']) ? (int)$this->request->post['xd_review']['limit'] : 0;
+		if ($limit < 1 || $limit > 12) {
 			$this->error['warning'] = $this->language->get('error_limit');
-		}
-
-		$thumbnail_width = isset($this->request->post['module_xd_review_thumbnail_width']) ? (int)$this->request->post['module_xd_review_thumbnail_width'] : 0;
-		if ($thumbnail_width < 1 || $thumbnail_width > 500) {
-			$this->error['warning'] = $this->language->get('error_thumbnail_width');
-		}
-
-		$thumbnail_height = isset($this->request->post['module_xd_review_thumbnail_height']) ? (int)$this->request->post['module_xd_review_thumbnail_height'] : 0;
-		if ($thumbnail_height < 1 || $thumbnail_height > 500) {
-			$this->error['warning'] = $this->language->get('error_thumbnail_height');
 		}
 
 		return !$this->error;
@@ -401,7 +396,7 @@ class ControllerExtensionModuleXdReview extends Controller {
 			$url .= '&page=' . $this->request->get['page'];
 		}
 
-		$this->response->redirect($this->url->link('extension/module/xd_review', 'user_token=' . $this->session->data['user_token'] . $url, true));
+		$this->response->redirect($this->url->link('extension/module/xd_review', 'user_token=' . $this->session->data['user_token'] . '&tab=reviews' . $url, true));
 	}
 
 	public function reject() {
@@ -435,7 +430,7 @@ class ControllerExtensionModuleXdReview extends Controller {
 			$url .= '&page=' . $this->request->get['page'];
 		}
 
-		$this->response->redirect($this->url->link('extension/module/xd_review', 'user_token=' . $this->session->data['user_token'] . $url, true));
+		$this->response->redirect($this->url->link('extension/module/xd_review', 'user_token=' . $this->session->data['user_token'] . '&tab=reviews' . $url, true));
 	}
 
 	public function delete() {
@@ -470,7 +465,7 @@ class ControllerExtensionModuleXdReview extends Controller {
 			$url .= '&page=' . $this->request->get['page'];
 		}
 
-		$this->response->redirect($this->url->link('extension/module/xd_review', 'user_token=' . $this->session->data['user_token'] . $url, true));
+		$this->response->redirect($this->url->link('extension/module/xd_review', 'user_token=' . $this->session->data['user_token'] . '&tab=reviews' . $url, true));
 	}
 
 	protected function validateReviews() {

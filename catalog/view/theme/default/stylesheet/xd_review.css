@@ -191,3 +191,7 @@
     background: #fff;
     border: 1px solid #111;
 }
+.xd-review-widget {
+    background-color: var(--xd-review-background, transparent);
+    color: var(--xd-review-text, inherit);
+}

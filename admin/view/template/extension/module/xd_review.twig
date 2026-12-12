@@ -1,238 +1,410 @@
 {{ header }}{{ column_left }}
-<div id="content">
-    <div class="page-header">
-        <div class="container-fluid">
-            <div class="pull-right">
-                <button type="submit" form="form-xd-review-settings" data-toggle="tooltip" title="{{ button_save }}" class="btn btn-primary"><i class="fa fa-save"></i></button>
-                <a href="{{ cancel }}" data-toggle="tooltip" title="{{ button_cancel }}" class="btn btn-default"><i class="fa fa-reply"></i></a>
-            </div>
-            <h1>{{ heading_title }}</h1>
-            <ul class="breadcrumb">
-                {% for breadcrumb in breadcrumbs %}<li><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>{% endfor %}
-            </ul>
-        </div>
-    </div>
-    <div class="container-fluid">
-        {% if error_warning %}
-            <div class="alert alert-danger alert-dismissible"><i class="fa fa-exclamation-circle"></i> {{ error_warning }}<button type="button" class="close" data-dismiss="alert">&times;</button></div>
-        {% endif %}
-        {% if success %}
-            <div class="alert alert-success alert-dismissible"><i class="fa fa-check-circle"></i> {{ success }}<button type="button" class="close" data-dismiss="alert">&times;</button></div>
-        {% endif %}
-        <ul class="nav nav-tabs">
-            <li{% if active_tab == 'settings' %} class="active"{% endif %}><a href="#tab-settings" data-toggle="tab">{{ tab_settings }}</a></li>
-            <li{% if active_tab == 'reviews' %} class="active"{% endif %}><a href="#tab-reviews" data-toggle="tab">{{ tab_reviews }}</a></li>
-        </ul>
-        <div class="tab-content" id="module-xd-review-tabs">
-            <div class="tab-pane{% if active_tab == 'settings' %} active{% endif %}" id="tab-settings">
-                <div class="panel panel-default">
-                    <div class="panel-heading"><h3 class="panel-title"><i class="fa fa-list"></i> {{ text_list }}</h3></div>
-                    <div class="panel-body">
-                        <p class="help-block">{{ help_widget_layout }}</p>
-                        <form action="{{ action }}" method="post" enctype="multipart/form-data" id="form-xd-review-settings" class="form-horizontal">
-                            <div class="form-group">
-                                <label class="col-sm-2 control-label" for="input-status">{{ entry_status }}</label>
-                                <div class="col-sm-10"><select name="module_xd_review_status" id="input-status" class="form-control">
-                                        <option value="1"{% if module_xd_review_status %} selected="selected"{% endif %}>{{ text_enabled }}</option>
-                                        <option value="0"{% if not module_xd_review_status %} selected="selected"{% endif %}>{{ text_disabled }}</option>
-                                    </select></div>
-                            </div>
-                            <div class="form-group">
-                                <label class="col-sm-2 control-label" for="input-limit">{{ entry_limit }}</label>
-                                <div class="col-sm-10"><input type="number" min="1" max="100" name="module_xd_review_limit" value="{{ module_xd_review_limit }}" id="input-limit" class="form-control"/></div>
-                            </div>
-                            <div class="form-group">
-                                <label class="col-sm-2 control-label" for="input-moderation">{{ entry_moderation }}</label>
-                                <div class="col-sm-10"><select name="module_xd_review_moderation" id="input-moderation" class="form-control">
-                                        <option value="1"{% if module_xd_review_moderation %} selected="selected"{% endif %}>{{ text_yes }}</option>
-                                        <option value="0"{% if not module_xd_review_moderation %} selected="selected"{% endif %}>{{ text_no }}</option>
-                                    </select></div>
-                            </div>
-                            <div class="form-group">
-                                <label class="col-sm-2 control-label" for="input-guest">{{ entry_guest }}</label>
-                                <div class="col-sm-10"><select name="module_xd_review_guest" id="input-guest" class="form-control">
-                                        <option value="1"{% if module_xd_review_guest %} selected="selected"{% endif %}>{{ text_yes }}</option>
-                                        <option value="0"{% if not module_xd_review_guest %} selected="selected"{% endif %}>{{ text_no }}</option>
-                                    </select></div>
-                            </div>
-                            <div class="form-group">
-                                <label class="col-sm-2 control-label" for="input-min-length">{{ entry_min_length }}</label>
-                                <div class="col-sm-10"><input type="number" min="1" max="1000" name="module_xd_review_min_length" value="{{ module_xd_review_min_length }}" id="input-min-length" class="form-control"/>
-                                    <p class="help-block">{{ help_min_length }}</p>
-                                </div>
-                            </div>
-                            <div class="form-group">
-                                <label class="col-sm-2 control-label" for="input-carousel">{{ entry_carousel }}</label>
-                                <div class="col-sm-10"><select name="module_xd_review_carousel" id="input-carousel" class="form-control">
-                                        <option value="1"{% if module_xd_review_carousel %} selected="selected"{% endif %}>{{ text_yes }}</option>
-                                        <option value="0"{% if not module_xd_review_carousel %} selected="selected"{% endif %}>{{ text_no }}</option>
-                                    </select></div>
-                            </div>
-                            <div class="form-group">
-                                <label class="col-sm-2 control-label" for="input-full-width">{{ entry_full_width }}</label>
-                                <div class="col-sm-10"><select name="module_xd_review_full_width" id="input-full-width" class="form-control">
-                                        <option value="1"{% if module_xd_review_full_width %} selected="selected"{% endif %}>{{ text_yes }}</option>
-                                        <option value="0"{% if not module_xd_review_full_width %} selected="selected"{% endif %}>{{ text_no }}</option>
-                                    </select></div>
-                            </div>
-                            <div class="form-group">
-                                <label class="col-sm-2 control-label" for="input-show-thumbnail">{{ entry_show_thumbnail }}</label>
-                                <div class="col-sm-10"><select name="module_xd_review_show_thumbnail" id="input-show-thumbnail" class="form-control">
-                                        <option value="1"{% if module_xd_review_show_thumbnail %} selected="selected"{% endif %}>{{ text_yes }}</option>
-                                        <option value="0"{% if not module_xd_review_show_thumbnail %} selected="selected"{% endif %}>{{ text_no }}</option>
-                                    </select></div>
-                            </div>
-                            <div class="form-group">
-                                <label class="col-sm-2 control-label" for="input-thumbnail-width">{{ entry_thumbnail_width }}</label>
-                                <div class="col-sm-10"><input type="number" min="1" max="500" name="module_xd_review_thumbnail_width" value="{{ module_xd_review_thumbnail_width }}" id="input-thumbnail-width" class="form-control"/></div>
-                            </div>
-                            <div class="form-group">
-                                <label class="col-sm-2 control-label" for="input-thumbnail-height">{{ entry_thumbnail_height }}</label>
-                                <div class="col-sm-10"><input type="number" min="1" max="500" name="module_xd_review_thumbnail_height" value="{{ module_xd_review_thumbnail_height }}" id="input-thumbnail-height" class="form-control"/></div>
-                            </div>
-                            <div class="form-group">
-                                <label class="col-sm-2 control-label">{{ entry_panel_title }}</label>
-                                <div class="col-sm-10">
-                                    <ul class="nav nav-tabs" id="panel-title-language">
-                                        {% for language in languages %}
-                                            <li{% if loop.first %} class="active"{% endif %}><a href="#panel-title-language-{{ language.language_id }}" data-toggle="tab"><img src="language/{{ language.code }}/{{ language.code }}.png" title="{{ language.name }}"/> {{ language.name }}</a></li>
-                                        {% endfor %}
-                                    </ul>
-                                    <div class="tab-content">
-                                        {% for language in languages %}
-                                            <div class="tab-pane{% if loop.first %} active{% endif %}" id="panel-title-language-{{ language.language_id }}">
-                                                <input type="text" name="module_xd_review_panel_title[{{ language.language_id }}]" value="{{ module_xd_review_panel_title[language.language_id] ? module_xd_review_panel_title[language.language_id] }}" id="input-panel-title-{{ language.language_id }}" class="form-control"/>
+<div id="content" class="xd-admin xd-review-admin">
+	<div class="page-header xd-page-header">
+		<div class="container-fluid">
+			<div class="float-end xd-page-actions">
+				<button type="submit" form="form-xd-review-settings" name="save_continue" value="1" data-toggle="tooltip" data-bs-toggle="tooltip" data-placement="top" title="{{ button_save_continue }}" class="btn btn-success"><i class="ti ti-device-floppy"></i></button>
+				<button type="submit" form="form-xd-review-settings" name="save" value="1" data-toggle="tooltip" data-bs-toggle="tooltip" data-placement="top" title="{{ button_save_and_exit }}" class="btn btn-primary"><i class="ti ti-device-floppy"></i> <i class="ti ti-arrow-back"></i></button>
+				<a href="{{ cancel }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-placement="top" title="{{ button_cancel }}" class="btn btn-secondary"><i class="ti ti-arrow-back"></i></a>
+			</div>
+			<h1>{{ heading_title }}</h1>
+			<ol class="breadcrumb xd-breadcrumb">
+				{% for breadcrumb in breadcrumbs %}
+                    <li><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+                {% endfor %}
+			</ol>
+		</div>
+	</div>
+	<div class="container-fluid">
+		{% if error_warning %}
+			<div class="alert alert-danger alert-dismissible" role="alert"><i class="ti ti-alert-circle me-2"></i>{{ error_warning }}<button type="button" class="btn-close" data-dismiss="alert" data-bs-dismiss="alert" aria-label="Close"></button></div>
+		{% endif %}
+		{% if success %}
+			<div class="alert alert-success alert-dismissible" role="alert"><i class="ti ti-circle-check me-2"></i>{{ success }}<button type="button" class="btn-close" data-dismiss="alert" data-bs-dismiss="alert" aria-label="Close"></button></div>
+		{% endif %}
+
+		<div class="card xd-review-tabs-card">
+			<div class="card-header">
+				<ul class="nav nav-tabs card-header-tabs" role="tablist">
+					<li class="nav-item" role="presentation">
+						<a href="#tab-settings"
+						   id="tab-settings-btn"
+						   class="nav-link{% if active_tab == 'settings' %} active{% endif %}"
+						   data-bs-toggle="tab"
+						   data-bs-target="#tab-settings"
+						   role="tab"
+						   aria-controls="tab-settings"
+						   aria-selected="{% if active_tab == 'settings' %}true{% else %}false{% endif %}">
+							<i class="ti ti-adjustments me-2"></i>{{ tab_settings }}
+						</a>
+					</li>
+					<li class="nav-item" role="presentation">
+						<a href="#tab-reviews"
+						   id="tab-reviews-btn"
+						   class="nav-link{% if active_tab == 'reviews' %} active{% endif %}"
+						   data-bs-toggle="tab"
+						   data-bs-target="#tab-reviews"
+						   role="tab"
+						   aria-controls="tab-reviews"
+						   aria-selected="{% if active_tab == 'reviews' %}true{% else %}false{% endif %}"
+						   {% if active_tab != 'reviews' %}tabindex="-1"{% endif %}>
+							<i class="ti ti-messages me-2"></i>{{ tab_reviews }}
+						</a>
+					</li>
+				</ul>
+			</div>
+			<div class="card-body">
+				<div class="tab-content" id="module-xd-review-tabs">
+                    <div class="tab-pane{% if active_tab == 'settings' %} active{% endif %}" id="tab-settings" role="tabpanel" aria-labelledby="tab-settings-btn">
+                        <form action="{{ action }}" method="post" enctype="multipart/form-data" id="form-xd-review-settings">
+                            <div class="card xd-settings-card">
+                                <div class="card-header"><h3 class="card-title"><i class="ti ti-adjustments me-2"></i>{{ text_settings }}</h3></div>
+                                <div class="card-body">
+                                    <p class="text-secondary mb-4">{{ help_widget_layout }}</p>
+                                    <div class="row mb-4">
+                                        <label class="col-sm-2 col-form-label" for="input-status">{{ entry_status }}</label>
+                                        <div class="col-sm-10">
+                                            <input type="hidden" name="xd_review[status]" value="0">
+                                            <div class="form-check form-switch d-flex align-items-center gap-3 ps-0">
+                                                <input type="checkbox" name="xd_review[status]" value="1" id="input-status" class="form-check-input"{% if xd_review_status == 1 %} checked{% endif %}>
+                                                <label class="form-check-label" for="input-status" id="status-label">{% if xd_review_status == 1 %}{{ text_enabled }}{% else %}{{ text_disabled }}{% endif %}</label>
                                             </div>
-                                        {% endfor %}
+                                        </div>
+                                    </div>
+                                    <div class="row mb-4">
+                                        <label class="col-sm-2 col-form-label" for="input-panel-title">{{ entry_panel_title }}</label>
+                                        <div class="col-sm-10">
+                                            {% for language in languages %}
+                                                <div class="input-group mb-2">
+                                                    <span class="input-group-text"><img src="language/{{ language.code }}/{{ language.code }}.png" title="{{ language.name }}"></span>
+                                                    <input type="text"
+                                                        name="xd_review[panel_title][{{ language.language_id }}]"
+                                                        value="{{ xd_review_panel_title[language.language_id] ? xd_review_panel_title[language.language_id] : '' }}"
+                                                        id="input-panel-title-{{ language.language_id }}"
+                                                        placeholder="{{ entry_panel_title }} ({{ language.name }})"
+                                                        class="form-control">
+                                                </div>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                    <div class="row mb-4">
+                                        <label class="col-sm-2 col-form-label">{{ entry_stretch }}</label>
+                                        <div class="col-sm-10">
+                                            <div class="row g-3">
+                                                <div class="col-sm-6">
+                                                    <div class="form-check form-switch d-flex align-items-center gap-3 ps-0">
+                                                        <input type="hidden" name="xd_review[full_width]" value="0">
+                                                        <input type="checkbox" name="xd_review[full_width]" value="1" id="full-width-enabled" class="form-check-input"{% if xd_review_full_width == 1 %} checked{% endif %}>
+                                                        <label class="form-check-label" for="full-width-enabled">{{ entry_full_width }}</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-sm-6">
+                                                    <div class="form-check form-switch d-flex align-items-center gap-3 ps-0">
+                                                        <input type="hidden" name="xd_review[content_full_width]" value="0">
+                                                        <input type="checkbox" name="xd_review[content_full_width]" value="1" id="content-full-width-enabled" class="form-check-input"{% if xd_review_content_full_width == 1 %} checked{% endif %}>
+                                                        <label class="form-check-label" for="content-full-width-enabled">{{ entry_content_full_width }}</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row mb-4">
+                                        <label class="col-sm-2 col-form-label">{{ entry_reviews }}</label>
+                                        <div class="col-sm-10">
+                                            <div class="row g-3">
+                                                <div class="col-sm-6">
+                                                    <div class="d-flex align-items-center gap-3">
+                                                        <div class="number-input xd-review-number-input">
+                                                            <button type="button" class="btn btn-icon xd-review-number-decrement" data-bs-number-input-action="decrement" aria-label="{{ entry_decrease }}"><i class="ti ti-minus"></i></button>
+                                                            <input type="number" class="form-control" name="xd_review[limit]" value="{{ xd_review_limit }}" id="input-limit" min="1" max="12">
+                                                            <button type="button" class="btn btn-icon xd-review-number-increment" data-bs-number-input-action="increment" aria-label="{{ entry_increase }}"><i class="ti ti-plus"></i></button>
+                                                        </div>
+                                                        <label class="form-check-label mb-0" for="input-limit">{{ entry_limit }}</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-sm-6">
+                                                    <input type="hidden" name="xd_review[carousel]" value="0">
+                                                    <div class="form-check form-switch d-flex align-items-center gap-3 ps-0">
+                                                        <input type="checkbox" name="xd_review[carousel]" value="1" id="input-carousel" class="form-check-input"{% if xd_review_carousel == 1 %} checked{% endif %}>
+                                                        <label class="form-check-label" for="input-carousel">{{ entry_carousel }}</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row mb-4">
+                                        <label class="col-sm-2 col-form-label">{{ entry_colors }}</label>
+                                        <div class="col-sm-10">
+                                            <input type="hidden" name="xd_review[background_color_enabled]" value="1">
+                                            <div class="row g-3">
+                                                <div class="col-sm-6">
+                                                    <div class="d-flex align-items-center gap-3">
+                                                        <div class="input-group xd-color-picker" data-format="rgba">
+                                                            <span class="input-group-text xd-color-swatch" role="button" tabindex="0" aria-label="{{ entry_background_color }}"></span>
+                                                            <input type="text" name="xd_review[background_color]" value="{{ xd_review_background_color }}" id="input-background-color" class="form-control xd-color-value" spellcheck="false" autocomplete="off">
+                                                            <button type="button" class="btn btn-danger xd-reset-color" data-target="#input-background-color" data-toggle="tooltip" data-bs-toggle="tooltip" data-placement="top" title="{{ button_reset_color }}">
+                                                                <i class="ti ti-trash"></i>
+                                                            </button>
+                                                        </div>
+                                                        <label class="form-label mb-0" for="input-background-color">{{ entry_background_color_short }}</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-sm-6">
+                                                    <div class="d-flex align-items-center gap-3">
+                                                        <div class="input-group xd-color-picker" data-format="rgba">
+                                                            <span class="input-group-text xd-color-swatch" role="button" tabindex="0" aria-label="{{ entry_text_color }}"></span>
+                                                            <input type="text" name="xd_review[text_color]" value="{{ xd_review_text_color }}" id="input-text-color" class="form-control xd-color-value" spellcheck="false" autocomplete="off">
+                                                            <button type="button" class="btn btn-danger xd-reset-color" data-target="#input-text-color" data-toggle="tooltip" data-bs-toggle="tooltip" data-placement="top" title="{{ button_reset_color }}">
+                                                                <i class="ti ti-trash"></i>
+                                                            </button>
+                                                        </div>
+                                                        <label class="form-label mb-0" for="input-text-color">{{ entry_text_color }}</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                         </form>
                     </div>
-                </div>
-            </div>
-            <div class="tab-pane{% if active_tab == 'reviews' %} active{% endif %}" id="tab-reviews">
-                <div class="row">
-                    <div class="col-md-3 col-md-push-9 col-sm-12 hidden-sm hidden-xs">
-                        <div class="panel panel-default">
-                            <div class="panel-heading"><h3 class="panel-title"><i class="fa fa-filter"></i> {{ text_filter }}</h3></div>
-                            <div class="panel-body" style="padding-top: 0; padding-bottom: 0;">
-                                <form action="{{ action }}" method="get" id="form-xd-review-reviews" class="">
-                                    <input type="hidden" name="route" value="extension/module/xd_review"/>
-                                    <input type="hidden" name="user_token" value="{{ user_token }}"/>
-                                    <input type="hidden" name="tab" value="reviews"/>
-                                    <div class="form-group">
-                                        <label class="control-label">{{ entry_author }}</label>
-                                        <div class="col-12"><input type="text" name="filter_author" value="{{ filter_author }}" placeholder="{{ entry_author }}" class="form-control"/></div>
-                                    </div>
-                                    <div class="form-group">
-                                        <label class="control-label">{{ entry_filter_product }}</label>
-                                        <div class="col-12"><input type="text" name="filter_product" value="{{ filter_product }}" placeholder="{{ entry_filter_product }}" class="form-control"/></div>
-                                    </div>
-                                    <div class="form-group">
-                                        <label class="control-label">{{ entry_filter_rating }}</label>
-                                        <div class="col-12"><select name="filter_rating" class="form-control">
-                                                {% for rating in filter_rating_options %}
-                                                    <option value="{{ rating[0] }}"{% if filter_rating == rating[0] %} selected="selected"{% endif %}>{{ rating[1] }}</option>
-                                                {% endfor %}
-                                            </select></div>
-                                    </div>
-                                    <div class="form-group">
-                                        <label class="control-label">{{ entry_filter_status }}</label>
-                                        <div class="col-12"><select name="filter_status" class="form-control">
-                                                {% for status in filter_status_options %}
-                                                    <option value="{{ status[0] }}"{% if filter_status == status[0] %} selected="selected"{% endif %}>{{ status[1] }}</option>
-                                                {% endfor %}
-                                            </select></div>
-                                    </div>
-                                    <div class="form-group">
-                                        <div class="text-right">
-                                            <button type="submit" id="button-filter" data-toggle="tooltip" title="{{ button_filter }}" class="btn btn-primary"><i class="fa fa-filter"></i>&nbsp;{{ text_filter }}</button>
-                                        </div>
-                                    </div>
-                                </form>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-9 col-md-pull-3 col-sm-12">
-                        <div class="panel panel-default">
-                            <div class="panel-heading"><h3 class="panel-title"><i class="fa fa-pencil"></i> {{ text_list }}</h3></div>
-                            <div class="panel-body">
-                                <form action="{{ action }}" method="post" enctype="multipart/form-data" id="form-review" class="form-horizontal">
-                                    <input type="hidden" name="tab" value="reviews"/>
-                                    <div class="table-responsive">
-                                        <table class="table table-bordered table-hover">
-                                            <thead>
-                                                <tr>
-                                                    <td class="text-center"><input type="checkbox" onclick="$('#form-review input[type=checkbox]').not(this).prop('checked', this.checked);"/></td>
-                                                    <td class="text-left">{{ column_product }}</td>
-                                                    <td class="text-left">{{ column_author }}</td>
-                                                    <td class="text-left">{{ column_text }}</td>
-                                                    <td class="text-center">{{ column_rating }}</td>
-                                                    <td class="text-center">{{ column_status }}</td>
-                                                    <td class="text-left">{{ column_date_added }}</td>
-                                                    <td class="text-right" style="min-width:100px">{{ column_action }}</td>
-                                                </tr>
-                                            </thead>
-                                            <tbody>
-                                                {% if reviews %}
-                                                    {% for review in reviews %}
+
+                    <div class="tab-pane{% if active_tab == 'reviews' %} active{% endif %}" id="tab-reviews" role="tabpanel" aria-labelledby="tab-reviews-btn">
+                        <div class="row g-3">
+                            <div class="col-lg-9 order-lg-1">
+                                <div class="card xd-settings-card">
+                                    <div class="card-header"><h3 class="card-title"><i class="ti ti-messages me-2"></i>{{ text_list }}</h3></div>
+                                    <div class="card-body">
+                                        <form action="{{ action }}" method="post" enctype="multipart/form-data" id="form-review">
+                                            <input type="hidden" name="tab" value="reviews">
+                                            <div class="table-responsive">
+                                                <table class="table table-striped table-bordered table-hover">
+                                                    <thead>
                                                         <tr>
-                                                            <td class="text-center"><input type="checkbox" name="selected[]" value="{{ review.review_id }}"{% if review.review_id in selected_reviews %} checked="checked"{% endif %}/></td>
-                                                            <td class="text-left">{{ review.product_name }}</td>
-                                                            <td class="text-left">{{ review.author }}</td>
-                                                            <td class="text-left">
-                                                                <details>
-                                                                    <summary style="display: block; max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer;">{{ review.text }}</summary>
-                                                                    <div style="max-width: 260px; white-space: normal; overflow-wrap: anywhere;">{{ review.text }}</div>
-                                                                </details>
-                                                            </td>
-                                                            <td class="text-center">{{ review.rating }}</td>
-                                                            <td class="text-center">{% if review.status == 1 %}<span class="label label-success">{{ text_approved }}</span>{% else %}<span class="label label-warning">{{ text_pending }}</span>{% endif %}</td>
-                                                            <td class="text-left">{{ review.date_added }}</td>
-                                                            <td class="text-right">
-                                                                <a href="{{ review.approve }}" data-toggle="tooltip" title="{{ button_approve }}" class="btn btn-success btn-xs"><i class="fa fa-check"></i></a>
-                                                                <a href="{{ review.reject }}" data-toggle="tooltip" title="{{ button_reject }}" class="btn btn-warning btn-xs"><i class="fa fa-ban"></i></a>
-                                                                <a href="{{ review.delete }}" data-toggle="tooltip" title="{{ button_delete }}" class="btn btn-danger btn-xs"><i class="fa fa-trash-o"></i></a>
-                                                            </td>
+                                                            <th class="text-center"><input type="checkbox" class="form-check-input" id="check-all"></th>
+                                                            <th>{{ column_product }}</th>
+                                                            <th>{{ column_author }}</th>
+                                                            <th>{{ column_text }}</th>
+                                                            <th class="text-center">{{ column_rating }}</th>
+                                                            <th class="text-center">{{ column_status }}</th>
+                                                            <th>{{ column_date_added }}</th>
+                                                            <th class="text-end">{{ column_action }}</th>
                                                         </tr>
-                                                    {% endfor %}
-                                                {% else %}
-                                                    <tr><td class="text-center" colspan="8">{{ text_no_results }}</td></tr>
-                                                {% endif %}
-                                            </tbody>
-                                        </table>
+                                                    </thead>
+                                                    <tbody>
+                                                        {% if reviews %}
+                                                            {% for review in reviews %}
+                                                                <tr>
+                                                                    <td class="text-center"><input type="checkbox" class="form-check-input" name="selected[]" value="{{ review.review_id }}"{% if review.review_id in selected_reviews %} checked{% endif %}></td>
+                                                                    <td>{{ review.product_name }}</td>
+                                                                    <td>{{ review.author }}</td>
+                                                                    <td>
+                                                                        <details>
+                                                                            <summary class="xd-review-summary">
+                                                                                <i class="ti ti-caret-down xd-review-caret"></i>
+                                                                                <span class="xd-review-summary-text">{{ review.text }}</span>
+                                                                            </summary>
+                                                                        </details>
+                                                                    </td>
+                                                                    <td class="text-center">{{ review.rating }}</td>
+                                                                    <td class="text-center">{% if review.status == 1 %}<span class="badge bg-green text-green-fg">{{ text_approved }}</span>{% else %}<span class="badge bg-yellow text-yellow-fg">{{ text_pending }}</span>{% endif %}</td>
+                                                                    <td>{{ review.date_added }}</td>
+                                                                    <td class="text-end text-nowrap">
+                                                                        <a href="{{ review.approve }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-placement="top" title="{{ button_approve }}" class="btn btn-success btn-sm"><i class="ti ti-check"></i></a>
+                                                                        <a href="{{ review.reject }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-placement="top" title="{{ button_reject }}" class="btn btn-warning btn-sm"><i class="ti ti-ban"></i></a>
+                                                                        <a href="{{ review.delete }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-placement="top" title="{{ button_delete }}" class="btn btn-danger btn-sm"><i class="ti ti-trash"></i></a>
+                                                                    </td>
+                                                                </tr>
+                                                            {% endfor %}
+                                                        {% else %}
+                                                            <tr><td class="text-center" colspan="8">{{ text_no_results }}</td></tr>
+                                                        {% endif %}
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                            <div class="row my-3 g-3 justify-content-end">
+                                                <label for="input-action" class="col-md-auto col-form-label">{{ text_selected }}</label>
+                                                <div class="col-md-4">
+                                                    <select name="action" id="input-action" class="form-select">
+                                                        <option value="approve"{% if selected_action == 'approve' %} selected{% endif %}>{{ button_approve }}</option>
+                                                        <option value="reject"{% if selected_action == 'reject' %} selected{% endif %}>{{ button_reject }}</option>
+                                                        <option value="delete"{% if selected_action == 'delete' %} selected{% endif %}>{{ button_delete }}</option>
+                                                    </select>
+                                                </div>
+                                                <div class="col-md-auto">
+                                                    <button type="submit" id="button-action" data-toggle="tooltip" data-bs-toggle="tooltip" data-placement="top" title="{{ button_action }}" class="btn btn-primary" disabled><i class="ti ti-checks me-1"></i>{{ button_submit }}</button>
+                                                </div>
+                                            </div>
+                                            <div class="d-flex flex-wrap justify-content-between align-items-center mt-3 gap-2">
+                                                <div class="text-secondary">{{ results }}</div>
+                                                <div>{{ pagination }}</div>
+                                            </div>
+                                        </form>
                                     </div>
-                                    <div class="form-group">
-                                        <label for="input-action" class="col-md-3 control-label text-right">{{ text_selected }}</label>
-                                        <div class="col-md-6">
-                                            <select name="action" id="input-action" class="form-control">
-                                                <option value="approve"{% if selected_action == 'approve' %} selected="selected"{% endif %}>{{ button_approve }}</option>
-                                                <option value="reject"{% if selected_action == 'reject' %} selected="selected"{% endif %}>{{ button_reject }}</option>
-                                                <option value="delete"{% if selected_action == 'delete' %} selected="selected"{% endif %}>{{ button_delete }}</option>
-                                            </select>
-                                        </div>
-                                        <div class="col-md-3">
-                                            <button type="submit" id="button-action" form="form-review" data-toggle="tooltip" title="{{ button_action }}" class="btn btn-primary" disabled="disabled">{{ button_submit }}</button>
-                                        </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-3 order-lg-2">
+                                <div class="card xd-settings-card">
+                                    <div class="card-header"><h3 class="card-title"><i class="ti ti-filter me-2"></i>{{ text_filter }}</h3></div>
+                                    <div class="card-body">
+                                        <form action="{{ action }}" method="get" id="form-xd-review-reviews">
+                                            <input type="hidden" name="route" value="extension/module/xd_review">
+                                            <input type="hidden" name="user_token" value="{{ user_token }}">
+                                            <input type="hidden" name="tab" value="reviews">
+                                            <div class="mb-3">
+                                                <label class="form-label" for="filter-author">{{ entry_author }}</label>
+                                                <input type="text" name="filter_author" value="{{ filter_author }}" id="filter-author" placeholder="{{ entry_author }}" class="form-control">
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label" for="filter-product">{{ entry_filter_product }}</label>
+                                                <input type="text" name="filter_product" value="{{ filter_product }}" id="filter-product" placeholder="{{ entry_filter_product }}" class="form-control">
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label" for="filter-rating">{{ entry_filter_rating }}</label>
+                                                <select name="filter_rating" id="filter-rating" class="form-select">
+                                                    {% for rating in filter_rating_options %}<option value="{{ rating[0] }}"{% if filter_rating == rating[0] %} selected{% endif %}>{{ rating[1] }}</option>{% endfor %}
+                                                </select>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label" for="filter-status">{{ entry_filter_status }}</label>
+                                                <select name="filter_status" id="filter-status" class="form-select">
+                                                    {% for status in filter_status_options %}<option value="{{ status[0] }}"{% if filter_status == status[0] %} selected{% endif %}>{{ status[1] }}</option>{% endfor %}
+                                                </select>
+                                            </div>
+                                            <div class="text-end">
+                                                <button type="submit" id="button-filter" data-toggle="tooltip" data-bs-toggle="tooltip" data-placement="top" title="{{ button_filter }}" class="btn btn-primary"><i class="ti ti-filter me-1"></i>{{ button_filter }}</button>
+                                            </div>
+                                        </form>
                                     </div>
-                                    <div class="form-group">
-                                        <div class="col-sm-offset-2 col-sm-10">{{ results }}</div>
-                                        <div class="col-sm-6 text-left">{{ pagination }}</div>
-                                    </div>
-                                </form>
-                                <script type="text/javascript">
-                                    $('#form-review').on('change', 'input[type="checkbox"]', function() {
-                                        $('#button-action').prop('disabled', $('#form-review input[name="selected[]"]:checked').length === 0);
-                                    });
-                                    $('#button-action').prop('disabled', $('#form-review input[name="selected[]"]:checked').length === 0);
-                                </script>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </div>
+		</div>
+	</div>
 </div>
+<script type="text/javascript">
+$('.xd-color-picker').each(function() {
+    var $picker = $(this);
+    var $input = $picker.find('.xd-color-value');
+    var $swatch = $picker.find('.xd-color-swatch');
+
+    function updateSwatch(value) {
+        $swatch.css('background-image', value ? 'none' : '');
+        $swatch.css('background-color', value || 'transparent');
+    }
+
+    function hexToRgba(value) {
+        var hex = value.match(/^#([0-9a-f]{6}|[0-9a-f]{3})$/i);
+        if (!hex) {
+            return value;
+        }
+
+        var digits = hex[1];
+        if (digits.length === 3) {
+            digits = digits.split('').map(function(digit) {
+                return digit + digit;
+            }).join('');
+        }
+
+        return 'rgba(' + parseInt(digits.substr(0, 2), 16) + ',' +
+            parseInt(digits.substr(2, 2), 16) + ',' +
+            parseInt(digits.substr(4, 2), 16) + ',1)';
+    }
+
+    var initialValue = hexToRgba($input.val());
+    if (initialValue !== $input.val()) {
+        $input.val(initialValue);
+    }
+    updateSwatch(initialValue);
+
+    function ensurePicker() {
+        if ($picker.data('colorpicker')) {
+            return $picker.data('colorpicker');
+        }
+        $picker.colorpicker({
+            format: 'rgba',
+            align: 'right',
+            component: false,
+            color: $input.val() || 'rgba(0,0,0,0)'
+        });
+        return $picker.data('colorpicker');
+    }
+
+    $input.on('change keyup', function() {
+        updateSwatch($(this).val());
+    });
+    $picker.on('changeColor', function(event) {
+        updateSwatch(event.color ? event.color.toString('rgba') : '');
+    });
+    $input.on('focus click', function() {
+        ensurePicker().show();
+    });
+    $swatch.on('click', function(event) {
+        event.preventDefault();
+        ensurePicker().show();
+    });
+});
+
+$(document).on('click', '.xd-reset-color', function() {
+    var $target = $($(this).data('target'));
+    var $picker = $target.closest('.xd-color-picker');
+    var $swatch = $picker.find('.xd-color-swatch');
+    $target.val('').trigger('change');
+    $swatch.css('background-image', '');
+    $swatch.css('background-color', 'transparent');
+    if ($picker.data('colorpicker')) {
+        $picker.colorpicker('destroy');
+    }
+});
+
+$('#input-status').on('change', function() {
+	$('#status-label').text($(this).is(':checked') ? '{{ text_enabled|escape('js') }}' : '{{ text_disabled|escape('js') }}');
+});
+$('#check-all').on('change', function() {
+	$('#form-review input[name="selected[]"]').prop('checked', this.checked).trigger('change');
+});
+$('#form-review').on('change', 'input[name="selected[]"]', function() {
+	$('#button-action').prop('disabled', $('#form-review input[name="selected[]"]:checked').length === 0);
+});
+$('#button-action').prop('disabled', $('#form-review input[name="selected[]"]:checked').length === 0);
+
+$('.xd-review-number-input').each(function() {
+    var $container = $(this);
+    var $input = $container.find('input');
+    var $decrement = $container.find('.xd-review-number-decrement');
+    var $increment = $container.find('.xd-review-number-increment');
+    var min = parseInt($input.attr('min'), 10) || 1;
+    var max = parseInt($input.attr('max'), 10) || 100;
+
+    function normalize(value) {
+        var number = parseInt(value, 10);
+        if (isNaN(number)) {
+            number = min;
+        }
+        return Math.max(min, Math.min(max, number));
+    }
+
+    function update(value) {
+        var number = normalize(value);
+        $input.val(number);
+        $decrement.prop('disabled', number <= min);
+        $increment.prop('disabled', number >= max);
+    }
+
+    $decrement.on('click', function() {
+        update(parseInt($input.val(), 10) - 1);
+    });
+    $increment.on('click', function() {
+        update(parseInt($input.val(), 10) + 1);
+    });
+    $input.on('input change', function() {
+        update($input.val());
+    });
+
+    update($input.val());
+});
+</script>
 {{ footer }}

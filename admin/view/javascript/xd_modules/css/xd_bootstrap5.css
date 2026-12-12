@@ -1,0 +1,726 @@
+/*
+ * OpenCart 3 compatibility overrides for the Bootstrap 5 admin test.
+ * These rules restore the shared admin shell outside #content.
+ */
+body {
+    font-family: 'Open Sans', sans-serif;
+    font-size: var(--tblr-body-font-size, 14px);
+
+    line-height: 1.42857143;
+
+    color: #545454;
+}
+
+/* XD module alerts must not inherit OpenCart's overflow: auto. */
+.xd-admin .alert {
+    max-width: 100%;
+
+    overflow: hidden;
+}
+
+.xd-admin .alert-dismissible .btn-close {
+    padding: 8px;
+}
+
+#header,
+#column-left,
+#footer {
+    font-family: 'Open Sans', sans-serif;
+}
+
+#header {
+    display: block;
+
+    width: 100%;
+    min-height: 0;
+
+    margin: 0;
+
+    background: #ffffff;
+    border-bottom: 1px solid #d8d8d8;
+    border-radius: 0;
+    box-shadow: 0 0 3px #ccc;
+}
+
+#header .container-fluid {
+    width: 100%;
+
+    padding: 0;
+    margin: 0;
+}
+
+#header .container-fluid:before,
+#header .container-fluid:after {
+    content: none;
+}
+
+#header .navbar-header {
+    float: left;
+
+    width: 235px;
+    height: auto;
+
+    border-right: 1px solid #eee;
+}
+
+#header .navbar-brand {
+    float: left;
+
+    height: auto;
+
+    padding: 15px;
+    margin-left: 8px;
+}
+
+#header .navbar-nav {
+    float: left;
+
+    display: flex;
+
+    flex-direction: row;
+
+    padding-left: 0;
+    margin: 0;
+
+    list-style: none;
+}
+
+#header .navbar-nav>li {
+    float: none;
+
+    display: inline-block;
+}
+
+#header .navbar-right {
+    float: right;
+
+    margin: 0;
+}
+
+#header .navbar-right>li {
+    border-left: 1px solid #eee;
+}
+
+#header .nav>li>a {
+    display: block;
+
+    padding: 0 21px;
+
+    line-height: 45px;
+
+    color: #6d6d6d;
+
+    text-decoration: none;
+}
+
+#header .nav>li>a:hover,
+#header .nav>li>a:focus {
+    background: transparent;
+}
+
+#header .nav>li.dropdown>a {
+    padding-right: 10px;
+    padding-left: 10px;
+}
+
+#header .nav>li.dropdown>a>i {
+    display: none;
+}
+
+#header .nav>li.dropdown>a::after {
+    display: none;
+}
+
+#header #user-profile {
+    max-width: 30px;
+
+    margin-right: 15px;
+}
+
+#header .dropdown-menu {
+    position: absolute;
+    top: 100%;
+    z-index: 1000;
+
+    display: none;
+
+    min-width: 160px;
+
+    padding: 5px 0;
+    margin: 2px 0 0;
+
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 4px;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.175);
+}
+
+#header .dropdown-menu-right {
+    right: 0;
+    left: auto;
+}
+
+#header .dropdown.open>.dropdown-menu,
+#header .dropdown-menu.show {
+    display: block;
+}
+
+#header .dropdown-menu>li>a {
+    clear: both;
+
+    display: block;
+
+    padding: 3px 20px;
+
+    font-weight: 400;
+
+    line-height: 1.42857143;
+
+    color: #333333;
+
+    white-space: nowrap;
+}
+
+#header .dropdown-menu>li>a:hover,
+#header .dropdown-menu>li>a:focus {
+    color: #262626;
+
+    text-decoration: none;
+
+    background: #f5f5f5;
+}
+
+#header .dropdown-header,
+#header .divider {
+    box-sizing: border-box;
+}
+
+#header .dropdown-header {
+    display: block;
+
+    padding: 3px 20px;
+
+    font-size: 12px;
+
+    line-height: 1.42857143;
+
+    color: #777777;
+}
+
+#header .divider {
+    height: 1px;
+
+    margin: 9px 0;
+
+    overflow: hidden;
+
+    background: #e5e5e5;
+}
+
+#button-menu {
+    float: left;
+
+    display: inline-block;
+
+    padding: 10px 16px;
+
+    font-size: 24px;
+
+    line-height: 25px;
+
+    color: #6d6d6d;
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+    border-right: 1px solid #eee;
+}
+
+#column-left {
+    position: absolute;
+    top: 0;
+    left: -235px;
+    z-index: 10;
+
+    width: 235px;
+    height: 100%;
+
+    overflow: auto;
+
+    background: #242d37;
+}
+
+#column-left.active {
+    left: 0;
+}
+
+#column-left #navigation {
+    display: block;
+
+    padding: 15px;
+
+    color: #ffffff;
+
+    text-transform: uppercase;
+
+    background: #19222e;
+}
+
+#column-left #menu,
+#column-left #menu ul,
+#column-left #menu li {
+    padding: 0;
+    margin: 0;
+
+    list-style: none;
+}
+
+#column-left #menu li a {
+    display: block;
+
+    padding: 10px;
+
+    text-decoration: none;
+
+    cursor: pointer;
+}
+
+#column-left #menu>li {
+    position: relative;
+
+    border-bottom: 1px solid #2b3642;
+}
+
+#column-left #menu>li>a {
+    padding-left: 20px;
+
+    font-size: 14px;
+
+    color: #b3cbdd;
+}
+
+#column-left #menu>li>a:hover {
+    background: #444444;
+}
+
+#column-left #menu>li.active>a {
+    color: #0b91d2;
+
+    background: #171b21;
+}
+
+#column-left #menu>li>ul {
+    background: #293141;
+}
+
+#column-left #menu li li a {
+    color: #7f8a9b;
+}
+
+#column-left #menu li li a:hover,
+#column-left #menu li li.active>a {
+    color: #ffffff;
+
+    background: #242d37;
+}
+
+#column-left #menu li ul a {
+    padding-left: 20px;
+}
+
+#column-left #menu li li ul a {
+    padding-left: 40px;
+}
+
+#column-left #menu li li li ul a {
+    padding-left: 60px;
+}
+
+#column-left #menu li li li li ul a {
+    padding-left: 80px;
+}
+
+#column-left .collapse,
+#column-left .collapsing {
+    height: 0;
+
+    overflow: hidden;
+}
+
+#column-left .collapse.in,
+#column-left .collapse.show {
+    display: block;
+
+    height: auto;
+
+    overflow: visible;
+}
+
+#footer {
+    height: auto;
+
+    padding-bottom: 18px;
+
+    text-align: center;
+}
+
+#container,
+#header,
+#column-left,
+#footer {
+    box-sizing: border-box;
+}
+
+#content {
+    padding-bottom: 0px;
+}
+
+/* OpenCart 3 tooltip compatibility */
+body>.tooltip {
+    z-index: 1070;
+
+    display: block;
+    visibility: visible;
+
+    pointer-events: none;
+
+    opacity: 0.9;
+}
+
+body>.tooltip.fade.in {
+    opacity: 0.9;
+}
+
+body>.tooltip.show {
+    opacity: 0.9;
+}
+
+body>.tooltip .tooltip-inner {
+    max-width: var(--xd-tooltip-max-width, 200px);
+
+    padding: var(--xd-tooltip-padding-y, 3px) var(--xd-tooltip-padding-x, 8px);
+
+    font-size: var(--xd-tooltip-font-size, 12px);
+
+    line-height: var(--xd-tooltip-line-height, 1.4285714286);
+
+    color: var(--xd-tooltip-color, #ffffff);
+
+    background: var(--xd-tooltip-bg, #000000);
+    border-radius: var(--xd-tooltip-border-radius, 3px);
+}
+
+/* OpenCart 3 popover/modal compatibility with Bootstrap 5 CSS */
+body>.popover:not(.xd-image-popover) {
+    z-index: 1060;
+
+    visibility: visible;
+
+    pointer-events: auto;
+
+    opacity: 0.9;
+}
+
+body>.popover.fade.in:not(.xd-image-popover) {
+    opacity: 0.9;
+}
+
+body>.popover.fade.right.in,
+body>.popover.fade.right.show,
+body>.popover.fade.left.in,
+body>.popover.fade.left.show,
+body>.popover.fade.top.in,
+body>.popover.fade.top.show,
+body>.popover.fade.bottom.in,
+body>.popover.fade.bottom.show {
+    visibility: visible;
+
+    opacity: 0.9;
+}
+
+.popover.fade.in,
+.popover.fade.right.in,
+.popover.fade.left.in,
+.popover.fade.top.in,
+.popover.fade.bottom.in,
+.popover.in {
+    display: block;
+    visibility: visible;
+
+    opacity: 0.9;
+}
+
+#button-image,
+#button-clear {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 30px;
+    min-width: 30px;
+    height: 30px;
+    min-height: 30px;
+
+    padding: 0;
+
+    line-height: 30px;
+}
+
+#button-image i,
+#button-clear i {
+    width: 30px;
+    height: 30px;
+
+    font-size: 14px;
+
+    line-height: 30px;
+
+    text-align: center;
+}
+
+#modal-image.modal {
+    display: none;
+
+    opacity: 1;
+}
+
+#modal-image.modal.in,
+#modal-image.modal.show {
+    display: block;
+}
+
+#modal-image.modal.fade.in,
+#modal-image.modal.fade.show {
+    opacity: 1;
+}
+
+/* tabs: Bootstrap 5 controls visibility in the XD namespace. */
+.card-body>.tab-content>.tab-pane {
+    display: none;
+}
+
+.card-body>.tab-content>.tab-pane.active {
+    display: block;
+}
+
+.card-body>.tab-content>.tab-pane.fade {
+    opacity: 1;
+}
+
+/* XD module image manager popover */
+body>.popover.xd-image-popover {
+    z-index: 9999;
+
+    display: block;
+    visibility: visible;
+
+    width: auto;
+    max-width: none;
+
+    pointer-events: auto;
+
+    background: #ffffff;
+    border: 1px solid #d8d8d8;
+    border-radius: 6px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+
+    opacity: 1;
+
+    transition: none;
+}
+
+body>.popover.xd-image-popover .popover-body {
+    display: block;
+    visibility: visible;
+
+    min-width: 74px;
+
+    padding: 6px;
+
+    opacity: 1;
+}
+
+body>.popover.xd-image-popover .btn {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 30px;
+    height: 30px;
+
+    padding: 0;
+}
+
+/* OpenCart File Manager compatibility inside the Bootstrap 5 modal */
+#modal-image.modal {
+    z-index: 1055;
+
+    overflow-x: hidden;
+}
+
+#modal-image .modal-dialog {
+    width: 900px;
+    max-width: calc(100vw - 40px);
+
+    margin: 30px auto;
+}
+
+#modal-image .modal-content {
+    border: 1px solid #d8d8d8;
+    border-radius: 6px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+}
+
+#modal-image .modal-header {
+    display: flex;
+
+    align-items: center;
+
+    min-height: 16.43px;
+
+    padding: 15px;
+
+    border-bottom: 1px solid #e5e5e5;
+}
+
+#modal-image .modal-title {
+    order: -1;
+
+    margin: 0;
+
+    font-size: 18px;
+    font-weight: 400;
+}
+
+#modal-image .modal-header .close {
+    float: right;
+
+    margin-left: auto;
+
+    font-size: 21px;
+    font-weight: 700;
+
+    line-height: 1;
+
+    color: #000;
+
+    background: transparent;
+    border: 0;
+
+    opacity: 0.2;
+}
+
+#modal-image .modal-body {
+    max-height: 70vh;
+
+    padding: 15px;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+#modal-image .modal-body>.row {
+    margin-right: 0;
+    margin-left: 0;
+}
+
+#modal-image .modal-body [class*="col-"] {
+    min-width: 0;
+}
+
+#modal-image .modal-header button,
+#modal-image .modal-body .btn,
+#modal-image .modal-body .form-control {
+    height: 30px;
+}
+
+#modal-image .modal-body .btn,
+#modal-image .modal-body .input-group-btn,
+#modal-image .modal-body .input-group-btn>.btn {
+    min-width: 30px;
+    height: 30px;
+
+    padding: 0 8px;
+}
+
+#modal-image .modal-body .input-group {
+    display: flex;
+
+    align-items: stretch;
+}
+
+#modal-image .modal-body .input-group>.form-control {
+    flex: 1 1 auto;
+
+    min-width: 0;
+}
+
+#modal-image .modal-footer {
+    padding: 15px;
+
+    border-top: 1px solid #e5e5e5;
+}
+
+#modal-image .thumbnail {
+    display: block;
+
+    width: 100%;
+    max-width: 180px;
+    height: 150px;
+
+    margin: 0 auto 10px;
+
+    overflow: hidden;
+
+    background: #ffffff;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+#modal-image .thumbnail img,
+#modal-image .thumbnail video {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+#modal-image .filemanager-name {
+    display: block;
+
+    margin-bottom: 10px;
+
+    font-size: 12px;
+}
+
+@media (min-width: 768px) {
+    #header .navbar-header {
+        display: inline-block;
+    }
+
+    #header #user-profile {
+        max-width: none;
+    }
+
+    #header .nav>li>a {
+        line-height: 60px;
+    }
+
+    #button-menu {
+        display: none;
+    }
+
+    #column-left {
+        left: 0;
+    }
+
+    #column-left+#content,
+    #column-left+#content+#footer {
+        left: 0;
+
+        margin-left: 235px;
+    }
+}

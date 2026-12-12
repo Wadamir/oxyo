@@ -283,9 +283,12 @@ class ControllerExtensionOxyoOxyo extends Controller
         }
 
         $footer_block_1_bg_image = $this->getConfig('footer_block_1_bg_image');
-        if (isset($this->request->post['footer_block_1_bg_image']) && is_file(DIR_IMAGE . $this->request->post['footer_block_1_bg_image'])) {
-            $data['footer_block_1_bg_thumb'] = $this->model_tool_image->resize($this->request->post['footer_block_1_bg_image'], 100, 100);
-            $data['footer_block_1_bg_image'] = $this->request->post['footer_block_1_bg_image'];
+        $posted_footer_block_1_bg_image = isset($this->request->post['settings']['oxyo']['footer_block_1_bg_image'])
+            ? $this->request->post['settings']['oxyo']['footer_block_1_bg_image']
+            : '';
+        if ($posted_footer_block_1_bg_image && is_file(DIR_IMAGE . $posted_footer_block_1_bg_image)) {
+            $data['footer_block_1_bg_thumb'] = $this->model_tool_image->resize($posted_footer_block_1_bg_image, 100, 100);
+            $data['footer_block_1_bg_image'] = $posted_footer_block_1_bg_image;
         } elseif ($footer_block_1_bg_image && is_file(DIR_IMAGE . $footer_block_1_bg_image)) {
             $data['footer_block_1_bg_thumb'] = $this->model_tool_image->resize($footer_block_1_bg_image, 100, 100);
             $data['footer_block_1_bg_image'] = $footer_block_1_bg_image;
@@ -410,6 +413,8 @@ class ControllerExtensionOxyoOxyo extends Controller
             'footer_block_1',
             'footer_block_1_bg_image',
             'footer_block_1_display',
+            'footer_block_1_full_width',
+            'footer_block_1_content_full_width',
             'footer_block_2',
             'footer_infoline_1',
             'footer_infoline_2',
@@ -705,6 +710,8 @@ class ControllerExtensionOxyoOxyo extends Controller
         $data['text_footer_block_1_display'] = $this->language->get('text_footer_block_1_display');
         $data['text_footer_block_1_display_home'] = $this->language->get('text_footer_block_1_display_home');
         $data['text_footer_block_1_display_all'] = $this->language->get('text_footer_block_1_display_all');
+        $data['text_footer_block_1_full_width'] = $this->language->get('text_footer_block_1_full_width');
+        $data['text_footer_block_1_content_full_width'] = $this->language->get('text_footer_block_1_content_full_width');
 
         $data['action'] = $this->url->link('extension/oxyo/oxyo', $token_prefix . '=' . $this->session->data[$token_prefix], true);
         $data['action_convert_images'] = $this->url->link('extension/oxyo/oxyo/convertImageFilenames', $token_prefix . '=' . $this->session->data[$token_prefix] . '&store_id=' . (int)$data['store_id'], true);

@@ -1,60 +1,68 @@
 <?php
-$_['tab_settings']     = 'Настройки';
-$_['tab_reviews']      = 'Отзывы';
-$_['heading_title']    = 'XD Отзывы';
-$_['text_extension']   = 'Расширения';
-$_['text_success']     = 'Настройки успешно сохранены!';
-$_['text_edit']        = 'Настройки XD Отзывы';
-$_['text_reviews']     = 'Все отзывы';
-$_['text_list']        = 'Список отзывов';
-$_['text_filter']      = 'Фильтр';
-$_['text_all']         = 'Все';
-$_['text_selected']    = 'Выбранные';
-$_['text_approved']    = 'Одобренные';
-$_['text_pending']     = 'На модерации';
-$_['text_deleted']     = 'Товар удалён';
-$_['text_no_results']  = 'Отзывы не найдены';
-$_['text_pagination']  = 'Показано с %d по %d из %d (всего страниц: %d)';
-$_['entry_status']     = 'Статус';
-$_['entry_moderation'] = 'Публиковать отзывы после проверки';
-$_['entry_guest']      = 'Разрешить отзывы от гостей';
-$_['entry_min_length'] = 'Минимальная длина отзыва';
-$_['entry_panel_title'] = 'Заголовок блока';
-$_['entry_limit'] = 'Количество отзывов на странице';
+// Heading
+$_['heading_name'] = 'XD Отзывы v.1.1.0';
+$_['heading_title'] = '<span style="font-weight:800; color:#0066cc; text-align:left; font-size:1.25em">XD</span>&nbsp;&nbsp;<i class="fa fa-bolt" style="color:#990000; text-align:left; font-size:1.25em" aria-hidden="true"></i>&nbsp;&nbsp;<span style="font-weight:800; text-align:left; font-size:1.25em"><span style="color:#003366;">Отзывы</span> v.1.1.0</span>';
+
+// Buttons
+$_['button_action'] = 'Выполнить действие';
+$_['button_filter'] = 'Показать';
+$_['button_reject'] = 'Отклонить';
+$_['button_reset_color'] = 'Сбросить цвет';
+$_['button_save_continue'] = 'Сохранить без выхода';
+$_['button_save_and_exit'] = 'Сохранить и выйти';
+$_['button_submit'] = 'Применить';
+
+// Text
+$_['text_all'] = 'Все';
+$_['text_approved'] = 'Одобренные';
+$_['text_deleted'] = 'Товар удалён';
+$_['text_extension'] = 'Расширения';
+$_['text_filter'] = 'Фильтр';
+$_['text_list'] = 'Список отзывов';
+$_['text_no_results'] = 'Отзывы не найдены';
+$_['text_pending'] = 'На модерации';
+$_['text_selected'] = 'Выбранные';
+$_['text_settings'] = 'Настройки';
+$_['text_success'] = 'Настройки успешно сохранены!';
+
+// Entry
+$_['entry_author'] = 'Автор';
+$_['entry_background_color'] = 'Цвет фона';
+$_['entry_background_color_short'] = 'Фон';
 $_['entry_carousel'] = 'Выводить каруселью';
-$_['entry_full_width'] = 'Блок на всю ширину';
-$_['entry_show_thumbnail'] = 'Показывать миниатюру товара';
-$_['entry_thumbnail_width'] = 'Ширина миниатюры';
-$_['entry_thumbnail_height'] = 'Высота миниатюры';
-$_['entry_author']     = 'Автор';
+$_['entry_colors'] = 'Цвет';
+$_['entry_content_full_width'] = 'Контент на всю ширину';
+$_['entry_decrease'] = 'Уменьшить';
 $_['entry_filter_product'] = 'Товар';
 $_['entry_filter_rating'] = 'Оценка';
 $_['entry_filter_status'] = 'Статус';
-$_['help_min_length']  = 'Минимальное количество символов в отзыве (от 1 до 1000).';
-$_['help_widget_layout'] = 'Чтобы показать отзывы на витрине, добавьте виджет «XD Отзывы» в нужный макет через Дизайн → Макеты.';
-$_['text_enabled']     = 'Включено';
-$_['text_disabled']    = 'Выключено';
-$_['text_yes']         = 'Да';
-$_['text_no']          = 'Нет';
-$_['button_save']      = 'Сохранить';
-$_['button_cancel']    = 'Отмена';
-$_['button_approve']   = 'Одобрить';
-$_['button_reject']    = 'Отклонить';
-$_['button_delete']    = 'Удалить';
-$_['button_filter']    = 'Показать';
-$_['button_action']    = 'Выполнить действие';
-$_['button_submit']    = 'Применить';
-$_['column_product']   = 'Товар';
-$_['column_author']    = 'Автор';
-$_['column_text']      = 'Текст';
-$_['column_rating']    = 'Оценка';
-$_['column_status']    = 'Статус';
+$_['entry_full_width'] = 'Блок на всю ширину';
+$_['entry_increase'] = 'Увеличить';
+$_['entry_limit'] = 'Отзывов на странице';
+$_['entry_panel_title'] = 'Заголовок блока';
+$_['entry_reviews'] = 'Отзывы';
+$_['entry_status'] = 'Статус';
+$_['entry_stretch'] = 'Растягивать';
+$_['entry_text_color'] = 'Текст';
+
+// Tabs
+$_['tab_reviews'] = 'Отзывы';
+$_['tab_settings'] = 'Настройки';
+
+// Columns
+$_['column_action'] = 'Действие';
+$_['column_author'] = 'Автор';
 $_['column_date_added'] = 'Дата';
-$_['column_action']    = 'Действие';
-$_['error_permission'] = 'У Вас нет прав для изменения XD Отзывы!';
-$_['error_min_length'] = 'Минимальная длина должна быть от 1 до 1000 символов.';
-$_['error_limit'] = 'Количество отзывов должно быть от 1 до 100.';
-$_['error_thumbnail_width'] = 'Ширина миниатюры должна быть от 1 до 500 пикселей.';
-$_['error_thumbnail_height'] = 'Высота миниатюры должна быть от 1 до 500 пикселей.';
-$_['error_no_reviews_selected'] = 'Не выбрано ни одного отзыва';
+$_['column_product'] = 'Товар';
+$_['column_rating'] = 'Оценка';
+$_['column_status'] = 'Статус';
+$_['column_text'] = 'Текст';
+
+// Help
+$_['help_widget_layout'] = 'Чтобы показать отзывы на витрине, добавьте виджет «XD Отзывы» в нужный макет через Дизайн → Макеты.';
+
+// Error
 $_['error_action_required'] = 'Выберите действие для выбранных отзывов.';
+$_['error_limit'] = 'Количество отзывов должно быть от 1 до 12.';
+$_['error_no_reviews_selected'] = 'Не выбрано ни одного отзыва';
+$_['error_permission'] = 'У Вас нет прав для изменения XD Отзывы!';

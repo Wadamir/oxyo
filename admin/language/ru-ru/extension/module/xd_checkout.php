@@ -1,8 +1,18 @@
 <?php
 // Heading
-$_['heading_title'] = 'XD Оформление заказа';
+$_['heading_name'] = 'XD Оформление заказа v.1.0';
+$_['heading_title'] = '<span style="font-weight:800; color:#0066cc; text-align:left; font-size:1.25em">XD</span>&nbsp;&nbsp;<i class="fa fa-bolt" style="color:#990000; text-align:left; font-size:1.25em" aria-hidden="true"></i>&nbsp;&nbsp;<span style="font-weight:800; text-align:left; font-size:1.25em"><span style="color:#003366;">Оформление заказа</span> v.1.0</span>';
 
-// Tab
+// Buttons
+$_['button_add'] = 'Добавить';
+$_['button_cancel'] = 'Отмена';
+$_['button_continue'] = 'Сохранить и продолжить';
+$_['button_save_and_exit'] = 'Сохранить и выйти';
+$_['button_save_continue'] = 'Сохранить без выхода';
+$_['button_upload_cities_start'] = 'Запустить обновление';
+$_['button_upload_cities_close'] = 'Закрыть';
+
+// Tabs
 $_['tab_home'] = 'Главная';
 $_['tab_general'] = 'Основные';
 $_['tab_design'] = 'Дизайн';
@@ -18,19 +28,21 @@ $_['tab_cities'] = 'Города';
 
 // Text
 $_['text_default_store'] = 'Магазин по умолчанию';
-$_['text_module'] = 'Модули';
+$_['text_extension'] = 'Расширения';
 $_['text_success'] = 'Успешно: Вы изменили модуль XD Оформление заказа!';
 $_['text_edit'] = 'Редактировать модуль XD Оформление заказа';
-$_['text_general'] = 'Настройте основные параметры для начала работы.';
-$_['text_design'] = 'Настройте дизайн и макет оформления заказа здесь.';
-$_['text_field'] = 'Настройте поля оформления заказа здесь.';
-$_['text_module_home'] = 'Настройте различные блоки модулей оформления заказа здесь.';
-$_['text_payment'] = 'Настройте блок модуля оплаты здесь.';
-$_['text_shipping'] = 'Настройте блок модуля доставки здесь.';
-$_['text_survey'] = 'Настройте вопросы опроса здесь.';
-$_['text_delivery'] = 'Настройте функцию доставки здесь.';
-$_['text_countdown'] = 'Настройте таймер обратного отсчета здесь.';
-$_['text_analytics'] = 'Отслеживайте заброшенные заказы с покупкой нашего расширения Восстановление заброшенных корзин.';
+$_['text_tab_analytics_heading'] = 'Аналитика';
+$_['text_tab_cities_heading'] = 'Города';
+$_['text_tab_countdown_heading'] = 'Настройки таймера';
+$_['text_tab_delivery_heading'] = 'Настройки доставки';
+$_['text_tab_design_heading'] = 'Настройки дизайна';
+$_['text_tab_field_heading'] = 'Настройки полей';
+$_['text_tab_general_heading'] = 'Основные настройки';
+$_['text_tab_home_heading'] = 'Главная';
+$_['text_tab_module_heading'] = 'Настройки модулей';
+$_['text_tab_payment_heading'] = 'Настройки оплаты';
+$_['text_tab_shipping_heading'] = 'Настройки доставки';
+$_['text_tab_survey_heading'] = 'Настройки опроса';
 $_['text_radio_type'] = 'Тип переключателей';
 $_['text_select_type'] = 'Тип выпадающего списка';
 $_['text_text_type'] = 'Текстовый тип';
@@ -49,6 +61,13 @@ $_['text_sort_order'] = 'Порядок сортировки';
 $_['text_purchase_analytics'] = 'Купите наш модуль Восстановление заброшенных корзин для отслеживания заброшенных заказов и многого другого.';
 $_['text_spinner'] = 'Спиннер';
 $_['text_overlay'] = 'Наложение';
+$_['text_recover_abandoned_cart'] = 'Восстановление заброшенной корзины';
+$_['text_more_information'] = 'Подробнее';
+$_['text_cities_region_capital'] = 'Столица региона';
+$_['text_cities_capital_placeholder'] = 'Введите минимум 2 символа';
+$_['text_cities_set_capital'] = 'Сделать столицей';
+$_['text_cities_select_capital'] = 'Выберите город из списка для установки столицы.';
+$_['text_cities_confirm_capital'] = 'Вы хотите установить этот город столицей региона?';
 
 // Help
 $_['help_status'] = 'Основная функция для включения/выключения этого расширения.';
@@ -158,9 +177,6 @@ $_['text_upload_cities_no_rows_short'] = 'В локальной базе отс�
 $_['text_upload_cities_no_rows_recommend_api'] = 'В локальной базе отсутствуют города выбранной страны. Рекомендую обновить из API: отметьте чекбокс и запустите обновление повторно.';
 $_['text_upload_cities_use_api_label'] = 'Обновить города из API';
 $_['text_upload_cities_use_api_help'] = 'Обновление по API будет запущено в фоновом режиме и после этого будет выполнено обновление в базе данных.';
-$_['button_upload_cities_start'] = 'Запустить обновление';
-$_['button_upload_cities_close'] = 'Закрыть';
-
 // Design
 $_['entry_load_screen'] = 'Экран загрузки';
 $_['entry_loading_display'] = 'Отображение загрузки';
@@ -236,10 +252,6 @@ $_['entry_countdown_date_start'] = 'Дата начала';
 $_['entry_countdown_date_end'] = 'Дата окончания';
 $_['entry_countdown_time'] = 'Время обратного отсчета';
 $_['entry_countdown_text'] = 'Текст обратного отсчета';
-
-// Button
-$_['button_add'] = 'Добавить';
-$_['button_continue'] = 'Сохранить и продолжить';
 
 // Error
 $_['error_permission'] = 'Предупреждение: У вас нет прав для изменения модуля XD Checkout!';

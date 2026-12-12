@@ -172,6 +172,8 @@
 
 !/admin/view/javascript/font**
 !/admin/view/javascript/simple.js
+!/admin/view/javascript/xd_modules/
+!/admin/view/javascript/xd_modules/**
 
 !/admin/view/javascript/manager_product/
 !/admin/view/javascript/manager_product/**

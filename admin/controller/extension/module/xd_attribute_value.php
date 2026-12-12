@@ -7,11 +7,34 @@ class ControllerExtensionModuleXDAttributeValue extends Controller
     {
         $this->load->language('extension/module/xd_attribute_value');
         $this->document->setTitle($this->language->get('heading_name'));
+        $this->document->addStyle('view/javascript/xd_modules/css/bootstrap.min.css');
+        $this->document->addStyle('view/javascript/xd_modules/css/tabler.min.css');
+        $this->document->addStyle('view/javascript/xd_modules/css/tabler-vendors.min.css');
+        $this->document->addStyle('view/javascript/xd_modules/css/tabler-icons.min.css');
+        $this->document->addStyle('view/javascript/xd_modules/css/xd_variables.css');
+        $this->document->addStyle('view/javascript/xd_modules/css/xd_bootstrap5.css');
+        $this->document->addScript('view/javascript/xd_modules/js/xd_bootstrap5.js');
         $this->load->model('setting/setting');
 
         if (($this->request->server['REQUEST_METHOD'] == 'POST') && $this->validate()) {
-            $this->model_setting_setting->editSetting('module_xd_attribute_value', $this->request->post);
+            $xd_attribute_value = isset($this->request->post['xd_attribute_value'])
+                ? $this->request->post['xd_attribute_value']
+                : array();
+            $xd_attribute_value['status'] = isset($xd_attribute_value['status'])
+                ? $xd_attribute_value['status']
+                : 0;
+
+            $this->model_setting_setting->editSetting('module_xd_attribute_value', array(
+                'module_xd_attribute_value_status' => $xd_attribute_value['status']
+            ));
+            $this->model_setting_setting->editSetting('xd_attribute_value', array(
+                'xd_attribute_value' => $xd_attribute_value
+            ));
+
             $this->session->data['success'] = $this->language->get('text_success');
+            if (!empty($this->request->post['save_continue'])) {
+                $this->response->redirect($this->url->link('extension/module/xd_attribute_value', 'user_token=' . $this->session->data['user_token'], true));
+            }
             $this->response->redirect($this->url->link('marketplace/extension', 'user_token=' . $this->session->data['user_token'] . '&type=module', true));
         }
 
@@ -20,13 +43,21 @@ class ControllerExtensionModuleXDAttributeValue extends Controller
         $data['text_enabled'] = $this->language->get('text_enabled');
         $data['text_disabled'] = $this->language->get('text_disabled');
         $data['entry_status'] = $this->language->get('entry_status');
-        $data['button_save'] = $this->language->get('button_save');
+        $data['button_save_continue'] = $this->language->get('button_save_continue');
+        $data['button_save_and_exit'] = $this->language->get('button_save_and_exit');
         $data['button_cancel'] = $this->language->get('button_cancel');
 
         if (isset($this->error['warning'])) {
             $data['error_warning'] = $this->error['warning'];
         } else {
             $data['error_warning'] = '';
+        }
+
+        if (isset($this->session->data['success'])) {
+            $data['success'] = $this->session->data['success'];
+            unset($this->session->data['success']);
+        } else {
+            $data['success'] = '';
         }
 
         $data['breadcrumbs'] = array();
@@ -49,10 +80,18 @@ class ControllerExtensionModuleXDAttributeValue extends Controller
         $data['action'] = $this->url->link('extension/module/xd_attribute_value', 'user_token=' . $this->session->data['user_token'], true);
         $data['cancel'] = $this->url->link('marketplace/extension', 'user_token=' . $this->session->data['user_token'] . '&type=module', true);
 
-        if (isset($this->request->post['module_xd_attribute_value_status'])) {
-            $data['module_xd_attribute_value_status'] = $this->request->post['module_xd_attribute_value_status'];
+        $xd_attribute_value = $this->config->get('xd_attribute_value');
+        $xd_attribute_value = is_array($xd_attribute_value) ? $xd_attribute_value : array();
+        if (isset($xd_attribute_value['xd_attribute_value']) && is_array($xd_attribute_value['xd_attribute_value'])) {
+            $xd_attribute_value = $xd_attribute_value['xd_attribute_value'];
+        }
+
+        if (isset($this->request->post['xd_attribute_value']['status'])) {
+            $data['xd_attribute_value_status'] = $this->request->post['xd_attribute_value']['status'];
+        } elseif (isset($xd_attribute_value['status'])) {
+            $data['xd_attribute_value_status'] = $xd_attribute_value['status'];
         } else {
-            $data['module_xd_attribute_value_status'] = $this->config->get('module_xd_attribute_value_status');
+            $data['xd_attribute_value_status'] = $this->config->get('module_xd_attribute_value_status');
         }
 
         $data['header'] = $this->load->controller('common/header');
