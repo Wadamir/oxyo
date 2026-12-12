@@ -1,8 +1,18 @@
 <?php
 // Heading
-$_['heading_title'] = 'XD Checkout';
+$_['heading_name'] = 'XD Checkout v.1.0';
+$_['heading_title'] = '<span style="font-weight:800; color:#0066cc; text-align:left; font-size:1.25em">XD</span>&nbsp;&nbsp;<i class="fa fa-bolt" style="color:#990000; text-align:left; font-size:1.25em" aria-hidden="true"></i>&nbsp;&nbsp;<span style="font-weight:800; text-align:left; font-size:1.25em"><span style="color:#003366;">Checkout</span> v.1.0</span>';
 
-// Tab
+// Buttons
+$_['button_add'] = 'Add';
+$_['button_cancel'] = 'Cancel';
+$_['button_continue'] = 'Save and Continue';
+$_['button_save_and_exit'] = 'Save and exit';
+$_['button_save_continue'] = 'Save and continue';
+$_['button_upload_cities_start'] = 'Start update';
+$_['button_upload_cities_close'] = 'Close';
+
+// Tabs
 $_['tab_home'] = 'Home';
 $_['tab_general'] = 'General';
 $_['tab_design'] = 'Design';
@@ -18,19 +28,21 @@ $_['tab_cities'] = 'Cities';
 
 // Text
 $_['text_default_store'] = 'Default Store';
-$_['text_module'] = 'Modules';
+$_['text_extension'] = 'Extensions';
 $_['text_success'] = 'Success: You have modified module XD Checkout!';
 $_['text_edit'] = 'Edit Module XD Checkout';
-$_['text_general'] = 'Configure general settings to get started.';
-$_['text_design'] = 'Configure the checkout design and layout here.';
-$_['text_field'] = 'Configure your checkout fields here.';
-$_['text_module_home'] = 'Configure the various checkout module boxes here.';
-$_['text_payment'] = 'Configure your payment module box here.';
-$_['text_shipping'] = 'Configure your shipping module box here.';
-$_['text_survey'] = 'Configure your survey questions here.';
-$_['text_delivery'] = 'Configure your delivery feature here.';
-$_['text_countdown'] = 'Configure your countdown timer here.';
-$_['text_analytics'] = 'Track abandoned orders with purchase of our Recover Abandoned Cart extension.';
+$_['text_tab_analytics_heading'] = 'Analytics';
+$_['text_tab_cities_heading'] = 'Cities';
+$_['text_tab_countdown_heading'] = 'Countdown settings';
+$_['text_tab_delivery_heading'] = 'Delivery settings';
+$_['text_tab_design_heading'] = 'Design settings';
+$_['text_tab_field_heading'] = 'Field settings';
+$_['text_tab_general_heading'] = 'General settings';
+$_['text_tab_home_heading'] = 'Home';
+$_['text_tab_module_heading'] = 'Module settings';
+$_['text_tab_payment_heading'] = 'Payment settings';
+$_['text_tab_shipping_heading'] = 'Shipping settings';
+$_['text_tab_survey_heading'] = 'Survey settings';
 $_['text_radio_type'] = 'Radio Type';
 $_['text_select_type'] = 'Select Type';
 $_['text_text_type'] = 'Text Type';
@@ -49,6 +61,13 @@ $_['text_sort_order'] = 'Sort Order';
 $_['text_purchase_analytics'] = 'Purchase our Recover Abandoned Cart module to track abandoned orders and more.';
 $_['text_spinner'] = 'Spinner';
 $_['text_overlay'] = 'Overlay';
+$_['text_recover_abandoned_cart'] = 'Recover Abandoned Cart';
+$_['text_more_information'] = 'More Information';
+$_['text_cities_region_capital'] = 'Region capital';
+$_['text_cities_capital_placeholder'] = 'Enter at least 2 characters';
+$_['text_cities_set_capital'] = 'Set as capital';
+$_['text_cities_select_capital'] = 'Select a city from the list to set it as the regional capital.';
+$_['text_cities_confirm_capital'] = 'Do you want to set this city as the regional capital?';
 
 // Help
 $_['help_status'] = 'Main function to turn on/off this extension.';
@@ -158,9 +177,6 @@ $_['text_upload_cities_no_rows_short'] = 'No cities for the selected country wer
 $_['text_upload_cities_no_rows_recommend_api'] = 'No cities for the selected country were found in the local DB. I recommend updating from API: enable the checkbox and run the update again.';
 $_['text_upload_cities_use_api_label'] = 'Update cities from API';
 $_['text_upload_cities_use_api_help'] = 'API update will run in the background, and after that the database update will be performed.';
-$_['button_upload_cities_start'] = 'Start Update';
-$_['button_upload_cities_close'] = 'Close';
-
 // Design
 $_['entry_load_screen'] = 'Display Load Screen';
 $_['entry_loading_display'] = 'Loading Display';
@@ -236,10 +252,6 @@ $_['entry_countdown_date_start'] = 'Start Date';
 $_['entry_countdown_date_end'] = 'End Date';
 $_['entry_countdown_time'] = 'Countdown Time';
 $_['entry_countdown_text'] = 'Countdown Text';
-
-// Button
-$_['button_add'] = 'Add';
-$_['button_continue'] = 'Save and Continue';
 
 // Error
 $_['error_permission'] = 'Warning: You do not have permission to modify module XD Checkout!';

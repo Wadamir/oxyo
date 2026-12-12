@@ -13,7 +13,14 @@ class ControllerExtensionModuleXdCheckout extends Controller {
     public function index() {
         $this->load->language('extension/module/xd_checkout');
 
-        $this->document->setTitle(strip_tags($this->language->get('heading_title')));
+        $this->document->setTitle($this->language->get('heading_name'));
+        $this->document->addStyle('view/javascript/xd_modules/css/bootstrap.min.css');
+        $this->document->addStyle('view/javascript/xd_modules/css/tabler.min.css');
+        $this->document->addStyle('view/javascript/xd_modules/css/tabler-vendors.min.css');
+        $this->document->addStyle('view/javascript/xd_modules/css/tabler-icons.min.css');
+        $this->document->addStyle('view/javascript/xd_modules/css/xd_variables.css');
+        $this->document->addStyle('view/javascript/xd_modules/css/xd_bootstrap5.css');
+        $this->document->addScript('view/javascript/xd_modules/js/xd_bootstrap5.js');
 
         $this->load->model('setting/setting');
 
@@ -25,14 +32,18 @@ class ControllerExtensionModuleXdCheckout extends Controller {
             }
             $this->model_setting_setting->editSetting('module_xd_checkout', $status_array);
 
-            $this->model_setting_setting->editSetting('xd_checkout', $this->request->post);
+            $xd_checkout = isset($this->request->post['xd_checkout']) ? $this->request->post['xd_checkout'] : [];
+            $xd_checkout['status'] = isset($xd_checkout['status']) ? (int) $xd_checkout['status'] : 0;
+            $this->model_setting_setting->editSetting('xd_checkout', [
+                'xd_checkout' => $xd_checkout,
+            ]);
 
             $this->session->data['success'] = $this->language->get('text_success');
 
-            if (!isset($this->request->get['continue'])) {
-                $this->response->redirect($this->url->link('marketplace/extension', 'user_token=' . $this->session->data['user_token'] . '&type=module', true));
-            } else {
+            if (!empty($this->request->post['save_continue']) || isset($this->request->get['continue'])) {
                 $this->response->redirect($this->url->link('extension/module/xd_checkout', 'user_token=' . $this->session->data['user_token'], true));
+            } else {
+                $this->response->redirect($this->url->link('marketplace/extension', 'user_token=' . $this->session->data['user_token'] . '&type=module', true));
             }
         }
 
@@ -43,6 +54,9 @@ class ControllerExtensionModuleXdCheckout extends Controller {
 
         // Heading
         $data['heading_title'] = $this->language->get('heading_title');
+        $data['button_save_continue'] = $this->language->get('button_save_continue');
+        $data['button_save_and_exit'] = $this->language->get('button_save_and_exit');
+        $data['button_cancel'] = $this->language->get('button_cancel');
 
         if (isset($this->error['warning'])) {
             $data['error_warning'] = $this->error['warning'];
@@ -66,12 +80,12 @@ class ControllerExtensionModuleXdCheckout extends Controller {
         ];
 
         $data['breadcrumbs'][] = [
-            'text' => $this->language->get('text_module'),
+            'text' => $this->language->get('text_extension'),
             'href' => $this->url->link('marketplace/extension', 'user_token=' . $this->session->data['user_token'] . '&type=module', true),
         ];
 
         $data['breadcrumbs'][] = [
-            'text' => $this->language->get('heading_title'),
+            'text' => $this->language->get('heading_name'),
             'href' => $this->url->link('extension/module/xd_checkout', 'user_token=' . $this->session->data['user_token'], true),
         ];
 
