@@ -2,59 +2,57 @@
 
 <legend class="sub">{{ text_footer_custom_block_top }}</legend>
 <br/>
-
+<div>{{ text_footer_custom_block_top_tooltip }}</div>
 <div class="form-group">
-	<label class="col-sm-2 control-label">{{ text_footer_block_1_background_image }}</label>
-	<div class="col-sm-10">
-		<a href="" id="thumb-footer-block1-img" data-toggle="image" class="img-thumbnail">
-			<img src="{{ footer_block_1_bg_thumb }}" alt="" title="" data-placeholder="{{ placeholder }}"/>
-		</a>
-		<input type="hidden" name="settings[oxyo][footer_block_1_bg_image]" value="{{ footer_block_1_bg_image }}" id="input-footer-block1-img"/>
-	</div>
+    <label class="col-sm-2 control-label">{{ text_footer_block_1_background_image }}</label>
+    <div class="col-sm-10">
+        <a href="" id="thumb-footer-block1-img" data-toggle="image" class="img-thumbnail">
+            <img src="{{ footer_block_1_bg_thumb }}" alt="" title="" data-placeholder="{{ placeholder }}"/>
+        </a>
+        <input type="hidden" name="settings[oxyo][footer_block_1_bg_image]" value="{{ footer_block_1_bg_image }}" id="input-footer-block1-img"/>
+    </div>
 </div>
 
 <div class="form-group">
-	<label class="col-sm-2 control-label">{{ text_footer_block_1_display }}</label>
-	<div class="col-sm-10">
-		<select name="settings[oxyo][footer_block_1_display]" class="form-control">
-			<option value="home" {% if footer_block_1_display == 'home' %}selected="selected"{% endif %}>{{ text_footer_block_1_display_home }}</option>
-			<option value="all" {% if footer_block_1_display != 'home' %}selected="selected"{% endif %}>{{ text_footer_block_1_display_all }}</option>
-		</select>
-	</div>
+    <label class="col-sm-2 control-label">{{ text_footer_block_1_display }}</label>
+    <div class="col-sm-10">
+        <select name="settings[oxyo][footer_block_1_display]" class="form-control">
+            <option value="home" {% if footer_block_1_display == 'home' %}selected="selected"{% endif %}>{{ text_footer_block_1_display_home }}</option>
+            <option value="all" {% if footer_block_1_display != 'home' %}selected="selected"{% endif %}>{{ text_footer_block_1_display_all }}</option>
+        </select>
+    </div>
 </div>
 
 <div class="form-group">
-	<label class="col-sm-2 control-label">{{ text_footer_block_1_full_width }}</label>
-	<div class="col-sm-10 toggle-btn">
-		<label><input type="radio" name="settings[oxyo][footer_block_1_full_width]" value="0" {% if footer_block_1_full_width != '1' %}checked="checked"{% endif %} /><span>{{ text_no }}</span></label>
-		<label><input type="radio" name="settings[oxyo][footer_block_1_full_width]" value="1" {% if footer_block_1_full_width == '1' %}checked="checked"{% endif %} /><span>{{ text_yes }}</span></label>
-	</div>
+    <label class="col-sm-2 control-label">{{ text_footer_block_1_full_width }}</label>
+    <div class="col-sm-10 toggle-btn">
+        <label><input type="radio" name="settings[oxyo][footer_block_1_full_width]" value="0" {% if footer_block_1_full_width != '1' %}checked="checked"{% endif %}/><span>{{ text_no }}</span></label>
+        <label><input type="radio" name="settings[oxyo][footer_block_1_full_width]" value="1" {% if footer_block_1_full_width == '1' %}checked="checked"{% endif %}/><span>{{ text_yes }}</span></label>
+    </div>
 </div>
 
 <div class="form-group">
-	<label class="col-sm-2 control-label">{{ text_footer_block_1_content_full_width }}</label>
-	<div class="col-sm-10 toggle-btn">
-		<label><input type="radio" name="settings[oxyo][footer_block_1_content_full_width]" value="0" {% if footer_block_1_content_full_width != '1' %}checked="checked"{% endif %} /><span>{{ text_no }}</span></label>
-		<label><input type="radio" name="settings[oxyo][footer_block_1_content_full_width]" value="1" {% if footer_block_1_content_full_width == '1' %}checked="checked"{% endif %} /><span>{{ text_yes }}</span></label>
-	</div>
+    <label class="col-sm-2 control-label">{{ text_footer_block_1_content_full_width }}</label>
+    <div class="col-sm-10 toggle-btn">
+        <label><input type="radio" name="settings[oxyo][footer_block_1_content_full_width]" value="0" {% if footer_block_1_content_full_width != '1' %}checked="checked"{% endif %}/><span>{{ text_no }}</span></label>
+        <label><input type="radio" name="settings[oxyo][footer_block_1_content_full_width]" value="1" {% if footer_block_1_content_full_width == '1' %}checked="checked"{% endif %}/><span>{{ text_yes }}</span></label>
+    </div>
 </div>
 
 <ul class="nav nav-tabs language-tabs">
-	{% for language in languages %}
+    {% for language in languages %}
         <li>
             <a href="#footer-block1-language{{ language.language_id }}" data-toggle="tab">
                 <img src="language/{{ language.code }}/{{ language.code }}.png" title="{{ language.name }}"/>
                 {{ language.name }}
             </a>
         </li>
-	{% endfor %}
+    {% endfor %}
 </ul>
 
 <div class="tab-content">
-	{% for language in languages %}
+    {% for language in languages %}
         <div class="tab-pane" id="footer-block1-language{{ language.language_id }}">
-            <div>{{ text_footer_custom_block_top_tooltip }}</div>
-
             <div>
                 <a
                     class="editor-toggle btn btn-primary"
@@ -73,7 +71,7 @@
                 </div>
             </div>
         </div>
-	{% endfor %}
+    {% endfor %}
 </div>
 
 
@@ -125,8 +123,8 @@
                     {% set setting_value = attribute(_context, setting_key)|default(0) %}
 
                     <td class="text-center">
-                        <input type="hidden" name="settings[oxyo][{{ setting_key }}]" value="0" />
-                        <input type="checkbox" name="settings[oxyo][{{ setting_key }}]" value="1" {% if setting_value %}checked="checked"{% endif %} />
+                        <input type="hidden" name="settings[oxyo][{{ setting_key }}]" value="0"/>
+                        <input type="checkbox" name="settings[oxyo][{{ setting_key }}]" value="1" {% if setting_value %}checked="checked"{% endif %}/>
                     </td>
                 {% endfor %}
             </tr>
@@ -140,48 +138,48 @@
 <!-- Hidden block -->
 <legend class="sub d-none hidden">{{ text_footer_links }}</legend>
 <div class="form-group d-none hidden">
-	<div class="col-sm-3">
-		<label class="control-label text-right p-0 w-100">
-			<span data-toggle="tooltip" title="{{ help_overwrite_footer_links }}">{{ entry_overwrite_footer_links }}</span>
-		</label>
-	</div>
+    <div class="col-sm-3">
+        <label class="control-label text-right p-0 w-100">
+            <span data-toggle="tooltip" title="{{ help_overwrite_footer_links }}">{{ entry_overwrite_footer_links }}</span>
+        </label>
+    </div>
 
-	<div class="col-sm-9">
-		<div class="form-radio-switcher-wrapper justify-content-start">
-			<label class="label-switcher label-switcher-pre" for="overwrite_footer_links_0">
-				{{ text_off is defined ? text_off : (text_disabled is defined ? text_disabled : 'Off') }}
-			</label>
+    <div class="col-sm-9">
+        <div class="form-radio-switcher-wrapper justify-content-start">
+            <label class="label-switcher label-switcher-pre" for="overwrite_footer_links_0">
+                {{ text_off is defined ? text_off : (text_disabled is defined ? text_disabled : 'Off') }}
+            </label>
 
-			<div class="form-radio form-radio-inline form-radio-switcher">
-				<input
-					type="radio"
-					id="overwrite_footer_links_0"
-					name="settings[oxyo][overwrite_footer_links]"
-					value="0"
-					{% if overwrite_footer_links is not defined or overwrite_footer_links == '0' %}checked="checked"{% endif %}
-				/>
-				<input
-					type="radio"
-					id="overwrite_footer_links_1"
-					name="settings[oxyo][overwrite_footer_links]"
-					value="1"
-					{% if overwrite_footer_links is defined and overwrite_footer_links == '1' %}checked="checked"{% endif %}
-				/>
-			</div>
+            <div class="form-radio form-radio-inline form-radio-switcher">
+                <input
+                    type="radio"
+                    id="overwrite_footer_links_0"
+                    name="settings[oxyo][overwrite_footer_links]"
+                    value="0"
+                    {% if overwrite_footer_links is not defined or overwrite_footer_links == '0' %}checked="checked"{% endif %}
+                />
+                <input
+                    type="radio"
+                    id="overwrite_footer_links_1"
+                    name="settings[oxyo][overwrite_footer_links]"
+                    value="1"
+                    {% if overwrite_footer_links is defined and overwrite_footer_links == '1' %}checked="checked"{% endif %}
+                />
+            </div>
 
-			<label class="label-switcher label-switcher-post" for="overwrite_footer_links_1">
-				{{ text_on is defined ? text_on : (text_enabled is defined ? text_enabled : 'On') }}
-			</label>
-		</div>
-	</div>
+            <label class="label-switcher label-switcher-post" for="overwrite_footer_links_1">
+                {{ text_on is defined ? text_on : (text_enabled is defined ? text_enabled : 'On') }}
+            </label>
+        </div>
+    </div>
 </div>
 <div id="custom_footer_links_holder" {% if overwrite_footer_links is defined and overwrite_footer_links == '1' %}style="display:block"{% else %}style="display:none"{% endif %}>
-	<div class="form-group">
-		<label class="col-sm-2 control-label"></label>
+    <div class="form-group">
+        <label class="col-sm-2 control-label"></label>
 
-		<div class="col-sm-10">
-			<ul class="nav content-tabs" id="footer-column-tabs">
-				{% set footer_column_row = 1 %}
+        <div class="col-sm-10">
+            <ul class="nav content-tabs" id="footer-column-tabs">
+                {% set footer_column_row = 1 %}
                 {% for oxyo_footer_column in oxyo_footer_columns %}
                     <li>
                         <a href="#footer-column-{{ footer_column_row }}" data-toggle="tab">
@@ -190,167 +188,167 @@
                         </a>
                     </li>
                     {% set footer_column_row = footer_column_row + 1 %}
-				{% endfor %}
+                {% endfor %}
 
-				<li id="column-add" style="cursor:pointer;">
-					<a onclick="addFooterColumn();">
-						<i class="fa fa-plus-circle"></i>
-						{{ button_add_column }}
-					</a>
-				</li>
-			</ul>
+                <li id="column-add" style="cursor:pointer;">
+                    <a onclick="addFooterColumn();">
+                        <i class="fa fa-plus-circle"></i>
+                        {{ button_add_column }}
+                    </a>
+                </li>
+            </ul>
 
-			<div class="tab-content" id="footer-columns-holder">
-				{% set footer_column_row = 1 %}
+            <div class="tab-content" id="footer-columns-holder">
+                {% set footer_column_row = 1 %}
 
-				{% if oxyo_footer_columns is defined %}
-				{% for oxyo_footer_column in oxyo_footer_columns %}
-				<div class="tab-pane" id="footer-column-{{ footer_column_row }}">
-					<div class="tab-content">
-						<table class="table table-clean table-footer-column">
-							<thead>
-								<tr>
-									<td width="96%"><h4>{{ text_column_heading }}</h4></td>
-									<td width="4%">{{ column_sort_order }}</td>
-								</tr>
-							</thead>
-							<tbody>
-								<tr id="column-row{{ footer_column_row }}">
-									<td class="first">
-										{% for language in languages %}
-										<div class="input-group">
-											<span class="input-group-addon">
-												<img src="language/{{ language.code }}/{{ language.code }}.png" title="{{ language.language_id }}"/>
-											</span>
-											<input
-												type="text"
-												class="form-control"
-												name="settings[oxyo][oxyo_footer_columns][{{ footer_column_row }}][title][{{ language.language_id }}]"
-												value="{{ oxyo_footer_column.title[language.language_id] ? oxyo_footer_column.title[language.language_id] }}"
-											/>
-										</div>
-										{% endfor %}
-									</td>
-									<td class="text-end">
-										<input
-											type="text"
-											class="form-control"
-											style="width:60px"
-											name="settings[oxyo][oxyo_footer_columns][{{ footer_column_row }}][sort]"
-											value="{{ oxyo_footer_column.sort ? oxyo_footer_column.sort : '99' }}"
-										/>
-									</td>
-								</tr>
-							</tbody>
-						</table>
+                {% if oxyo_footer_columns is defined %}
+                    {% for oxyo_footer_column in oxyo_footer_columns %}
+                        <div class="tab-pane" id="footer-column-{{ footer_column_row }}">
+                            <div class="tab-content">
+                                <table class="table table-clean table-footer-column">
+                                    <thead>
+                                        <tr>
+                                            <td width="96%"><h4>{{ text_column_heading }}</h4></td>
+                                            <td width="4%">{{ column_sort_order }}</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr id="column-row{{ footer_column_row }}">
+                                            <td class="first">
+                                                {% for language in languages %}
+                                                    <div class="input-group">
+                                                        <span class="input-group-addon">
+                                                            <img src="language/{{ language.code }}/{{ language.code }}.png" title="{{ language.language_id }}"/>
+                                                        </span>
+                                                        <input
+                                                            type="text"
+                                                            class="form-control"
+                                                            name="settings[oxyo][oxyo_footer_columns][{{ footer_column_row }}][title][{{ language.language_id }}]"
+                                                            value="{{ oxyo_footer_column.title[language.language_id] ? oxyo_footer_column.title[language.language_id] }}"
+                                                        />
+                                                    </div>
+                                                {% endfor %}
+                                            </td>
+                                            <td class="text-end">
+                                                <input
+                                                    type="text"
+                                                    class="form-control"
+                                                    style="width:60px"
+                                                    name="settings[oxyo][oxyo_footer_columns][{{ footer_column_row }}][sort]"
+                                                    value="{{ oxyo_footer_column.sort ? oxyo_footer_column.sort : '99' }}"
+                                                />
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
 
-						<table id="links-holder-{{ footer_column_row }}" class="table table-clean">
-							<thead>
-								<tr>
-									<td width="48%"><h4>{{ text_column_links }}</h4></td>
-									<td width="48%">
-										<span data-toggle="tooltip" title="{{ help_link_target }}">{{ text_link_target }}</span>
-									</td>
-									<td width="4%">
-										<span style="white-space:nowrap">{{ column_sort_order }}</span>
-									</td>
-								</tr>
-							</thead>
+                                <table id="links-holder-{{ footer_column_row }}" class="table table-clean">
+                                    <thead>
+                                        <tr>
+                                            <td width="48%"><h4>{{ text_column_links }}</h4></td>
+                                            <td width="48%">
+                                                <span data-toggle="tooltip" title="{{ help_link_target }}">{{ text_link_target }}</span>
+                                            </td>
+                                            <td width="4%">
+                                                <span style="white-space:nowrap">{{ column_sort_order }}</span>
+                                            </td>
+                                        </tr>
+                                    </thead>
 
-							<tbody>
-								<tr></tr>
+                                    <tbody>
+                                        <tr></tr>
 
-								{% set footer_link_row = 1 %}
-								{% if oxyo_footer_column.links is defined %}
-								{% for link in oxyo_footer_column.links %}
-								<tr id="footer-link-row-{{ footer_column_row }}-{{ footer_link_row }}">
-									<td class="first">
-										{% for language in languages %}
-										<div class="input-group">
-											<span class="input-group-addon">
-												<img src="language/{{ language.code }}/{{ language.code }}.png" title="{{ language.language_id }}"/>
-											</span>
-											<input
-												class="form-control"
-												name="settings[oxyo][oxyo_footer_columns][{{ footer_column_row }}][links][{{ footer_link_row }}][title][{{ language.language_id }}]"
-												value="{{ link.title[language.language_id] ? link.title[language.language_id] }}"
-											/>
-										</div>
-										{% endfor %}
-									</td>
+                                        {% set footer_link_row = 1 %}
+                                        {% if oxyo_footer_column.links is defined %}
+                                            {% for link in oxyo_footer_column.links %}
+                                                <tr id="footer-link-row-{{ footer_column_row }}-{{ footer_link_row }}">
+                                                    <td class="first">
+                                                        {% for language in languages %}
+                                                            <div class="input-group">
+                                                                <span class="input-group-addon">
+                                                                    <img src="language/{{ language.code }}/{{ language.code }}.png" title="{{ language.language_id }}"/>
+                                                                </span>
+                                                                <input
+                                                                    class="form-control"
+                                                                    name="settings[oxyo][oxyo_footer_columns][{{ footer_column_row }}][links][{{ footer_link_row }}][title][{{ language.language_id }}]"
+                                                                    value="{{ link.title[language.language_id] ? link.title[language.language_id] }}"
+                                                                />
+                                                            </div>
+                                                        {% endfor %}
+                                                    </td>
 
-									<td class="first">
-										<input
-											class="form-control"
-											name="settings[oxyo][oxyo_footer_columns][{{ footer_column_row }}][links][{{ footer_link_row }}][target]"
-											value="{{ link.target ? link.target }}"
-										/>
-									</td>
+                                                    <td class="first">
+                                                        <input
+                                                            class="form-control"
+                                                            name="settings[oxyo][oxyo_footer_columns][{{ footer_column_row }}][links][{{ footer_link_row }}][target]"
+                                                            value="{{ link.target ? link.target }}"
+                                                        />
+                                                    </td>
 
-									<td class="first">
-										<input
-											type="text"
-											class="form-control"
-											style="width:60px"
-											name="settings[oxyo][oxyo_footer_columns][{{ footer_column_row }}][links][{{ footer_link_row }}][sort]"
-											value="{{ link.sort ? link.sort : '1' }}"
-										/>
-									</td>
+                                                    <td class="first">
+                                                        <input
+                                                            type="text"
+                                                            class="form-control"
+                                                            style="width:60px"
+                                                            name="settings[oxyo][oxyo_footer_columns][{{ footer_column_row }}][links][{{ footer_link_row }}][sort]"
+                                                            value="{{ link.sort ? link.sort : '1' }}"
+                                                        />
+                                                    </td>
 
-									<td class="text-end">
-										<button
-											type="button"
-											onclick="$('#footer-link-row-{{ footer_column_row }}-{{ footer_link_row }}').remove();"
-											class="btn btn-danger"
-										>{{ button_remove }}</button>
-									</td>
-								</tr>
-								{% set footer_link_row = footer_link_row + 1 %}
-								{% endfor %}
-								{% endif %}
-							</tbody>
+                                                    <td class="text-end">
+                                                        <button
+                                                            type="button"
+                                                            onclick="$('#footer-link-row-{{ footer_column_row }}-{{ footer_link_row }}').remove();"
+                                                            class="btn btn-danger"
+                                                        >{{ button_remove }}</button>
+                                                    </td>
+                                                </tr>
+                                                {% set footer_link_row = footer_link_row + 1 %}
+                                            {% endfor %}
+                                        {% endif %}
+                                    </tbody>
 
-							<tfoot>
-								<tr>
-									<td colspan="3"></td>
-									<td class="text-end">
-										<button
-											type="button"
-											onclick="addFooterLink({{ footer_column_row }});"
-											class="btn btn-primary"
-										>{{ button_add_link }}</button>
-									</td>
-								</tr>
-							</tfoot>
-						</table>
-					</div>
-				</div>
-				{% set footer_column_row = footer_column_row + 1 %}
-				{% endfor %}
-				{% endif %}
-			</div>
-		</div>
-	</div>
+                                    <tfoot>
+                                        <tr>
+                                            <td colspan="3"></td>
+                                            <td class="text-end">
+                                                <button
+                                                    type="button"
+                                                    onclick="addFooterLink({{ footer_column_row }});"
+                                                    class="btn btn-primary"
+                                                >{{ button_add_link }}</button>
+                                            </td>
+                                        </tr>
+                                    </tfoot>
+                                </table>
+                            </div>
+                        </div>
+                        {% set footer_column_row = footer_column_row + 1 %}
+                    {% endfor %}
+                {% endif %}
+            </div>
+        </div>
+    </div>
 </div>
 <!-- End hidden block -->
 
 <div class="d-none__ hidden__">
-	<legend class="sub">{{ text_footer_custom_block_right }}</legend>
-    <br />
+    <legend class="sub">{{ text_footer_custom_block_right }}</legend>
+    <br/>
 
-	<ul class="nav nav-tabs language-tabs">
-		{% for language in languages %}
+    <ul class="nav nav-tabs language-tabs">
+        {% for language in languages %}
             <li>
                 <a href="#footer-block2-language{{ language.language_id }}" data-toggle="tab">
                     <img src="language/{{ language.code }}/{{ language.code }}.png" title="{{ language.name }}"/>
                     {{ language.name }}
                 </a>
             </li>
-		{% endfor %}
-	</ul>
+        {% endfor %}
+    </ul>
 
-	<div class="tab-content">
-		{% for language in languages %}
+    <div class="tab-content">
+        {% for language in languages %}
             <div class="tab-pane" id="footer-block2-language{{ language.language_id }}">
                 <div>{{ text_footer_custom_block_right_tooltip }}</div>
 
@@ -397,48 +395,48 @@
                     </div>
                 </div>
             </div>
-		{% endfor %}
-	</div>
+        {% endfor %}
+    </div>
 </div>
 
 <div class="form-group hidden d-none">
-	<label class="col-sm-2 control-label">
-		<span data-toggle="tooltip" title="{{ help_payment_icons }}">
-			{{ entry_payment_icons }}
-		</span>
-	</label>
+    <label class="col-sm-2 control-label">
+        <span data-toggle="tooltip" title="{{ help_payment_icons }}">
+            {{ entry_payment_icons }}
+        </span>
+    </label>
 
-	<div class="col-sm-10">
-		<a href="" id="thumb-payment-img" data-toggle="image" class="img-thumbnail">
-			<img src="{{ payment_thumb }}" alt="" title="" data-placeholder="{{ placeholder }}"/>
-		</a>
-		<input type="hidden" name="settings[oxyo][oxyo_payment_img]" value="{{ oxyo_payment_img }}" id="input-payment-img"/>
-	</div>
+    <div class="col-sm-10">
+        <a href="" id="thumb-payment-img" data-toggle="image" class="img-thumbnail">
+            <img src="{{ payment_thumb }}" alt="" title="" data-placeholder="{{ placeholder }}"/>
+        </a>
+        <input type="hidden" name="settings[oxyo][oxyo_payment_img]" value="{{ oxyo_payment_img }}" id="input-payment-img"/>
+    </div>
 </div>
 
 <legend class="sub">{{ text_footer_copyright_legend }}</legend>
 
 <div class="form-group">
-	<label class="col-sm-2 control-label">
-		<span data-toggle="tooltip" title="{{ help_footer_copyright }}">
-			{{ entry_footer_copyright }}
-		</span>
-	</label>
+    <label class="col-sm-2 control-label">
+        <span data-toggle="tooltip" title="{{ help_footer_copyright }}">
+            {{ entry_footer_copyright }}
+        </span>
+    </label>
 
-	<div class="col-sm-10">
-		{% for language in languages %}
-		<div class="input-group">
-			<span class="input-group-addon">
-				<img src="language/{{ language.code }}/{{ language.code }}.png" title="{{ language.language_id }}"/>
-			</span>
-			<input
-				class="form-control"
-				name="settings[oxyo][oxyo_copyright][{{ language.language_id }}]"
-				value="{{ oxyo_copyright[language.language_id] ? oxyo_copyright[language.language_id] }}"
-			/>
-		</div>
-		{% endfor %}
-	</div>
+    <div class="col-sm-10">
+        {% for language in languages %}
+            <div class="input-group">
+                <span class="input-group-addon">
+                    <img src="language/{{ language.code }}/{{ language.code }}.png" title="{{ language.language_id }}"/>
+                </span>
+                <input
+                    class="form-control"
+                    name="settings[oxyo][oxyo_copyright][{{ language.language_id }}]"
+                    value="{{ oxyo_copyright[language.language_id] ? oxyo_copyright[language.language_id] }}"
+                />
+            </div>
+        {% endfor %}
+    </div>
 </div>
 
 
