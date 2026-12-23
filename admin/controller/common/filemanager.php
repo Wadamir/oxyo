@@ -3,6 +3,17 @@ class ControllerCommonFileManager extends Controller
 {
     private $enableFilenameDebugLog = false; // Set to true to enable detailed filename debug logging
 
+    private function logFileManagerError($operation, $language_key, $context = array())
+    {
+        $message = 'filemanager: ' . $operation . ' failed, language_key=' . $language_key;
+
+        if (!empty($context)) {
+            $message .= ', context=' . json_encode($context, JSON_UNESCAPED_UNICODE);
+        }
+
+        $this->log->write($message);
+    }
+
     private function logFilenameDebug($stage, $value, $context = array())
     {
         if (!$this->enableFilenameDebugLog && !$this->config->get('config_error_filename_debug')) {
@@ -640,6 +651,7 @@ class ControllerCommonFileManager extends Controller
 
         // Check user has permission
         if (!$this->user->hasPermission('modify', 'common/filemanager')) {
+            $this->logFileManagerError('upload permission', 'error_permission');
             $json['error'] = $this->language->get('error_permission');
         }
 
@@ -652,6 +664,7 @@ class ControllerCommonFileManager extends Controller
 
         // Check its a directory
         if (!is_dir($directory) || substr(str_replace('\\', '/', realpath($directory)), 0, strlen(DIR_IMAGE . 'catalog')) != str_replace('\\', '/', DIR_IMAGE . 'catalog')) {
+            $this->logFileManagerError('upload directory', 'error_directory', array('directory' => $directory));
             $json['error'] = $this->language->get('error_directory');
         }
 
@@ -669,6 +682,9 @@ class ControllerCommonFileManager extends Controller
                         'size'     => $this->request->files['file']['size'][$key]
                     );
                 }
+            } else {
+                $this->logFileManagerError('upload request', 'error_upload', array('files' => isset($this->request->files['file']) ? 'empty or invalid' : 'missing'));
+                $json['error'] = $this->language->get('error_upload');
             }
 
             foreach ($files as $file) {
@@ -683,6 +699,7 @@ class ControllerCommonFileManager extends Controller
 
                     // Validate the filename length
                     if ((utf8_strlen($filename) < 3) || (utf8_strlen($filename) > 255)) {
+                        $this->logFileManagerError('upload filename', 'error_filename', array('name' => $file['name'], 'length' => utf8_strlen($filename)));
                         $file_error = $this->language->get('error_filename');
                     }
 
@@ -699,6 +716,7 @@ class ControllerCommonFileManager extends Controller
                     );
 
                     if (!in_array(utf8_strtolower(utf8_substr(strrchr($filename, '.'), 1)), $allowed)) {
+                        $this->logFileManagerError('upload file extension', 'error_filetype', array('name' => $file['name']));
                         $file_error = $this->language->get('error_filetype');
                     }
 
@@ -716,22 +734,27 @@ class ControllerCommonFileManager extends Controller
                     );
 
                     if (!in_array($file['type'], $allowed)) {
+                        $this->logFileManagerError('upload mime type', 'error_filetype', array('name' => $file['name'], 'type' => $file['type']));
                         $file_error = $this->language->get('error_filetype');
                     }
 
                     if ($file['size'] > $this->config->get('config_file_max_size')) {
+                        $this->logFileManagerError('upload filesize', 'error_filesize', array('name' => $file['name'], 'size' => $file['size'], 'limit' => $this->config->get('config_file_max_size')));
                         $file_error = $this->language->get('error_filesize');
                     }
 
                     // Return any upload error
                     if ($file['error'] != UPLOAD_ERR_OK) {
                         if ($file['error'] == UPLOAD_ERR_INI_SIZE || $file['error'] == UPLOAD_ERR_FORM_SIZE) {
+                            $this->logFileManagerError('upload PHP upload limit', 'error_filesize', array('name' => $file['name'], 'php_upload_error' => $file['error']));
                             $file_error = $this->language->get('error_filesize');
                         } else {
+                            $this->logFileManagerError('upload PHP upload error', 'error_upload', array('name' => $file['name'], 'php_upload_error' => $file['error'], 'tmp_name' => $file['tmp_name'], 'size' => $file['size']));
                             $file_error = $this->language->get('error_upload');
                         }
                     }
                 } else {
+                    $this->logFileManagerError('upload temp file', 'error_upload', array('name' => $file['name'], 'tmp_name' => $file['tmp_name'], 'php_upload_error' => $file['error'], 'size' => $file['size']));
                     $file_error = $this->language->get('error_upload');
                 }
 
@@ -772,6 +795,7 @@ class ControllerCommonFileManager extends Controller
 
         // Check user has permission
         if (!$this->user->hasPermission('modify', 'common/filemanager')) {
+            $this->logFileManagerError('folder permission', 'error_permission');
             $json['error'] = $this->language->get('error_permission');
         }
 
@@ -784,6 +808,7 @@ class ControllerCommonFileManager extends Controller
 
         // Check its a directory
         if (!is_dir($directory) || substr(str_replace('\\', '/', realpath($directory)), 0, strlen(DIR_IMAGE . 'catalog')) != str_replace('\\', '/', DIR_IMAGE . 'catalog')) {
+            $this->logFileManagerError('folder directory', 'error_directory', array('directory' => $directory));
             $json['error'] = $this->language->get('error_directory');
         }
 
@@ -795,11 +820,13 @@ class ControllerCommonFileManager extends Controller
 
             // Validate the filename length
             if ((utf8_strlen($folder) < 3) || (utf8_strlen($folder) > 128)) {
+                $this->logFileManagerError('folder name', 'error_folder', array('folder' => $folder));
                 $json['error'] = $this->language->get('error_folder');
             }
 
             // Check if directory already exists or not
             if (is_dir($directory . '/' . $folder)) {
+                $this->logFileManagerError('folder exists', 'error_exists', array('directory' => $directory, 'folder' => $folder));
                 $json['error'] = $this->language->get('error_exists');
             }
         }
@@ -835,6 +862,7 @@ class ControllerCommonFileManager extends Controller
 
         // Check user has permission
         if (!$this->user->hasPermission('modify', 'common/filemanager')) {
+            $this->logFileManagerError('delete permission', 'error_permission');
             $json['error'] = $this->language->get('error_permission');
         }
 
@@ -848,6 +876,7 @@ class ControllerCommonFileManager extends Controller
         foreach ($paths as $path) {
             // Check path exists
             if ($path == DIR_IMAGE . 'catalog' || substr(str_replace('\\', '/', realpath(DIR_IMAGE . $path)), 0, strlen(DIR_IMAGE . 'catalog')) != str_replace('\\', '/', DIR_IMAGE . 'catalog')) {
+                $this->logFileManagerError('delete path', 'error_delete', array('path' => $path));
                 $json['error'] = $this->language->get('error_delete');
 
                 break;
