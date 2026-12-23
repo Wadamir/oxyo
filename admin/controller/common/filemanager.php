@@ -5,33 +5,23 @@ class ControllerCommonFileManager extends Controller
 
     private function logFilenameDebug($stage, $value, $context = array())
     {
-        if (!$this->enableFilenameDebugLog) {
+        if (!$this->enableFilenameDebugLog && !$this->config->get('config_error_filename_debug')) {
             return;
         }
 
         $string_value = (string)$value;
-        $hex_preview = bin2hex(substr($string_value, 0, 64));
-        $message = '[' . date('Y-m-d H:i:s') . '] [filemanager][filename][' . $stage . '] value="' . $string_value . '" len=' . strlen($string_value) . ' hex64=' . $hex_preview;
+        $message = '[filemanager][filename][' . $stage . '] value="' . $string_value . '" len=' . strlen($string_value);
 
         if (!empty($context)) {
             $message .= ' context=' . json_encode($context, JSON_UNESCAPED_UNICODE);
         }
 
-        $log_file = defined('DIR_LOGS') ? DIR_LOGS . 'error.log' : '';
-
-        if ($log_file) {
-            @file_put_contents($log_file, $message . PHP_EOL, FILE_APPEND | LOCK_EX);
-        } else {
-            error_log($message);
-        }
+        $this->log->write($message);
     }
 
     private function normalizeToUtf8($value)
     {
-        $this->logFilenameDebug('normalizeToUtf8.input', $value);
-
         if (function_exists('mb_check_encoding') && mb_check_encoding($value, 'UTF-8')) {
-            $this->logFilenameDebug('normalizeToUtf8.already_utf8', $value);
             return $value;
         }
 
@@ -65,7 +55,6 @@ class ControllerCommonFileManager extends Controller
                 $best = $converted;
             }
 
-            $this->logFilenameDebug('normalizeToUtf8.try.' . $encoding, $converted, array('score' => $score));
         }
 
         if ($best !== '') {
@@ -172,7 +161,6 @@ class ControllerCommonFileManager extends Controller
 
         $decoded = $this->safeBasename($filename);
         $this->logFilenameDebug('normalizeUploadedFilename.safe_basename', $decoded);
-        $this->logFilenameDebug('normalizeUploadedFilename.basename', $decoded);
 
         list($name, $ext) = $this->splitFilenameAndExtension($decoded);
         $ext = utf8_strtolower($ext);
@@ -237,7 +225,8 @@ class ControllerCommonFileManager extends Controller
 
     private function hasBinary($name)
     {
-        $result = shell_exec("which $name");
+        $safe_name = escapeshellarg((string)$name);
+        $result = shell_exec('which ' . $safe_name);
         return !empty($result);
     }
 
@@ -357,7 +346,13 @@ class ControllerCommonFileManager extends Controller
         if (!file_exists($file) || !$this->isImageOptimizationEnabled()) return;
 
         // Increase the memory limit when processing large images on the VPS.
-        ini_set('memory_limit', '512M');
+        $memory_limit_before = ini_get('memory_limit');
+        $memory_limit_set = ini_set('memory_limit', '512M');
+        if ($memory_limit_set === false) {
+            $last_error = error_get_last();
+            $error_detail = $last_error ? $last_error['message'] : 'ini_set returned false';
+            $this->log->write('filemanager: ini_set memory_limit 512M failed for ' . $file . ' (before=' . $memory_limit_before . ', ' . $error_detail . ')');
+        }
 
         list($max_w, $max_h) = $this->getMaxImageSize();
 
@@ -381,6 +376,10 @@ class ControllerCommonFileManager extends Controller
             $image = new Image($file);
             $image->resize($new_w, $new_h);
             $image->save($file, 85);
+            $saved_size = file_exists($file) ? filesize($file) : false;
+            if ($saved_size === false || $saved_size === 0) {
+                $this->log->write('filemanager: resized image save failed or produced an empty file: ' . $file);
+            }
             $image_modified = true;
         }
 
@@ -393,9 +392,15 @@ class ControllerCommonFileManager extends Controller
             if (!file_exists($webp_file)) {
                 $img_resource = null;
                 if ($type == IMAGETYPE_JPEG) {
-                    $img_resource = @imagecreatefromjpeg($file);
+                    $img_resource = imagecreatefromjpeg($file);
+                    if (!$img_resource) {
+                        $this->log->write('filemanager: imagecreatefromjpeg failed for ' . $file);
+                    }
                 } elseif ($type == IMAGETYPE_PNG) {
-                    $img_resource = @imagecreatefrompng($file);
+                    $img_resource = imagecreatefrompng($file);
+                    if (!$img_resource) {
+                        $this->log->write('filemanager: imagecreatefrompng failed for ' . $file);
+                    }
                     if ($img_resource) {
                         imagealphablending($img_resource, false);
                         imagesavealpha($img_resource, true);
@@ -403,7 +408,9 @@ class ControllerCommonFileManager extends Controller
                 }
 
                 if ($img_resource) {
-                    imagewebp($img_resource, $webp_file, 80); // 80% quality works well for WebP.
+                    if (!imagewebp($img_resource, $webp_file, 80)) {
+                        $this->log->write('filemanager: imagewebp failed for ' . $file);
+                    }
                     unset($img_resource);
                 }
             }
@@ -411,7 +418,13 @@ class ControllerCommonFileManager extends Controller
 
         // === 3. OPTIMIZE THE ORIGINAL JPEG (KEEP FOR COMPATIBILITY) ===
         if ($type == IMAGETYPE_JPEG && $this->hasBinary('jpegoptim')) {
-            exec("jpegoptim --strip-all --max=80 " . escapeshellarg($file));
+            $command = 'jpegoptim --strip-all --max=80 ' . escapeshellarg($file) . ' 2>&1';
+            $output = array();
+            $return_code = 0;
+            exec($command, $output, $return_code);
+            if ($return_code !== 0) {
+                $this->log->write('filemanager: jpegoptim failed for ' . $file . ' (rc=' . $return_code . ', ' . implode("\n", $output) . ')');
+            }
         }
 
         // NOTE: Avoid forced PNG-to-JPG conversion because it removes the original
@@ -660,17 +673,17 @@ class ControllerCommonFileManager extends Controller
 
             foreach ($files as $file) {
                 $filename = '';
+                $file_error = '';
 
                 if (is_file($file['tmp_name'])) {
                     // Sanitize the filename
                     $filename = $this->safeBasename($file['name']);
                     $this->logFilenameDebug('upload.raw_filename', $file['name']);
                     $this->logFilenameDebug('upload.safe_basename_filename', $filename);
-                    $this->logFilenameDebug('upload.basename_filename', $filename);
 
                     // Validate the filename length
                     if ((utf8_strlen($filename) < 3) || (utf8_strlen($filename) > 255)) {
-                        $json['error'] = $this->language->get('error_filename');
+                        $file_error = $this->language->get('error_filename');
                     }
 
                     // Allowed file extension types
@@ -686,7 +699,7 @@ class ControllerCommonFileManager extends Controller
                     );
 
                     if (!in_array(utf8_strtolower(utf8_substr(strrchr($filename, '.'), 1)), $allowed)) {
-                        $json['error'] = $this->language->get('error_filetype');
+                        $file_error = $this->language->get('error_filetype');
                     }
 
                     // Allowed file mime types
@@ -703,27 +716,43 @@ class ControllerCommonFileManager extends Controller
                     );
 
                     if (!in_array($file['type'], $allowed)) {
-                        $json['error'] = $this->language->get('error_filetype');
+                        $file_error = $this->language->get('error_filetype');
                     }
 
                     if ($file['size'] > $this->config->get('config_file_max_size')) {
-                        $json['error'] = $this->language->get('error_filesize');
+                        $file_error = $this->language->get('error_filesize');
                     }
 
                     // Return any upload error
                     if ($file['error'] != UPLOAD_ERR_OK) {
-                        $json['error'] = $this->language->get('error_upload_' . $file['error']);
+                        if ($file['error'] == UPLOAD_ERR_INI_SIZE || $file['error'] == UPLOAD_ERR_FORM_SIZE) {
+                            $file_error = $this->language->get('error_filesize');
+                        } else {
+                            $file_error = $this->language->get('error_upload');
+                        }
                     }
                 } else {
-                    $json['error'] = $this->language->get('error_upload');
+                    $file_error = $this->language->get('error_upload');
                 }
 
-                if (!$json) {
-                    $filename = $this->normalizeUploadedFilename($filename, $directory);
-                    $this->logFilenameDebug('upload.final_filename', $filename);
-                    move_uploaded_file($file['tmp_name'], $directory . '/' . $filename);
-                    $this->processOriginalImage($directory . '/' . $filename);
+                if ($file_error) {
+                    if (!isset($json['error'])) {
+                        $json['error'] = $file_error;
+                    }
+                    continue;
                 }
+
+                $filename = $this->normalizeUploadedFilename($filename, $directory);
+                $this->logFilenameDebug('upload.final_filename', $filename);
+                $destination = $directory . '/' . $filename;
+                if (!move_uploaded_file($file['tmp_name'], $destination)) {
+                    $this->log->write('filemanager: move_uploaded_file failed for ' . $destination);
+                    if (!isset($json['error'])) {
+                        $json['error'] = $this->language->get('error_upload');
+                    }
+                    continue;
+                }
+                $this->processOriginalImage($destination);
             }
         }
 
@@ -776,12 +805,22 @@ class ControllerCommonFileManager extends Controller
         }
 
         if ($this->request->server['REQUEST_METHOD'] == 'POST' && !isset($json['error'])) {
-            mkdir($directory . '/' . $folder, 0777);
-            chmod($directory . '/' . $folder, 0777);
+            $folder_path = $directory . '/' . $folder;
 
-            @touch($directory . '/' . $folder . '/' . 'index.html');
+            if (!mkdir($folder_path, 0777) && !is_dir($folder_path)) {
+                $this->log->write('filemanager: mkdir failed for ' . $folder_path);
+                $json['error'] = $this->language->get('error_directory');
+            } else {
+                if (!chmod($folder_path, 0777)) {
+                    $this->log->write('filemanager: chmod failed for ' . $folder_path);
+                }
 
-            $json['success'] = $this->language->get('text_directory');
+                if (!touch($folder_path . '/index.html')) {
+                    $this->log->write('filemanager: touch failed for ' . $folder_path . '/index.html');
+                }
+
+                $json['success'] = $this->language->get('text_directory');
+            }
         }
 
         $this->response->addHeader('Content-Type: application/json');
@@ -822,7 +861,10 @@ class ControllerCommonFileManager extends Controller
 
                 // If path is just a file delete it
                 if (is_file($path)) {
-                    unlink($path);
+                    if (!unlink($path)) {
+                        $this->log->write('filemanager: unlink failed for ' . $path);
+                        $json['error'] = $this->language->get('error_delete');
+                    }
 
                     // If path is a directory beging deleting each file and sub folder
                 } elseif (is_dir($path)) {
@@ -852,17 +894,25 @@ class ControllerCommonFileManager extends Controller
                     foreach ($files as $file) {
                         // If file just delete
                         if (is_file($file)) {
-                            unlink($file);
+                            if (!unlink($file)) {
+                                $this->log->write('filemanager: unlink failed for ' . $file);
+                                $json['error'] = $this->language->get('error_delete');
+                            }
 
                             // If directory use the remove directory function
                         } elseif (is_dir($file)) {
-                            rmdir($file);
+                            if (!rmdir($file)) {
+                                $this->log->write('filemanager: rmdir failed for ' . $file);
+                                $json['error'] = $this->language->get('error_delete');
+                            }
                         }
                     }
                 }
             }
 
-            $json['success'] = $this->language->get('text_delete');
+            if (!isset($json['error'])) {
+                $json['success'] = $this->language->get('text_delete');
+            }
         }
 
         $this->response->addHeader('Content-Type: application/json');
