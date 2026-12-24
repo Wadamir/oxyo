@@ -1460,7 +1460,9 @@ EOT;
 
     public function export_order()
     {
-        if (!isset($this->session->data['user_id'])) return array('error' => $this->apiship_params['shipping_apiship_error_params']);
+        $this->log->write(
+            'shipping_apiship export start: params=' . json_encode($this->request->get)
+        );
 
         if (isset($this->request->get['id'])) $order_id = $this->request->get['id'];
         else return array('error' => $this->apiship_params['shipping_apiship_error_params']);

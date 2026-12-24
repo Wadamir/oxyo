@@ -18,6 +18,11 @@ class ControllerExtensionShippingApiship extends Controller {
 				$results['status'] = 'ok';				
 			}
 		} 
+		if ($results['status'] === 'error') {
+			$this->log->write(
+				'ApiShip export invalid key: key_provided=' . (isset($this->request->get['key']) ? 'yes' : 'no')
+			);
+		}
 		return $results;
 	}
 
@@ -33,6 +38,11 @@ class ControllerExtensionShippingApiship extends Controller {
 	}
 
 	public function export_order() {
+		$this->log->write(
+			'ApiShip export request: route=' . (isset($this->request->get['route']) ? $this->request->get['route'] : '') .
+			', params=' . json_encode($this->request->get)
+		);
+
 		$results = $this->check_key();
 		if ($results['status'] == 'ok') 
 		{
