@@ -2071,7 +2071,7 @@ EOT;
             else $tariffs = [];
             foreach ($tariffs as $tariff) {
                 foreach ($tariff['pointIds'] as $point_id) {
-                    if (!in_array($this->get_pickup_type($provider['providerKey']), $tariff['pickupTypes'])) continue;
+                    if (empty(array_intersect($this->get_pickup_types($provider['providerKey']), $tariff['pickupTypes']))) continue;
 
                     $key = 'apiship.point_' . $provider['providerKey'] . '_' . $tariff['tariffId'] . '_' . $point_id;
                     if ($key == $order_info['shipping_code']) {
@@ -2088,7 +2088,7 @@ EOT;
             if (isset($provider['tariffs'])) $tariffs = $provider['tariffs'];
             else $tariffs = [];
             foreach ($tariffs as $tariff) {
-                if (!in_array($this->get_pickup_type($provider['providerKey']), $tariff['pickupTypes'])) continue;
+                if (empty(array_intersect($this->get_pickup_types($provider['providerKey']), $tariff['pickupTypes']))) continue;
 
                 $key = 'apiship.door_' . $provider['providerKey'] . '_' . $tariff['tariffId'];
                 if ($key == $order_info['shipping_code']) {
