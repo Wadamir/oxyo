@@ -15,7 +15,12 @@ class ControllerExtensionShippingApiship extends Controller {
 			DIR_LOGS . 'error.log',
 			dirname(DIR_APPLICATION) . '/storage/logs/error.log',
 			dirname(DIR_APPLICATION) . '/system/storage/logs/error.log',
-			dirname(dirname(DIR_APPLICATION)) . '/storage/logs/error.log'
+			dirname(dirname(DIR_APPLICATION)) . '/storage/logs/error.log',
+			(isset($_SERVER['DOCUMENT_ROOT']) ? rtrim($_SERVER['DOCUMENT_ROOT'], '/') . '/storage/logs/error.log' : ''),
+			(isset($_SERVER['DOCUMENT_ROOT']) ? rtrim($_SERVER['DOCUMENT_ROOT'], '/') . '/system/storage/logs/error.log' : ''),
+			'/var/www/hairpro/data/www/storage/logs/error.log',
+			'/var/www/hairpro/data/www/hairpro.pro/system/storage/logs/error.log',
+			'/var/www/hairpro/data/www/public_html/system/storage/logs/error.log'
 		);
 
 		foreach (array_unique($candidates) as $log_file) {
