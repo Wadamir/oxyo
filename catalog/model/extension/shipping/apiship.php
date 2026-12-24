@@ -1464,22 +1464,42 @@ EOT;
             'shipping_apiship export start: params=' . json_encode($this->request->get)
         );
 
-        if (isset($this->request->get['id'])) $order_id = $this->request->get['id'];
-        else return array('error' => $this->apiship_params['shipping_apiship_error_params']);
-        if (isset($this->request->get['shipping_apiship_pickup_type'])) $shipping_apiship_pickup_type = $this->request->get['shipping_apiship_pickup_type'];
-        else return array('error' => $this->apiship_params['shipping_apiship_error_params']);
-        if (isset($this->request->get['shipping_apiship_place_length'])) $shipping_apiship_place_length = $this->request->get['shipping_apiship_place_length'];
-        else return array('error' => $this->apiship_params['shipping_apiship_error_params']);
-        if (isset($this->request->get['shipping_apiship_place_width'])) $shipping_apiship_place_width = $this->request->get['shipping_apiship_place_width'];
-        else return array('error' => $this->apiship_params['shipping_apiship_error_params']);
-        if (isset($this->request->get['shipping_apiship_place_height'])) $shipping_apiship_place_height = $this->request->get['shipping_apiship_place_height'];
-        else return array('error' => $this->apiship_params['shipping_apiship_error_params']);
-        if (isset($this->request->get['shipping_apiship_place_weight'])) $shipping_apiship_place_weight = $this->request->get['shipping_apiship_place_weight'];
-        else return array('error' => $this->apiship_params['shipping_apiship_error_params']);
-        if (isset($this->request->get['shipping_apiship_comment'])) $shipping_apiship_comment = $this->request->get['shipping_apiship_comment'];
-        else return array('error' => $this->apiship_params['shipping_apiship_error_params']);
-        if (isset($this->request->get['shipping_apiship_pickup_date'])) $shipping_apiship_pickup_date = $this->request->get['shipping_apiship_pickup_date'];
-        else return array('error' => $this->apiship_params['shipping_apiship_error_params']);
+        $required_parameters = array(
+            'id',
+            'shipping_apiship_pickup_type',
+            'shipping_apiship_place_length',
+            'shipping_apiship_place_width',
+            'shipping_apiship_place_height',
+            'shipping_apiship_place_weight',
+            'shipping_apiship_comment',
+            'shipping_apiship_pickup_date'
+        );
+        $missing_parameters = array();
+
+        foreach ($required_parameters as $parameter) {
+            if (!array_key_exists($parameter, $this->request->get)) {
+                $missing_parameters[] = $parameter;
+            }
+        }
+
+        if ($missing_parameters) {
+            $this->log->write(
+                'shipping_apiship export missing parameters: ' .
+                implode(', ', $missing_parameters) .
+                ', params=' . json_encode($this->request->get)
+            );
+
+            return array('error' => $this->apiship_params['shipping_apiship_error_params']);
+        }
+
+        $order_id = $this->request->get['id'];
+        $shipping_apiship_pickup_type = $this->request->get['shipping_apiship_pickup_type'];
+        $shipping_apiship_place_length = $this->request->get['shipping_apiship_place_length'];
+        $shipping_apiship_place_width = $this->request->get['shipping_apiship_place_width'];
+        $shipping_apiship_place_height = $this->request->get['shipping_apiship_place_height'];
+        $shipping_apiship_place_weight = $this->request->get['shipping_apiship_place_weight'];
+        $shipping_apiship_comment = $this->request->get['shipping_apiship_comment'];
+        $shipping_apiship_pickup_date = $this->request->get['shipping_apiship_pickup_date'];
 
         try {
             return $this->export_order_value(
