@@ -38,6 +38,17 @@ class ControllerExtensionShippingApiship extends Controller {
 	}
 
 	public function export_order() {
+		register_shutdown_function(function () {
+			$error = error_get_last();
+			if ($error && in_array($error['type'], array(E_ERROR, E_PARSE, E_CORE_ERROR, E_COMPILE_ERROR, E_USER_ERROR), true)) {
+				$this->log->write(
+					'ApiShip export fatal: ' . $error['message'] .
+					' in ' . $error['file'] .
+					' on line ' . $error['line']
+				);
+			}
+		});
+
 		$this->log->write(
 			'ApiShip export request: route=' . (isset($this->request->get['route']) ? $this->request->get['route'] : '') .
 			', params=' . json_encode($this->request->get)
