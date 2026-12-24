@@ -10,6 +10,7 @@ class ControllerExtensionShippingApiship extends Controller {
 
 	private function writeExportLog($message) {
 		$this->log->write($message);
+		error_log('ApiShip: ' . $message);
 
 		$candidates = array(
 			DIR_LOGS . 'error.log',
@@ -27,7 +28,7 @@ class ControllerExtensionShippingApiship extends Controller {
 			$log_directory = dirname($log_file);
 
 			if (is_dir($log_directory) && is_writable($log_directory)) {
-				@file_put_contents(
+				file_put_contents(
 					$log_file,
 					date('Y-m-d H:i:s') . ' - ' . $message . PHP_EOL,
 					FILE_APPEND
