@@ -107,37 +107,6 @@ class ModelExtensionShippingApiship extends Model
         $this->apiship = new Apiship($this->registry, $this->apiship_params, $this->log);
     }
 
-    private function writeExportLog($message)
-    {
-        $this->log->write($message);
-        error_log('ApiShip: ' . $message);
-
-        $candidates = array(
-            DIR_LOGS . 'error.log',
-            dirname(DIR_APPLICATION) . '/storage/logs/error.log',
-            dirname(DIR_APPLICATION) . '/system/storage/logs/error.log',
-            dirname(dirname(DIR_APPLICATION)) . '/storage/logs/error.log',
-            (isset($_SERVER['DOCUMENT_ROOT']) ? rtrim($_SERVER['DOCUMENT_ROOT'], '/') . '/storage/logs/error.log' : ''),
-            (isset($_SERVER['DOCUMENT_ROOT']) ? rtrim($_SERVER['DOCUMENT_ROOT'], '/') . '/system/storage/logs/error.log' : ''),
-            '/var/www/hairpro/data/www/storage/logs/error.log',
-            '/var/www/hairpro/data/www/hairpro.pro/system/storage/logs/error.log',
-            '/var/www/hairpro/data/www/public_html/system/storage/logs/error.log'
-        );
-
-        foreach (array_unique($candidates) as $log_file) {
-            $log_directory = dirname($log_file);
-
-            if (is_dir($log_directory) && is_writable($log_directory)) {
-                file_put_contents(
-                    $log_file,
-                    date('Y-m-d H:i:s') . ' - ' . $message . PHP_EOL,
-                    FILE_APPEND
-                );
-                break;
-            }
-        }
-    }
-
     private function apiship_point($id)
     {
         $data = $this->apiship->apiship_point_by_params(['id=' . $id]);
@@ -1491,77 +1460,38 @@ EOT;
 
     public function export_order()
     {
-        $this->writeExportLog(
-            'shipping_apiship export start: params=' . json_encode($this->request->get)
+
+        if (!isset($this->session->data['user_id'])) return array('error' => $this->apiship_params['shipping_apiship_error_params']);
+
+        if (isset($this->request->get['id'])) $order_id = $this->request->get['id'];
+        else return array('error' => $this->apiship_params['shipping_apiship_error_params']);
+        if (isset($this->request->get['shipping_apiship_pickup_type'])) $shipping_apiship_pickup_type = $this->request->get['shipping_apiship_pickup_type'];
+        else return array('error' => $this->apiship_params['shipping_apiship_error_params']);
+        if (isset($this->request->get['shipping_apiship_place_length'])) $shipping_apiship_place_length = $this->request->get['shipping_apiship_place_length'];
+        else return array('error' => $this->apiship_params['shipping_apiship_error_params']);
+        if (isset($this->request->get['shipping_apiship_place_width'])) $shipping_apiship_place_width = $this->request->get['shipping_apiship_place_width'];
+        else return array('error' => $this->apiship_params['shipping_apiship_error_params']);
+        if (isset($this->request->get['shipping_apiship_place_height'])) $shipping_apiship_place_height = $this->request->get['shipping_apiship_place_height'];
+        else return array('error' => $this->apiship_params['shipping_apiship_error_params']);
+        if (isset($this->request->get['shipping_apiship_place_weight'])) $shipping_apiship_place_weight = $this->request->get['shipping_apiship_place_weight'];
+        else return array('error' => $this->apiship_params['shipping_apiship_error_params']);
+        if (isset($this->request->get['shipping_apiship_comment'])) $shipping_apiship_comment = $this->request->get['shipping_apiship_comment'];
+        else return array('error' => $this->apiship_params['shipping_apiship_error_params']);
+        if (isset($this->request->get['shipping_apiship_pickup_date'])) $shipping_apiship_pickup_date = $this->request->get['shipping_apiship_pickup_date'];
+        else return array('error' => $this->apiship_params['shipping_apiship_error_params']);
+
+        return $this->export_order_value(
+            $order_id,
+            $shipping_apiship_pickup_type,
+            $shipping_apiship_place_length,
+            $shipping_apiship_place_width,
+            $shipping_apiship_place_height,
+            $shipping_apiship_place_weight,
+            $shipping_apiship_comment,
+            $shipping_apiship_pickup_date,
+            $this->apiship_params['shipping_apiship_export_status'],
+            ''
         );
-
-        $required_parameters = array(
-            'id',
-            'shipping_apiship_pickup_type',
-            'shipping_apiship_place_length',
-            'shipping_apiship_place_width',
-            'shipping_apiship_place_height',
-            'shipping_apiship_place_weight',
-            'shipping_apiship_pickup_date'
-        );
-        $missing_parameters = array();
-
-        foreach ($required_parameters as $parameter) {
-            if (!array_key_exists($parameter, $this->request->get)) {
-                $missing_parameters[] = $parameter;
-            }
-        }
-
-        if ($missing_parameters) {
-            $this->writeExportLog(
-                'shipping_apiship export missing parameters: ' .
-                implode(', ', $missing_parameters) .
-                ', params=' . json_encode($this->request->get)
-            );
-
-            return array(
-                'error' => $this->apiship_params['shipping_apiship_error_params'],
-                'missing_parameters' => $missing_parameters,
-                'received_parameters' => array_keys($this->request->get)
-            );
-        }
-
-        $order_id = $this->request->get['id'];
-        $shipping_apiship_pickup_type = $this->request->get['shipping_apiship_pickup_type'];
-        $shipping_apiship_place_length = $this->request->get['shipping_apiship_place_length'];
-        $shipping_apiship_place_width = $this->request->get['shipping_apiship_place_width'];
-        $shipping_apiship_place_height = $this->request->get['shipping_apiship_place_height'];
-        $shipping_apiship_place_weight = $this->request->get['shipping_apiship_place_weight'];
-        $shipping_apiship_comment = isset($this->request->get['shipping_apiship_comment'])
-            ? $this->request->get['shipping_apiship_comment']
-            : '';
-        $shipping_apiship_pickup_date = $this->request->get['shipping_apiship_pickup_date'];
-
-        try {
-            return $this->export_order_value(
-                $order_id,
-                $shipping_apiship_pickup_type,
-                $shipping_apiship_place_length,
-                $shipping_apiship_place_width,
-                $shipping_apiship_place_height,
-                $shipping_apiship_place_weight,
-                $shipping_apiship_comment,
-                $shipping_apiship_pickup_date,
-                $this->apiship_params['shipping_apiship_export_status'],
-                ''
-            );
-        } catch (\Throwable $exception) {
-            $this->writeExportLog(
-                'shipping_apiship export exception: order_id=' . (int)$order_id .
-                ', ' . get_class($exception) .
-                ': ' . $exception->getMessage() .
-                ' in ' . $exception->getFile() .
-                ' on line ' . $exception->getLine() .
-                PHP_EOL . $exception->getTraceAsString()
-            );
-
-            return array('error' => $this->apiship_params['shipping_apiship_error_timeout']);
-        }
     }
 
     private function export_order_value(
@@ -1590,18 +1520,6 @@ EOT;
         $this->apiship->toLog('export_order debug', [
             'calculate_data' => $calculate_data,
         ]);
-
-        $required_calculate_keys = array('items', 'total_cost', 'assessed_cost', 'total_weight');
-        $missing_calculate_keys = array_values(array_diff($required_calculate_keys, array_keys($calculate_data)));
-        if ($missing_calculate_keys) {
-            $this->writeExportLog(
-                'shipping_apiship export invalid calculate data: order_id=' . (int)$order_id .
-                ', missing=' . implode(',', $missing_calculate_keys) .
-                ', calculate_data=' . json_encode($calculate_data)
-            );
-
-            return array('error' => $this->apiship_params['shipping_apiship_error_timeout']);
-        }
 
         $items = $calculate_data['items'];
         $total_length = $shipping_apiship_place_length;
@@ -1680,17 +1598,7 @@ EOT;
 
         $order_params['items'] = $items;
 
-        $api_response = $this->apiship->apiship_order($order_params);
-        if (!is_array($api_response) || !isset($api_response['body']) || !is_array($api_response['body'])) {
-            $this->writeExportLog(
-                'shipping_apiship export invalid API response: order_id=' . (int)$order_id .
-                ', response=' . json_encode($api_response)
-            );
-
-            return array('error' => $this->apiship_params['shipping_apiship_error_timeout']);
-        }
-
-        $output_data = $api_response['body'];
+        $output_data = $this->apiship->apiship_order($order_params)['body'];
 
         if (isset($output_data['orderId'])) {
 
@@ -1721,7 +1629,7 @@ EOT;
             } else
                 $text = $this->apiship_params['shipping_apiship_error_timeout'];
 
-            $this->writeExportLog('shipping_apiship export error ' . print_r($output_data, 1));
+            $this->log->write('shipping_apiship export error ' . print_r($output_data, 1));
 
             if ($shipping_apiship_export_status_error != '')
                 $this->model_checkout_order->addOrderHistory($order['order_id'], $shipping_apiship_export_status_error, $text, FALSE);
