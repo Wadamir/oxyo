@@ -1502,7 +1502,6 @@ EOT;
             'shipping_apiship_place_width',
             'shipping_apiship_place_height',
             'shipping_apiship_place_weight',
-            'shipping_apiship_comment',
             'shipping_apiship_pickup_date'
         );
         $missing_parameters = array();
@@ -1529,7 +1528,9 @@ EOT;
         $shipping_apiship_place_width = $this->request->get['shipping_apiship_place_width'];
         $shipping_apiship_place_height = $this->request->get['shipping_apiship_place_height'];
         $shipping_apiship_place_weight = $this->request->get['shipping_apiship_place_weight'];
-        $shipping_apiship_comment = $this->request->get['shipping_apiship_comment'];
+        $shipping_apiship_comment = isset($this->request->get['shipping_apiship_comment'])
+            ? $this->request->get['shipping_apiship_comment']
+            : '';
         $shipping_apiship_pickup_date = $this->request->get['shipping_apiship_pickup_date'];
 
         try {
