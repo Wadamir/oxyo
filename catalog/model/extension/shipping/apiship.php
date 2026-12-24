@@ -1480,18 +1480,31 @@ EOT;
         if (isset($this->request->get['shipping_apiship_pickup_date'])) $shipping_apiship_pickup_date = $this->request->get['shipping_apiship_pickup_date'];
         else return array('error' => $this->apiship_params['shipping_apiship_error_params']);
 
-        return $this->export_order_value(
-            $order_id,
-            $shipping_apiship_pickup_type,
-            $shipping_apiship_place_length,
-            $shipping_apiship_place_width,
-            $shipping_apiship_place_height,
-            $shipping_apiship_place_weight,
-            $shipping_apiship_comment,
-            $shipping_apiship_pickup_date,
-            $this->apiship_params['shipping_apiship_export_status'],
-            ''
-        );
+        try {
+            return $this->export_order_value(
+                $order_id,
+                $shipping_apiship_pickup_type,
+                $shipping_apiship_place_length,
+                $shipping_apiship_place_width,
+                $shipping_apiship_place_height,
+                $shipping_apiship_place_weight,
+                $shipping_apiship_comment,
+                $shipping_apiship_pickup_date,
+                $this->apiship_params['shipping_apiship_export_status'],
+                ''
+            );
+        } catch (\Throwable $exception) {
+            $this->log->write(
+                'shipping_apiship export exception: order_id=' . (int)$order_id .
+                ', ' . get_class($exception) .
+                ': ' . $exception->getMessage() .
+                ' in ' . $exception->getFile() .
+                ' on line ' . $exception->getLine() .
+                PHP_EOL . $exception->getTraceAsString()
+            );
+
+            return array('error' => $this->apiship_params['shipping_apiship_error_timeout']);
+        }
     }
 
     private function export_order_value(
@@ -1598,7 +1611,17 @@ EOT;
 
         $order_params['items'] = $items;
 
-        $output_data = $this->apiship->apiship_order($order_params)['body'];
+        $api_response = $this->apiship->apiship_order($order_params);
+        if (!is_array($api_response) || !isset($api_response['body']) || !is_array($api_response['body'])) {
+            $this->log->write(
+                'shipping_apiship export invalid API response: order_id=' . (int)$order_id .
+                ', response=' . json_encode($api_response)
+            );
+
+            return array('error' => $this->apiship_params['shipping_apiship_error_timeout']);
+        }
+
+        $output_data = $api_response['body'];
 
         if (isset($output_data['orderId'])) {
 

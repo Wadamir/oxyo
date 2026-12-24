@@ -36,8 +36,20 @@ class ControllerExtensionShippingApiship extends Controller {
 		$results = $this->check_key();
 		if ($results['status'] == 'ok') 
 		{
-			$this->load->model('extension/shipping/apiship');
-			$results = $this->model_extension_shipping_apiship->export_order(); 
+			try {
+				$this->load->model('extension/shipping/apiship');
+				$results = $this->model_extension_shipping_apiship->export_order();
+			} catch (\Throwable $exception) {
+				$this->log->write(
+					'ApiShip export controller exception: ' . get_class($exception) .
+					': ' . $exception->getMessage() .
+					' in ' . $exception->getFile() .
+					' on line ' . $exception->getLine() .
+					PHP_EOL . $exception->getTraceAsString()
+				);
+
+				$results = array('error' => $this->language->get('shipping_apiship_error_timeout'));
+			}
 		}
 
 		$this->response->addHeader('Content-Type: application/json');		
