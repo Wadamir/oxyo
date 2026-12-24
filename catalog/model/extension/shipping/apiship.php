@@ -1519,7 +1519,11 @@ EOT;
                 ', params=' . json_encode($this->request->get)
             );
 
-            return array('error' => $this->apiship_params['shipping_apiship_error_params']);
+            return array(
+                'error' => $this->apiship_params['shipping_apiship_error_params'],
+                'missing_parameters' => $missing_parameters,
+                'received_parameters' => array_keys($this->request->get)
+            );
         }
 
         $order_id = $this->request->get['id'];
