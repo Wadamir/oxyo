@@ -40,7 +40,7 @@ class ModelExtensionShippingApiship extends Model
             'shipping_apiship_paid_orders' => $this->config->get('shipping_apiship_paid_orders'),
             'shipping_apiship_cash_on_delivery_payment_methods' => $this->config->get('shipping_apiship_cash_on_delivery_payment_methods'),
             'shipping_apiship_sort_order' => $this->config->get('shipping_apiship_sort_order'),
-            'shipping_apiship_articul_mode' => $this->config->get('shipping_apiship_articul_mode'),
+            'shipping_apiship_sku_mode' => $this->config->get('shipping_apiship_sku_mode'),
             'shipping_apiship_tax_class_id' => $this->config->get('shipping_apiship_tax_class_id'),
             'shipping_apiship_export_status' => $this->config->get('shipping_apiship_export_status'),
             'shipping_apiship_cancel_export_status' => $this->config->get('shipping_apiship_cancel_export_status'),
@@ -188,7 +188,7 @@ class ModelExtensionShippingApiship extends Model
 			], true);
 */
             if ($this->apiship_params['shipping_apiship_group_points']) {
-                // все ПВЗ на одной карте
+                // All pickup points on one map
                 usort($start_points, function ($a, $b) {
                     if ($a['deliveryCost'] == $b['deliveryCost']) return 0;
                     return ($a['deliveryCost'] < $b['deliveryCost']) ? -1 : 1;
@@ -197,10 +197,10 @@ class ModelExtensionShippingApiship extends Model
                     $shipping_apiship_last_select_code = $this->apiship->getData('shipping_apiship_last_select_code');
                     if (isset($shipping_apiship_last_select_code))
                         if ('apiship.' . $element['key'] == $shipping_apiship_last_select_code) {
-                            $parce_code = $this->apiship->parce_code('apiship.' . $element['key']);
+                            $parse_code = $this->apiship->parse_code('apiship.' . $element['key']);
                             $code = 'apiship.' . $element['key'];
-                            if ($parce_code['point_id'] != 'error') {
-                                $point = $this->apiship_point($parce_code['point_id']);
+                            if ($parse_code['point_id'] != 'error') {
+                                $point = $this->apiship_point($parse_code['point_id']);
                                 $title = $this->fill_template([
                                     'template' => $this->apiship_params['shipping_apiship_title_point_template'],
                                     'type' => 'point',
@@ -262,10 +262,10 @@ class ModelExtensionShippingApiship extends Model
                 }
                 if (empty($quote_data)) {
                     foreach ($start_points as $provider_key => $element) {
-                        $parce_code = $this->apiship->parce_code('apiship.' . $element['key']);
+                        $parse_code = $this->apiship->parse_code('apiship.' . $element['key']);
                         $code = 'apiship.' . $element['key'];
-                        if ($parce_code['point_id'] != 'error') {
-                            $point = $this->apiship_point($parce_code['point_id']);
+                        if ($parse_code['point_id'] != 'error') {
+                            $point = $this->apiship_point($parse_code['point_id']);
                             $title = $this->fill_template([
                                 'template' => $this->apiship_params['shipping_apiship_title_point_template'],
                                 'type' => 'point',
@@ -326,12 +326,12 @@ class ModelExtensionShippingApiship extends Model
                     }
                 }
             } else {
-                // Для каждой СД своя карта
+                // Each carrier has its own map
                 foreach ($start_points as $provider_key => $element) {
-                    $parce_code = $this->apiship->parce_code('apiship.' . $element['key']);
+                    $parse_code = $this->apiship->parse_code('apiship.' . $element['key']);
                     $code = 'apiship.' . $element['key'];
-                    if ($parce_code['point_id'] != 'error') {
-                        $point = $this->apiship_point($parce_code['point_id']);
+                    if ($parse_code['point_id'] != 'error') {
+                        $point = $this->apiship_point($parse_code['point_id']);
                         $title = $this->fill_template([
                             'template' => $this->apiship_params['shipping_apiship_title_point_template'],
                             'type' => 'point',
@@ -393,7 +393,7 @@ class ModelExtensionShippingApiship extends Model
                 }
             }
         } else {
-            // список ПВЗ в админку
+            // Pickup point list for the admin panel
             $points_data = $this->get_points_array($country, $region, $city, $postcode, $ext_address);
             if ($points_data['error'] == 'no_error') {
                 usort($points_data['points'], function ($a, $b) {
@@ -401,8 +401,8 @@ class ModelExtensionShippingApiship extends Model
                     return ($a['title'] < $b['title']) ? -1 : 1;
                 });
                 foreach ($points_data['points'] as $point) {
-                    $parce_code = $this->apiship->parce_code($point['code']);
-                    $quote_data[$parce_code['short_code']] = [
+                    $parse_code = $this->apiship->parse_code($point['code']);
+                    $quote_data[$parse_code['short_code']] = [
                         'code'         => $point['code'],
                         'title'        => $point['title'],
                         'cost'         => $point['cost'],
@@ -463,9 +463,9 @@ class ModelExtensionShippingApiship extends Model
         }
         if ($this->apiship_params['shipping_apiship_error_stub_show']) {
             if (empty($quote_data)) {
-                // нет данных, потому что таймаут
+                // No data because of timeout
                 $title = $this->apiship_params['shipping_apiship_error_timeout'];
-                // нет данных, потому что ошибка
+                // No data because of an error
                 if (isset($data['message'])) {
                     $title = $data['message'];
                     if (isset($data['errors'])) $errors = $data['errors'];
@@ -474,7 +474,7 @@ class ModelExtensionShippingApiship extends Model
                         $title = $title . ", " . $error['message'];
                     }
                 }
-                // нет данных, потому что поиск не нашел
+                // No data because the search found no matches
                 if (isset($data['deliveryToPoint']) || isset($data['deliveryToDoor'])) $title = sprintf($this->apiship_params['shipping_apiship_no_shipping'], $city . ', ' . $region);
                 $quote_data['error'] = array(
                     'code'         => 'apiship.error',
@@ -772,11 +772,11 @@ EOT;
             'ext_address' => $ext_address
         ]);
         $points = [];
-        $parce_code = $this->apiship->parce_code($code);
+        $parse_code = $this->apiship->parse_code($code);
         $data = $this->get_points_array($country, $region, $city, $postcode, $ext_address);
         $points = [];
         foreach ($data['points'] as $point) {
-            if (($this->apiship_params['shipping_apiship_group_points']) || ($point['provider_key'] == $parce_code['provider'])) $points[] = $point;
+            if (($this->apiship_params['shipping_apiship_group_points']) || ($point['provider_key'] == $parse_code['provider'])) $points[] = $point;
         }
         echo json_encode(['error' => $data['error'], 'points' => $points]);
     }
@@ -788,8 +788,8 @@ EOT;
             exit;
         }
         $code = $this->request->post['shipping_apiship_point'];
-        $parce_code = $this->apiship->parce_code($code);
-        $delivery_type = $parce_code['delivery_type'];
+        $parse_code = $this->apiship->parse_code($code);
+        $delivery_type = $parse_code['delivery_type'];
         $region = $this->apiship->getData('shipping_apiship_region');
         $city = $this->apiship->getData('shipping_apiship_city');
         $postcode = $this->apiship->getData('shipping_apiship_postcode');
@@ -857,9 +857,9 @@ EOT;
             'apiship_link_text' => $this->get_link_text($code)
         ];
         $select_points = $this->apiship->getData('shipping_apiship_select_points');
-        $select_points[$parce_code['provider']] = $shipping_apiship;
+        $select_points[$parse_code['provider']] = $shipping_apiship;
         $this->apiship->setData('shipping_apiship_select_points', $select_points);
-        $this->session->data['shipping_methods']['apiship']['quote'][$parce_code['short_code']] = $shipping_apiship;
+        $this->session->data['shipping_methods']['apiship']['quote'][$parse_code['short_code']] = $shipping_apiship;
         $this->apiship->setData('shipping_apiship_last_select_code', $code);
         $shipping_apiship['postcode'] = $postcode;
         $shipping_apiship['address1'] = $address1;
@@ -1081,7 +1081,7 @@ EOT;
                     break;
                 }
                 if ($apiship_order_status['status']['created'] > $data['last_status_change_date']) $data['last_status_change_date'] = $apiship_order_status['status']['created'];
-                // если заказа нет в opencart(не выгружен в apiship)
+                // If the order does not exist in OpenCart (not exported to ApiShip)
                 $apiship_order = $this->get_apiship_order_by_apiship_number($apiship_order_status['orderInfo']['orderId']);
                 if (empty($apiship_order)) continue;
                 $current_status_id = $apiship_order['status'];
@@ -1263,8 +1263,8 @@ EOT;
 
     private function get_link_text($code)
     {
-        $parce_code = $this->apiship->parce_code($code);
-        if ($parce_code['point_id'] == 'error')
+        $parse_code = $this->apiship->parse_code($code);
+        if ($parse_code['point_id'] == 'error')
             return $this->language->get('shipping_apiship_select_point');
         else
             return $this->language->get('shipping_apiship_change_point');
@@ -1316,8 +1316,8 @@ EOT;
             '%logo' => $this->get_image_ref($providerKey),
             '%link' => '<a class="apiship_points" href="#" onclick="apiship_open(\'' . $code . '\');return false;">' . $this->get_link_text($code) . $loading_html . '</a>'
         ];
-        foreach ($template_ar as $teplate_key => $teplate_value) {
-            $template = str_replace($teplate_key, $teplate_value, $template);
+        foreach ($template_ar as $template_key => $template_value) {
+            $template = str_replace($template_key, $template_value, $template);
         }
         return $template;
     }
@@ -1475,11 +1475,11 @@ EOT;
             $text = $this->apiship_params['shipping_apiship_error_params'];
             return array('text' => $text);
         }
-        $parce_code = $this->apiship->parce_code($shipping_code);
-        $delivery_type = $parce_code['delivery_type'];
-        $provider = $parce_code['provider'];
-        $tariff_id = $parce_code['tariff_id'];
-        $point_id = $parce_code['point_id'];
+        $parse_code = $this->apiship->parse_code($shipping_code);
+        $delivery_type = $parse_code['delivery_type'];
+        $provider = $parse_code['provider'];
+        $tariff_id = $parse_code['tariff_id'];
+        $point_id = $parse_code['point_id'];
         if ($delivery_type == 'point') {
             $point = $this->apiship_point($point_id);
             $recipientAddressString = $this->apiship->get_address($point);
@@ -1664,12 +1664,12 @@ EOT;
         $order_info = $this->model_checkout_order->getOrder($order_id);
         $apiship_paid = in_array($order_info['order_status_id'], $this->apiship_params['shipping_apiship_paid_orders']);
         $apiship_export = $this->is_order_export($order_id);
-        $parce_code = $this->apiship->parce_code($order_info['shipping_code']);
-        if (isset($parce_code['provider'])) $provider = $parce_code['provider'];
+        $parse_code = $this->apiship->parse_code($order_info['shipping_code']);
+        if (isset($parse_code['provider'])) $provider = $parse_code['provider'];
         else $provider = '';
         if (in_array(2, $this->get_pickup_types($provider))) $apiship_pickup_type = 2;
         else $apiship_pickup_type = 1;
-        if (!empty($parce_code['pickup_type'])) $apiship_pickup_type = $parce_code['pickup_type'];
+        if (!empty($parse_code['pickup_type'])) $apiship_pickup_type = $parse_code['pickup_type'];
         $order_products = $this->getOrderProducts($order_id);
         $total_sum = $this->get_order_totals($order_id)['total_sum'];
         $calculate_data = $this->apiship->calculate_places($order_products, $total_sum);
