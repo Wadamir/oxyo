@@ -52,11 +52,11 @@ $_['entry_shipping_apiship_sending_house']                        = 'Дом';
 $_['entry_shipping_apiship_sending_block']                        = 'Строение/Корпус';
 $_['entry_shipping_apiship_sending_office']                       = 'Офис/Квартира';
 
-$_['entry_country_ru']                                            = 'Россия'; 
-$_['entry_country_kz']                                            = 'Казахстан'; 
-$_['entry_country_by']                                            = 'Беларусь'; 
-$_['entry_country_kg']                                            = 'Киргизия'; 
-$_['entry_country_am']                                            = 'Армения'; 
+$_['entry_country_ru']                                            = 'Россия';
+$_['entry_country_kz']                                            = 'Казахстан';
+$_['entry_country_by']                                            = 'Беларусь';
+$_['entry_country_kg']                                            = 'Киргизия';
+$_['entry_country_am']                                            = 'Армения';
 
 
 $_['entry_shipping_apiship_contact_organization']                 = 'Организация';
@@ -101,9 +101,9 @@ $_['entry_shipping_apiship_shipping_date']                        = 'Дата о
 $_['entry_shipping_apiship_place_dimensions']                     = 'Габариты места (см)';
 $_['entry_shipping_apiship_place_weight']                         = 'Вес места (гр)';
 $_['entry_shipping_apiship_order_status']                         = 'Статус заказа';
-$_['entry_shipping_apiship_tracking_url']           			= 'Cсылка для отслеживания';
-$_['entry_shipping_apiship_tracking_url_not_found']           	= 'Не найдена';
-$_['entry_shipping_apiship_order_status_not_export']           	= 'Заказ еще не выгружен в Apiship';
+$_['entry_shipping_apiship_tracking_url']                       = 'Cсылка для отслеживания';
+$_['entry_shipping_apiship_tracking_url_not_found']               = 'Не найдена';
+$_['entry_shipping_apiship_order_status_not_export']               = 'Заказ еще не выгружен в Apiship';
 $_['entry_shipping_apiship_delivery_cost_original']               = 'Стоимость доставки без учета правил';
 
 $_['entry_shipping_apiship_comment']                              = 'Комментарий экспорта';
@@ -115,7 +115,7 @@ $_['entry_shipping_apiship_cm_select']                            = 'Санти�
 
 $_['entry_shipping_apiship_tax_class']                            = 'Налоговый класс';
 $_['entry_shipping_apiship_geo_zone']                             = 'Географическая зона';
-$_['entry_shipping_apiship_articul_mode']                         = 'Артикул для выгрузки';
+$_['entry_shipping_apiship_sku_mode']                         = 'Артикул для выгрузки';
 
 $_['entry_shipping_apiship_icon_show']                            = 'Показывать иконку';
 $_['entry_shipping_apiship_hide_link']                            = 'Скрыть выбор ПВЗ';
