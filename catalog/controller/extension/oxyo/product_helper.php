@@ -3,10 +3,31 @@ if (isset($this->request->get['product_id'], $product_info['product_id'])) {
     $data['full_width_tabs'] = $this->config->get('full_width_tabs');
     $data['full_width_tabs'] = 1; // Force full width tabs for OXYO theme
     $data['product_tabs_style'] = $this->config->get('product_tabs_style');
-    $data['img_w'] = $this->config->get('theme_default_image_thumb_width');
-    $data['img_h'] = $this->config->get('theme_default_image_thumb_height');
-    $data['img_a_w'] = $this->config->get('theme_default_image_additional_width');
-    $data['img_a_h'] = $this->config->get('theme_default_image_additional_height');
+    // Image sizes with the same fallback as the header helper (16:9, 1920x1080 by default)
+    $img_w = $this->config->get('theme_default_image_thumb_width');
+    $img_h = $this->config->get('theme_default_image_thumb_height');
+    $img_a_w = $this->config->get('theme_default_image_additional_width');
+    $img_a_h = $this->config->get('theme_default_image_additional_height');
+
+    if (is_numeric($img_w) && (int)$img_w > 0 && is_numeric($img_h) && (int)$img_h > 0) {
+        // Both settings are valid - use them as is
+        $data['img_w'] = (int)$img_w;
+        $data['img_h'] = (int)$img_h;
+    } elseif (is_numeric($img_w) && (int)$img_w > 0) {
+        // Height is missing - keep width and derive height from 16:9
+        $data['img_w'] = (int)$img_w;
+        $data['img_h'] = (int)round($data['img_w'] * 9 / 16);
+    } elseif (is_numeric($img_h) && (int)$img_h > 0) {
+        // Width is missing - keep height and derive width from 16:9
+        $data['img_h'] = (int)$img_h;
+        $data['img_w'] = (int)round($data['img_h'] * 16 / 9);
+    } else {
+        // Nothing is set - fallback to 1920x1080 (16:9)
+        $data['img_w'] = 1920;
+        $data['img_h'] = 1080;
+    }
+    $data['img_a_w'] = (is_numeric($img_a_w) && (int)$img_a_w > 0) ? (int)$img_a_w : 480;
+    $data['img_a_h'] = (is_numeric($img_a_h) && (int)$img_a_h > 0) ? (int)$img_a_h : 480;
     $data['meta_description_status'] = $this->config->get('meta_description_status');
     $data['product_page_countdown'] = $this->config->get('product_page_countdown');
     $data['meta_description'] = $product_info['meta_description'];

@@ -1,5 +1,5 @@
-@import url('https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css');
-@import url("https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css");
+/* Bootstrap Icons подключается один раз — <link> в common/header.twig / header.tpl (v1.11.3).
+   Дублирующий @import v1.13.2 убран: две версии одного иконочного шрифта перекрывали друг друга. */
 
 @font-face {
     font-family: 'simple-line-icons';
@@ -5360,8 +5360,7 @@ div.required .control-label:after {
 
 
 
-<<<<<<< Updated upstream
-=======
+<<<<<<< Updated upstream=======
 
 /*************************/
 /**** 7-th Block Form ****/
@@ -5445,8 +5444,7 @@ div.required .control-label:after {
 
 
 
->>>>>>> Stashed changes
-.grid-holder .item {
+>>>>>>>Stashed changes .grid-holder .item {
     display: inline-block;
 
     width: 33.33%;

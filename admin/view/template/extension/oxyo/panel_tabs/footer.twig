@@ -580,7 +580,7 @@
         $(document).on('change', sel, function () {
             $('#custom_footer_links_holder').toggle(this.value === '1');
         });
-        // initial toggle on load (на случай, если серверный рендер без inline-стиля)
+        // initial toggle on load (in case the server-side render has no inline style)
         var checked = $(sel + ':checked').val();
         if (checked) $('#custom_footer_links_holder').toggle(checked === '1');
     })();    
