@@ -10,7 +10,7 @@ namespace Oxyo;
  * autoloadable as Oxyo\Image, because the OpenCart library autoloader maps
  * "Oxyo\Image" to system/library/oxyo/image.php.
  *
- * Behaviour must stay identical to the old controller methods: the dry-run
+ * Behavior must stay identical to the old controller methods: the dry-run
  * baseline (html/oxyo_baseline/convert_before.json) is compared byte for byte.
  */
 class Image
