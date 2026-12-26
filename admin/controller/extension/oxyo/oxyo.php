@@ -4,6 +4,7 @@ class ControllerExtensionOxyoOxyo extends Controller
 
     private $error = array();
     private $store_id = 0;
+    private $settings = null;
     private $enableConvertImagesLog = true;
     private $enableConvertImagesStream = false;
     private $convertImagesProgress = array();
@@ -14,11 +15,12 @@ class ControllerExtensionOxyoOxyo extends Controller
         $model_module_path = 'model_setting_module';
         $token_prefix = 'user_token';
 
-        // Set store id first
+        // Set store id first (cast once here: it is reused in every query,
+        // cache key and redirect below, so it must never stay a raw string).
         if (isset($this->request->get['store_id'])) {
-            $data['store_id'] = $this->request->get['store_id'];
+            $data['store_id'] = (int)$this->request->get['store_id'];
         } else if (isset($this->request->post['store_id'])) {
-            $data['store_id'] = $this->request->post['store_id'];
+            $data['store_id'] = (int)$this->request->post['store_id'];
         } else {
             $data['store_id'] = 0;
         }
@@ -129,73 +131,54 @@ class ControllerExtensionOxyoOxyo extends Controller
             if (empty($this->request->post['settings']['oxyo']['oxyo_links'])) {
                 $this->request->post['settings']['oxyo']['oxyo_links'] = array();
             }
-            // Dadata accounts - ensure it's initialized
-            if (!isset($this->request->post['settings']['oxyo']['oxyo_dadata_accounts'])) {
+            // Dadata accounts are stored as a serialized array: normalize before the
+            // generic save loop below so that a non-array POST value (or a missing
+            // key after all accounts were removed) is never written as a scalar.
+            if (
+                !isset($this->request->post['settings']['oxyo']['oxyo_dadata_accounts'])
+                || !is_array($this->request->post['settings']['oxyo']['oxyo_dadata_accounts'])
+            ) {
                 $this->request->post['settings']['oxyo']['oxyo_dadata_accounts'] = array();
             }
 
-            if (isset($this->request->post['settings']['oxyo']['main_phone']) && !empty($this->request->post['settings']['oxyo']['main_phone']) && $this->request->post['settings']['oxyo']['main_phone'] != '') {
-                $this->model_setting_setting->editSettingValue('config', 'config_telephone', $this->request->post['settings']['oxyo']['main_phone'], $data['store_id']);
+            // Contact details are stored under the core 'config' code. The core
+            // editSettingValue() only runs an UPDATE, so the value is silently lost
+            // when the row does not exist yet for this store (fresh store, value
+            // never saved). saveSettingValue() always rewrites the exact
+            // store_id/code/key row, so the value is never dropped.
+            $contact_settings = array(
+                'main_phone' => 'config_telephone',
+                'main_email' => 'config_email',
+                'main_address' => 'config_address',
+                'working_hours' => 'config_open'
+            );
+
+            foreach ($contact_settings as $post_key => $config_key) {
+                if (empty($this->request->post['settings']['oxyo'][$post_key])) {
+                    continue;
+                }
+
+                $contact_value = $this->request->post['settings']['oxyo'][$post_key];
+
+                if (!is_string($contact_value)) {
+                    continue;
+                }
+
+                $this->model_extension_oxyo_oxyo->saveSettingValue('config', $config_key, $contact_value, $data['store_id']);
             }
 
-            if (isset($this->request->post['settings']['oxyo']['main_email']) && !empty($this->request->post['settings']['oxyo']['main_email']) && $this->request->post['settings']['oxyo']['main_email'] != '') {
-                $this->model_setting_setting->editSettingValue('config', 'config_email', $this->request->post['settings']['oxyo']['main_email'], $data['store_id']);
-            }
-
-            if (isset($this->request->post['settings']['oxyo']['main_address']) && !empty($this->request->post['settings']['oxyo']['main_address']) && $this->request->post['settings']['oxyo']['main_address'] != '') {
-                $this->model_setting_setting->editSettingValue('config', 'config_address', $this->request->post['settings']['oxyo']['main_address'], $data['store_id']);
-            }
-
-            if (isset($this->request->post['settings']['oxyo']['working_hours']) && !empty($this->request->post['settings']['oxyo']['working_hours']) && $this->request->post['settings']['oxyo']['working_hours'] != '') {
-                $this->model_setting_setting->editSettingValue('config', 'config_open', $this->request->post['settings']['oxyo']['working_hours'], $data['store_id']);
-            }
-
-            // Special handling for Dadata accounts - ensure proper JSON serialization
-            if (isset($this->request->post['settings']['oxyo']['oxyo_dadata_accounts'])) {
-                $dadata_accounts = $this->request->post['settings']['oxyo']['oxyo_dadata_accounts'];
-                $this->db->query("DELETE FROM " . DB_PREFIX . "setting "
-                    . "WHERE store_id = '" . (int) $data['store_id'] . "' "
-                    . "AND `key` = 'oxyo_dadata_accounts' "
-                    . "AND `code` = 'oxyo'");
-                $this->db->query("INSERT INTO " . DB_PREFIX . "setting SET "
-                    . "store_id = '" . (int) $data['store_id'] . "', "
-                    . "`code` = 'oxyo', "
-                    . "`key` = 'oxyo_dadata_accounts', "
-                    . "`value` = '" . $this->db->escape(json_encode($dadata_accounts, true)) . "', "
-                    . "serialized = '1'");
-            }
-
-            foreach ($this->request->post['settings'] as $code => $setting_data) {
-                foreach ($setting_data as $key => $value) {
-                    // Skip oxyo_dadata_accounts as it's handled separately above
-                    if ($key === 'oxyo_dadata_accounts') {
+            // Every settings key (arrays included) is written by the single loop
+            // below through saveSettingValue(), so there is only one write path.
+            if (isset($this->request->post['settings']) && is_array($this->request->post['settings'])) {
+                foreach ($this->request->post['settings'] as $code => $setting_data) {
+                    if (!is_array($setting_data)) {
                         continue;
                     }
 
-                    $setting_value = $this->model_extension_oxyo_oxyo->getSettingValue($key, $data['store_id']);
-
-                    if (!empty($setting_value)) {
-                        $this->model_setting_setting->editSettingValue($code, $key, $value, $data['store_id']);
-                    } else {
-                        $this->db->query("DELETE FROM " . DB_PREFIX . "setting "
-                            . "WHERE store_id = '" . (int) $data['store_id'] . "' "
-                            . "AND `key` = '" . $key . "' "
-                            . "AND `code` = '" . $this->db->escape($code) . "'");
-
-                        if (!is_array($value)) {
-                            $this->db->query("INSERT INTO " . DB_PREFIX . "setting SET "
-                                . "store_id = '" . (int) $data['store_id'] . "', "
-                                . "`code` = '" . $this->db->escape($code) . "', "
-                                . "`key` = '" . $this->db->escape($key) . "', "
-                                . "`value` = '" . $this->db->escape($value) . "'");
-                        } else {
-                            $this->db->query("INSERT INTO " . DB_PREFIX . "setting SET "
-                                . "store_id = '" . (int) $data['store_id'] . "', "
-                                . "`code` = '" . $this->db->escape($code) . "', "
-                                . "`key` = '" . $this->db->escape($key) . "', "
-                                . "`value` = '" . $this->db->escape(json_encode($value, true)) . "', "
-                                . "serialized = '1'");
-                        }
+                    foreach ($setting_data as $key => $value) {
+                        // The row is always rewritten for this exact code/key pair, so the
+                        // value is never lost when the same key exists under another code.
+                        $this->model_extension_oxyo_oxyo->saveSettingValue($code, $key, $value, $data['store_id']);
                     }
                 }
             }
@@ -217,26 +200,32 @@ class ControllerExtensionOxyoOxyo extends Controller
         // Fonts
         $oxyo_fonts_database = $this->getConfig('oxyo_fonts');
 
-        if (isset($this->request->post['oxyo_fonts'])) {
-            $data['oxyo_fonts'] = $this->request->post['oxyo_fonts'];
-        } elseif (!empty($oxyo_fonts_database)) {
+        // The settings form submits fonts as settings[oxyo][oxyo_fonts]; the flat
+        // oxyo_fonts key is kept for backward compatibility with external callers.
+        if (isset($this->request->post['settings']['oxyo']['oxyo_fonts']) && is_array($this->request->post['settings']['oxyo']['oxyo_fonts'])) {
+            $oxyo_fonts = $this->request->post['settings']['oxyo']['oxyo_fonts'];
+        } elseif (isset($this->request->post['oxyo_fonts']) && is_array($this->request->post['oxyo_fonts'])) {
+            $oxyo_fonts = $this->request->post['oxyo_fonts'];
+        } elseif (!empty($oxyo_fonts_database) && is_array($oxyo_fonts_database)) {
             $oxyo_fonts = $oxyo_fonts_database;
         } else {
             $oxyo_fonts = array();
         }
 
         $data['oxyo_fonts'] = array();
-        if ($oxyo_fonts) {
-            foreach ($oxyo_fonts as $oxyo_font) {
-                $data['oxyo_fonts'][] = array(
-                    'import' => $oxyo_font['import'],
-                    'name' => $oxyo_font['name']
-                );
+
+        foreach ($oxyo_fonts as $oxyo_font) {
+            if (!is_array($oxyo_font)) {
+                continue;
             }
+
+            $data['oxyo_fonts'][] = array(
+                'import' => isset($oxyo_font['import']) ? $oxyo_font['import'] : '',
+                'name' => isset($oxyo_font['name']) ? $oxyo_font['name'] : ''
+            );
         }
 
         // System Fonts //
-        $data['system_fonts'][] = array();
         $data['system_fonts'] = array(
             "Arial, Helvetica Neue, Helvetica, sans-serif" => "Arial",
             "Comic Sans MS, Comic Sans MS, cursive" => "Comic sans",
@@ -255,36 +244,43 @@ class ControllerExtensionOxyoOxyo extends Controller
         // Images
         $this->load->model('tool/image');
 
-        if (isset($this->request->post['oxyo_popup_note_img']) && is_file(DIR_IMAGE . $this->request->post['oxyo_popup_note_img'])) {
-            $data['popup_thumb'] = $this->model_tool_image->resize($this->request->post['oxyo_popup_note_img'], 100, 100);
-        } elseif ($this->getConfig('oxyo_popup_note_img') && is_file(DIR_IMAGE . $this->getConfig('oxyo_popup_note_img'))) {
-            $data['popup_thumb'] = $this->model_tool_image->resize($this->getConfig('oxyo_popup_note_img'), 100, 100);
-        } else {
-            $data['popup_thumb'] = $this->model_tool_image->resize('no_image.png', 100, 100);
-        }
+        // The settings form submits images as settings[oxyo][<key>]; the flat
+        // post keys are kept for backward compatibility with external callers.
+        $image_thumbs = array(
+            'popup_thumb' => 'oxyo_popup_note_img',
+            'bc_thumb' => 'oxyo_bc_bg_img',
+            'body_thumb' => 'oxyo_body_bg_img',
+            'payment_thumb' => 'oxyo_payment_img'
+        );
 
-        if (isset($this->request->post['oxyo_bc_bg_img']) && is_file(DIR_IMAGE . $this->request->post['oxyo_bc_bg_img'])) {
-            $data['bc_thumb'] = $this->model_tool_image->resize($this->request->post['oxyo_bc_bg_img'], 100, 100);
-        } elseif ($this->getConfig('oxyo_bc_bg_img') && is_file(DIR_IMAGE . $this->getConfig('oxyo_bc_bg_img'))) {
-            $data['bc_thumb'] = $this->model_tool_image->resize($this->getConfig('oxyo_bc_bg_img'), 100, 100);
-        } else {
-            $data['bc_thumb'] = $this->model_tool_image->resize('no_image.png', 100, 100);
-        }
+        foreach ($image_thumbs as $thumb_key => $image_key) {
+            if (isset($this->request->post['settings']['oxyo'][$image_key])) {
+                $posted_image = $this->request->post['settings']['oxyo'][$image_key];
+            } elseif (isset($this->request->post[$image_key])) {
+                $posted_image = $this->request->post[$image_key];
+            } else {
+                $posted_image = '';
+            }
 
-        if (isset($this->request->post['oxyo_body_bg_img']) && is_file(DIR_IMAGE . $this->request->post['oxyo_body_bg_img'])) {
-            $data['body_thumb'] = $this->model_tool_image->resize($this->request->post['oxyo_body_bg_img'], 100, 100);
-        } elseif ($this->getConfig('oxyo_body_bg_img') && is_file(DIR_IMAGE . $this->getConfig('oxyo_body_bg_img'))) {
-            $data['body_thumb'] = $this->model_tool_image->resize($this->getConfig('oxyo_body_bg_img'), 100, 100);
-        } else {
-            $data['body_thumb'] = $this->model_tool_image->resize('no_image.png', 100, 100);
-        }
+            if (!is_string($posted_image)) {
+                $posted_image = '';
+            }
 
-        if (isset($this->request->post['oxyo_payment_img']) && is_file(DIR_IMAGE . $this->request->post['oxyo_payment_img'])) {
-            $data['payment_thumb'] = $this->model_tool_image->resize($this->request->post['oxyo_popup_note_img'], 100, 100);
-        } elseif ($this->getConfig('oxyo_payment_img') && is_file(DIR_IMAGE . $this->getConfig('oxyo_payment_img'))) {
-            $data['payment_thumb'] = $this->model_tool_image->resize($this->getConfig('oxyo_payment_img'), 100, 100);
-        } else {
-            $data['payment_thumb'] = $this->model_tool_image->resize('no_image.png', 100, 100);
+            $stored_image = $this->getConfig($image_key);
+
+            if ($posted_image && is_file(DIR_IMAGE . $posted_image)) {
+                $data[$thumb_key] = $this->model_tool_image->resize($posted_image, 100, 100);
+            } elseif ($stored_image && is_file(DIR_IMAGE . $stored_image)) {
+                $data[$thumb_key] = $this->model_tool_image->resize($stored_image, 100, 100);
+            } else {
+                $data[$thumb_key] = $this->model_tool_image->resize('no_image.png', 100, 100);
+            }
+
+            // Keep the rendered value in sync with the submitted one so the form
+            // re-renders the user's input after a validation error.
+            if ($posted_image) {
+                $data[$image_key] = $posted_image;
+            }
         }
 
         $footer_block_1_bg_image = $this->getConfig('footer_block_1_bg_image');
@@ -353,7 +349,6 @@ class ControllerExtensionOxyoOxyo extends Controller
             'primary_menu',
             'secondary_menu',
             'oxyo_links',
-            'oxyo_promo',
             'oxyo_promo2',
             'top_line_style',
             'top_line_width',
@@ -393,7 +388,6 @@ class ControllerExtensionOxyoOxyo extends Controller
             'oxyo_compare_action',
             'quickview_status',
             'ex_tax_status',
-            'oxyo_list_style',
             'countdown_status',
             'items_mobile_fw',
             'category_thumb_status',
@@ -611,7 +605,17 @@ class ControllerExtensionOxyoOxyo extends Controller
 
         foreach ($codes as $code => $variables) {
             foreach ($variables as $variable) {
-                if (isset($this->request->post[$variable])) {
+                // oxyo_fonts is normalized separately in the Fonts block above.
+                if ($variable === 'oxyo_fonts') {
+                    continue;
+                }
+
+                // The settings form submits values as settings[<code>][<key>]; the
+                // flat post keys are kept for backward compatibility with external
+                // callers, so re-rendering after a validation error keeps the input.
+                if (isset($this->request->post['settings'][$code][$variable])) {
+                    $data[$variable] = $this->request->post['settings'][$code][$variable];
+                } elseif (isset($this->request->post[$variable])) {
                     $data[$variable] = $this->request->post[$variable];
                 } else {
                     $data[$variable] = $this->getConfig($variable);
@@ -640,14 +644,25 @@ class ControllerExtensionOxyoOxyo extends Controller
         // }
 
         // Footer links
-        $oxyo_footer_columns = $data['oxyo_footer_columns'];
+        $oxyo_footer_columns = isset($data['oxyo_footer_columns']) && is_array($data['oxyo_footer_columns'])
+            ? $data['oxyo_footer_columns']
+            : array();
         $data['oxyo_footer_columns'] = array();
         if (!empty($oxyo_footer_columns)) {
             foreach ($oxyo_footer_columns as $oxyo_footer_column) {
+                if (!is_array($oxyo_footer_column)) {
+                    continue;
+                }
+
                 $links = array();
                 $i = 0;
-                if (isset($oxyo_footer_column['links'])) {
+                if (isset($oxyo_footer_column['links']) && is_array($oxyo_footer_column['links'])) {
                     foreach ($oxyo_footer_column['links'] as $link) {
+                        if (!is_array($link)) {
+                            continue;
+                        }
+
+                        $link['sort'] = isset($link['sort']) ? (int)$link['sort'] : 0;
                         $links[$i] = $link;
                         $i++;
                     }
@@ -656,8 +671,8 @@ class ControllerExtensionOxyoOxyo extends Controller
                     });
                 }
                 $data['oxyo_footer_columns'][] = array(
-                    'title' => $oxyo_footer_column['title'],
-                    'sort' => $oxyo_footer_column['sort'],
+                    'title' => isset($oxyo_footer_column['title']) && is_array($oxyo_footer_column['title']) ? $oxyo_footer_column['title'] : array(),
+                    'sort' => isset($oxyo_footer_column['sort']) ? (int)$oxyo_footer_column['sort'] : 0,
                     'links' => $links,
                 );
             }
@@ -667,10 +682,21 @@ class ControllerExtensionOxyoOxyo extends Controller
         }
 
         // Header static links
-        if (!empty($data['oxyo_links'])) {
+        if (isset($data['oxyo_links']) && is_array($data['oxyo_links']) && !empty($data['oxyo_links'])) {
+            foreach ($data['oxyo_links'] as $oxyo_links_index => $oxyo_link) {
+                if (!is_array($oxyo_link)) {
+                    unset($data['oxyo_links'][$oxyo_links_index]);
+                    continue;
+                }
+
+                $data['oxyo_links'][$oxyo_links_index]['sort'] = isset($oxyo_link['sort']) ? (int)$oxyo_link['sort'] : 0;
+            }
+
             usort($data['oxyo_links'], function ($a, $b) {
                 return $a['sort'] - $b['sort'];
             });
+        } else {
+            $data['oxyo_links'] = array();
         }
 
         // Theme content start
@@ -808,7 +834,10 @@ class ControllerExtensionOxyoOxyo extends Controller
         if (is_null($this->getConfig('oxyo_sharing_style'))) $data['oxyo_sharing_style'] = 'small';
         if (is_null($this->getConfig('contact_form'))) $data['contact_form'] = '1';
 
-        if (empty($data['oxyo_theme_version'])) {
+        // The theme version is only meaningfully "absent" when the key was never
+        // saved; is_null() is used here to match the fallback block above and to
+        // stay consistent with getConfig(), which returns null for a missing key.
+        if (is_null($data['oxyo_theme_version']) || $data['oxyo_theme_version'] === '') {
             $data['theme_default_image_category_width'] = '335';
             $data['theme_default_image_category_height'] = '425';
             $data['theme_default_image_thumb_width'] = '406';
@@ -862,8 +891,6 @@ class ControllerExtensionOxyoOxyo extends Controller
         $data['footer'] = $this->load->controller('common/footer');
 
         $this->response->setOutput($this->load->view('extension/oxyo/oxyo', $data));
-
-        unset($this->session->data['permission_error']);
     }
 
     public function convertImageFilenames()
@@ -1335,97 +1362,271 @@ class ControllerExtensionOxyoOxyo extends Controller
         return $value;
     }
 
+    /**
+     * Rewrite image references in the database.
+     *
+     * @see processImageReferencesInDatabase()
+     */
     private function rewriteImageReferencesInDatabase($mapping)
     {
-        $affected = 0;
-        $processed = 0;
-
-        $this->logConvertImages('DB rewrite started', array('mapping_total' => count($mapping)));
-
-        $columns = $this->getImageTextColumns();
-
-        if (empty($columns)) {
-            $this->logConvertImages('DB rewrite skipped: no text columns found');
-            return $affected;
-        }
-
-        foreach ($mapping as $old_rel => $new_rel) {
-            $processed++;
-            $replacements = array(
-                $old_rel => $new_rel,
-                'image/' . $old_rel => 'image/' . $new_rel,
-                '/image/' . $old_rel => '/image/' . $new_rel
-            );
-
-            foreach ($columns as $column) {
-                $table = $column['TABLE_NAME'];
-                $field = $column['COLUMN_NAME'];
-
-                foreach ($replacements as $old_value => $new_value) {
-                    $query = "UPDATE `" . $table . "` SET `" . $field . "` = REPLACE(CONVERT(`" . $field . "` USING utf8mb4), CONVERT('" . $this->db->escape($old_value) . "' USING utf8mb4), CONVERT('" . $this->db->escape($new_value) . "' USING utf8mb4)) WHERE CONVERT(`" . $field . "` USING utf8mb4) LIKE CONCAT('%', CONVERT('" . $this->db->escape($old_value) . "' USING utf8mb4), '%')";
-                    $this->db->query($query);
-                    $affected += $this->db->countAffected();
-                }
-            }
-
-            if ($processed % 5 === 0 || $processed === count($mapping)) {
-                $this->logConvertImages('DB rewrite progress', array(
-                    'processed' => $processed,
-                    'total' => count($mapping),
-                    'affected_rows' => (int)$affected
-                ));
-            }
-        }
-
-        $this->logConvertImages('DB rewrite finished', array('affected_rows' => (int)$affected));
-
-        return $affected;
+        return $this->processImageReferencesInDatabase($mapping, false);
     }
 
+    /**
+     * Count the rows a rewrite would change (dry run).
+     *
+     * @see processImageReferencesInDatabase()
+     */
     private function countImageReferencesInDatabase($mapping)
     {
-        $matched = 0;
-        $processed = 0;
+        return $this->processImageReferencesInDatabase($mapping, true);
+    }
 
-        $this->logConvertImages('DB count started', array('mapping_total' => count($mapping)));
+    /**
+     * Apply the whole rename mapping to the database in a single pass per column.
+     *
+     * The previous implementation ran "UPDATE ... SET col = REPLACE(...)" once per
+     * mapping entry and text column, which corrupted data in three ways:
+     *
+     *  - a blind substring REPLACE cannot tell a path from a longer name that
+     *    merely has it as a prefix, so references to files that were never renamed
+     *    were rewritten as well;
+     *  - each entry was applied to the output of the previous one, so when a new
+     *    name contains another old name the path was renamed twice;
+     *  - the "image/" and "/image/" variants were redundant: both contain the old
+     *    relative path, so the first replacement already covered them (3 UPDATE +
+     *    3 COUNT queries per column instead of 1 SELECT over the candidates).
+     *
+     * The mapping is now applied once per value through a single alternation
+     * pattern (longest needle first, path-boundary assertions), and a row is
+     * written only if the value really changes, so no path can be renamed twice.
+     * The dry run uses the very same transformation, so the reported number is the
+     * number of rows that would change - not LIKE hits, which were inflated
+     * because the same row matched every variant.
+     *
+     * @return int changed rows
+     */
+    private function processImageReferencesInDatabase($mapping, $dry_run)
+    {
+        $mode = $dry_run ? 'count' : 'rewrite';
+        $changed = 0;
+
+        $this->logConvertImages('DB ' . $mode . ' started', array('mapping_total' => count($mapping)));
+
+        $pattern = $this->buildImageReferencePattern($mapping);
+
+        if ($pattern === null) {
+            $this->logConvertImages('DB ' . $mode . ' skipped: nothing to replace');
+            return $changed;
+        }
 
         $columns = $this->getImageTextColumns();
 
         if (empty($columns)) {
-            $this->logConvertImages('DB count skipped: no text columns found');
-            return $matched;
+            $this->logConvertImages('DB ' . $mode . ' skipped: no text columns found');
+            return $changed;
         }
 
-        foreach ($mapping as $old_rel => $new_rel) {
-            $processed++;
-            $replacements = array(
-                $old_rel => $new_rel,
-                'image/' . $old_rel => 'image/' . $new_rel,
-                '/image/' . $old_rel => '/image/' . $new_rel
-            );
+        $needles = array_keys((array)$mapping);
 
-            foreach ($columns as $column) {
-                $table = $column['TABLE_NAME'];
-                $field = $column['COLUMN_NAME'];
+        usort($needles, function ($a, $b) {
+            return strlen($b) - strlen($a);
+        });
 
-                foreach ($replacements as $old_value => $new_value) {
-                    $count_query = $this->db->query("SELECT COUNT(*) AS total FROM `" . $table . "` WHERE CONVERT(`" . $field . "` USING utf8mb4) LIKE CONCAT('%', CONVERT('" . $this->db->escape($old_value) . "' USING utf8mb4), '%')");
-                    $matched += (int)$count_query->row['total'];
+        // Chunked only to keep the candidate SELECT within a sane statement length.
+        $needle_chunks = array_chunk($needles, 20);
+
+        foreach ($columns as $column) {
+            $table = $column['TABLE_NAME'];
+            $field = $column['COLUMN_NAME'];
+
+            $primary_key = $this->getTablePrimaryKeyForConvert($table);
+
+            if (empty($primary_key)) {
+                // Without a primary key a single row cannot be addressed safely, and
+                // a blind "WHERE field = value" update could touch other rows.
+                $this->logConvertImages('DB ' . $mode . ' skipped table without primary key', array('table' => $table));
+                continue;
+            }
+
+            $quoted_field = '`' . str_replace('`', '``', $field) . '`';
+
+            $select_fields = array($quoted_field);
+
+            foreach ($primary_key as $pk_field) {
+                $select_fields[] = '`' . str_replace('`', '``', $pk_field) . '`';
+            }
+
+            $select_fields = implode(', ', array_unique($select_fields));
+
+            // All candidates are collected before the first UPDATE: rewriting while
+            // scanning would let an already rewritten value be matched again.
+            $rows = array();
+
+            foreach ($needle_chunks as $chunk) {
+                $conditions = array();
+
+                foreach ($chunk as $needle) {
+                    $conditions[] = $quoted_field . " LIKE '%" . $this->db->escape($this->escapeLikeForConvert($needle)) . "%'";
+                }
+
+                $query = $this->db->query("SELECT " . $select_fields . " FROM `" . $table . "` WHERE " . implode(' OR ', $conditions));
+
+                foreach ($query->rows as $row) {
+                    $row_key = '';
+
+                    foreach ($primary_key as $pk_field) {
+                        $row_key .= (isset($row[$pk_field]) ? (string)$row[$pk_field] : '') . '|';
+                    }
+
+                    if (!isset($rows[$row_key])) {
+                        $rows[$row_key] = $row;
+                    }
                 }
             }
 
-            if ($processed % 5 === 0 || $processed === count($mapping)) {
-                $this->logConvertImages('DB count progress', array(
-                    'processed' => $processed,
-                    'total' => count($mapping),
-                    'matched_rows' => (int)$matched
-                ));
+            foreach ($rows as $row) {
+                $original = isset($row[$field]) ? (string)$row[$field] : '';
+
+                if ($original === '') {
+                    continue;
+                }
+
+                $replaced = preg_replace_callback($pattern, function ($matches) use ($mapping) {
+                    return isset($mapping[$matches[0]]) ? $mapping[$matches[0]] : $matches[0];
+                }, $original);
+
+                // A null result means the pattern failed (e.g. malformed UTF-8);
+                // writing it back would blank the value, so the row is left alone.
+                if ($replaced === null || $replaced === $original) {
+                    continue;
+                }
+
+                if (!$dry_run) {
+                    $where = array();
+
+                    foreach ($primary_key as $pk_field) {
+                        $where[] = '`' . str_replace('`', '``', $pk_field) . "` = '" . $this->db->escape(isset($row[$pk_field]) ? (string)$row[$pk_field] : '') . "'";
+                    }
+
+                    $this->db->query("UPDATE `" . $table . "` SET " . $quoted_field . " = '" . $this->db->escape($replaced) . "' WHERE " . implode(' AND ', $where));
+                }
+
+                $changed++;
+
+                if ($changed % 100 === 0) {
+                    $this->logConvertImages('DB ' . $mode . ' progress', array(
+                        'column' => $table . '.' . $field,
+                        'changed_rows' => (int)$changed
+                    ));
+                }
+            }
+
+            $this->logConvertImages('DB ' . $mode . ' column finished', array(
+                'column' => $table . '.' . $field,
+                'changed_rows' => (int)$changed
+            ));
+        }
+
+        $this->logConvertImages('DB ' . $mode . ' finished', array('changed_rows' => (int)$changed));
+
+        return $changed;
+    }
+
+    /**
+     * Build one alternation pattern for the whole mapping.
+     *
+     * Longest needle first, so a full path always wins over its own prefix. The
+     * lookbehind/lookahead keep a match on real path boundaries:
+     *  - the lookbehind forbids starting inside a longer name, but deliberately
+     *    allows "/" and "." so the "image/" and "/image/" prefixes still match;
+     *  - the lookahead forbids stopping inside a longer name, including a longer
+     *    extension ("x.jpg.bak", "x.jpg.webp") or a numeric suffix ("x.jpg2").
+     *
+     * No "u" modifier on purpose: byte-wise matching cannot fail on a value stored
+     * in a broken encoding, and the generated names are ASCII anyway.
+     *
+     * @return string|null pattern, or null when there is nothing to replace
+     */
+    private function buildImageReferencePattern($mapping)
+    {
+        $needles = array_keys((array)$mapping);
+
+        if (empty($needles)) {
+            return null;
+        }
+
+        usort($needles, function ($a, $b) {
+            $length_diff = strlen($b) - strlen($a);
+
+            return $length_diff !== 0 ? $length_diff : strcmp($a, $b);
+        });
+
+        $quoted = array();
+
+        foreach ($needles as $needle) {
+            if (!is_string($needle) || $needle === '') {
+                continue;
+            }
+
+            $quoted[] = preg_quote($needle, '#');
+        }
+
+        if (empty($quoted)) {
+            return null;
+        }
+
+        return '#(?<![0-9A-Za-z_.-])(?:' . implode('|', $quoted) . ')(?![0-9A-Za-z_-]|[.][0-9A-Za-z])#';
+    }
+
+    /**
+     * Escape LIKE wildcards so "_" and "%" inside a filename match literally.
+     */
+    private function escapeLikeForConvert($value)
+    {
+        $backslash = chr(92);
+
+        return str_replace(
+            array($backslash, '%', '_'),
+            array($backslash . $backslash, $backslash . '%', $backslash . '_'),
+            (string)$value
+        );
+    }
+
+    /**
+     * Primary key columns of a table, cached per request.
+     *
+     * @return array ordered list of column names (empty when there is no key)
+     */
+    private function getTablePrimaryKeyForConvert($table)
+    {
+        static $cache = array();
+
+        if (isset($cache[$table])) {
+            return $cache[$table];
+        }
+
+        $cache[$table] = array();
+
+        if (!preg_match('/^[A-Za-z0-9_]+$/', $table)) {
+            return $cache[$table];
+        }
+
+        $query = $this->db->query("SHOW KEYS FROM `" . $table . "` WHERE Key_name = 'PRIMARY'");
+
+        $seq = array();
+
+        foreach ($query->rows as $row) {
+            if (!empty($row['Column_name'])) {
+                $seq[(int)$row['Seq_in_index']] = $row['Column_name'];
             }
         }
 
-        $this->logConvertImages('DB count finished', array('matched_rows' => (int)$matched));
+        ksort($seq);
 
-        return $matched;
+        $cache[$table] = array_values($seq);
+
+        return $cache[$table];
     }
 
     private function getImageTextColumns()
@@ -1539,10 +1740,37 @@ class ControllerExtensionOxyoOxyo extends Controller
         return !$this->error;
     }
 
+    /**
+     * All settings of the current store, loaded once per request.
+     *
+     * index() reads ~70 values (the $codes loop, image thumbs, the fallback
+     * defaults block); querying the database for each of them meant ~70 round
+     * trips plus a repeated $this->load->model() call per value.
+     *
+     * @return array key => value
+     */
+    private function getSettings()
+    {
+        if ($this->settings === null) {
+            $this->load->model('extension/oxyo/oxyo');
+            $this->settings = $this->model_extension_oxyo_oxyo->getAllSettingValues($this->store_id);
+        }
+
+        return $this->settings;
+    }
+
+    /**
+     * Single setting value of the current store.
+     *
+     * Reads from the request-level cache filled by getSettings(), so it never
+     * triggers a $this->load->model() call or a query on its own.
+     *
+     * @return mixed null when the key was never saved for this store
+     */
     private function getConfig($key)
     {
-        $this->load->model('extension/oxyo/oxyo');
-        $value = $this->model_extension_oxyo_oxyo->getSettingValue($key, $this->store_id);
-        return $value;
+        $settings = $this->getSettings();
+
+        return array_key_exists($key, $settings) ? $settings[$key] : null;
     }
 }
