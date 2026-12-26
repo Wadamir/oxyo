@@ -104,4 +104,120 @@ class ModelExtensionOxyoOxyo extends Model
 
         return true;
     }
+
+    /**
+     * Text columns of the prefixed tables that may hold image references.
+     *
+     * @return array rows with TABLE_NAME and COLUMN_NAME
+     */
+    public function getImageTextColumns()
+    {
+        $query = $this->db->query("SELECT TABLE_NAME, COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = '" . $this->db->escape(DB_DATABASE) . "' AND TABLE_NAME LIKE '" . $this->db->escape(DB_PREFIX) . "%' AND DATA_TYPE IN ('char','varchar','text','mediumtext','longtext')");
+        return $query->rows;
+    }
+
+    /**
+     * Primary key columns of a table, cached per request.
+     *
+     * @return array ordered list of column names (empty when there is no key)
+     */
+    public function getTablePrimaryKeyForConvert($table)
+    {
+        static $cache = array();
+        if (isset($cache[$table])) {
+            return $cache[$table];
+        }
+        $cache[$table] = array();
+        // The name is interpolated into "SHOW KEYS", so only plain identifiers pass.
+        if (!preg_match('/^[A-Za-z0-9_]+$/', $table)) {
+            return $cache[$table];
+        }
+        $query = $this->db->query("SHOW KEYS FROM `" . $table . "` WHERE Key_name = 'PRIMARY'");
+        $seq = array();
+        foreach ($query->rows as $row) {
+            if (!empty($row['Column_name'])) {
+                $seq[(int)$row['Seq_in_index']] = $row['Column_name'];
+            }
+        }
+        ksort($seq);
+        $cache[$table] = array_values($seq);
+        return $cache[$table];
+    }
+
+    /**
+     * Rows of one column whose value may contain any of the given needles.
+     *
+     * The SELECT is chunked (20 needles per statement) and every value is read
+     * before the first UPDATE: rewriting while scanning would let an already
+     * rewritten value be matched again. Rows are keyed by their primary key, so
+     * a row matched by several chunks is returned once.
+     *
+     * @return array rows (field plus primary key columns)
+     */
+    public function getImageReferenceCandidates($table, $field, array $primary_key, array $needles)
+    {
+        $rows = array();
+        if (!preg_match('/^[A-Za-z0-9_]+$/', $table) || empty($primary_key) || empty($needles)) {
+            return $rows;
+        }
+        $quoted_field = '`' . str_replace('`', '``', $field) . '`';
+        $select_fields = array($quoted_field);
+        foreach ($primary_key as $pk_field) {
+            $select_fields[] = '`' . str_replace('`', '``', $pk_field) . '`';
+        }
+        $select_fields = implode(', ', array_unique($select_fields));
+        foreach (array_chunk($needles, 20) as $chunk) {
+            $conditions = array();
+            foreach ($chunk as $needle) {
+                $conditions[] = $quoted_field . " LIKE '%" . $this->db->escape($this->escapeLikeWildcards($needle)) . "%'";
+            }
+            $query = $this->db->query("SELECT " . $select_fields . " FROM `" . $table . "` WHERE " . implode(' OR ', $conditions));
+            foreach ($query->rows as $row) {
+                $row_key = '';
+                foreach ($primary_key as $pk_field) {
+                    $row_key .= (isset($row[$pk_field]) ? (string)$row[$pk_field] : '') . '|';
+                }
+                if (!isset($rows[$row_key])) {
+                    $rows[$row_key] = $row;
+                }
+            }
+        }
+        return $rows;
+    }
+
+    /**
+     * Write one rewritten value back, addressed by the full primary key.
+     *
+     * A missing primary key column aborts the write: "WHERE field = value" would
+     * otherwise be able to touch unrelated rows.
+     */
+    public function updateImageReferenceValue($table, $field, array $primary_key, array $row, $value)
+    {
+        if (!preg_match('/^[A-Za-z0-9_]+$/', $table) || empty($primary_key)) {
+            return false;
+        }
+        $where = array();
+        foreach ($primary_key as $pk_field) {
+            if (!array_key_exists($pk_field, $row)) {
+                return false;
+            }
+            $where[] = '`' . str_replace('`', '``', $pk_field) . "` = '" . $this->db->escape((string)$row[$pk_field]) . "'";
+        }
+        $quoted_field = '`' . str_replace('`', '``', $field) . '`';
+        $this->db->query("UPDATE `" . $table . "` SET " . $quoted_field . " = '" . $this->db->escape((string)$value) . "' WHERE " . implode(' AND ', $where));
+        return true;
+    }
+
+    /**
+     * Escape LIKE wildcards so "_" and "%" inside a filename match literally.
+     */
+    private function escapeLikeWildcards($value)
+    {
+        $backslash = chr(92);
+        return str_replace(
+            array($backslash, '%', '_'),
+            array($backslash . $backslash, $backslash . '%', $backslash . '_'),
+            (string)$value
+        );
+    }
 }
