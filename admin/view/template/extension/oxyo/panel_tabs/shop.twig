@@ -1,16 +1,20 @@
 <legend>{{ text_tab_shop }}</legend>
 
-<div class="form-field new-form-group radio-switcher">
-	<p class="radio-switcher-title">
-        <span class="title">{{text_theme_status}}</span>
-    </p>
-	<div class="form-radio-switcher-wrapper">
-		<label class="label-switcher label-switcher-pre" for="theme_default_directory_0">{{ text_off }}</label>
-		<div class="form-radio form-radio-inline form-radio-switcher">
-            <input type="radio" name="settings[theme_default][theme_default_directory]" value="default" {% if theme_default_directory == 'default' %} checked="checked" {% endif %} id="theme_default_directory_0" />
-            <input type="radio" name="settings[theme_default][theme_default_directory]" value="oxyo" {% if theme_default_directory == 'oxyo' %} checked="checked" {% endif %} id="theme_default_directory_1" />
+<div class="row mb-3">
+	<label class="col-sm-3 col-form-label"><span>{{ text_theme_status }}</span></label>
+	<div class="col-sm-9">
+		<input type="hidden" name="settings[theme_default][theme_default_directory]" value="default">
+		<div class="form-check form-switch d-flex align-items-center gap-2 ps-0">
+			<input type="checkbox"
+			       name="settings[theme_default][theme_default_directory]"
+			       value="oxyo"
+			       id="theme_default_directory_1"
+			       class="form-check-input"
+			       {% if theme_default_directory == 'oxyo' %}checked{% endif %}>
+			<label class="form-check-label" for="theme_default_directory_1">
+				<span class="xd-switch-on">{{ text_enabled }}</span><span class="xd-switch-off">{{ text_disabled }}</span>
+			</label>
 		</div>
-		<label class="label-switcher label-switcher-post" for="theme_default_directory_1">{{ text_on }}</label>
 	</div>
 </div>
 <input type="hidden" name="settings[config][config_theme]" value="default" />

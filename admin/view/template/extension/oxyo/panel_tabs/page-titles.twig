@@ -8,13 +8,17 @@
         </label>
     </div>
     <div class="col-sm-9">
-        <div class="form-radio-switcher-wrapper justify-content-start">
-            <label class="label-switcher label-switcher-pre" for="oxyo_breadcrumbs_full_path_0">{{ text_off }}</label>
-            <div class="form-radio form-radio-inline form-radio-switcher">
-                <input type="radio" name="settings[oxyo][oxyo_breadcrumbs_full_path]" value="0"{% if oxyo_breadcrumbs_full_path is not defined or oxyo_breadcrumbs_full_path == '0' %} checked="checked"{% endif %} id="oxyo_breadcrumbs_full_path_0" />
-                <input type="radio" name="settings[oxyo][oxyo_breadcrumbs_full_path]" value="1"{% if oxyo_breadcrumbs_full_path is defined and oxyo_breadcrumbs_full_path == '1' %} checked="checked"{% endif %} id="oxyo_breadcrumbs_full_path_1" />
-            </div>
-            <label class="label-switcher label-switcher-post" for="oxyo_breadcrumbs_full_path_1">{{ text_on }}</label>
+        <input type="hidden" name="settings[oxyo][oxyo_breadcrumbs_full_path]" value="0">
+        <div class="form-check form-switch d-flex align-items-center gap-3 ps-0">
+            <input type="checkbox"
+                   name="settings[oxyo][oxyo_breadcrumbs_full_path]"
+                   value="1"
+                   id="oxyo_breadcrumbs_full_path_1"
+                   class="form-check-input"
+                   {% if oxyo_breadcrumbs_full_path is defined and oxyo_breadcrumbs_full_path == '1' %}checked{% endif %}>
+            <label class="form-check-label" for="oxyo_breadcrumbs_full_path_1">
+                <span class="xd-switch-on">{{ text_enabled }}</span><span class="xd-switch-off">{{ text_disabled }}</span>
+            </label>
         </div>
     </div>
 </div>
@@ -42,14 +46,20 @@
 
 {# Back button #}
 <legend class="hidden d-none">Back button</legend>
-<div class="form-group hidden d-none">
-	<label class="col-sm-2 control-label">
-		<span data-toggle="tooltip" title="Adds a back button in the breadcrumbs">Back button</span>
-	</label>
-	<div class="col-sm-10 toggle-btn">
-		<label><input type="radio" name="settings[oxyo][oxyo_back_btn]" value="0" {% if oxyo_back_btn == '0' %} checked="checked" {% endif %}/><span>Disabled</span>
-		</label>
-		<label><input type="radio" name="settings[oxyo][oxyo_back_btn]" value="1" {% if oxyo_back_btn == '1' %} checked="checked" {% endif %}/><span>Enabled</span>
-		</label>
+<div class="row mb-3 hidden d-none">
+	<label class="col-sm-3 col-form-label"><span data-toggle="tooltip" title="Adds a back button in the breadcrumbs">Back button</span></label>
+	<div class="col-sm-9">
+		<input type="hidden" name="settings[oxyo][oxyo_back_btn]" value="0">
+		<div class="form-check form-switch d-flex align-items-center gap-2 ps-0">
+			<input type="checkbox"
+			       name="settings[oxyo][oxyo_back_btn]"
+			       value="1"
+			       id="page_titles_oxyo_back_btn_1"
+			       class="form-check-input"
+			       {% if oxyo_back_btn == '1' %}checked{% endif %}>
+			<label class="form-check-label" for="page_titles_oxyo_back_btn_1">
+				<span class="xd-switch-on">Enabled</span><span class="xd-switch-off">Disabled</span>
+			</label>
+		</div>
 	</div>
 </div>

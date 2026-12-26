@@ -34,12 +34,17 @@ class ControllerExtensionOxyoOxyo extends Controller
             $this->$path->demoSetup();
         }
 
-        $this->document->addStyle('view/javascript/oxyo/oxyo_panel.css');
-        $this->document->addScript('view/javascript/oxyo/js/bootstrap-colorpicker.min.js');
-        $this->document->addStyle('view/javascript/oxyo/css/bootstrap-colorpicker.min.css');
-        $this->document->addStyle('view/javascript/oxyo/icons_list/fonts/style.css');
-
         $this->load->language('oxyo/oxyo');
+
+        // Shared XD admin assets (Tabler + Bootstrap 5) and the legacy jQuery colorpicker.
+        require_once DIR_APPLICATION . 'controller/extension/module/xd_assets.php';
+        XdAssets::register($this->document, array(
+            'colorpicker' => true,
+            'styles'      => array(
+                'view/javascript/oxyo/oxyo_panel.css',
+                'view/javascript/oxyo/icons_list/fonts/style.css',
+            ),
+        ));
 
         $this->load->model('setting/setting');
         $this->load->model('extension/oxyo/oxyo');
@@ -87,8 +92,6 @@ class ControllerExtensionOxyoOxyo extends Controller
 
         $data['text_yes'] = $this->language->get('text_yes');
         $data['text_no'] = $this->language->get('text_no');
-        $data['text_off'] = $this->language->get('text_off');
-        $data['text_on'] = $this->language->get('text_on');
 
         $data['text_select'] = $this->language->get('text_select');
         $data['text_none'] = $this->language->get('text_none');
@@ -190,7 +193,12 @@ class ControllerExtensionOxyoOxyo extends Controller
             // delete keys by prefix or the old keys survived a partial cleanup.
             $this->model_setting_setting->editSetting('oxyo_assets_version', array('oxyo_assets_version' => time()), $data['store_id']);
 
-            $this->response->redirect($this->url->link('extension/oxyo/oxyo', $token_prefix . '=' . $this->session->data[$token_prefix] . '&store_id=' . (int) $data['store_id'], true));
+            // "Save and continue" stays on the module page, the plain save returns to the extension list.
+            if (!empty($this->request->post['save_continue'])) {
+                $this->response->redirect($this->url->link('extension/oxyo/oxyo', $token_prefix . '=' . $this->session->data[$token_prefix] . '&store_id=' . (int) $data['store_id'], true));
+            }
+
+            $this->response->redirect($this->url->link('marketplace/extension', $token_prefix . '=' . $this->session->data[$token_prefix] . '&type=theme', true));
         }
 
         // Fonts
@@ -693,7 +701,30 @@ class ControllerExtensionOxyoOxyo extends Controller
         // Theme content start
         $data['heading_title'] = $this->language->get('heading_title');
 
+        $data['text_tab_shop'] = $this->language->get('text_tab_shop');
+        $data['text_tab_header'] = $this->language->get('text_tab_header');
+        $data['text_tab_breadcrumbs'] = $this->language->get('text_tab_breadcrumbs');
+        $data['text_tab_product_pages'] = $this->language->get('text_tab_product_pages');
+        $data['text_tab_category_pages'] = $this->language->get('text_tab_category_pages');
+        $data['text_tab_contact_page'] = $this->language->get('text_tab_contact_page');
+        $data['text_tab_footer'] = $this->language->get('text_tab_footer');
+        $data['text_tab_notifications'] = $this->language->get('text_tab_notifications');
+        $data['text_tab_design_colors'] = $this->language->get('text_tab_design_colors');
+        $data['text_tab_typography'] = $this->language->get('text_tab_typography');
+        $data['text_tab_image_sizes'] = $this->language->get('text_tab_image_sizes');
+        $data['text_tab_custom_css'] = $this->language->get('text_tab_custom_css');
+        $data['text_tab_custom_js'] = $this->language->get('text_tab_custom_js');
+        $data['text_tab_one_click'] = $this->language->get('text_tab_one_click');
+
         $data['button_save'] = $this->language->get('button_save');
+        $data['button_save_continue'] = $this->language->get('button_save_continue');
+        $data['button_save_and_exit'] = $this->language->get('button_save_and_exit');
+        $data['button_cancel'] = $this->language->get('button_cancel');
+        $data['text_store'] = $this->language->get('text_store');
+        $data['text_documentation'] = $this->language->get('text_documentation');
+        $data['text_enable_editor'] = $this->language->get('text_enable_editor');
+        $data['text_disable_editor'] = $this->language->get('text_disable_editor');
+        $data['cancel'] = $this->url->link('marketplace/extension', $token_prefix . '=' . $this->session->data[$token_prefix] . '&type=theme', true);
 
         $data['text_disabled'] = $this->language->get('text_disabled');
         $data['text_enabled'] = $this->language->get('text_enabled');

@@ -2,31 +2,39 @@
 
 <!-- Hidden block -->
 <legend class="sub d-none hidden">{{ text_oxyo_legend_catalog_mode }}</legend>
-<div class="form-group new-form-group d-none hidden">
-	<label class="col-sm-2 control-label">
-		<span data-toggle="tooltip" title="{{ help_oxyo_catalog_mode }}">{{ entry_oxyo_catalog_mode }}</span>
-	</label>
-	<div class="col-sm-10 toggle-btn">
-		<label><input type="radio" name="settings[oxyo][catalog_mode]" value="0" {% if catalog_mode == '0' %} checked="checked" {% endif %}/><span>{{ text_off }}</span>
-		</label>
-		<label><input type="radio" name="settings[oxyo][catalog_mode]" value="1" {% if catalog_mode == '1' %} checked="checked" {% endif %}/><span>{{ text_on }}</span>
-		</label>
+<div class="row mb-3 d-none hidden">
+	<label class="col-sm-3 col-form-label"><span data-toggle="tooltip" title="{{ help_oxyo_catalog_mode }}">{{ entry_oxyo_catalog_mode }}</span></label>
+	<div class="col-sm-9">
+		<input type="hidden" name="settings[oxyo][catalog_mode]" value="0">
+		<div class="form-check form-switch d-flex align-items-center gap-2 ps-0">
+			<input type="checkbox"
+			       name="settings[oxyo][catalog_mode]"
+			       value="1"
+			       id="product_pages_catalog_mode_1"
+			       class="form-check-input"
+			       {% if catalog_mode == '1' %}checked{% endif %}>
+			<label class="form-check-label" for="product_pages_catalog_mode_1">
+				<span class="xd-switch-on">{{ text_enabled }}</span><span class="xd-switch-off">{{ text_disabled }}</span>
+			</label>
+		</div>
 	</div>
 </div>
 <!-- End of hidden block -->
 
-<div class="form-group radio-switcher-group">
-	<div class="col-sm-3">
-		<p class="radio-switcher-title">{{ text_product_quickview_status }}</p>
-	</div>
+<div class="row mb-3">
+	<label class="col-sm-3 col-form-label"><span>{{ text_product_quickview_status }}</span></label>
 	<div class="col-sm-9">
-		<div class="form-radio-switcher-wrapper justify-content-start">
-			<label class="label-switcher label-switcher-pre" for="quickview_status_0">{{ text_off }}</label>
-			<div class="form-radio form-radio-inline form-radio-switcher">
-				<input type="radio" name="settings[oxyo][quickview_status]" value="0" {% if quickview_status == '0' or quickview_status is not defined %} checked="checked" {% endif %} id="quickview_status_0"/>
-				<input type="radio" name="settings[oxyo][quickview_status]" value="1" {% if quickview_status == '1' %} checked="checked" {% endif %} id="quickview_status_1"/>
-			</div>
-			<label class="label-switcher label-switcher-post" for="quickview_status_1">{{ text_on }}</label>
+		<input type="hidden" name="settings[oxyo][quickview_status]" value="0">
+		<div class="form-check form-switch d-flex align-items-center gap-2 ps-0">
+			<input type="checkbox"
+			       name="settings[oxyo][quickview_status]"
+			       value="1"
+			       id="quickview_status_1"
+			       class="form-check-input"
+			       {% if quickview_status == '1' %}checked{% endif %}>
+			<label class="form-check-label" for="quickview_status_1">
+				<span class="xd-switch-on">{{ text_enabled }}</span><span class="xd-switch-off">{{ text_disabled }}</span>
+			</label>
 		</div>
 	</div>
 </div>
@@ -168,9 +176,9 @@
 </div>
 
 <!-- Hidden block -->
-<div class="form-group new-form-group hidden d-none">
-	<label class="col-sm-2 control-label">{{ entry_oxyo_sale_label }}</label>
-	<div class="col-sm-10">
+<div class="row mb-3 hidden d-none">
+	<label class="col-sm-3 col-form-label"><span>{{ entry_oxyo_sale_label }}</span></label>
+	<div class="col-sm-9">
 		<select name="settings[oxyo][salebadge_status]" class="form-control">
 			<option value="0" {% if salebadge_status == '0' %} selected="selected" {% endif %}>{{ text_disabled }}</option>
 			<option value="1" {% if salebadge_status == '1' %} selected="selected" {% endif %}>{{ text_oxyo_sale_label_text }}</option>
@@ -179,35 +187,47 @@
 	</div>
 </div>
 <div class="form-group new-form-group hidden d-none">
-	<label class="col-sm-2 control-label">
-		<span data-toggle="tooltip" title="{{ help_oxyo_new_label_period }}">{{ entry_oxyo_new_label_period }}</span>
-	</label>
-	<div class="col-sm-10">
+	<label class="col-sm-3 col-form-label"><span data-toggle="tooltip" title="{{ help_oxyo_new_label_period }}">{{ entry_oxyo_new_label_period }}</span></label>
+	<div class="col-sm-9">
 		<input class="form-control" name="settings[oxyo][newlabel_status]" value="{{ newlabel_status ? newlabel_status : '0' }}"/>
 	</div>
 </div>
 <div class="form-group new-form-group hidden d-none">
-	<label class="col-sm-2 control-label">{{ entry_oxyo_out_of_stock_label }}</label>
-	<div class="col-sm-10 toggle-btn">
-		<label><input type="radio" name="settings[oxyo][stock_badge_status]" value="0" {% if stock_badge_status == '0' %} checked="checked" {% endif %}/><span>{{ text_disabled }}</span>
-		</label>
-		<label><input type="radio" name="settings[oxyo][stock_badge_status]" value="1" {% if stock_badge_status == '1' %} checked="checked" {% endif %}/><span>{{ text_enabled }}</span>
-		</label>
+	<label class="col-sm-3 col-form-label"><span>{{ entry_oxyo_out_of_stock_label }}</span></label>
+	<div class="col-sm-9">
+		<input type="hidden" name="settings[oxyo][stock_badge_status]" value="0">
+		<div class="form-check form-switch d-flex align-items-center gap-2 ps-0">
+			<input type="checkbox"
+			       name="settings[oxyo][stock_badge_status]"
+			       value="1"
+			       id="product_pages_stock_badge_status_1"
+			       class="form-check-input"
+			       {% if stock_badge_status == '1' %}checked{% endif %}>
+			<label class="form-check-label" for="product_pages_stock_badge_status_1">
+				<span class="xd-switch-on">{{ text_enabled }}</span><span class="xd-switch-off">{{ text_disabled }}</span>
+			</label>
+		</div>
 	</div>
 </div>
 <!-- End of hidden block -->
 
 <!-- Hidden block -->
 <legend class="sub d-none hidden">{{ text_oxyo_legend_specials_countdown }}</legend>
-<div class="form-group d-none hidden">
-	<label class="col-sm-2 control-label">
-		<span data-toggle="tooltip" title="{{ help_oxyo_specials_countdown_status }}">{{ entry_oxyo_specials_countdown_status }}</span>
-	</label>
-	<div class="col-sm-10 toggle-btn">
-		<label><input type="radio" name="settings[oxyo][countdown_status]" value="0" {% if countdown_status == '0' %} checked="checked" {% endif %}/><span>{{ text_disabled }}</span>
-		</label>
-		<label><input type="radio" name="settings[oxyo][countdown_status]" value="1" {% if countdown_status == '1' %} checked="checked" {% endif %}/><span>{{ text_enabled }}</span>
-		</label>
+<div class="row mb-3 d-none hidden">
+	<label class="col-sm-3 col-form-label"><span data-toggle="tooltip" title="{{ help_oxyo_specials_countdown_status }}">{{ entry_oxyo_specials_countdown_status }}</span></label>
+	<div class="col-sm-9">
+		<input type="hidden" name="settings[oxyo][countdown_status]" value="0">
+		<div class="form-check form-switch d-flex align-items-center gap-2 ps-0">
+			<input type="checkbox"
+			       name="settings[oxyo][countdown_status]"
+			       value="1"
+			       id="product_pages_countdown_status_1"
+			       class="form-check-input"
+			       {% if countdown_status == '1' %}checked{% endif %}>
+			<label class="form-check-label" for="product_pages_countdown_status_1">
+				<span class="xd-switch-on">{{ text_enabled }}</span><span class="xd-switch-off">{{ text_disabled }}</span>
+			</label>
+		</div>
 	</div>
 </div>
 <!-- End of hidden block -->
@@ -227,76 +247,82 @@
 	</div>
 </div>
 
-<div class="form-group radio-switcher-group">
-	<div class="col-sm-3">
-		<p class="radio-switcher-title">{{ entry_oxyo_out_of_stock_label }}</p>
-	</div>
+<div class="row mb-3">
+	<label class="col-sm-3 col-form-label"><span>{{ entry_oxyo_out_of_stock_label }}</span></label>
 	<div class="col-sm-9">
-		<div class="form-radio-switcher-wrapper justify-content-start">
-			<label class="label-switcher label-switcher-pre" for="stock_badge_status_0">{{ text_disabled }}</label>
-			<div class="form-radio form-radio-inline form-radio-switcher">
-				<input type="radio" name="settings[oxyo][stock_badge_status]" value="0" {% if stock_badge_status == '0' %} checked="checked" {% endif %} id="stock_badge_status_0"/>
-				<input type="radio" name="settings[oxyo][stock_badge_status]" value="1" {% if stock_badge_status == '1' %} checked="checked" {% endif %} id="stock_badge_status_1"/>
-			</div>
-			<label class="label-switcher label-switcher-post" for="stock_badge_status_1">{{ text_enabled }}</label>
+		<input type="hidden" name="settings[oxyo][stock_badge_status]" value="0">
+		<div class="form-check form-switch d-flex align-items-center gap-2 ps-0">
+			<input type="checkbox"
+			       name="settings[oxyo][stock_badge_status]"
+			       value="1"
+			       id="stock_badge_status_1"
+			       class="form-check-input"
+			       {% if stock_badge_status == '1' %}checked{% endif %}>
+			<label class="form-check-label" for="stock_badge_status_1">
+				<span class="xd-switch-on">{{ text_enabled }}</span><span class="xd-switch-off">{{ text_disabled }}</span>
+			</label>
 		</div>
 	</div>
 </div>
 
-<div class="form-group radio-switcher-group">
-	<div class="col-sm-3">
-		<p class="radio-switcher-title">{{ text_buyoneclick_status }}</p>
-	</div>
+<div class="row mb-3">
+	<label class="col-sm-3 col-form-label"><span>{{ text_buyoneclick_status }}</span></label>
 	<div class="col-sm-9">
-		<div class="form-radio-switcher-wrapper justify-content-start">
-			<label class="label-switcher label-switcher-pre" for="buyoneclick_status_0">{{ text_disabled }}</label>
-			<div class="form-radio form-radio-inline form-radio-switcher">
-				<input type="radio" name="settings[oxyo][buyoneclick_status]" value="0" {% if buyoneclick_status == '0' %} checked="checked" {% endif %} id="buyoneclick_status_0"/>
-				<input type="radio" name="settings[oxyo][buyoneclick_status]" value="1" {% if buyoneclick_status == '1' %} checked="checked" {% endif %} id="buyoneclick_status_1"/>
-			</div>
-			<label class="label-switcher label-switcher-post" for="buyoneclick_status_1">{{ text_enabled }}</label>
+		<input type="hidden" name="settings[oxyo][buyoneclick_status]" value="0">
+		<div class="form-check form-switch d-flex align-items-center gap-2 ps-0">
+			<input type="checkbox"
+			       name="settings[oxyo][buyoneclick_status]"
+			       value="1"
+			       id="buyoneclick_status_1"
+			       class="form-check-input"
+			       {% if buyoneclick_status == '1' %}checked{% endif %}>
+			<label class="form-check-label" for="buyoneclick_status_1">
+				<span class="xd-switch-on">{{ text_enabled }}</span><span class="xd-switch-off">{{ text_disabled }}</span>
+			</label>
 		</div>
 	</div>
 </div>
 
-<div class="form-group radio-switcher-group">
-	<div class="col-sm-3">
-		<p class="radio-switcher-title">{{ text_wb_status }}</p>
-	</div>
+<div class="row mb-3">
+	<label class="col-sm-3 col-form-label"><span>{{ text_wb_status }}</span></label>
 	<div class="col-sm-9">
-		<div class="form-radio-switcher-wrapper justify-content-start">
-			<label class="label-switcher label-switcher-pre" for="wb_status_0">{{ text_disabled }}</label>
-			<div class="form-radio form-radio-inline form-radio-switcher">
-				<input type="radio" name="settings[oxyo][wb_status]" value="0" {% if wb_status == '0' %} checked="checked" {% endif %} id="wb_status_0"/>
-				<input type="radio" name="settings[oxyo][wb_status]" value="1" {% if wb_status == '1' %} checked="checked" {% endif %} id="wb_status_1"/>
-			</div>
-			<label class="label-switcher label-switcher-post" for="wb_status_1">{{ text_enabled }}</label>
+		<input type="hidden" name="settings[oxyo][wb_status]" value="0">
+		<div class="form-check form-switch d-flex align-items-center gap-2 ps-0">
+			<input type="checkbox"
+			       name="settings[oxyo][wb_status]"
+			       value="1"
+			       id="wb_status_1"
+			       class="form-check-input"
+			       {% if wb_status == '1' %}checked{% endif %}>
+			<label class="form-check-label" for="wb_status_1">
+				<span class="xd-switch-on">{{ text_enabled }}</span><span class="xd-switch-off">{{ text_disabled }}</span>
+			</label>
 		</div>
 	</div>
 </div>
 
-<div class="form-group radio-switcher-group">
-	<div class="col-sm-3">
-		<p class="radio-switcher-title">{{ text_wishlist_status }}</p>
-	</div>
+<div class="row mb-3">
+	<label class="col-sm-3 col-form-label"><span>{{ text_wishlist_status }}</span></label>
 	<div class="col-sm-9">
-		<div class="form-radio-switcher-wrapper justify-content-start">
-			<label class="label-switcher label-switcher-pre" for="wishlist_status_0">{{ text_disabled }}</label>
-			<div class="form-radio form-radio-inline form-radio-switcher">
-				<input type="radio" name="settings[oxyo][wishlist_status]" value="0" {% if wishlist_status == '0' %} checked="checked" {% endif %} id="wishlist_status_0"/>
-				<input type="radio" name="settings[oxyo][wishlist_status]" value="1" {% if wishlist_status == '1' %} checked="checked" {% endif %} id="wishlist_status_1"/>
-			</div>
-			<label class="label-switcher label-switcher-post" for="wishlist_status_1">{{ text_enabled }}</label>
+		<input type="hidden" name="settings[oxyo][wishlist_status]" value="0">
+		<div class="form-check form-switch d-flex align-items-center gap-2 ps-0">
+			<input type="checkbox"
+			       name="settings[oxyo][wishlist_status]"
+			       value="1"
+			       id="wishlist_status_1"
+			       class="form-check-input"
+			       {% if wishlist_status == '1' %}checked{% endif %}>
+			<label class="form-check-label" for="wishlist_status_1">
+				<span class="xd-switch-on">{{ text_enabled }}</span><span class="xd-switch-off">{{ text_disabled }}</span>
+			</label>
 		</div>
 	</div>
 </div>
 
 <!-- Hidden block -->
-<div class="form-group d-none hidden">
-	<label class="col-sm-2 control-label">
-		<span data-toggle="tooltip" title="{{ help_oxyo_wishlist_action }}">{{ entry_oxyo_wishlist_action }}</span>
-	</label>
-	<div class="col-sm-10 toggle-btn">
+<div class="row mb-3 d-none hidden">
+	<label class="col-sm-3 col-form-label"><span data-toggle="tooltip" title="{{ help_oxyo_wishlist_action }}">{{ entry_oxyo_wishlist_action }}</span></label>
+	<div class="col-sm-9 toggle-btn">
 		<select name="settings[oxyo][oxyo_wishlist_action]" class="form-control">
 			<option value="0" {% if oxyo_wishlist_action == '0' %} selected="selected" {% endif %}>{{ text_oxyo_wishlist_action_stay }}</option>
 			<option value="redirect" {% if oxyo_wishlist_action == 'redirect' %} selected="selected" {% endif %}>{{ text_oxyo_wishlist_action_redirect }}</option>
@@ -306,18 +332,20 @@
 <!-- End of hidden block -->
 
 
-<div class="form-group radio-switcher-group">
-	<div class="col-sm-3">
-		<p class="radio-switcher-title">{{ text_compare_status }}</p>
-	</div>
+<div class="row mb-3">
+	<label class="col-sm-3 col-form-label"><span>{{ text_compare_status }}</span></label>
 	<div class="col-sm-9">
-		<div class="form-radio-switcher-wrapper justify-content-start">
-			<label class="label-switcher label-switcher-pre" for="compare_status_0">{{ text_disabled }}</label>
-			<div class="form-radio form-radio-inline form-radio-switcher">
-				<input type="radio" name="settings[oxyo][compare_status]" value="0" {% if compare_status == '0' %} checked="checked" {% endif %} id="compare_status_0"/>
-				<input type="radio" name="settings[oxyo][compare_status]" value="1" {% if compare_status == '1' %} checked="checked" {% endif %} id="compare_status_1"/>
-			</div>
-			<label class="label-switcher label-switcher-post" for="compare_status_1">{{ text_enabled }}</label>
+		<input type="hidden" name="settings[oxyo][compare_status]" value="0">
+		<div class="form-check form-switch d-flex align-items-center gap-2 ps-0">
+			<input type="checkbox"
+			       name="settings[oxyo][compare_status]"
+			       value="1"
+			       id="compare_status_1"
+			       class="form-check-input"
+			       {% if compare_status == '1' %}checked{% endif %}>
+			<label class="form-check-label" for="compare_status_1">
+				<span class="xd-switch-on">{{ text_enabled }}</span><span class="xd-switch-off">{{ text_disabled }}</span>
+			</label>
 		</div>
 	</div>
 </div>
@@ -325,10 +353,8 @@
 
 <!-- Hidden block -->
 <div class="form-group d-none hidden">
-	<label class="col-sm-2 control-label">
-		<span data-toggle="tooltip" title="{{ help_oxyo_compare_action }}">{{ entry_oxyo_compare_action }}</span>
-	</label>
-	<div class="col-sm-10 toggle-btn">
+	<label class="col-sm-3 col-form-label"><span data-toggle="tooltip" title="{{ help_oxyo_compare_action }}">{{ entry_oxyo_compare_action }}</span></label>
+	<div class="col-sm-9 toggle-btn">
 		<select name="settings[oxyo][oxyo_compare_action]" class="form-control">
 			<option value="0" {% if oxyo_compare_action == '0' %} selected="selected" {% endif %}>{{ text_oxyo_compare_action_stay }}</option>
 			<option value="redirect" {% if oxyo_compare_action == 'redirect' %} selected="selected" {% endif %}>{{ text_oxyo_compare_action_redirect }}</option>
@@ -341,8 +367,8 @@
 <!-- Hidden block -->
 <legend class="sub d-none hidden">{{ text_oxyo_legend_product_images }}</legend>
 <div class="form-group d-none hidden">
-	<label class="col-sm-2 control-label">{{ entry_oxyo_images_layout }}</label>
-	<div class="col-sm-10">
+	<label class="col-sm-3 col-form-label"><span>{{ entry_oxyo_images_layout }}</span></label>
+	<div class="col-sm-9">
 		<select name="settings[oxyo][product_layout]" class="form-control">
 			<option value="images-left" {% if product_layout == 'images-left' %} selected="selected" {% endif %}>{{ text_oxyo_images_left }}</option>
 			<option value="images-bottom" {% if product_layout == 'images-bottom' %} selected="selected" {% endif %}>{{ text_oxyo_images_bottom }}</option>
@@ -351,12 +377,20 @@
 	</div>
 </div>
 <div class="form-group d-none hidden">
-	<label class="col-sm-2 control-label">{{ entry_oxyo_hover_zoom }}</label>
-	<div class="col-sm-10 toggle-btn">
-		<label><input type="radio" name="settings[oxyo][oxyo_hover_zoom]" value="0" {% if oxyo_hover_zoom == '0' %} checked="checked" {% endif %}/><span>{{ text_disabled }}</span>
-		</label>
-		<label><input type="radio" name="settings[oxyo][oxyo_hover_zoom]" value="1" {% if oxyo_hover_zoom == '1' %} checked="checked" {% endif %}/><span>{{ text_enabled }}</span>
-		</label>
+	<label class="col-sm-3 col-form-label"><span>{{ entry_oxyo_hover_zoom }}</span></label>
+	<div class="col-sm-9">
+		<input type="hidden" name="settings[oxyo][oxyo_hover_zoom]" value="0">
+		<div class="form-check form-switch d-flex align-items-center gap-2 ps-0">
+			<input type="checkbox"
+			       name="settings[oxyo][oxyo_hover_zoom]"
+			       value="1"
+			       id="product_pages_oxyo_hover_zoom_1"
+			       class="form-check-input"
+			       {% if oxyo_hover_zoom == '1' %}checked{% endif %}>
+			<label class="form-check-label" for="product_pages_oxyo_hover_zoom_1">
+				<span class="xd-switch-on">{{ text_enabled }}</span><span class="xd-switch-off">{{ text_disabled }}</span>
+			</label>
+		</div>
 	</div>
 </div>
 <!-- End of hidden block -->
@@ -367,63 +401,69 @@
 <!-- End of hidden block -->
 
 
-<div class="form-group radio-switcher-group">
-	<div class="col-sm-3">
-		<p class="radio-switcher-title">
-			<span data-toggle="tooltip" title="{{ help_oxyo_view_meta_description }}">{{ entry_oxyo_view_meta_description }}</span>
-		</p>
-	</div>
+<div class="row mb-3">
+	<label class="col-sm-3 col-form-label">
+		<span data-toggle="tooltip" title="{{ help_oxyo_view_meta_description }}">{{ entry_oxyo_view_meta_description }}</span>
+	</label>
 	<div class="col-sm-9">
-		<div class="form-radio-switcher-wrapper justify-content-start">
-			<label class="label-switcher label-switcher-pre" for="meta_description_status_0">{{ text_disabled }}</label>
-			<div class="form-radio form-radio-inline form-radio-switcher">
-				<input type="radio" name="settings[oxyo][meta_description_status]" value="0" id="meta_description_status_0" {% if meta_description_status == '0' %}checked="checked"{% endif %}/>
-				<input type="radio" name="settings[oxyo][meta_description_status]" value="1" id="meta_description_status_1" {% if meta_description_status == '1' %}checked="checked"{% endif %}/>
-			</div>
-			<label class="label-switcher label-switcher-post" for="meta_description_status_1">{{ text_enabled }}</label>
+		<input type="hidden" name="settings[oxyo][meta_description_status]" value="0">
+		<div class="form-check form-switch d-flex align-items-center gap-2 ps-0">
+			<input type="checkbox"
+			       name="settings[oxyo][meta_description_status]"
+			       value="1"
+			       id="meta_description_status_1"
+			       class="form-check-input"
+			       {% if meta_description_status == '1' %}checked{% endif %}>
+			<label class="form-check-label" for="meta_description_status_1">
+				<span class="xd-switch-on">{{ text_enabled }}</span><span class="xd-switch-off">{{ text_disabled }}</span>
+			</label>
 		</div>
 	</div>
 </div>
 
 
-<div class="form-group radio-switcher-group">
-	<div class="col-sm-3">
-		<p class="radio-switcher-title"><span data-toggle="tooltip" title="{{ help_oxyo_product_page_countdown }}">{{ entry_oxyo_product_page_countdown }}</span></p>
-	</div>
+<div class="row mb-3">
+	<label class="col-sm-3 col-form-label"><span data-toggle="tooltip" title="{{ help_oxyo_product_page_countdown }}">{{ entry_oxyo_product_page_countdown }}</span></label>
 	<div class="col-sm-9">
-		<div class="form-radio-switcher-wrapper justify-content-start">
-			<label class="label-switcher label-switcher-pre" for="product_page_countdown_0">{{ text_disabled }}</label>
-			<div class="form-radio form-radio-inline form-radio-switcher">
-				<input type="radio" name="settings[oxyo][product_page_countdown]" value="0" id="product_page_countdown_0" {% if product_page_countdown == '0' %}checked="checked"{% endif %}/>
-				<input type="radio" name="settings[oxyo][product_page_countdown]" value="1" id="product_page_countdown_1" {% if product_page_countdown == '1' %}checked="checked"{% endif %}/>
-			</div>
-			<label class="label-switcher label-switcher-post" for="product_page_countdown_1">{{ text_enabled }}</label>
+		<input type="hidden" name="settings[oxyo][product_page_countdown]" value="0">
+		<div class="form-check form-switch d-flex align-items-center gap-2 ps-0">
+			<input type="checkbox"
+			       name="settings[oxyo][product_page_countdown]"
+			       value="1"
+			       id="product_page_countdown_1"
+			       class="form-check-input"
+			       {% if product_page_countdown == '1' %}checked{% endif %}>
+			<label class="form-check-label" for="product_page_countdown_1">
+				<span class="xd-switch-on">{{ text_enabled }}</span><span class="xd-switch-off">{{ text_disabled }}</span>
+			</label>
 		</div>
 	</div>
 </div>
 
 
-<div class="form-group radio-switcher-group">
-	<div class="col-sm-3">
-		<p class="radio-switcher-title">{{ entry_oxyo_share_buttons }}</p>
-	</div>
+<div class="row mb-3">
+	<label class="col-sm-3 col-form-label"><span>{{ entry_oxyo_share_buttons }}</span></label>
 	<div class="col-sm-9">
-		<div class="form-radio-switcher-wrapper justify-content-start">
-			<label class="label-switcher label-switcher-pre" for="oxyo_share_btn_0">{{ text_disabled }}</label>
-			<div class="form-radio form-radio-inline form-radio-switcher">
-				<input type="radio" name="settings[oxyo][oxyo_share_btn]" value="0" id="oxyo_share_btn_0" {% if oxyo_share_btn == '0' %}checked="checked"{% endif %}/>
-				<input type="radio" name="settings[oxyo][oxyo_share_btn]" value="1" id="oxyo_share_btn_1" {% if oxyo_share_btn == '1' %}checked="checked"{% endif %}/>
-			</div>
-			<label class="label-switcher label-switcher-post" for="oxyo_share_btn_1">{{ text_enabled }}</label>
+		<input type="hidden" name="settings[oxyo][oxyo_share_btn]" value="0">
+		<div class="form-check form-switch d-flex align-items-center gap-2 ps-0">
+			<input type="checkbox"
+			       name="settings[oxyo][oxyo_share_btn]"
+			       value="1"
+			       id="oxyo_share_btn_1"
+			       class="form-check-input"
+			       {% if oxyo_share_btn == '1' %}checked{% endif %}>
+			<label class="form-check-label" for="oxyo_share_btn_1">
+				<span class="xd-switch-on">{{ text_enabled }}</span><span class="xd-switch-off">{{ text_disabled }}</span>
+			</label>
 		</div>
 	</div>
 </div>
 
 
 <!-- Hidden block -->
-<div class="form-group d-none hidden">
-	<label class="col-sm-2 control-label">{{ entry_oxyo_sharing_style }}</label>
-	<div class="col-sm-10">
+<div class="row mb-3 d-none hidden">
+	<label class="col-sm-3 col-form-label"><span>{{ entry_oxyo_sharing_style }}</span></label>
+	<div class="col-sm-9">
 		<select name="settings[oxyo][oxyo_sharing_style]" class="form-control">
 			<option value="small" {% if oxyo_sharing_style == 'small' %} selected="selected" {% endif %}>{{ text_oxyo_sharing_style_default }}</option>
 			<option value="large" {% if oxyo_sharing_style == 'large' %} selected="selected" {% endif %}>{{ text_oxyo_sharing_style_large }}</option>
@@ -433,35 +473,39 @@
 <!-- End of hidden block -->
 
 
-<div class="form-group radio-switcher-group">
-	<div class="col-sm-3">
-		<p class="radio-switcher-title"><span data-toggle="tooltip" title="{{ help_oxyo_ex_tax_status }}">{{ entry_oxyo_ex_tax_status }}</span></p>
-	</div>
+<div class="row mb-3">
+	<label class="col-sm-3 col-form-label"><span data-toggle="tooltip" title="{{ help_oxyo_ex_tax_status }}">{{ entry_oxyo_ex_tax_status }}</span></label>
 	<div class="col-sm-9">
-		<div class="form-radio-switcher-wrapper justify-content-start">
-			<label class="label-switcher label-switcher-pre" for="ex_tax_status_0">{{ text_disabled }}</label>
-			<div class="form-radio form-radio-inline form-radio-switcher">
-				<input type="radio" name="settings[oxyo][ex_tax_status]" value="0" id="ex_tax_status_0" {% if ex_tax_status == '0' %}checked="checked"{% endif %}/>
-				<input type="radio" name="settings[oxyo][ex_tax_status]" value="1" id="ex_tax_status_1" {% if ex_tax_status == '1' %}checked="checked"{% endif %}/>
-			</div>
-			<label class="label-switcher label-switcher-post" for="ex_tax_status_1">{{ text_enabled }}</label>
+		<input type="hidden" name="settings[oxyo][ex_tax_status]" value="0">
+		<div class="form-check form-switch d-flex align-items-center gap-2 ps-0">
+			<input type="checkbox"
+			       name="settings[oxyo][ex_tax_status]"
+			       value="1"
+			       id="ex_tax_status_1"
+			       class="form-check-input"
+			       {% if ex_tax_status == '1' %}checked{% endif %}>
+			<label class="form-check-label" for="ex_tax_status_1">
+				<span class="xd-switch-on">{{ text_enabled }}</span><span class="xd-switch-off">{{ text_disabled }}</span>
+			</label>
 		</div>
 	</div>
 </div>
 
 
-<div class="form-group radio-switcher-group">
-	<div class="col-sm-3">
-		<p class="radio-switcher-title"><span data-toggle="tooltip" title="{{ help_oxyo_live_price_update }}">{{ entry_oxyo_live_price_update }}</span></p>
-	</div>
+<div class="row mb-3">
+	<label class="col-sm-3 col-form-label"><span data-toggle="tooltip" title="{{ help_oxyo_live_price_update }}">{{ entry_oxyo_live_price_update }}</span></label>
 	<div class="col-sm-9">
-		<div class="form-radio-switcher-wrapper justify-content-start">
-			<label class="label-switcher label-switcher-pre" for="oxyo_price_update_0">{{ text_disabled }}</label>
-			<div class="form-radio form-radio-inline form-radio-switcher">
-				<input type="radio" name="settings[oxyo][oxyo_price_update]" value="0" id="oxyo_price_update_0" {% if oxyo_price_update == '0' %}checked="checked"{% endif %}/>
-				<input type="radio" name="settings[oxyo][oxyo_price_update]" value="1" id="oxyo_price_update_1" {% if oxyo_price_update == '1' %}checked="checked"{% endif %}/>
-			</div>
-			<label class="label-switcher label-switcher-post" for="oxyo_price_update_1">{{ text_enabled }}</label>
+		<input type="hidden" name="settings[oxyo][oxyo_price_update]" value="0">
+		<div class="form-check form-switch d-flex align-items-center gap-2 ps-0">
+			<input type="checkbox"
+			       name="settings[oxyo][oxyo_price_update]"
+			       value="1"
+			       id="oxyo_price_update_1"
+			       class="form-check-input"
+			       {% if oxyo_price_update == '1' %}checked{% endif %}>
+			<label class="form-check-label" for="oxyo_price_update_1">
+				<span class="xd-switch-on">{{ text_enabled }}</span><span class="xd-switch-off">{{ text_disabled }}</span>
+			</label>
 		</div>
 	</div>
 </div>
@@ -494,8 +538,8 @@
 <!-- Hidden block -->
 <legend class="sub d-none hidden">{{ text_oxyo_legend_product_tabs }}</legend>
 <div class="form-group d-none hidden">
-	<label class="col-sm-2 control-label">{{ entry_oxyo_tabs_layout }}</label>
-	<div class="col-sm-10">
+	<label class="col-sm-3 col-form-label"><span>{{ entry_oxyo_tabs_layout }}</span></label>
+	<div class="col-sm-9">
 		<select name="settings[oxyo][full_width_tabs]" class="form-control">
 			<option value="1" {% if full_width_tabs == '1' %} selected="selected" {% endif %}>{{ text_oxyo_tabs_full_width }}</option>
 			<option value="0" {% if full_width_tabs == '0' %} selected="selected" {% endif %}>{{ text_oxyo_tabs_inline }}</option>
@@ -503,8 +547,8 @@
 	</div>
 </div>
 <div class="form-group d-none hidden">
-	<label class="col-sm-2 control-label">{{ entry_oxyo_tabs_style }}</label>
-	<div class="col-sm-10">
+	<label class="col-sm-3 col-form-label"><span>{{ entry_oxyo_tabs_style }}</span></label>
+	<div class="col-sm-9">
 		<select name="settings[oxyo][product_tabs_style]" class="form-control">
 			<option value="" {% if product_tabs_style == '' %} selected="selected" {% endif %}>{{ text_oxyo_tabs_style_default }}</option>
 			<option value="nav-tabs-lg text-center" {% if product_tabs_style == 'nav-tabs-lg text-center' %} selected="selected" {% endif %}>{{ text_oxyo_tabs_style_centered_lg }}</option>
@@ -518,19 +562,25 @@
 <!-- Hidden block -->
 <legend class="sub d-none hidden">{{ text_oxyo_legend_product_questions }}</legend>
 <div class="form-group d-none hidden">
-	<label class="col-sm-2 control-label">
-		<span data-toggle="tooltip" title="{{ help_oxyo_product_question_status }}">{{ entry_oxyo_product_question_status }}</span>
-	</label>
-	<div class="col-sm-10 toggle-btn">
-		<label><input type="radio" name="settings[oxyo][product_question_status]" value="0" {% if product_question_status == '0' %} checked="checked" {% endif %}/><span>{{ text_disabled }}</span>
-		</label>
-		<label><input type="radio" name="settings[oxyo][product_question_status]" value="1" {% if product_question_status == '1' %} checked="checked" {% endif %}/><span>{{ text_enabled }}</span>
-		</label>
+	<label class="col-sm-3 col-form-label"><span data-toggle="tooltip" title="{{ help_oxyo_product_question_status }}">{{ entry_oxyo_product_question_status }}</span></label>
+	<div class="col-sm-9">
+		<input type="hidden" name="settings[oxyo][product_question_status]" value="0">
+		<div class="form-check form-switch d-flex align-items-center gap-2 ps-0">
+			<input type="checkbox"
+			       name="settings[oxyo][product_question_status]"
+			       value="1"
+			       id="product_pages_product_question_status_1"
+			       class="form-check-input"
+			       {% if product_question_status == '1' %}checked{% endif %}>
+			<label class="form-check-label" for="product_pages_product_question_status_1">
+				<span class="xd-switch-on">{{ text_enabled }}</span><span class="xd-switch-off">{{ text_disabled }}</span>
+			</label>
+		</div>
 	</div>
 </div>
 <div class="form-group d-none hidden">
-	<label class="col-sm-2 control-label">{{ entry_oxyo_questions_per_page }}</label>
-	<div class="col-sm-10">
+	<label class="col-sm-3 col-form-label"><span>{{ entry_oxyo_questions_per_page }}</span></label>
+	<div class="col-sm-9">
 		<input class="form-control" name="settings[oxyo][questions_per_page]" value="{{ questions_per_page ? questions_per_page : '5' }}"/>
 	</div>
 </div>
@@ -538,18 +588,20 @@
 
 
 <!-- Hidden block -->
-<div class="form-group radio-switcher-group d-none hidden">
-	<div class="col-sm-3">
-		<p class="radio-switcher-title"><span data-toggle="tooltip" title="{{ help_oxyo_questions_new_status }}">{{ entry_oxyo_questions_new_status }}</span></p>
-	</div>
+<div class="row mb-3 d-none hidden">
+	<label class="col-sm-3 col-form-label"><span data-toggle="tooltip" title="{{ help_oxyo_questions_new_status }}">{{ entry_oxyo_questions_new_status }}</span></label>
 	<div class="col-sm-9">
-		<div class="form-radio-switcher-wrapper justify-content-start">
-			<label class="label-switcher label-switcher-pre" for="questions_new_status_0">{{ text_oxyo_questions_not_published }}</label>
-			<div class="form-radio form-radio-inline form-radio-switcher">
-				<input type="radio" name="settings[oxyo][questions_new_status]" value="0" id="questions_new_status_0" {% if questions_new_status == '0' %}checked="checked"{% endif %}/>
-				<input type="radio" name="settings[oxyo][questions_new_status]" value="1" id="questions_new_status_1" {% if questions_new_status == '1' %}checked="checked"{% endif %}/>
-			</div>
-			<label class="label-switcher label-switcher-post" for="questions_new_status_1">{{ text_oxyo_questions_published }}</label>
+		<input type="hidden" name="settings[oxyo][questions_new_status]" value="0">
+		<div class="form-check form-switch d-flex align-items-center gap-2 ps-0">
+			<input type="checkbox"
+			       name="settings[oxyo][questions_new_status]"
+			       value="1"
+			       id="questions_new_status_1"
+			       class="form-check-input"
+			       {% if questions_new_status == '1' %}checked{% endif %}>
+			<label class="form-check-label" for="questions_new_status_1">
+				<span class="xd-switch-on">{{ text_oxyo_questions_published }}</span><span class="xd-switch-off">{{ text_oxyo_questions_not_published }}</span>
+			</label>
 		</div>
 	</div>
 </div>
@@ -559,8 +611,8 @@
 <!-- Hidden block -->
 <legend class="sub d-none hidden">{{ text_oxyo_legend_related_products }}</legend>
 <div class="form-group d-none hidden">
-	<label class="col-sm-2 control-label">{{ entry_oxyo_related_products_per_row }}</label>
-	<div class="col-sm-10">
+	<label class="col-sm-3 col-form-label"><span>{{ entry_oxyo_related_products_per_row }}</span></label>
+	<div class="col-sm-9">
 		<select name="settings[oxyo][oxyo_rel_prod_grid]" class="form-control">
 			<option value="2" {% if oxyo_rel_prod_grid == '2' %} selected="selected" {% endif %}>2</option>
 			<option value="3" {% if oxyo_rel_prod_grid == '3' %} selected="selected" {% endif %}>3</option>

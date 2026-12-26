@@ -4,13 +4,17 @@
 	<p class="radio-switcher-title">
         <span class="title">{{text_override_default_font}}</span>
     </p>
-	<div class="form-radio-switcher-wrapper">
-		<label class="label-switcher label-switcher-pre" for="oxyo_typo_status_0">{{ text_off }}</label>
-		<div class="form-radio form-radio-inline form-radio-switcher">
-            <input type="radio" name="settings[oxyo][oxyo_typo_status]" value="0" {% if oxyo_typo_status == '0' %} checked="checked" {% endif %} id="oxyo_typo_status_0" />
-            <input type="radio" name="settings[oxyo][oxyo_typo_status]" value="1" {% if oxyo_typo_status == '1' %} checked="checked" {% endif %} id="oxyo_typo_status_1" />
-		</div>
-		<label class="label-switcher label-switcher-post" for="oxyo_typo_status_1">{{ text_on }}</label>
+	<input type="hidden" name="settings[oxyo][oxyo_typo_status]" value="0">
+	<div class="form-check form-switch d-flex align-items-center gap-3 ps-0">
+		<input type="checkbox"
+		       name="settings[oxyo][oxyo_typo_status]"
+		       value="1"
+		       id="oxyo_typo_status_1"
+		       class="form-check-input"
+		       {% if oxyo_typo_status == '1' %}checked{% endif %}>
+		<label class="form-check-label" for="oxyo_typo_status_1">
+			<span class="xd-switch-on">{{ text_enabled }}</span><span class="xd-switch-off">{{ text_disabled }}</span>
+		</label>
 	</div>
 </div>
 
@@ -24,7 +28,7 @@
 	</div>
 	<div class="row">
 		<div class="col-sm-2"></div>
-		<div class="col-sm-10">
+		<div class="col-sm-9">
 			<table id="fonts" class="table table-clean">
 				<thead>
 					<tr>
@@ -77,9 +81,9 @@
 	<legend>Font settings</legend>
 	<legend class="sub">General</legend>
 
-	<div class="form-group">
-		<label class="col-sm-2 control-label">Body font</label>
-		<div class="col-sm-10">
+	<div class="row mb-3">
+	<label class="col-sm-3 col-form-label"><span>Body font</span></label>
+		<div class="col-sm-9">
 			<select name="settings[oxyo][body_font_fam]" class="form-control">
 				<option disabled style="font-weight:bold">System Fonts</option>
 				{% for key, system_font in system_fonts %}
@@ -95,31 +99,34 @@
 	</div>
 
 	<div class="form-group">
-		<label class="col-sm-2 control-label">
-			<span data-toggle="tooltip" title="Disable if your custom font dont support, or looks bad in italic">Keep italics</span>
-		</label>
-		<div class="col-sm-10 toggle-btn">
-			<label><input type="radio" name="settings[oxyo][body_font_italic_status]" value="0" {% if body_font_italic_status == '0' %} checked="checked" {% endif %}/><span>Disabled</span>
-			</label>
-			<label><input type="radio" name="settings[oxyo][body_font_italic_status]" value="1" {% if body_font_italic_status == '1' %} checked="checked" {% endif %}/><span>Enabled</span>
+		<label class="col-sm-3 col-form-label"><span data-toggle="tooltip" title="Disable if your custom font dont support, or looks bad in italic">Keep italics</span></label>
+	<div class="col-sm-9">
+		<input type="hidden" name="settings[oxyo][body_font_italic_status]" value="0">
+		<div class="form-check form-switch d-flex align-items-center gap-2 ps-0">
+			<input type="checkbox"
+			       name="settings[oxyo][body_font_italic_status]"
+			       value="1"
+			       id="typography_body_font_italic_status_1"
+			       class="form-check-input"
+			       {% if body_font_italic_status == '1' %}checked{% endif %}>
+			<label class="form-check-label" for="typography_body_font_italic_status_1">
+				<span class="xd-switch-on">Enabled</span><span class="xd-switch-off">Disabled</span>
 			</label>
 		</div>
 	</div>
+</div>
 
 	<div class="form-group">
-		<label class="col-sm-2 control-label">
-			<span data-toggle="tooltip" title="Select default font weight for bold text">Bold font weight</span>
-		</label>
-		<div class="col-sm-10 form-inline">
+		<label class="col-sm-3 col-form-label">
+			<span data-toggle="tooltip" title="Select default font weight for bold text">Bold font weight</span></label>
+		<div class="col-sm-9 form-inline">
 			<input class="form-control" style="width:160px" name="settings[oxyo][body_font_bold_weight]" value="{{ body_font_bold_weight ? body_font_bold_weight : '600' }}"/>
 		</div>
 	</div>
 
 	<div class="form-group">
-		<label class="col-sm-2 control-label">
-			<span data-toggle="tooltip" title="Contrast font is used on item names, in some widgets etc.">Contrast font</span>
-		</label>
-		<div class="col-sm-10">
+		<label class="col-sm-3 col-form-label"><span data-toggle="tooltip" title="Contrast font is used on item names, in some widgets etc.">Contrast font</span></label>
+		<div class="col-sm-9">
 			<select name="settings[oxyo][contrast_font_fam]" class="form-control">
 				<option disabled style="font-weight:bold">System Fonts</option>
 				{% for key, system_font in system_fonts %}
@@ -136,46 +143,36 @@
 
 	<legend class="sub">Font size adjustment</legend>
 	<div class="form-group">
-		<label class="col-sm-2 control-label">
-			<span data-toggle="tooltip" title="Use this to adjust if your font looks bigger or smaller than desirably">Larger font size (16px)</span>
-		</label>
-		<div class="col-sm-10 form-inline">
+		<label class="col-sm-3 col-form-label"><span data-toggle="tooltip" title="Use this to adjust if your font looks bigger or smaller than desirably">Larger font size (16px)</span></label>
+		<div class="col-sm-9 form-inline">
 			<input class="form-control" style="width:160px" name="settings[oxyo][body_font_size_16]" value="{{ body_font_size_16 ? body_font_size_16 : '16px' }}"/>
 		</div>
 	</div>
 
 	<div class="form-group">
-		<label class="col-sm-2 control-label">
-			<span data-toggle="tooltip" title="Use this to adjust if your font looks bigger or smaller than desirably">Large font size (15px)</span>
-		</label>
-		<div class="col-sm-10 form-inline">
+		<label class="col-sm-3 col-form-label"><span data-toggle="tooltip" title="Use this to adjust if your font looks bigger or smaller than desirably">Large font size (15px)</span></label>
+		<div class="col-sm-9 form-inline">
 			<input class="form-control" style="width:160px" name="settings[oxyo][body_font_size_15]" value="{{ body_font_size_15 ? body_font_size_15 : '15px' }}"/>
 		</div>
 	</div>
 
 	<div class="form-group">
-		<label class="col-sm-2 control-label">
-			<span data-toggle="tooltip" title="Use this to adjust if your font looks bigger or smaller than desirably">Normal font size (14px)</span>
-		</label>
-		<div class="col-sm-10 form-inline">
+		<label class="col-sm-3 col-form-label"><span data-toggle="tooltip" title="Use this to adjust if your font looks bigger or smaller than desirably">Normal font size (14px)</span></label>
+		<div class="col-sm-9 form-inline">
 			<input class="form-control" style="width:160px" name="settings[oxyo][body_font_size_14]" value="{{ body_font_size_14 ? body_font_size_14 : '14px' }}"/>
 		</div>
 	</div>
 
 	<div class="form-group">
-		<label class="col-sm-2 control-label">
-			<span data-toggle="tooltip" title="Use this to adjust if your font looks bigger or smaller than desirably">Small font size (13px)</span>
-		</label>
-		<div class="col-sm-10 form-inline">
+		<label class="col-sm-3 col-form-label"><span data-toggle="tooltip" title="Use this to adjust if your font looks bigger or smaller than desirably">Small font size (13px)</span></label>
+		<div class="col-sm-9 form-inline">
 			<input class="form-control" style="width:160px" name="settings[oxyo][body_font_size_13]" value="{{ body_font_size_13 ? body_font_size_13 : '13px' }}"/>
 		</div>
 	</div>
 
 	<div class="form-group">
-		<label class="col-sm-2 control-label">
-			<span data-toggle="tooltip" title="Use this to adjust if your font looks bigger or smaller than desirably">Tiny font size (12px)</span>
-		</label>
-		<div class="col-sm-10 form-inline">
+		<label class="col-sm-3 col-form-label"><span data-toggle="tooltip" title="Use this to adjust if your font looks bigger or smaller than desirably">Tiny font size (12px)</span></label>
+		<div class="col-sm-9 form-inline">
 			<input class="form-control" style="width:160px" name="settings[oxyo][body_font_size_12]" value="{{ body_font_size_12 ? body_font_size_12 : '12px' }}"/>
 		</div>
 	</div>
@@ -183,8 +180,8 @@
 	<legend class="sub">Headings</legend>
 
 	<div class="form-group">
-		<label class="col-sm-2 control-label">Headings font</label>
-		<div class="col-sm-10">
+		<label class="col-sm-3 col-form-label"><span>Headings font</span></label>
+		<div class="col-sm-9">
 			<select name="settings[oxyo][headings_fam]" class="form-control">
 				<option disabled style="font-weight:bold">System Fonts</option>
 				{% for key, system_font in system_fonts %}
@@ -200,31 +197,30 @@
 	</div>
 
 	<div class="form-group">
-		<label class="col-sm-2 control-label">Headings font weight</label>
-		<div class="col-sm-10 form-inline">
+		<label class="col-sm-3 col-form-label"><span>Headings font weight</span></label>
+		<div class="col-sm-9 form-inline">
 			<input class="form-control" style="width:160px" name="settings[oxyo][headings_weight]" value="{{ headings_weight ? headings_weight : '600' }}"/>
 		</div>
 	</div>
 
 	<div class="form-group">
-		<label class="col-sm-2 control-label">Smaller headings size</label>
-		<div class="col-sm-10 form-inline">
+		<label class="col-sm-3 col-form-label"><span>Smaller headings size</span></label>
+		<div class="col-sm-9 form-inline">
 			<input class="form-control" style="width:160px" name="settings[oxyo][headings_size_sm]" value="{{ headings_size_sm ? headings_size_sm : '20px' }}"/>
 		</div>
 	</div>
 
 	<div class="form-group">
-		<label class="col-sm-2 control-label">Largeer headings size</label>
-		<div class="col-sm-10 form-inline">
+		<label class="col-sm-3 col-form-label"><span>Largeer headings size</span></label>
+		<div class="col-sm-9 form-inline">
 			<input class="form-control" style="width:160px" name="settings[oxyo][headings_size_lg]" value="{{ headings_size_lg ? headings_size_lg : '28px' }}"/>
 		</div>
 	</div>
 
 	<legend class="sub">Page titles / H1</legend>
 	<div class="form-group">
-		<label class="col-sm-2 control-label"><br/><span data-toggle="tooltip" title="Inline titles are page titles that are not moved to the breadcrumb">Inline titles</span>
-		</label>
-		<div class="col-sm-10">
+		<label class="col-sm-3 col-form-label"><br/><span data-toggle="tooltip" title="Inline titles are page titles that are not moved to the breadcrumb">Inline titles</span></label>
+		<div class="col-sm-9">
 			<div class="row">
 				<div class="col-sm-4">
 					<label>Font family</label>
@@ -266,8 +262,8 @@
 	</div>
 
 	<div class="form-group">
-		<label class="col-sm-2 control-label"><br/>Titles inside breadcrumb</label>
-		<div class="col-sm-10">
+		<label class="col-sm-3 col-form-label"><span><br/>Titles inside breadcrumb</span></label>
+		<div class="col-sm-9">
 			<div class="row">
 				<div class="col-sm-4">
 					<label>Font family</label>
@@ -310,9 +306,8 @@
 
 	<legend class="sub">Widgets Titles / Module Titles</legend>
 	<div class="form-group">
-		<label class="col-sm-2 control-label"><br/><span data-toggle="tooltip" title="Widgets not positioned in column areas">Widgets in content</span>
-		</label>
-		<div class="col-sm-10">
+		<label class="col-sm-3 col-form-label"><br/><span data-toggle="tooltip" title="Widgets not positioned in column areas">Widgets in content</span></label>
+		<div class="col-sm-9">
 			<div class="row">
 				<div class="col-sm-4">
 					<label>Font family</label>
@@ -354,8 +349,8 @@
 	</div>
 
 	<div class="form-group">
-		<label class="col-sm-2 control-label"><br/>Widgets in column</label>
-		<div class="col-sm-10">
+		<label class="col-sm-3 col-form-label"><span><br/>Widgets in column</span></label>
+		<div class="col-sm-9">
 			<div class="row">
 				<div class="col-sm-4">
 					<label>Font family</label>
@@ -398,8 +393,8 @@
 
 	<legend class="sub">Main Menu In Header</legend>
 	<div class="form-group">
-		<label class="col-sm-2 control-label"><br/>Main menu</label>
-		<div class="col-sm-10">
+		<label class="col-sm-3 col-form-label"><span><br/>Main menu</span></label>
+		<div class="col-sm-9">
 			<div class="row">
 				<div class="col-sm-4">
 					<label>Font family</label>

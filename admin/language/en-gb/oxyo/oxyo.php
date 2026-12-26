@@ -2,8 +2,17 @@
 // Heading
 $_['heading_title']       = 'Oxyo Theme Settings';
 
+// Buttons
+$_['button_cancel']         = 'Cancel';
+$_['button_save']           = 'Save';
+$_['button_save_and_exit']  = 'Save and exit';
+$_['button_save_continue']  = 'Save and continue';
+
 // Text
 $_['text_success']        = 'Success: You have modified the theme settings';
+$_['text_documentation']  = 'Theme documentation';
+$_['text_store']          = 'Store';
+$_['text_extension']      = 'Extensions';
 $_['error_permission']    = 'Warning: You do not have permission to modify the theme settings';
 
 
@@ -13,8 +22,6 @@ $_['text_disabled']                         = 'Disabled';
 
 $_['text_yes']                              = 'Yes';
 $_['text_no']                               = 'No';
-$_['text_off']                              = 'Off';
-$_['text_on']                               = 'On';
 $_['text_select']                           = 'Select';
 $_['text_none']                             = 'None';
 
@@ -610,22 +617,22 @@ $_['entry_oxyo_top_line_promo']                 = 'Header Top Line Promo Message
 $_['entry_oxyo_header_area']                    = 'Header Area';
 $_['entry_oxyo_menu_area']                      = 'Menu Area';
 $_['entry_oxyo_bc_area']                        = 'Breadcrumbs (When Holding Titles)';
-$_['entry_oxyo_content_area']                  	= 'Content Area';
+$_['entry_oxyo_content_area']                      = 'Content Area';
 $_['entry_oxyo_product']                        = 'Product Tab';
-$_['entry_oxyo_buttons']						= 'Buttons';
-$_['entry_oxyo_footer_area']                  	= 'Footer Area';
+$_['entry_oxyo_buttons']                        = 'Buttons';
+$_['entry_oxyo_footer_area']                      = 'Footer Area';
 
 // Menu colors
 $_['entry_oxyo_menu_sale_label_color']          = 'Sale Label Color';
 $_['entry_oxyo_menu_new_label_color']           = 'New Label Color';
 
 // Content area colors
-$_['entry_oxyo_content_primary_accent_color']   		= 'Primary Accent Color';
-$_['entry_oxyo_content_primary_accent_color_help']   	= 'Color when hovering links etc.';
-$_['entry_oxyo_content_price_color']               		= 'Price Color';
+$_['entry_oxyo_content_primary_accent_color']           = 'Primary Accent Color';
+$_['entry_oxyo_content_primary_accent_color_help']       = 'Color when hovering links etc.';
+$_['entry_oxyo_content_price_color']                       = 'Price Color';
 
 // Product colors
-$_['entry_oxyo_product_tab_bg_color']               	= 'Product Tab Background Color';
+$_['entry_oxyo_product_tab_bg_color']                   = 'Product Tab Background Color';
 
 // Buttons colors
 $_['entry_oxyo_button_default']                    = 'Default Button';

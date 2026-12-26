@@ -81,7 +81,7 @@
                 <div>{{ text_contact_custom_block_tooltip }}</div>
 
                 <div class="form-group">
-                    <label class="col-sm-3 control-label">{{ entry_heading }}</label>
+                    <label class="col-sm-3 col-form-label"><span>{{ entry_heading }}</span></label>
                     <div class="col-sm-9">
                         <input class="form-control" name="settings[oxyo][contact_block_title][{{ language.language_id }}]" value="{{ contact_block_title[language.language_id] ? contact_block_title[language.language_id] }}" />
                     </div>
@@ -108,13 +108,17 @@
 	<p class="radio-switcher-title">
         <span class="title">{{entry_form_status}}</span>
     </p>
-	<div class="form-radio-switcher-wrapper">
-		<label class="label-switcher label-switcher-pre" for="contact_form_0">{{ text_off }}</label>
-		<div class="form-radio form-radio-inline form-radio-switcher">
-            <input type="radio" name="settings[oxyo][contact_form]" value="0" {% if contact_form == '0' %} checked="checked" {% endif %} id="contact_form_0" />
-            <input type="radio" name="settings[oxyo][contact_form]" value="1" {% if contact_form == '1' %} checked="checked" {% endif %} id="contact_form_1" />
-		</div>
-		<label class="label-switcher label-switcher-post" for="contact_form_1">{{ text_on }}</label>
+	<input type="hidden" name="settings[oxyo][contact_form]" value="0">
+	<div class="form-check form-switch d-flex align-items-center gap-3 ps-0">
+		<input type="checkbox"
+		       name="settings[oxyo][contact_form]"
+		       value="1"
+		       id="contact_form_1"
+		       class="form-check-input"
+		       {% if contact_form == '1' %}checked{% endif %}>
+		<label class="form-check-label" for="contact_form_1">
+			<span class="xd-switch-on">{{ text_enabled }}</span><span class="xd-switch-off">{{ text_disabled }}</span>
+		</label>
 	</div>
 </div>
 
@@ -146,22 +150,22 @@
 
 <!-- Hidden block -->
 <div class="form-group d-none hidden">
-    <label class="col-sm-2 control-label">{{ entry_location_latitude }}</label>
-    <div class="col-sm-10">
+    <label class="col-sm-3 col-form-label"><span>{{ entry_location_latitude }}</span></label>
+    <div class="col-sm-9">
         <input class="form-control" name="settings[oxyo][oxyo_map_lat]" value="{{ oxyo_map_lat ? oxyo_map_lat }}" />
     </div>
 </div>
 
 <div class="form-group d-none hidden">
-    <label class="col-sm-2 control-label">{{ entry_location_longitude }}</label>
-    <div class="col-sm-10">
+    <label class="col-sm-3 col-form-label"><span>{{ entry_location_longitude }}</span></label>
+    <div class="col-sm-9">
         <input class="form-control" name="settings[oxyo][oxyo_map_lon]" value="{{ oxyo_map_lon ? oxyo_map_lon }}" />
     </div>
 </div>
 
 <div class="form-group d-none hidden">
-    <label class="col-sm-2 control-label">{{ entry_map_api_key }}</label>
-    <div class="col-sm-10">
+    <label class="col-sm-3 col-form-label"><span>{{ entry_map_api_key }}</span></label>
+    <div class="col-sm-9">
         <input class="form-control" name="settings[oxyo][oxyo_map_api]" value="{{ oxyo_map_api ? oxyo_map_api }}" />
     </div>
 </div>

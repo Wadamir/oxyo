@@ -2,8 +2,17 @@
 // Heading
 $_['heading_title']       = 'Настройки темы Oxyo';
 
+// Buttons
+$_['button_cancel']         = 'Отмена';
+$_['button_save']           = 'Сохранить';
+$_['button_save_and_exit']  = 'Сохранить и выйти';
+$_['button_save_continue']  = 'Сохранить без выхода';
+
 // Text
 $_['text_success']        = 'Успешно: Вы изменили настройки темы';
+$_['text_documentation']  = 'Документация темы';
+$_['text_store']          = 'Магазин';
+$_['text_extension']      = 'Расширения';
 $_['error_permission']    = 'Внимание: У вас нет прав для изменения настроек темы';
 
 
@@ -13,8 +22,6 @@ $_['text_disabled']                         = 'Отключено';
 
 $_['text_yes']                              = 'Да';
 $_['text_no']                               = 'Нет';
-$_['text_off']                              = 'Выкл';
-$_['text_on']                               = 'Вкл';
 $_['text_select']                           = 'Выберите';
 $_['text_none']                             = 'Нет';
 
@@ -37,17 +44,17 @@ $_['text_show_xl']                          = '≥1200px';
 
 // New vars - tabs
 $_['text_tab_status']                       = 'Статус';
-$_['text_tab_shop']                         = 'Настройки магазина';
-$_['text_tab_header']                       = 'Шапка сайта';
+$_['text_tab_shop']                         = 'Настройки';
+$_['text_tab_header']                       = 'Шапка';
 $_['text_tab_breadcrumbs']                  = 'Хлебные крошки';
 $_['text_tab_product_pages']                = 'Карточка товара';
-$_['text_tab_category_pages']               = 'Страница категории';
+$_['text_tab_category_pages']               = 'Категории';
 $_['text_tab_contact_page']                 = 'Страница контактов';
 $_['text_tab_footer']                       = 'Футер';
 $_['text_tab_notifications']                = 'Уведомления';
 $_['text_tab_design_colors']                = 'Дизайн и цвета';
 $_['text_tab_typography']                   = 'Шрифты';
-$_['text_tab_image_sizes']                  = 'Размеры изображений';
+$_['text_tab_image_sizes']                  = 'Изображения';
 $_['text_tab_custom_css']                   = 'Пользовательский CSS';
 $_['text_tab_custom_js']                    = 'Пользовательский JavaScript';
 $_['text_tab_one_click']                    = 'Установка в один клик';

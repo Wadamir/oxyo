@@ -1,9 +1,9 @@
 <legend>Styles & Colors</legend>
 
 <legend class="sub">General</legend>
-<div class="form-group">
-	<label class="col-sm-2 control-label">Shopping cart icon</label>
-	<div class="col-sm-10 image-btn">
+<div class="row mb-3">
+	<label class="col-sm-3 col-form-label"><span>Shopping cart icon</span></label>
+	<div class="col-sm-9 image-btn">
 		<label><input type="radio" name="settings[oxyo][oxyo_cart_icon]" value="global-cart-bag" {% if oxyo_cart_icon == 'global-cart-bag' %} checked="checked" {% endif %}/><span>
 				<i class="icon-bag"></i>
 			</span>
@@ -38,18 +38,26 @@
 
 <legend class="sub">Layout</legend>
 <div class="form-group">
-	<label class="col-sm-2 control-label">Layout Style</label>
-	<div class="col-sm-10 toggle-btn both-blue">
-		<label><input type="radio" name="settings[oxyo][oxyo_main_layout]" value="0" {% if oxyo_main_layout == '0' %} checked="checked" {% endif %}/><span>Full width</span>
-		</label>
-		<label><input type="radio" name="settings[oxyo][oxyo_main_layout]" value="1" {% if oxyo_main_layout == '1' %} checked="checked" {% endif %}/><span>Boxed width</span>
-		</label>
+	<label class="col-sm-3 col-form-label"><span>Layout Style</span></label>
+	<div class="col-sm-9">
+		<input type="hidden" name="settings[oxyo][oxyo_main_layout]" value="0">
+		<div class="form-check form-switch d-flex align-items-center gap-2 ps-0">
+			<input type="checkbox"
+			       name="settings[oxyo][oxyo_main_layout]"
+			       value="1"
+			       id="styles_old_oxyo_main_layout_1"
+			       class="form-check-input"
+			       {% if oxyo_main_layout == '1' %}checked{% endif %}>
+			<label class="form-check-label" for="styles_old_oxyo_main_layout_1">
+				<span class="xd-switch-on">Boxed width</span><span class="xd-switch-off">Full width</span>
+			</label>
+		</div>
 	</div>
 </div>
 
-<div class="form-group">
-	<label class="col-sm-2 control-label">Content width</label>
-	<div class="col-sm-10">
+<div class="row mb-3">
+	<label class="col-sm-3 col-form-label"><span>Content width</span></label>
+	<div class="col-sm-9">
 		<select name="settings[oxyo][oxyo_content_width]" class="form-control">
 			<option value="narrow_container" {% if oxyo_content_width == 'narrow_container' %} selected="selected" {% endif %}>Narrow (1060px)</option>
 			<option value="" {% if oxyo_content_width == '' %} selected="selected" {% endif %}>Normal (1170px)</option>
@@ -60,32 +68,34 @@
 
 <legend class="sub">Sticky Columns</legend>
 <div class="form-group">
-	<label class="col-sm-2 control-label">
-		<span data-toggle="tooltip" title="Sticky columns stays within the viewport when scrolling down">Sticky Columns</span>
-	</label>
-	<div class="col-sm-10 toggle-btn">
-		<label><input type="radio" name="settings[oxyo][oxyo_sticky_columns]" value="0" {% if oxyo_sticky_columns == '0' %} checked="checked" {% endif %}/><span>Disabled</span>
-		</label>
-		<label><input type="radio" name="settings[oxyo][oxyo_sticky_columns]" value="1" {% if oxyo_sticky_columns == '1' %} checked="checked" {% endif %}/><span>Enabled</span>
-		</label>
+	<label class="col-sm-3 col-form-label"><span data-toggle="tooltip" title="Sticky columns stays within the viewport when scrolling down">Sticky Columns</span></label>
+	<div class="col-sm-9">
+		<input type="hidden" name="settings[oxyo][oxyo_sticky_columns]" value="0">
+		<div class="form-check form-switch d-flex align-items-center gap-2 ps-0">
+			<input type="checkbox"
+			       name="settings[oxyo][oxyo_sticky_columns]"
+			       value="1"
+			       id="styles_old_oxyo_sticky_columns_1"
+			       class="form-check-input"
+			       {% if oxyo_sticky_columns == '1' %}checked{% endif %}>
+			<label class="form-check-label" for="styles_old_oxyo_sticky_columns_1">
+				<span class="xd-switch-on">Enabled</span><span class="xd-switch-off">Disabled</span>
+			</label>
+		</div>
 	</div>
 </div>
 
-<div class="form-group">
-	<label class="col-sm-2 control-label">
-		<span data-toggle="tooltip" title="Use offset if sticky header is enabled to avoid overlapping columns/header. Enter a value in pixels, for example 100">Sticky Offset Top</span>
-	</label>
-	<div class="col-sm-10 toggle-btn">
+<div class="row mb-3">
+	<label class="col-sm-3 col-form-label"><span data-toggle="tooltip" title="Use offset if sticky header is enabled to avoid overlapping columns/header. Enter a value in pixels, for example 100">Sticky Offset Top</span></label>
+	<div class="col-sm-9 toggle-btn">
 		<input class="form-control" style="width:120px" name="settings[oxyo][oxyo_sticky_columns_offset]" value="{{ oxyo_sticky_columns_offset ? oxyo_sticky_columns_offset : '100' }}"/>
 	</div>
 </div>
 
 <legend class="sub">Widget Titles</legend>
 <div class="form-group">
-	<label class="col-sm-2 control-label">
-		<span data-toggle="tooltip" title="Select heading style on modules">Widget heading style</span>
-	</label>
-	<div class="col-sm-10">
+	<label class="col-sm-3 col-form-label"><span data-toggle="tooltip" title="Select heading style on modules">Widget heading style</span></label>
+	<div class="col-sm-9">
 		<select name="settings[oxyo][oxyo_widget_title_style]" class="form-control">
 			<option value="0" {% if oxyo_widget_title_style == '0' %} selected="selected" {% endif %}>Style 1 - (Cross Separator)</option>
 			<option value="2" {% if oxyo_widget_title_style == '2' %} selected="selected" {% endif %}>Style 2 - (Line Separator)</option>
@@ -96,10 +106,8 @@
 
 <legend class="sub">Product Listing Style</legend>
 <div class="form-group">
-	<label class="col-sm-2 control-label">
-		<span data-toggle="tooltip" title="Select how to show products in product listings, like category pages, related products etc.">Product listing style</span>
-	</label>
-	<div class="col-sm-10">
+	<label class="col-sm-3 col-form-label"><span data-toggle="tooltip" title="Select how to show products in product listings, like category pages, related products etc.">Product listing style</span></label>
+	<div class="col-sm-9">
 		<select name="settings[oxyo][oxyo_list_style]" class="form-control">
 			<option value="1" {% if oxyo_list_style == '1' %} selected="selected" {% endif %}>Style 1 - Default style</option>
 			<option value="2" {% if oxyo_list_style == '2' %} selected="selected" {% endif %}>Style 2 - Action buttons slide up on hover</option>
@@ -112,34 +120,44 @@
 </div>
 
 <div class="form-group">
-	<label class="col-sm-2 control-label">
-		<span data-toggle="tooltip" title="Show the first additional image when hovering a product">Swap image on hover</span>
-	</label>
-	<div class="col-sm-10 toggle-btn">
-		<label><input type="radio" name="settings[oxyo][oxyo_thumb_swap]" value="0" {% if oxyo_thumb_swap == '0' %} checked="checked" {% endif %}/><span>Disabled</span>
-		</label>
-		<label><input type="radio" name="settings[oxyo][oxyo_thumb_swap]" value="1" {% if oxyo_thumb_swap == '1' %} checked="checked" {% endif %}/><span>Enabled</span>
-		</label>
+	<label class="col-sm-3 col-form-label"><span data-toggle="tooltip" title="Show the first additional image when hovering a product">Swap image on hover</span></label>
+	<div class="col-sm-9">
+		<input type="hidden" name="settings[oxyo][oxyo_thumb_swap]" value="0">
+		<div class="form-check form-switch d-flex align-items-center gap-2 ps-0">
+			<input type="checkbox"
+			       name="settings[oxyo][oxyo_thumb_swap]"
+			       value="1"
+			       id="styles_old_oxyo_thumb_swap_1"
+			       class="form-check-input"
+			       {% if oxyo_thumb_swap == '1' %}checked{% endif %}>
+			<label class="form-check-label" for="styles_old_oxyo_thumb_swap_1">
+				<span class="xd-switch-on">Enabled</span><span class="xd-switch-off">Disabled</span>
+			</label>
+		</div>
 	</div>
 </div>
 
-<div class="form-group">
-	<label class="col-sm-2 control-label">
-		<span data-toggle="tooltip" title="Keep the product names in listings within one line (using only CSS)">Cut product names</span>
-	</label>
-	<div class="col-sm-10 toggle-btn">
-		<label><input type="radio" name="settings[oxyo][oxyo_cut_names]" value="0" {% if oxyo_cut_names == '0' %} checked="checked" {% endif %}/><span>Disabled</span>
-		</label>
-		<label><input type="radio" name="settings[oxyo][oxyo_cut_names]" value="1" {% if oxyo_cut_names == '1' %} checked="checked" {% endif %}/><span>Enabled</span>
-		</label>
+<div class="row mb-3">
+	<label class="col-sm-3 col-form-label"><span data-toggle="tooltip" title="Keep the product names in listings within one line (using only CSS)">Cut product names</span></label>
+	<div class="col-sm-9">
+		<input type="hidden" name="settings[oxyo][oxyo_cut_names]" value="0">
+		<div class="form-check form-switch d-flex align-items-center gap-2 ps-0">
+			<input type="checkbox"
+			       name="settings[oxyo][oxyo_cut_names]"
+			       value="1"
+			       id="styles_old_oxyo_cut_names_1"
+			       class="form-check-input"
+			       {% if oxyo_cut_names == '1' %}checked{% endif %}>
+			<label class="form-check-label" for="styles_old_oxyo_cut_names_1">
+				<span class="xd-switch-on">Enabled</span><span class="xd-switch-off">Disabled</span>
+			</label>
+		</div>
 	</div>
 </div>
 
-<div class="form-group">
-	<label class="col-sm-2 control-label">
-		<span data-toggle="tooltip" title="On smaller mobile devices, select to view 1 or 2 items per row">Minimum items per row</span>
-	</label>
-	<div class="col-sm-10 toggle-btn both-blue">
+<div class="row mb-3">
+	<label class="col-sm-3 col-form-label"><span data-toggle="tooltip" title="On smaller mobile devices, select to view 1 or 2 items per row">Minimum items per row</span></label>
+	<div class="col-sm-9 toggle-btn both-blue">
 		<label><input type="radio" name="settings[oxyo][items_mobile_fw]" value="1" {% if items_mobile_fw == '1' %} checked="checked" {% endif %}/><span>1 item</span>
 		</label>
 		<label><input type="radio" name="settings[oxyo][items_mobile_fw]" value="0" {% if items_mobile_fw == '0' %} checked="checked" {% endif %}/><span>2 items</span>
@@ -148,13 +166,21 @@
 </div>
 
 <legend>Custom Color Scheme</legend>
-<div class="form-group">
-	<label class="col-sm-2 control-label">Override default colors</label>
-	<div class="col-sm-10 toggle-btn">
-		<label><input type="radio" name="settings[oxyo][oxyo_design_status]" class="design-select" value="0" {% if oxyo_design_status == '0' %} checked="checked" {% endif %}/><span>Disabled</span>
-		</label>
-		<label><input type="radio" name="settings[oxyo][oxyo_design_status]" class="design-select" value="1" {% if oxyo_design_status == '1' %} checked="checked" {% endif %}/><span>Enabled</span>
-		</label>
+<div class="row mb-3">
+	<label class="col-sm-3 col-form-label"><span>Override default colors</span></label>
+	<div class="col-sm-9">
+		<input type="hidden" name="settings[oxyo][oxyo_design_status]" value="0">
+		<div class="form-check form-switch d-flex align-items-center gap-2 ps-0">
+			<input type="checkbox"
+			       name="settings[oxyo][oxyo_design_status]"
+			       value="1"
+			       id="styles_old_oxyo_design_status_1"
+			       class="form-check-input design-select"
+			       {% if oxyo_design_status == '1' %}checked{% endif %}>
+			<label class="form-check-label" for="styles_old_oxyo_design_status_1">
+				<span class="xd-switch-on">Enabled</span><span class="xd-switch-off">Disabled</span>
+			</label>
+		</div>
 	</div>
 </div>
 
@@ -163,8 +189,8 @@
 	<legend class="third">Body Background (when using boxed layout)</legend>
 
 	<div class="form-group">
-		<label class="col-sm-2 control-label">Background</label>
-		<div class="col-sm-10">
+		<label class="col-sm-3 col-form-label"><span>Background</span></label>
+		<div class="col-sm-9">
 			<div class="input-group form-inline colorfield">
 				<span class="input-group-addon">
 					<i style="background:{{ oxyo_body_bg_color ? oxyo_body_bg_color : '#ececec' }}"></i>
@@ -176,8 +202,8 @@
 
 
 	<div class="form-group">
-		<label class="col-sm-2 control-label">Background Image</label>
-		<div class="col-sm-10">
+		<label class="col-sm-3 col-form-label"><span>Background Image</span></label>
+		<div class="col-sm-9">
 			<div class="row">
 				<div class="col-sm-2">
 					<a href="" id="thumb-bc-img" data-toggle="image" class="img-thumbnail"><img src="{{ body_thumb }}" alt="" title="" data-placeholder="{{ placeholder }}"/></a>
@@ -230,8 +256,8 @@
 
 	<legend class="third">Top Line Promo Message</legend>
 	<div class="form-group">
-		<label class="col-sm-2 control-label">Background</label>
-		<div class="col-sm-10">
+		<label class="col-sm-3 col-form-label"><span>Background</span></label>
+		<div class="col-sm-9">
 			<div class="input-group form-inline colorfield">
 				<span class="input-group-addon">
 					<i style="background:{{ oxyo_top_note_bg ? oxyo_top_note_bg : '#000000' }}"></i>
@@ -242,8 +268,8 @@
 	</div>
 
 	<div class="form-group">
-		<label class="col-sm-2 control-label">Color</label>
-		<div class="col-sm-10">
+		<label class="col-sm-3 col-form-label"><span>Color</span></label>
+		<div class="col-sm-9">
 			<div class="input-group form-inline colorfield">
 				<span class="input-group-addon">
 					<i style="background:{{ oxyo_top_note_color ? oxyo_top_note_color : '#eeeeee' }}"></i>
@@ -255,8 +281,8 @@
 
 	<legend class="third">Top Line</legend>
 	<div class="form-group">
-		<label class="col-sm-2 control-label">Background</label>
-		<div class="col-sm-10">
+		<label class="col-sm-3 col-form-label"><span>Background</span></label>
+		<div class="col-sm-9">
 			<div class="input-group form-inline colorfield">
 				<span class="input-group-addon">
 					<i style="background:{{ oxyo_top_line_bg ? oxyo_top_line_bg : '#1daaa3' }}"></i>
@@ -267,8 +293,8 @@
 	</div>
 
 	<div class="form-group">
-		<label class="col-sm-2 control-label">Color</label>
-		<div class="col-sm-10">
+		<label class="col-sm-3 col-form-label"><span>Color</span></label>
+		<div class="col-sm-9">
 			<div class="input-group form-inline colorfield">
 				<span class="input-group-addon">
 					<i style="background:{{ oxyo_top_line_color ? oxyo_top_line_color : '#ffffff' }}"></i>
@@ -280,8 +306,8 @@
 
 	<legend class="third">Header Area</legend>
 	<div class="form-group">
-		<label class="col-sm-2 control-label">Background</label>
-		<div class="col-sm-10">
+		<label class="col-sm-3 col-form-label"><span>Background</span></label>
+		<div class="col-sm-9">
 			<div class="input-group form-inline colorfield">
 				<span class="input-group-addon">
 					<i style="background:{{ oxyo_header_bg ? oxyo_header_bg : '#ffffff' }}"></i>
@@ -292,8 +318,8 @@
 	</div>
 
 	<div class="form-group">
-		<label class="col-sm-2 control-label">Color</label>
-		<div class="col-sm-10">
+		<label class="col-sm-3 col-form-label"><span>Color</span></label>
+		<div class="col-sm-9">
 			<div class="input-group form-inline colorfield">
 				<span class="input-group-addon">
 					<i style="background:{{ oxyo_header_color ? oxyo_header_color : '#000000' }}"></i>
@@ -304,10 +330,8 @@
 	</div>
 
 	<div class="form-group">
-		<label class="col-sm-2 control-label">
-			<span data-toggle="tooltip" title="Color on details in header, for example product counters">Header accent color</span>
-		</label>
-		<div class="col-sm-10">
+		<label class="col-sm-3 col-form-label"><span data-toggle="tooltip" title="Color on details in header, for example product counters">Header accent color</span></label>
+		<div class="col-sm-9">
 			<div class="input-group form-inline colorfield">
 				<span class="input-group-addon">
 					<i style="background:{{ oxyo_header_accent ? oxyo_header_accent : '#1daaa3' }}"></i>
@@ -319,8 +343,8 @@
 
 	<legend class="third">Menu</legend>
 	<div class="form-group">
-		<label class="col-sm-2 control-label">Background</label>
-		<div class="col-sm-10">
+		<label class="col-sm-3 col-form-label"><span>Background</span></label>
+		<div class="col-sm-9">
 			<div class="input-group form-inline colorfield">
 				<span class="input-group-addon">
 					<i style="background:{{ oxyo_header_menu_bg ? oxyo_header_menu_bg : '#111111' }}"></i>
@@ -331,8 +355,8 @@
 	</div>
 
 	<div class="form-group">
-		<label class="col-sm-2 control-label">Color</label>
-		<div class="col-sm-10">
+		<label class="col-sm-3 col-form-label"><span>Color</span></label>
+		<div class="col-sm-9">
 			<div class="input-group form-inline colorfield">
 				<span class="input-group-addon">
 					<i style="background:{{ oxyo_header_menu_color ? oxyo_header_menu_color : '#eeeeee' }}"></i>
@@ -343,8 +367,8 @@
 	</div>
 
     <div class="form-group">
-        <label class="col-sm-2 control-label">Accent color</label>
-        <div class="col-sm-10">
+        <label class="col-sm-3 col-form-label"><span>Accent color</span></label>
+        <div class="col-sm-9">
             <div class="input-group form-inline colorfield">
                 <span class="input-group-addon">
                     <i style="background:{{ oxyo_header_menu_accent ? oxyo_header_menu_accent : '#1daaa3' }}"></i>
@@ -355,10 +379,8 @@
     </div>
 
 	<div class="form-group">
-		<label class="col-sm-2 control-label">
-			<span data-toggle="tooltip" title="(When using header 6)">Search field color scheme</span>
-		</label>
-		<div class="col-sm-10">
+		<label class="col-sm-3 col-form-label"><span data-toggle="tooltip" title="(When using header 6)">Search field color scheme</span></label>
+		<div class="col-sm-9">
 			<select name="settings[oxyo][oxyo_search_scheme]" class="form-control">
 				<option value="dark-search" {% if oxyo_search_scheme == 'dark-search' %} selected="selected" {% endif %}>Dark</option>
 				<option value="light-search" {% if oxyo_search_scheme == 'light-search' %} selected="selected" {% endif %}>Light</option>
@@ -367,8 +389,8 @@
 	</div>
 
 	<div class="form-group">
-		<label class="col-sm-2 control-label">Menu sale label</label>
-		<div class="col-sm-10">
+		<label class="col-sm-3 col-form-label"><span>Menu sale label</span></label>
+		<div class="col-sm-9">
 			<div class="input-group form-inline colorfield">
 				<span class="input-group-addon">
 					<i style="background:{{ oxyo_menutag_sale_bg ? oxyo_menutag_sale_bg : '#D41212' }}"></i>
@@ -379,8 +401,8 @@
 	</div>
 
 	<div class="form-group">
-		<label class="col-sm-2 control-label">Menu new label</label>
-		<div class="col-sm-10">
+		<label class="col-sm-3 col-form-label"><span>Menu new label</span></label>
+		<div class="col-sm-9">
 			<div class="input-group form-inline colorfield">
 				<span class="input-group-addon">
 					<i style="background:{{ oxyo_menutag_new_bg ? oxyo_menutag_new_bg : '#1daaa3' }}"></i>
@@ -393,8 +415,8 @@
 	<legend class="third">Breadcrumbs (When Holding Titles)</legend>
 
 	<div class="form-group">
-		<label class="col-sm-2 control-label">Background</label>
-		<div class="col-sm-10">
+		<label class="col-sm-3 col-form-label"><span>Background</span></label>
+		<div class="col-sm-9">
 			<div class="input-group form-inline colorfield">
 				<span class="input-group-addon">
 					<i style="background:{{ oxyo_bc_bg_color ? oxyo_bc_bg_color : '#000000' }}"></i>
@@ -405,9 +427,8 @@
 	</div>
 
 	<div class="form-group">
-		<label class="col-sm-2 control-label"><br/><span data-toggle="tooltip" title="Inline titles helper">Background image</span>
-		</label>
-		<div class="col-sm-10">
+		<label class="col-sm-3 col-form-label"><br/><span data-toggle="tooltip" title="Inline titles helper">Background image</span></label>
+		<div class="col-sm-9">
 			<div class="row">
 				<div class="col-sm-2">
 					<a href="" id="thumb-bc-img" data-toggle="image" class="img-thumbnail"><img src="{{ bc_thumb }}" alt="" title="" data-placeholder="{{ placeholder }}"/></a>
@@ -457,8 +478,8 @@
 		</div>
 	</div>
 	<div class="form-group">
-		<label class="col-sm-2 control-label">Color</label>
-		<div class="col-sm-10">
+		<label class="col-sm-3 col-form-label"><span>Color</span></label>
+		<div class="col-sm-9">
 			<div class="input-group form-inline colorfield">
 				<span class="input-group-addon">
 					<i style="background:{{ oxyo_bc_color ? oxyo_bc_color : '#ffffff' }}"></i>
@@ -471,10 +492,8 @@
 
 	<legend class="third">Content Area</legend>
 	<div class="form-group">
-		<label class="col-sm-2 control-label">
-			<span data-toggle="tooltip" title="Color when hovering links etc">Primary accent color</span>
-		</label>
-		<div class="col-sm-10">
+		<label class="col-sm-3 col-form-label"><span data-toggle="tooltip" title="Color when hovering links etc">Primary accent color</span></label>
+		<div class="col-sm-9">
 			<div class="input-group form-inline colorfield">
 				<span class="input-group-addon">
 					<i style="background:{{ oxyo_primary_accent_color ? oxyo_primary_accent_color : '#1daaa3' }}"></i>
@@ -485,10 +504,8 @@
 	</div>
 
 	<div class="form-group">
-		<label class="col-sm-2 control-label">
-			<span data-toggle="tooltip" title="On produts in product listings and product pages">Sale badge background</span>
-		</label>
-		<div class="col-sm-10">
+		<label class="col-sm-3 col-form-label"><span data-toggle="tooltip" title="On produts in product listings and product pages">Sale badge background</span></label>
+		<div class="col-sm-9">
 			<div class="input-group form-inline colorfield">
 				<span class="input-group-addon">
 					<i style="background:{{ oxyo_salebadge_bg ? oxyo_salebadge_bg : '#1daaa3' }}"></i>
@@ -499,10 +516,8 @@
 	</div>
 
 	<div class="form-group">
-		<label class="col-sm-2 control-label">
-			<span data-toggle="tooltip" title="On produts in product listings and product pages">Sale badge color</span>
-		</label>
-		<div class="col-sm-10">
+		<label class="col-sm-3 col-form-label"><span data-toggle="tooltip" title="On produts in product listings and product pages">Sale badge color</span></label>
+		<div class="col-sm-9">
 			<div class="input-group form-inline colorfield">
 				<span class="input-group-addon">
 					<i style="background:{{ oxyo_salebadge_color ? oxyo_salebadge_color : '#ffffff' }}"></i>
@@ -513,10 +528,8 @@
 	</div>
 
 	<div class="form-group">
-		<label class="col-sm-2 control-label">
-			<span data-toggle="tooltip" title="On produts in product listings and product pages">New badge background</span>
-		</label>
-		<div class="col-sm-10">
+		<label class="col-sm-3 col-form-label"><span data-toggle="tooltip" title="On produts in product listings and product pages">New badge background</span></label>
+		<div class="col-sm-9">
 			<div class="input-group form-inline colorfield">
 				<span class="input-group-addon">
 					<i style="background:{{ oxyo_newbadge_bg ? oxyo_newbadge_bg : '#ffffff' }}"></i>
@@ -527,10 +540,8 @@
 	</div>
 
 	<div class="form-group">
-		<label class="col-sm-2 control-label">
-			<span data-toggle="tooltip" title="On produts in product listings and product pages">New badge color</span>
-		</label>
-		<div class="col-sm-10">
+		<label class="col-sm-3 col-form-label"><span data-toggle="tooltip" title="On produts in product listings and product pages">New badge color</span></label>
+		<div class="col-sm-9">
 			<div class="input-group form-inline colorfield">
 				<span class="input-group-addon">
 					<i style="background:{{ oxyo_newbadge_color ? oxyo_newbadge_color : '#111111' }}"></i>
@@ -541,8 +552,8 @@
 	</div>
 
 	<div class="form-group">
-		<label class="col-sm-2 control-label">Price color</label>
-		<div class="col-sm-10">
+		<label class="col-sm-3 col-form-label"><span>Price color</span></label>
+		<div class="col-sm-9">
 			<div class="input-group form-inline colorfield">
 				<span class="input-group-addon">
 					<i style="background:{{ oxyo_price_color ? oxyo_price_color : '#1daaa3' }}"></i>
@@ -553,10 +564,8 @@
 	</div>
 
 	<div class="form-group">
-		<label class="col-sm-2 control-label">
-			<span data-toggle="tooltip" title="When using vertical mega menu modules, or when using header alternative 5">Vertical menu background</span>
-		</label>
-		<div class="col-sm-10">
+		<label class="col-sm-3 col-form-label"><span data-toggle="tooltip" title="When using vertical mega menu modules, or when using header alternative 5">Vertical menu background</span></label>
+		<div class="col-sm-9">
 			<div class="input-group form-inline colorfield">
 				<span class="input-group-addon">
 					<i style="background:{{ oxyo_vertical_menu_bg ? oxyo_vertical_menu_bg : '#212121' }}"></i>
@@ -567,10 +576,8 @@
 	</div>
 
 	<div class="form-group">
-		<label class="col-sm-2 control-label">
-			<span data-toggle="tooltip" title="When using vertical mega menu modules, or when using header alternative 5">Vertical menu background on hover</span>
-		</label>
-		<div class="col-sm-10">
+		<label class="col-sm-3 col-form-label"><span data-toggle="tooltip" title="When using vertical mega menu modules, or when using header alternative 5">Vertical menu background on hover</span></label>
+		<div class="col-sm-9">
 			<div class="input-group form-inline colorfield">
 				<span class="input-group-addon">
 					<i style="background:{{ oxyo_vertical_menu_bg_hover ? oxyo_vertical_menu_bg_hover : '#fbbc34' }}"></i>
@@ -583,8 +590,8 @@
 
 	<legend class="third">Buttons</legend>
 	<div class="form-group">
-		<label class="col-sm-2 control-label">Default buttons: Background</label>
-		<div class="col-sm-10">
+		<label class="col-sm-3 col-form-label"><span>Default buttons: Background</span></label>
+		<div class="col-sm-9">
 			<div class="input-group form-inline colorfield">
 				<span class="input-group-addon">
 					<i style="background:{{ oxyo_default_btn_bg ? oxyo_default_btn_bg : '#000000' }}"></i>
@@ -595,8 +602,8 @@
 	</div>
 
 	<div class="form-group">
-		<label class="col-sm-2 control-label">Default buttons: Color</label>
-		<div class="col-sm-10">
+		<label class="col-sm-3 col-form-label"><span>Default buttons: Color</span></label>
+		<div class="col-sm-9">
 			<div class="input-group form-inline colorfield">
 				<span class="input-group-addon">
 					<i style="background:{{ oxyo_default_btn_color ? oxyo_default_btn_color : '#ffffff' }}"></i>
@@ -607,8 +614,8 @@
 	</div>
 
 	<div class="form-group">
-		<label class="col-sm-2 control-label">Default buttons: Hover background</label>
-		<div class="col-sm-10">
+		<label class="col-sm-3 col-form-label"><span>Default buttons: Hover background</span></label>
+		<div class="col-sm-9">
 			<div class="input-group form-inline colorfield">
 				<span class="input-group-addon">
 					<i style="background:{{ oxyo_default_btn_bg_hover ? oxyo_default_btn_bg_hover : '#3e3e3e' }}"></i>
@@ -619,8 +626,8 @@
 	</div>
 
 	<div class="form-group">
-		<label class="col-sm-2 control-label">Default buttons: Hover color</label>
-		<div class="col-sm-10">
+		<label class="col-sm-3 col-form-label"><span>Default buttons: Hover color</span></label>
+		<div class="col-sm-9">
 			<div class="input-group form-inline colorfield">
 				<span class="input-group-addon">
 					<i style="background:{{ oxyo_default_btn_color_hover ? oxyo_default_btn_color_hover : '#ffffff' }}"></i>
@@ -631,8 +638,8 @@
 	</div>
 
 	<div class="form-group">
-		<label class="col-sm-2 control-label">Action buttons: Background</label>
-		<div class="col-sm-10">
+		<label class="col-sm-3 col-form-label"><span>Action buttons: Background</span></label>
+		<div class="col-sm-9">
 			<div class="input-group form-inline colorfield">
 				<span class="input-group-addon">
 					<i style="background:{{ oxyo_contrast_btn_bg ? oxyo_contrast_btn_bg : '#1daaa3' }}"></i>
@@ -645,8 +652,8 @@
 
 	<legend class="third">Footer</legend>
 	<div class="form-group">
-		<label class="col-sm-2 control-label">Background</label>
-		<div class="col-sm-10">
+		<label class="col-sm-3 col-form-label"><span>Background</span></label>
+		<div class="col-sm-9">
 			<div class="input-group form-inline colorfield">
 				<span class="input-group-addon">
 					<i style="background:{{ oxyo_footer_bg ? oxyo_footer_bg : '#000000' }}"></i>
@@ -657,8 +664,8 @@
 	</div>
 
 	<div class="form-group">
-		<label class="col-sm-2 control-label">Color</label>
-		<div class="col-sm-10">
+		<label class="col-sm-3 col-form-label"><span>Color</span></label>
+		<div class="col-sm-9">
 			<div class="input-group form-inline colorfield">
 				<span class="input-group-addon">
 					<i style="background:{{ oxyo_footer_color ? oxyo_footer_color : '#ffffff' }}"></i>
@@ -669,8 +676,8 @@
 	</div>
 
 	<div class="form-group">
-		<label class="col-sm-2 control-label">Heading / Links separator color</label>
-		<div class="col-sm-10">
+		<label class="col-sm-3 col-form-label"><span>Heading / Links separator color</span></label>
+		<div class="col-sm-9">
 			<div class="input-group form-inline colorfield">
 				<span class="input-group-addon">
 					<i style="background:{{ oxyo_footer_h5_sep ? oxyo_footer_h5_sep : '#cccccc' }}"></i>
