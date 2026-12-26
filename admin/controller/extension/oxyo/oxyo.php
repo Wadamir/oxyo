@@ -887,6 +887,11 @@ class ControllerExtensionOxyoOxyo extends Controller
     {
         $this->load->language('oxyo/oxyo');
 
+        // The AJAX route lands here directly, so index() never ran. Nothing below
+        // reads the settings model (the conversion model is self-contained) and the
+        // image model is loaded lazily by imageModel() only after the permission
+        // check passed, so a denied request pays for neither of them.
+
         if (isset($this->request->get['store_id'])) {
             $this->store_id = (int)$this->request->get['store_id'];
         }
@@ -986,141 +991,71 @@ class ControllerExtensionOxyoOxyo extends Controller
         @ob_implicit_flush(true);
     }
 
+    /**
+     * Run the bulk conversion in the model, wiring the progress sink first.
+     *
+     * The model owns the whole flow (scan, plan, database, cache); this method
+     * only connects its single output channel - report() - to the controller's
+     * log buffer, so the same code can run from a CLI script without a session,
+     * a response object or a registry.
+     *
+     * @see ModelExtensionOxyoImage::convert()
+     *
+     * @return array renamed, db_updates, cache_removed, errors
+     */
     private function runBulkImageFilenameConversion($dry_run = false)
     {
-        $result = array(
-            'renamed' => 0,
-            'db_updates' => 0,
-            'cache_removed' => 0,
-            'errors' => array()
-        );
+        $this->imageModel()->setProgressHandler($this->convertImagesProgressHandler());
 
-        $source_root = rtrim(DIR_IMAGE, '/') . '/catalog';
-        $mapping = array();
-        $planned_renames = array();
+        return $this->imageModel()->convert($dry_run);
+    }
 
-        $this->logConvertImages('Step 1 started: scanning image files', array(
-            'dry_run' => $dry_run ? 1 : 0,
-            'source_root' => $source_root
-        ));
-
-        if (!is_dir($source_root)) {
-            $this->logConvertImages('Catalog directory not found', array('path' => $source_root));
-            return $result;
+    /**
+     * The conversion model, loaded on demand.
+     *
+     * index() renders the settings form and never converts anything, so the ~40KB
+     * model is only pulled in when a conversion is really requested.
+     *
+     * @return ModelExtensionOxyoImage
+     */
+    private function imageModel()
+    {
+        if (!is_object($this->model_extension_oxyo_image)) {
+            $this->load->model('extension/oxyo/image');
         }
 
-        $iterator = new RecursiveIteratorIterator(
-            new RecursiveDirectoryIterator($source_root, FilesystemIterator::SKIP_DOTS),
-            RecursiveIteratorIterator::SELF_FIRST
-        );
+        return $this->model_extension_oxyo_image;
+    }
 
-        $files = array();
-        foreach ($iterator as $file_info) {
-            if ($file_info->isFile()) {
-                $files[] = $file_info->getPathname();
-            }
-        }
-
-        $this->logConvertImages('Files scanned', array(
-            'dry_run' => $dry_run ? 1 : 0,
-            'source_root' => $source_root,
-            'files_total' => count($files)
-        ));
-
-        $this->logConvertImages('Step 1 finished: scanning image files', array('files_total' => count($files)));
-
-        $this->logConvertImages('Step 2 started: building conversion plan');
-
-        usort($files, function ($a, $b) {
-            return strlen($b) - strlen($a);
-        });
-
-        foreach ($files as $absolute_path) {
-            $filename = $this->safeBasenameForConvert($absolute_path);
-            list($original_name, $original_ext) = $this->splitFilenameAndExtension($filename);
-            $extension = utf8_strtolower($original_ext);
-
-            if (!in_array($extension, array('jpg', 'jpeg', 'png', 'gif', 'webp'))) {
-                continue;
+    /**
+     * Progress sink handed to the model.
+     *
+     * The "Proposed filenames" list was only ever written when the file log was
+     * enabled, so those two kinds of lines are dropped here rather than inside the
+     * model, which deliberately knows nothing about a log flag. Everything else
+     * reaches the progress buffer that is returned to the browser as json.
+     *
+     * @return \Closure
+     */
+    private function convertImagesProgressHandler()
+    {
+        return function ($message, $context = array()) {
+            if (!$this->enableConvertImagesLog && $this->isConvertImagesListMessage($message)) {
+                return;
             }
 
-            $directory = dirname($absolute_path);
+            $this->logConvertImages($message, $context);
+        };
+    }
 
-            $normalized_name = $this->normalizeFilenameToLatin($filename);
+    /**
+     * @return bool true for the "Proposed filenames" list lines
+     */
+    private function isConvertImagesListMessage($message)
+    {
+        $title = ModelExtensionOxyoImage::LIST_PROGRESS_TITLE;
 
-            if ($normalized_name === $filename) {
-                continue;
-            }
-
-            $target_name = $this->buildUniqueFilenameForDirectory($directory, $normalized_name, $filename);
-            $target_path = $directory . '/' . $target_name;
-
-            if ($target_path === $absolute_path) {
-                continue;
-            }
-
-            $old_relative = str_replace('\\', '/', substr($absolute_path, strlen(rtrim(DIR_IMAGE, '/') . '/')));
-            $new_relative = str_replace('\\', '/', substr($target_path, strlen(rtrim(DIR_IMAGE, '/') . '/')));
-
-            $planned_renames[] = $old_relative . ' => ' . $new_relative;
-
-            if ($dry_run) {
-                $mapping[$old_relative] = $new_relative;
-                $result['renamed']++;
-            } else {
-                if (@rename($absolute_path, $target_path)) {
-                    $mapping[$old_relative] = $new_relative;
-                    $result['renamed']++;
-                } else {
-                    $result['errors'][] = 'rename_failed: ' . $absolute_path;
-                    $this->logConvertImages('Rename failed', array('path' => $absolute_path));
-                }
-            }
-        }
-
-        $this->logConvertImagesList('Proposed filenames', $planned_renames);
-        $this->logConvertImages('Step 2 finished: conversion plan built', array('planned_total' => count($planned_renames)));
-
-        if (!empty($mapping)) {
-            $this->logConvertImages('Step 3 started: database references processing', array(
-                'mode' => $dry_run ? 'dry_run_count' : 'rewrite',
-                'mapping_total' => count($mapping)
-            ));
-
-            if ($dry_run) {
-                $result['db_updates'] = $this->countImageReferencesInDatabase($mapping);
-            } else {
-                $result['db_updates'] = $this->rewriteImageReferencesInDatabase($mapping);
-            }
-
-            $this->logConvertImages('Step 3 finished: database references processing', array(
-                'db_updates' => (int)$result['db_updates']
-            ));
-        } else {
-            $this->logConvertImages('Step 3 skipped: no files selected for conversion');
-        }
-
-        $this->logConvertImages('Step 4 started: image cache processing', array(
-            'mode' => $dry_run ? 'dry_run_count' : 'clear'
-        ));
-
-        $result['cache_removed'] = $dry_run
-            ? $this->countImageCacheFiles()
-            : $this->clearImageCacheFiles();
-
-        $this->logConvertImages('Step 4 finished: image cache processing', array(
-            'cache_removed' => (int)$result['cache_removed']
-        ));
-
-        $this->logConvertImages('Bulk conversion summary', array(
-            'dry_run' => $dry_run ? 1 : 0,
-            'mapping_count' => count($mapping),
-            'renamed' => (int)$result['renamed'],
-            'db_updates' => (int)$result['db_updates'],
-            'cache_removed' => (int)$result['cache_removed']
-        ));
-
-        return $result;
+        return $message === $title || strpos($message, $title . ' item') === 0;
     }
 
     private function logConvertImages($message, $context = array())
@@ -1161,419 +1096,6 @@ class ControllerExtensionOxyoOxyo extends Controller
             }
         } catch (\Throwable $exception) {
             // Ignore logging exceptions to avoid breaking the main flow.
-        }
-    }
-
-    private function splitFilenameAndExtension($filename)
-    {
-        $dot_pos = strrpos($filename, '.');
-
-        if ($dot_pos === false || $dot_pos === 0) {
-            return array($filename, '');
-        }
-
-        return array(substr($filename, 0, $dot_pos), substr($filename, $dot_pos + 1));
-    }
-
-    private function safeBasenameForConvert($path)
-    {
-        $path = str_replace('\\', '/', (string)$path);
-
-        if ($path === '') {
-            return '';
-        }
-
-        $parts = explode('/', $path);
-
-        return (string)end($parts);
-    }
-
-    private function normalizeFilenameToLatin($filename)
-    {
-        list($name, $ext) = $this->splitFilenameAndExtension($filename);
-
-        $name = $this->normalizeToUtf8ForConvert($name);
-        $name = html_entity_decode($name, ENT_QUOTES | ENT_HTML5, 'UTF-8');
-        $name = preg_replace('/[\x00-\x1F\x7F]+/', '_', $name);
-        $name = str_replace(array(' ', "\t", "\r", "\n"), '_', $name);
-        $name = preg_replace('/[^\p{L}\p{N}_-]+/u', '_', $name);
-        $name = $this->transliterateToLatinForConvert($name);
-        $name = preg_replace('/[^A-Za-z0-9_-]+/', '_', $name);
-        $name = preg_replace('/_+/', '_', $name);
-        $name = preg_replace('/^-+/', '', $name);
-        $name = preg_replace('/_+-+/', '_', $name);
-        $name = trim($name, '_');
-        $name = utf8_strtolower($name);
-
-        if ($name === '') {
-            $name = 'file';
-        }
-
-        $ext = utf8_strtolower($ext);
-
-        return $name . ($ext !== '' ? '.' . $ext : '');
-    }
-
-    private function buildUniqueFilenameForDirectory($directory, $filename, $original_name = '')
-    {
-        list($name, $ext) = $this->splitFilenameAndExtension($filename);
-        $suffix = $ext !== '' ? '.' . $ext : '';
-        $candidate = $name . $suffix;
-        $i = 1;
-
-        while (file_exists($directory . '/' . $candidate) && $candidate !== $original_name) {
-            $candidate = $name . '-' . $i . $suffix;
-            $i++;
-        }
-
-        return $candidate;
-    }
-
-    private function normalizeToUtf8ForConvert($value)
-    {
-        if (function_exists('mb_check_encoding') && mb_check_encoding($value, 'UTF-8')) {
-            return $value;
-        }
-
-        $encodings = array('UTF-8', 'Windows-1251', 'CP1251', 'CP866', 'KOI8-R', 'ISO-8859-5');
-
-        $best_value = $value;
-        $best_score = -1;
-
-        foreach ($encodings as $encoding) {
-            $converted = false;
-
-            if (function_exists('iconv')) {
-                $converted = @iconv($encoding, 'UTF-8//IGNORE', $value);
-            }
-
-            if (($converted === false || $converted === '') && function_exists('mb_convert_encoding')) {
-                $converted = @mb_convert_encoding($value, 'UTF-8', $encoding);
-            }
-
-            if ($converted !== false && $converted !== '' && (!function_exists('mb_check_encoding') || mb_check_encoding($converted, 'UTF-8'))) {
-                $score = preg_match_all('/[\p{L}\p{N}]/u', $converted, $matches);
-
-                if ($score > $best_score) {
-                    $best_score = $score;
-                    $best_value = $converted;
-                }
-            }
-        }
-
-        return $best_value;
-    }
-
-    private function transliterateToLatinForConvert($value)
-    {
-        $map = array(
-            'А' => 'A',
-            'Б' => 'B',
-            'В' => 'V',
-            'Г' => 'G',
-            'Д' => 'D',
-            'Е' => 'E',
-            'Ё' => 'E',
-            'Ж' => 'Zh',
-            'З' => 'Z',
-            'И' => 'I',
-            'Й' => 'Y',
-            'К' => 'K',
-            'Л' => 'L',
-            'М' => 'M',
-            'Н' => 'N',
-            'О' => 'O',
-            'П' => 'P',
-            'Р' => 'R',
-            'С' => 'S',
-            'Т' => 'T',
-            'У' => 'U',
-            'Ф' => 'F',
-            'Х' => 'Kh',
-            'Ц' => 'Ts',
-            'Ч' => 'Ch',
-            'Ш' => 'Sh',
-            'Щ' => 'Shch',
-            'Ъ' => '',
-            'Ы' => 'Y',
-            'Ь' => '',
-            'Э' => 'E',
-            'Ю' => 'Yu',
-            'Я' => 'Ya',
-            'а' => 'a',
-            'б' => 'b',
-            'в' => 'v',
-            'г' => 'g',
-            'д' => 'd',
-            'е' => 'e',
-            'ё' => 'e',
-            'ж' => 'zh',
-            'з' => 'z',
-            'и' => 'i',
-            'й' => 'y',
-            'к' => 'k',
-            'л' => 'l',
-            'м' => 'm',
-            'н' => 'n',
-            'о' => 'o',
-            'п' => 'p',
-            'р' => 'r',
-            'с' => 's',
-            'т' => 't',
-            'у' => 'u',
-            'ф' => 'f',
-            'х' => 'kh',
-            'ц' => 'ts',
-            'ч' => 'ch',
-            'ш' => 'sh',
-            'щ' => 'shch',
-            'ъ' => '',
-            'ы' => 'y',
-            'ь' => '',
-            'э' => 'e',
-            'ю' => 'yu',
-            'я' => 'ya'
-        );
-
-        $value = strtr($value, $map);
-
-        if (class_exists('Transliterator')) {
-            $transliterator = \Transliterator::create('Any-Latin; Latin-ASCII');
-            if ($transliterator) {
-                $value = $transliterator->transliterate($value);
-            }
-        } elseif (function_exists('iconv')) {
-            $converted = @iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', $value);
-            if ($converted !== false) {
-                $value = $converted;
-            }
-        }
-
-        return $value;
-    }
-
-    /**
-     * Rewrite image references in the database.
-     *
-     * @see processImageReferencesInDatabase()
-     */
-    private function rewriteImageReferencesInDatabase($mapping)
-    {
-        return $this->processImageReferencesInDatabase($mapping, false);
-    }
-
-    /**
-     * Count the rows a rewrite would change (dry run).
-     *
-     * @see processImageReferencesInDatabase()
-     */
-    private function countImageReferencesInDatabase($mapping)
-    {
-        return $this->processImageReferencesInDatabase($mapping, true);
-    }
-
-    /**
-     * Apply the whole rename mapping to the database in a single pass per column.
-     *
-     * The previous implementation ran "UPDATE ... SET col = REPLACE(...)" once per
-     * mapping entry and text column, which corrupted data in three ways:
-     *
-     *  - a blind substring REPLACE cannot tell a path from a longer name that
-     *    merely has it as a prefix, so references to files that were never renamed
-     *    were rewritten as well;
-     *  - each entry was applied to the output of the previous one, so when a new
-     *    name contains another old name the path was renamed twice;
-     *  - the "image/" and "/image/" variants were redundant: both contain the old
-     *    relative path, so the first replacement already covered them (3 UPDATE +
-     *    3 COUNT queries per column instead of 1 SELECT over the candidates).
-     *
-     * The mapping is now applied once per value through a single alternation
-     * pattern (longest needle first, path-boundary assertions), and a row is
-     * written only if the value really changes, so no path can be renamed twice.
-     * The dry run uses the very same transformation, so the reported number is the
-     * number of rows that would change - not LIKE hits, which were inflated
-     * because the same row matched every variant.
-     *
-     * @return int changed rows
-     */
-    private function processImageReferencesInDatabase($mapping, $dry_run)
-    {
-        $mode = $dry_run ? 'count' : 'rewrite';
-        $changed = 0;
-        $this->logConvertImages('DB ' . $mode . ' started', array('mapping_total' => count($mapping)));
-        $pattern = $this->buildImageReferencePattern($mapping);
-        if ($pattern === null) {
-            $this->logConvertImages('DB ' . $mode . ' skipped: nothing to replace');
-            return $changed;
-        }
-        $columns = $this->model_extension_oxyo_oxyo->getImageTextColumns();
-        if (empty($columns)) {
-            $this->logConvertImages('DB ' . $mode . ' skipped: no text columns found');
-            return $changed;
-        }
-        $needles = array_keys((array)$mapping);
-        usort($needles, function ($a, $b) {
-            return strlen($b) - strlen($a);
-        });
-        foreach ($columns as $column) {
-            $table = $column['TABLE_NAME'];
-            $field = $column['COLUMN_NAME'];
-            $primary_key = $this->model_extension_oxyo_oxyo->getTablePrimaryKeyForConvert($table);
-            if (empty($primary_key)) {
-                // Without a primary key a single row cannot be addressed safely, and
-                // a blind "WHERE field = value" update could touch other rows.
-                $this->logConvertImages('DB ' . $mode . ' skipped table without primary key', array('table' => $table));
-                continue;
-            }
-            // All candidates are collected before the first UPDATE: rewriting while
-            // scanning would let an already rewritten value be matched again.
-            $rows = $this->model_extension_oxyo_oxyo->getImageReferenceCandidates($table, $field, $primary_key, $needles);
-            foreach ($rows as $row) {
-                $original = isset($row[$field]) ? (string)$row[$field] : '';
-                if ($original === '') {
-                    continue;
-                }
-                $replaced = preg_replace_callback($pattern, function ($matches) use ($mapping) {
-                    return isset($mapping[$matches[0]]) ? $mapping[$matches[0]] : $matches[0];
-                }, $original);
-                // A null result means the pattern failed (e.g. malformed UTF-8);
-                // writing it back would blank the value, so the row is left alone.
-                if ($replaced === null || $replaced === $original) {
-                    continue;
-                }
-                if (!$dry_run) {
-                    $this->model_extension_oxyo_oxyo->updateImageReferenceValue($table, $field, $primary_key, $row, $replaced);
-                }
-                $changed++;
-                if ($changed % 100 === 0) {
-                    $this->logConvertImages('DB ' . $mode . ' progress', array(
-                        'column' => $table . '.' . $field,
-                        'changed_rows' => (int)$changed
-                    ));
-                }
-            }
-            $this->logConvertImages('DB ' . $mode . ' column finished', array(
-                'column' => $table . '.' . $field,
-                'changed_rows' => (int)$changed
-            ));
-        }
-        $this->logConvertImages('DB ' . $mode . ' finished', array('changed_rows' => (int)$changed));
-        return $changed;
-    }
-
-    /**
-     * Build one alternation pattern for the whole mapping.
-     *
-     * Longest needle first, so a full path always wins over its own prefix. The
-     * lookbehind/lookahead keep a match on real path boundaries:
-     *  - the lookbehind forbids starting inside a longer name, but deliberately
-     *    allows "/" and "." so the "image/" and "/image/" prefixes still match;
-     *  - the lookahead forbids stopping inside a longer name, including a longer
-     *    extension ("x.jpg.bak", "x.jpg.webp") or a numeric suffix ("x.jpg2").
-     *
-     * No "u" modifier on purpose: byte-wise matching cannot fail on a value stored
-     * in a broken encoding, and the generated names are ASCII anyway.
-     *
-     * @return string|null pattern, or null when there is nothing to replace
-     */
-    private function buildImageReferencePattern($mapping)
-    {
-        $needles = array_keys((array)$mapping);
-        if (empty($needles)) {
-            return null;
-        }
-        usort($needles, function ($a, $b) {
-            $length_diff = strlen($b) - strlen($a);
-            return $length_diff !== 0 ? $length_diff : strcmp($a, $b);
-        });
-        $quoted = array();
-        foreach ($needles as $needle) {
-            if (!is_string($needle) || $needle === '') {
-                continue;
-            }
-            $quoted[] = preg_quote($needle, '#');
-        }
-        if (empty($quoted)) {
-            return null;
-        }
-        return '#(?<![0-9A-Za-z_.-])(?:' . implode('|', $quoted) . ')(?![0-9A-Za-z_-]|[.][0-9A-Za-z])#';
-    }
-
-    private function countImageCacheFiles()
-    {
-        $cache_dir = rtrim(DIR_IMAGE, '/') . '/cache';
-        $this->logConvertImages('Cache count started', array('cache_dir' => $cache_dir));
-        if (!is_dir($cache_dir)) {
-            $this->logConvertImages('Cache count skipped: cache dir not found', array('cache_dir' => $cache_dir));
-            return 0;
-        }
-        $count = 0;
-        $iterator = new RecursiveIteratorIterator(
-            new RecursiveDirectoryIterator($cache_dir, FilesystemIterator::SKIP_DOTS),
-            RecursiveIteratorIterator::SELF_FIRST
-        );
-        $processed = 0;
-        foreach ($iterator as $file_info) {
-            $processed++;
-            $count++;
-            if ($processed % 250 === 0) {
-                $this->logConvertImages('Cache count progress', array(
-                    'processed' => $processed,
-                    'items_total' => (int)$count
-                ));
-            }
-        }
-        $this->logConvertImages('Cache count finished', array('items_total' => (int)$count));
-        return $count;
-    }
-
-    private function clearImageCacheFiles()
-    {
-        $cache_dir = rtrim(DIR_IMAGE, '/') . '/cache';
-        $this->logConvertImages('Cache clear started', array('cache_dir' => $cache_dir));
-        if (!is_dir($cache_dir)) {
-            $this->logConvertImages('Cache clear skipped: cache dir not found', array('cache_dir' => $cache_dir));
-            return 0;
-        }
-        $removed = 0;
-        $processed = 0;
-        $iterator = new RecursiveIteratorIterator(
-            new RecursiveDirectoryIterator($cache_dir, FilesystemIterator::SKIP_DOTS),
-            RecursiveIteratorIterator::CHILD_FIRST
-        );
-        foreach ($iterator as $file_info) {
-            $processed++;
-            $path = $file_info->getPathname();
-            if ($file_info->isDir()) {
-                if (@rmdir($path)) {
-                    $removed++;
-                }
-            } else {
-                if (@unlink($path)) {
-                    $removed++;
-                }
-            }
-            if ($processed % 250 === 0) {
-                $this->logConvertImages('Cache clear progress', array(
-                    'processed' => $processed,
-                    'removed_items' => (int)$removed
-                ));
-            }
-        }
-        $this->logConvertImages('Cache clear finished', array('removed_items' => (int)$removed));
-        return $removed;
-    }
-
-    private function logConvertImagesList($title, $items)
-    {
-        if (empty($this->enableConvertImagesLog)) {
-            return;
-        }
-
-        $this->logConvertImages($title, array('count' => count($items)));
-
-        foreach ($items as $item) {
-            $this->logConvertImages($title . ' item', array('value' => $item));
         }
     }
 
