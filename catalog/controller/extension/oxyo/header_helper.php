@@ -39,8 +39,8 @@ if ($this->config->get('theme_default_directory') == 'oxyo') {
 $stylesheet_path = DIR_APPLICATION . 'view/theme/oxyo/stylesheet/stylesheet.css';
 $data['stylesheet_version'] = is_file($stylesheet_path) ? filemtime($stylesheet_path) : '';
 
-// Bootstrap Icons (по правилам OpenCart стили подключаются в контроллере через document->addStyle).
-// Нужен для fallback-иконок <i class="bi bi-instagram"></i> и т.п. в контактах, футере и мобильном меню.
+// Bootstrap Icons (per OpenCart conventions styles are added in the controller via document->addStyle).
+// Required for fallback icons such as <i class="bi bi-instagram"></i> in contacts, footer and mobile menu.
 $this->document->addStyle('https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css');
 
 // Data for Oxyo Header
@@ -48,11 +48,15 @@ $data['oxyo_header'] = $this->config->get('oxyo_header');
 $promo_message = $this->config->get('oxyo_promo');
 $promo_message2 = $this->config->get('oxyo_promo2');
 $data['promo_message'] = '';
-if (isset($promo_message[$lang_id]))
-    $data['promo_message'] = html_entity_decode($promo_message[$lang_id], ENT_QUOTES, 'UTF-8');
+// Guard the type as well: a non-multilingual setting may hold a plain string,
+// and array offset access on a string is a fatal error in PHP 8.
+if (is_array($promo_message) && isset($promo_message[$lang_id])) {
+    $data['promo_message'] = html_entity_decode((string)$promo_message[$lang_id], ENT_QUOTES, 'UTF-8');
+}
 $data['promo_message2'] = '';
-if (isset($promo_message2[$lang_id]))
-    $data['promo_message2'] = html_entity_decode($promo_message2[$lang_id], ENT_QUOTES, 'UTF-8');
+if (is_array($promo_message2) && isset($promo_message2[$lang_id])) {
+    $data['promo_message2'] = html_entity_decode((string)$promo_message2[$lang_id], ENT_QUOTES, 'UTF-8');
+}
 $data['top_line_style'] = $this->config->get('top_line_style');
 $data['top_line_width'] = $this->config->get('top_line_width');
 $data['main_header_width'] = $this->config->get('main_header_width');
@@ -286,8 +290,10 @@ foreach ($contacts_config as $name => $cfg) {
     $header_display_class = $wrapper_base_class . ' ' . implode(' ', $display_classes);
 
     if ($name === 'callback') {
-        // Additional class for callback to identify it in JS
-        $header_display_class .= ' callback_action d-none d-md-flex animate-text animate-splash';
+        // Marker + animation classes only: visibility is fully controlled by the
+        // computed responsive classes above. Hardcoding d-none d-md-flex here would
+        // override them (same specificity, later declaration wins).
+        $header_display_class .= ' callback_action animate-text animate-splash';
     }
 
     // Expose to view
@@ -444,14 +450,22 @@ $data['top_promo_close'] = $this->config->get('oxyo_top_promo_close');
 $data['top_promo_align'] = $this->config->get('oxyo_top_promo_align');
 $data['top_promo_text'] = '';
 $top_promo_text = $this->config->get('oxyo_top_promo_text');
-if (isset($top_promo_text[$lang_id]))
-    $data['top_promo_text'] = html_entity_decode($top_promo_text[$lang_id], ENT_QUOTES, 'UTF-8');
+if (is_array($top_promo_text) && isset($top_promo_text[$lang_id])) {
+    $data['top_promo_text'] = html_entity_decode((string)$top_promo_text[$lang_id], ENT_QUOTES, 'UTF-8');
+}
 if (($this->config->get('oxyo_top_promo_status')) && (!isset($_COOKIE['oxyo_top_promo']))) {
     $data['notification_status'] = true;
 }
 
+// Assets cache version.
+// It is bumped by the admin controllers every time the theme settings are saved,
+// so every generated asset (mandatory CSS, colors, fonts) is invalidated even if
+// the cache adapter cannot delete keys by prefix (Redis, Memcached, APC) and even
+// if the settings were changed outside of the Oxyo settings form.
+$assets_version = (int)$this->config->get('oxyo_assets_version');
+
 // Mandatory CSS
-$mandatory_css_key = 'oxyo_mandatory_css_store_' . (int)$this->config->get('config_store_id');
+$mandatory_css_key = 'oxyo_mandatory_css_store_' . (int)$this->config->get('config_store_id') . '_v' . $assets_version;
 $mandatory_css_cached = $this->cache->get($mandatory_css_key);
 if ($mandatory_css_cached !== false && $mandatory_css_cached !== null) {
     $data['oxyo_mandatory_css'] = $mandatory_css_cached;
@@ -459,23 +473,41 @@ if ($mandatory_css_cached !== false && $mandatory_css_cached !== null) {
     $menu_height_normal = $this->config->get('menu_height_normal');
     $menu_height_sticky = $this->config->get('menu_height_sticky');
 
-    $mandatory_css = '.top_line {line-height:' . $this->config->get('top_line_height') . 'px;}';
-    $mandatory_css .= '.header-main, .header-main .sign-in, #logo, .header-main .font-zero {
-        line-height:' . $this->config->get('main_header_height') . 'px;
-        height:' . $this->config->get('main_header_height') . 'px;
+    // Pixel based sizes are optional: emit a rule only for a positive value,
+    // otherwise the stylesheet would receive invalid declarations like "line-height:px;"
+    // (and "#logo img {max-width:0}" would hide the logo completely).
+    $top_line_height    = (int)$this->config->get('top_line_height');
+    $main_header_height = (int)$this->config->get('main_header_height');
+    $header_h_sticky    = (int)$this->config->get('main_header_height_sticky');
+    $header_h_mobile    = (int)$this->config->get('main_header_height_mobile');
+    $logo_maxwidth      = (int)$this->config->get('logo_maxwidth');
+
+    $mandatory_css = '';
+    if ($top_line_height > 0) {
+        $mandatory_css .= '.top_line {line-height:' . $top_line_height . 'px;}';
+    }
+    if ($main_header_height > 0) {
+        $mandatory_css .= '.header-main, .header-main .sign-in, #logo, .header-main .font-zero {
+        line-height:' . $main_header_height . 'px;
+        height:' . $main_header_height . 'px;
     }';
-    $mandatory_css .= '.sticky-enabled.sticky-active .sticky-header.short:not(.slidedown) .header-main,.sticky-enabled.offset250 .sticky-header.slidedown .header-main,.sticky-enabled.sticky-active .sticky-header.short .header-main .sign-in,.sticky-enabled.sticky-active .sticky-header.short:not(.slidedown) .header-main #logo,.sticky-enabled.sticky-active .header6 .sticky-header.short .header-main #logo {line-height:' . $this->config->get('main_header_height_sticky') . 'px;height:' . $this->config->get('main_header_height_sticky') . 'px;}';
-    $mandatory_css .= '@media (max-width: 1200px) {
+    }
+    if ($header_h_sticky > 0) {
+        $mandatory_css .= '.sticky-enabled.sticky-active .sticky-header.short:not(.slidedown) .header-main,.sticky-enabled.offset250 .sticky-header.slidedown .header-main,.sticky-enabled.sticky-active .sticky-header.short .header-main .sign-in,.sticky-enabled.sticky-active .sticky-header.short:not(.slidedown) .header-main #logo,.sticky-enabled.sticky-active .header6 .sticky-header.short .header-main #logo {line-height:' . $header_h_sticky . 'px;height:' . $header_h_sticky . 'px;}';
+    }
+    if ($header_h_mobile > 0) {
+        $mandatory_css .= '@media (max-width: 1200px) {
         .header-main,
         .sticky-enabled.offset250 .sticky-header.slidedown .header-main,
         #logo,
         .sticky-enabled.sticky-active .sticky-header.short .header-main #logo,
         .sticky-holder,
         .header-main .font-zero {
-            line-height:' . $this->config->get('main_header_height_mobile') . 'px;
-            height:' . $this->config->get('main_header_height_mobile') . 'px;
+            line-height:' . $header_h_mobile . 'px;
+            height:' . $header_h_mobile . 'px;
         }
     }';
+    }
     if ($menu_height_normal !== '' && $menu_height_normal !== 'auto') {
         $mandatory_css .= '.table-cell.menu-cell,.main-menu:not(.vertical) > ul,.main-menu:not(.vertical) > ul > li,.main-menu:not(.vertical) > ul > li > a,.main-menu:not(.vertical) > ul > li.dropdown-wrapper > a .fa-angle-down,.main-menu.vertical .menu-heading {line-height:' . $this->config->get('menu_height_normal') . 'px;height:' . $this->config->get('menu_height_normal') . 'px;}';
     }
@@ -489,7 +521,9 @@ if ($mandatory_css_cached !== false && $mandatory_css_cached !== null) {
     if ($menu_height_sticky !== '' && $menu_height_sticky !== 'auto') {
         $mandatory_css .= '@media (min-width: 992px) {.sticky-enabled.sticky-active .header3 .sticky-header-placeholder,.sticky-enabled.offset250 .header5 .header-main {padding-bottom:' . $this->config->get('menu_height_sticky') . 'px;}}';
     }
-    $mandatory_css .= '#logo img {max-width:' . $this->config->get('logo_maxwidth') . 'px;}';
+    if ($logo_maxwidth > 0) {
+        $mandatory_css .= '#logo img {max-width:' . $logo_maxwidth . 'px;}';
+    }
     $this->cache->set($mandatory_css_key, $mandatory_css);
     $data['oxyo_mandatory_css'] = $mandatory_css;
 }
@@ -533,13 +567,13 @@ if ($thumb_width <= 0) {
     $thumb_width = (int)round($thumb_height * 16 / 9);
 }
 
-// Always expose the normalised sizes to the templates (also on a cache hit)
+// Always expose the normalized sizes to the templates (also on a cache hit)
 $data['theme_default_image_thumb_width']  = $thumb_width;
 $data['theme_default_image_thumb_height'] = $thumb_height;
 
-// The cache key contains the image size schema, so changing the sizes in the
-// theme settings invalidates the previously generated stylesheet automatically.
-$styles_cache_key = 'oxyo_styles_cache_store_' . (int)$this->config->get('config_store_id') . '_' . $thumb_width . 'x' . $thumb_height;
+// The cache key contains the assets version and the image size schema, so both a
+// settings save and a size change invalidate the previously generated stylesheet.
+$styles_cache_key = 'oxyo_styles_cache_store_' . (int)$this->config->get('config_store_id') . '_v' . $assets_version . '_' . $thumb_width . 'x' . $thumb_height;
 
 if ($this->config->get('oxyo_design_status')) {
     $data['oxyo_styles_status'] = $this->config->get('oxyo_design_status');
@@ -627,7 +661,7 @@ if ($this->config->get('oxyo_design_status')) {
         $styles .= '}';
         $styles .= '}';
 
-        // $thumb_width / $thumb_height are already normalised before the cache lookup
+        // $thumb_width / $thumb_height are already normalized before the cache lookup
         $styles .= ':root {';
         $styles .= '--border-radius-small: 6px;';
         $styles .= '--border-radius-medium: 12px;';
@@ -664,7 +698,7 @@ if ($this->config->get('oxyo_typo_status')) {
     if ($font_list !== '') {
         $this->document->addStyle('//fonts.googleapis.com/css?family=' . $font_list);
     }
-    $fonts_cache_key = 'oxyo_fonts_cache_store_' . (int)$this->config->get('config_store_id');
+    $fonts_cache_key = 'oxyo_fonts_cache_store_' . (int)$this->config->get('config_store_id') . '_v' . $assets_version;
     $fonts_cached = $this->cache->get($fonts_cache_key);
     if ($fonts_cached !== false && $fonts_cached !== null) {
         $data['oxyo_fonts_cache'] = $fonts_cached;

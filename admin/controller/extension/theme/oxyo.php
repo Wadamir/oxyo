@@ -14,7 +14,15 @@ class ControllerExtensionThemeOxyo extends Controller
         $token = 'user_token=' . $this->session->data['user_token'];
 
         if (($this->request->server['REQUEST_METHOD'] == 'POST') && $this->validate()) {
-            $this->model_setting_setting->editSetting('theme_oxyo', $this->request->post, $this->request->get['store_id']);
+            // get['store_id'] is not always present (theme form is opened from the
+            // extension list without a store selector) - fall back to the default store.
+            $store_id = isset($this->request->get['store_id']) ? (int)$this->request->get['store_id'] : 0;
+
+            $this->model_setting_setting->editSetting('theme_oxyo', $this->request->post, $store_id);
+
+            // Bump the assets version so the storefront regenerates the mandatory CSS
+            // (logo/menu/header sizes are read from theme_* settings).
+            $this->model_setting_setting->editSetting('oxyo_assets_version', array('oxyo_assets_version' => time()), $store_id);
 
             $this->session->data['success'] = $this->language->get('text_success');
 
@@ -413,6 +421,25 @@ class ControllerExtensionThemeOxyo extends Controller
 
         $this->model_setting_setting->editSetting('theme_oxyo', $data, 0);
         $this->model_setting_setting->editSettingValue('config', 'config_theme', 'oxyo');
+
+        // Bump the assets version so every storefront drops the previously generated
+        // mandatory CSS / styles / fonts cache (install may run on an already used store).
+        // store_id = 0 only acts as a fallback in OpenCart: a store that already has its
+        // own oxyo_assets_version row would shadow it, so bump the version for each store
+        // explicitly (store_id = 0 first, then every store from oc_store).
+        $this->load->model('setting/store');
+
+        $store_ids = array(0);
+
+        foreach ($this->model_setting_store->getStores() as $store) {
+            $store_ids[] = (int)$store['store_id'];
+        }
+
+        $assets_version = time();
+
+        foreach ($store_ids as $store_id) {
+            $this->model_setting_setting->editSetting('oxyo_assets_version', array('oxyo_assets_version' => $assets_version), $store_id);
+        }
 
         $this->config->set('theme_oxyo_status', 1);
     }
