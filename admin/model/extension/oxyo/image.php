@@ -28,6 +28,23 @@ class ModelExtensionOxyoImage extends Model
     const LIST_PROGRESS_TITLE = 'Proposed filenames';
 
     /**
+     * Extensions the converter is allowed to plan a rename for.
+     *
+     * Mirrors what OpenCart itself accepts for uploads (admin/model/tool/image.php
+     * validates against IMAGETYPE_JPEG/PNG/GIF/WEBP), so the converter never plans
+     * a rename for a file the file manager could not serve anyway.
+     *
+     * Lowercase only: the value is compared after $naming->lower() (see convert()),
+     * so 'JPG' matches but the literal must never be switched to mixed case.
+     * Anything not listed is skipped on purpose: the file stays untouched on disk
+     * and no database reference is rewritten for it. Do not add 'svg' here without
+     * re-capturing html/oxyo_baseline/convert_before.json first.
+     *
+     * @var array
+     */
+    const CONVERTIBLE_EXTENSIONS = array('jpg', 'jpeg', 'png', 'gif', 'webp');
+
+    /**
      * Naming helpers (Oxyo\Image), created lazily.
      *
      * @var \Oxyo\Image|null
@@ -170,7 +187,7 @@ class ModelExtensionOxyoImage extends Model
             list($original_name, $original_ext) = $naming->splitFilenameAndExtension($filename);
             $extension = $naming->lower($original_ext);
 
-            if (!in_array($extension, array('jpg', 'jpeg', 'png', 'gif', 'webp'))) {
+            if (!in_array($extension, self::CONVERTIBLE_EXTENSIONS)) {
                 continue;
             }
 
