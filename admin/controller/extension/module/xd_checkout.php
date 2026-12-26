@@ -1,6 +1,7 @@
 <?php
 // require_once(DIR_SYSTEM . 'library/equotix/xd_checkout/equotix.php');
-class ControllerExtensionModuleXdCheckout extends Controller {
+class ControllerExtensionModuleXdCheckout extends Controller
+{
     protected $version = '11.0.0';
     protected $code = 'xd_checkout';
     protected $extension = 'XD Checkout';
@@ -10,17 +11,15 @@ class ControllerExtensionModuleXdCheckout extends Controller {
     protected $error = [];
     protected $uploadCitiesDebugLogFile = 'xd_checkout.log';
 
-    public function index() {
+    public function index()
+    {
         $this->load->language('extension/module/xd_checkout');
 
         $this->document->setTitle($this->language->get('heading_name'));
-        $this->document->addStyle('view/javascript/xd_modules/css/bootstrap.min.css');
-        $this->document->addStyle('view/javascript/xd_modules/css/tabler.min.css');
-        $this->document->addStyle('view/javascript/xd_modules/css/tabler-vendors.min.css');
-        $this->document->addStyle('view/javascript/xd_modules/css/tabler-icons.min.css');
-        $this->document->addStyle('view/javascript/xd_modules/css/xd_variables.css');
-        $this->document->addStyle('view/javascript/xd_modules/css/xd_bootstrap5.css');
-        $this->document->addScript('view/javascript/xd_modules/js/xd_bootstrap5.js');
+        // Tabler 1.8 already bundles Bootstrap 5, so bootstrap.min.css is not loaded again.
+        // bootstrap.bundle.min.js is required here: the template uses data-bs-toggle="tab".
+        require_once(DIR_APPLICATION . 'controller/extension/module/xd_assets.php');
+        XdAssets::register($this->document);
 
         $this->load->model('setting/setting');
 
@@ -187,7 +186,8 @@ class ControllerExtensionModuleXdCheckout extends Controller {
         $this->response->setOutput($this->load->view('extension/module/xd_checkout', $data));
     }
 
-    public function country() {
+    public function country()
+    {
         $json = [];
 
         $this->load->model('localisation/country');
@@ -212,7 +212,8 @@ class ControllerExtensionModuleXdCheckout extends Controller {
         $this->response->setOutput(json_encode($json));
     }
 
-    public function getCitiesByZone() {
+    public function getCitiesByZone()
+    {
         $this->load->language('extension/module/xd_checkout');
 
         $json = [
@@ -270,7 +271,8 @@ class ControllerExtensionModuleXdCheckout extends Controller {
         return $this->sendJson($json);
     }
 
-    public function getRegionCapitals() {
+    public function getRegionCapitals()
+    {
         $this->load->language('extension/module/xd_checkout');
 
         $json = [
@@ -299,7 +301,8 @@ class ControllerExtensionModuleXdCheckout extends Controller {
         return $this->sendJson($json);
     }
 
-    public function setRegionCapital() {
+    public function setRegionCapital()
+    {
         $this->load->language('extension/module/xd_checkout');
 
         $json = [
@@ -345,7 +348,8 @@ class ControllerExtensionModuleXdCheckout extends Controller {
         return $this->sendJson($json);
     }
 
-    private function saveRegionCapitalsJson($country_id, $capitals) {
+    private function saveRegionCapitalsJson($country_id, $capitals)
+    {
         $this->load->model('localisation/country');
 
         $country = $this->model_localisation_country->getCountry((int) $country_id);
@@ -391,7 +395,8 @@ class ControllerExtensionModuleXdCheckout extends Controller {
         return file_put_contents($file, $json . PHP_EOL, LOCK_EX) !== false;
     }
 
-    public function install() {
+    public function install()
+    {
         if (!$this->user->hasPermission('modify', 'extension/extension/module')) {
             return;
         }
@@ -570,7 +575,8 @@ class ControllerExtensionModuleXdCheckout extends Controller {
         $this->model_setting_event->addEvent('module_xd_checkout', 'catalog/controller/checkout/success/before', 'extension/xd_checkout/checkout/eventPreControllerCheckoutSuccess');
     }
 
-    public function uninstall() {
+    public function uninstall()
+    {
         if (!$this->user->hasPermission('modify', 'extension/extension/module')) {
             return;
         }
@@ -589,7 +595,8 @@ class ControllerExtensionModuleXdCheckout extends Controller {
         $this->model_setting_event->deleteEventByCode('module_xd_checkout');
     }
 
-    private function getLayout() {
+    private function getLayout()
+    {
         $query = $this->db->query('SELECT * FROM ' . DB_PREFIX . "layout_route WHERE route = 'xd_checkout/checkout'");
 
         if ($query->num_rows) {
@@ -599,7 +606,8 @@ class ControllerExtensionModuleXdCheckout extends Controller {
         return false;
     }
 
-    protected function validate() {
+    protected function validate()
+    {
         if (!$this->user->hasPermission('modify', 'extension/module/' . $this->code)) {
             $this->error['warning'] = $this->language->get('error_permission');
         }
@@ -608,7 +616,8 @@ class ControllerExtensionModuleXdCheckout extends Controller {
     }
 
     // Upload Cities
-    public function uploadCitiesInit() {
+    public function uploadCitiesInit()
+    {
         $this->load->language('extension/module/xd_checkout');
         $this->prepareUploadCitiesRuntime();
 
@@ -712,7 +721,8 @@ class ControllerExtensionModuleXdCheckout extends Controller {
         return $this->sendJson($json);
     }
 
-    public function uploadCitiesBatch() {
+    public function uploadCitiesBatch()
+    {
         $this->load->language('extension/module/xd_checkout');
         $this->prepareUploadCitiesRuntime();
 
@@ -854,7 +864,8 @@ class ControllerExtensionModuleXdCheckout extends Controller {
         return $this->sendJson($json);
     }
 
-    private function getDefaultUploadResponse() {
+    private function getDefaultUploadResponse()
+    {
         return [
             'success' => false,
             'error' => '',
@@ -867,7 +878,8 @@ class ControllerExtensionModuleXdCheckout extends Controller {
         ];
     }
 
-    private function importCitiesToDatabase($cities, $limit = 1000) {
+    private function importCitiesToDatabase($cities, $limit = 1000)
+    {
         if (!is_array($cities)) {
             return 0;
         }
@@ -898,7 +910,8 @@ class ControllerExtensionModuleXdCheckout extends Controller {
         return $inserted;
     }
 
-    private function syncRegionCapitalsByCountryCodes(array $country_codes): void {
+    private function syncRegionCapitalsByCountryCodes(array $country_codes): void
+    {
         if (!$country_codes) {
             return;
         }
@@ -982,7 +995,8 @@ class ControllerExtensionModuleXdCheckout extends Controller {
         }
     }
 
-    private function findCountryByIso2(array $countries, string $iso2): array {
+    private function findCountryByIso2(array $countries, string $iso2): array
+    {
         foreach ($countries as $country) {
             if (!is_array($country)) {
                 continue;
@@ -998,7 +1012,8 @@ class ControllerExtensionModuleXdCheckout extends Controller {
         return [];
     }
 
-    private function getZoneCapitalsFileCandidates(string $iso2): array {
+    private function getZoneCapitalsFileCandidates(string $iso2): array
+    {
         $base = strtolower(trim((string) $iso2));
 
         if ($base === '') {
@@ -1008,7 +1023,8 @@ class ControllerExtensionModuleXdCheckout extends Controller {
         return [DIR_SYSTEM . 'library/xd_checkout/' . $base . '_zone_capitals.json', DIR_SYSTEM . 'library/xd_checkout/' . $base . '_zon_capitals.json'];
     }
 
-    private function readZoneCapitalsFile(string $file): ?array {
+    private function readZoneCapitalsFile(string $file): ?array
+    {
         if ($file === '' || !is_file($file)) {
             return null;
         }
@@ -1028,7 +1044,8 @@ class ControllerExtensionModuleXdCheckout extends Controller {
         return $rows;
     }
 
-    private function applyZoneCapitalsToCountry(int $country_id, array $rows): int {
+    private function applyZoneCapitalsToCountry(int $country_id, array $rows): int
+    {
         if ($country_id <= 0) {
             return 0;
         }
@@ -1082,7 +1099,8 @@ class ControllerExtensionModuleXdCheckout extends Controller {
         return isset($query->row['total']) ? (int) $query->row['total'] : 0;
     }
 
-    private function runBackgroundApiCitiesRefresh($country_codes = []) {
+    private function runBackgroundApiCitiesRefresh($country_codes = [])
+    {
         $this->prepareUploadCitiesRuntime();
 
         $this->writeUploadCitiesDebug('backgroundSync:start', [
@@ -1127,7 +1145,8 @@ class ControllerExtensionModuleXdCheckout extends Controller {
         ]);
     }
 
-    private function detachClientConnection() {
+    private function detachClientConnection()
+    {
         ignore_user_abort(true);
 
         if (function_exists('set_time_limit')) {
@@ -1151,11 +1170,13 @@ class ControllerExtensionModuleXdCheckout extends Controller {
         return true;
     }
 
-    private function validateUploadCitiesRequest() {
+    private function validateUploadCitiesRequest()
+    {
         return $this->user->hasPermission('modify', 'extension/module/' . $this->code);
     }
 
-    private function readCdekCitiesFile(&$error_message = '') {
+    private function readCdekCitiesFile(&$error_message = '')
+    {
         $updater = $this->getCdekCityUpdater();
         $cities = $updater->readCitiesFile($error_message);
 
@@ -1167,7 +1188,8 @@ class ControllerExtensionModuleXdCheckout extends Controller {
         return $cities;
     }
 
-    private function readLocalCdekCitiesFile(&$error_message = '') {
+    private function readLocalCdekCitiesFile(&$error_message = '')
+    {
         $error_message = '';
         $file = DIR_SYSTEM . 'library/xd_checkout/cdek_city.json';
 
@@ -1193,7 +1215,8 @@ class ControllerExtensionModuleXdCheckout extends Controller {
         return $cities;
     }
 
-    private function syncCdekCitiesFile(&$message = '', &$error_message = '', $country_codes = []) {
+    private function syncCdekCitiesFile(&$message = '', &$error_message = '', $country_codes = [])
+    {
         $updater = $this->getCdekCityUpdater();
         $result = $updater->syncFromApi($message, $error_message, $country_codes);
 
@@ -1211,13 +1234,15 @@ class ControllerExtensionModuleXdCheckout extends Controller {
         return $result;
     }
 
-    private function getUploadCountryCodesFromRequest() {
+    private function getUploadCountryCodesFromRequest()
+    {
         $codes = isset($this->request->post['country_codes']) ? $this->request->post['country_codes'] : [];
 
         return $this->getUploadCountryCodesFromArray($codes);
     }
 
-    private function getUploadCountryCodesFromArray($codes) {
+    private function getUploadCountryCodesFromArray($codes)
+    {
         if (!is_array($codes)) {
             if (is_string($codes) && strpos($codes, ',') !== false) {
                 $codes = preg_split('/\s*,\s*/', $codes, -1, PREG_SPLIT_NO_EMPTY);
@@ -1245,7 +1270,8 @@ class ControllerExtensionModuleXdCheckout extends Controller {
         return array_values($result);
     }
 
-    private function filterCitiesByCountryCodes($cities, $country_codes) {
+    private function filterCitiesByCountryCodes($cities, $country_codes)
+    {
         if (!is_array($cities)) {
             return [];
         }
@@ -1272,7 +1298,8 @@ class ControllerExtensionModuleXdCheckout extends Controller {
         return $result;
     }
 
-    private function resolveCityCountryCode($city) {
+    private function resolveCityCountryCode($city)
+    {
         if (isset($city['countryCode'])) {
             $code = strtoupper(trim((string) $city['countryCode']));
 
@@ -1308,7 +1335,8 @@ class ControllerExtensionModuleXdCheckout extends Controller {
         return '';
     }
 
-    private function inferCountryCodeFromText($value) {
+    private function inferCountryCodeFromText($value)
+    {
         $value = trim((string) $value);
 
         if ($value === '') {
@@ -1332,7 +1360,8 @@ class ControllerExtensionModuleXdCheckout extends Controller {
         return '';
     }
 
-    private function prepareUploadCitiesRuntime() {
+    private function prepareUploadCitiesRuntime()
+    {
         if (function_exists('set_time_limit')) {
             @set_time_limit(0);
         }
@@ -1342,13 +1371,15 @@ class ControllerExtensionModuleXdCheckout extends Controller {
         }
     }
 
-    private function getCdekCityUpdater() {
+    private function getCdekCityUpdater()
+    {
         require_once DIR_SYSTEM . 'library/xd_checkout/cdek_city_updater.php';
 
         return new XdCheckoutCdekCityUpdater($this->registry);
     }
 
-    private function sendJson($json) {
+    private function sendJson($json)
+    {
         $this->response->addHeader('Content-Type: application/json; charset=utf-8');
 
         $options = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES;
@@ -1381,7 +1412,8 @@ class ControllerExtensionModuleXdCheckout extends Controller {
         $this->response->setOutput($payload);
     }
 
-    private function isUploadCitiesDebugEnabled() {
+    private function isUploadCitiesDebugEnabled()
+    {
         $settings = $this->config->get('xd_checkout');
 
         if (!is_array($settings) || !isset($settings['debug'])) {
@@ -1391,7 +1423,8 @@ class ControllerExtensionModuleXdCheckout extends Controller {
         return !empty($settings['debug']);
     }
 
-    private function writeUploadCitiesDebug($event, $context = []) {
+    private function writeUploadCitiesDebug($event, $context = [])
+    {
         if (!$this->isUploadCitiesDebugEnabled()) {
             return;
         }

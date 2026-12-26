@@ -1,56 +1,61 @@
 <?php
-class ModelExtensionModuleXdBeforeAfter extends Model {
-	public function getItems($data = array()) {
-		$sql = "SELECT * FROM `" . DB_PREFIX . "xd_before_after`";
+class ModelExtensionModuleXdBeforeAfter extends Model
+{
+    public function getItems($data = array())
+    {
+        $sql = "SELECT * FROM `" . DB_PREFIX . "xd_before_after`";
 
-		if (isset($data['filter_title']) && !empty($data['filter_title'])) {
-			$sql .= " WHERE `title` LIKE '%" . $this->db->escape($data['filter_title']) . "%'";
-		}
+        if (isset($data['filter_title']) && !empty($data['filter_title'])) {
+            $sql .= " WHERE `title` LIKE '%" . $this->db->escape($data['filter_title']) . "%'";
+        }
 
-		$sql .= " ORDER BY `sort_order` ASC";
+        $sql .= " ORDER BY `sort_order` ASC";
 
-		if (isset($data['start']) || isset($data['limit'])) {
-			if ($data['start'] < 0) {
-				$data['start'] = 0;
-			}
+        if (isset($data['start']) || isset($data['limit'])) {
+            if ($data['start'] < 0) {
+                $data['start'] = 0;
+            }
 
-			if ($data['limit'] < 1) {
-				$data['limit'] = 20;
-			}
+            if ($data['limit'] < 1) {
+                $data['limit'] = 20;
+            }
 
-			$sql .= " LIMIT " . (int)$data['start'] . "," . (int)$data['limit'];
-		}
+            $sql .= " LIMIT " . (int)$data['start'] . "," . (int)$data['limit'];
+        }
 
-		$query = $this->db->query($sql);
+        $query = $this->db->query($sql);
 
-		return $query->rows;
-	}
+        return $query->rows;
+    }
 
-	public function getItem($xd_before_after_id) {
-		$query = $this->db->query("
+    public function getItem($xd_before_after_id)
+    {
+        $query = $this->db->query("
 			SELECT *
 			FROM `" . DB_PREFIX . "xd_before_after`
 			WHERE `xd_before_after_id` = '" . (int)$xd_before_after_id . "'
 			LIMIT 1
 		");
 
-		return $query->row;
-	}
+        return $query->row;
+    }
 
-	public function getTotalItems($data = array()) {
-		$sql = "SELECT COUNT(*) as total FROM `" . DB_PREFIX . "xd_before_after`";
+    public function getTotalItems($data = array())
+    {
+        $sql = "SELECT COUNT(*) as total FROM `" . DB_PREFIX . "xd_before_after`";
 
-		if (isset($data['filter_title']) && !empty($data['filter_title'])) {
-			$sql .= " WHERE `title` LIKE '%" . $this->db->escape($data['filter_title']) . "%'";
-		}
+        if (isset($data['filter_title']) && !empty($data['filter_title'])) {
+            $sql .= " WHERE `title` LIKE '%" . $this->db->escape($data['filter_title']) . "%'";
+        }
 
-		$query = $this->db->query($sql);
+        $query = $this->db->query($sql);
 
-		return $query->row['total'];
-	}
+        return $query->row['total'];
+    }
 
-	public function addItem($data) {
-		$this->db->query("
+    public function addItem($data)
+    {
+        $this->db->query("
 			INSERT INTO `" . DB_PREFIX . "xd_before_after` (
 				`title`,
 				`description`,
@@ -72,11 +77,12 @@ class ModelExtensionModuleXdBeforeAfter extends Model {
 			)
 		");
 
-		return $this->db->getLastId();
-	}
+        return $this->db->getLastId();
+    }
 
-	public function editItem($xd_before_after_id, $data) {
-		$this->db->query("
+    public function editItem($xd_before_after_id, $data)
+    {
+        $this->db->query("
 			UPDATE `" . DB_PREFIX . "xd_before_after` SET
 				`title` = '" . $this->db->escape($data['title']) . "',
 				`description` = '',
@@ -87,17 +93,19 @@ class ModelExtensionModuleXdBeforeAfter extends Model {
 				`date_modified` = NOW()
 			WHERE `xd_before_after_id` = '" . (int)$xd_before_after_id . "'
 		");
-	}
+    }
 
-	public function deleteItem($xd_before_after_id) {
-		$this->db->query("
+    public function deleteItem($xd_before_after_id)
+    {
+        $this->db->query("
 			DELETE FROM `" . DB_PREFIX . "xd_before_after`
 			WHERE `xd_before_after_id` = '" . (int)$xd_before_after_id . "'
 		");
-	}
+    }
 
-	public function install() {
-		$this->db->query("
+    public function install()
+    {
+        $this->db->query("
 			CREATE TABLE IF NOT EXISTS `" . DB_PREFIX . "xd_before_after` (
 				`xd_before_after_id` int(11) NOT NULL AUTO_INCREMENT,
 				`title` varchar(255) NOT NULL,
@@ -114,14 +122,15 @@ class ModelExtensionModuleXdBeforeAfter extends Model {
 			) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
 		");
 
-		// Создаём директорию для изображений
-		$path = DIR_IMAGE . 'catalog/xd_before_after/';
-		if (!is_dir($path)) {
-			mkdir($path, 0755, true);
-		}
-	}
+        // Create directory for images if it doesn't exist
+        $path = DIR_IMAGE . 'catalog/xd_before_after/';
+        if (!is_dir($path)) {
+            mkdir($path, 0755, true);
+        }
+    }
 
-	public function uninstall() {
-		$this->db->query("DROP TABLE IF EXISTS `" . DB_PREFIX . "xd_before_after`");
-	}
+    public function uninstall()
+    {
+        $this->db->query("DROP TABLE IF EXISTS `" . DB_PREFIX . "xd_before_after`");
+    }
 }
