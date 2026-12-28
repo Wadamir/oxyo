@@ -4,13 +4,13 @@
         <div class="container-fluid">
             <div class="float-end xd-page-actions">
                 <button type="submit" form="form-module" name="save_continue" value="1" data-toggle="tooltip" data-bs-toggle="tooltip" data-placement="top" title="{{ button_save_continue }}" class="btn btn-success">
-                    <i class="ti ti-device-floppy"></i>
+                    <i class="bi bi-floppy"></i>
                 </button>
                 <button type="submit" form="form-module" name="save" value="1" data-toggle="tooltip" data-bs-toggle="tooltip" data-placement="top" title="{{ button_save_and_exit }}" class="btn btn-primary">
-                    <i class="ti ti-device-floppy"></i> <i class="ti ti-arrow-back"></i>
+                    <i class="bi bi-floppy"></i> <i class="bi bi-arrow-left"></i>
                 </button>
                 <a href="{{ cancel }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-placement="top" title="{{ button_cancel }}" class="btn btn-secondary">
-                    <i class="ti ti-arrow-back"></i>
+                    <i class="bi bi-arrow-left"></i>
                 </a>
             </div>
             <h1>{{ heading_title }}</h1>
@@ -26,13 +26,13 @@
     <div class="container-fluid">
         {% if error_warning %}
             <div class="alert alert-danger alert-dismissible" role="alert">
-                <i class="ti ti-alert-circle me-2"></i>{{ error_warning }}
+                <i class="bi bi-exclamation-circle me-2"></i>{{ error_warning }}
                 <button type="button" class="btn-close" data-dismiss="alert" data-bs-dismiss="alert" aria-label="Close"></button>
             </div>
         {% endif %}
         {% if success %}
             <div class="alert alert-success alert-dismissible" role="alert">
-                <i class="ti ti-circle-check me-2"></i>{{ success }}
+                <i class="bi bi-check-circle me-2"></i>{{ success }}
                 <button type="button" class="btn-close" data-dismiss="alert" data-bs-dismiss="alert" aria-label="Close"></button>
             </div>
         {% endif %}
@@ -40,40 +40,40 @@
             <div class="card-header d-flex align-items-center justify-content-between gap-3">
                 <ul class="nav nav-tabs card-header-tabs" role="tablist">
                     <li class="nav-item hidden" role="presentation">
-                        <a href="#tab-home" id="tab-home-btn" class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-home" role="tab" aria-controls="tab-home" aria-selected="false" tabindex="-1"><i data-toggle="tooltip" title="{{ tab_home }}" class="ti ti-home"></i></a>
+                        <a href="#tab-home" id="tab-home-btn" class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-home" role="tab" aria-controls="tab-home" aria-selected="false" tabindex="-1"><i data-toggle="tooltip" title="{{ tab_home }}" class="bi bi-house"></i></a>
                     </li>
                     <li class="nav-item" role="presentation">
-                        <a href="#tab-general" id="tab-general-btn" class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab-general" role="tab" aria-controls="tab-general" aria-selected="true"><i data-toggle="tooltip" title="{{ tab_general }}" class="ti ti-adjustments"></i> {{ tab_general }}</a>
+                        <a href="#tab-general" id="tab-general-btn" class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab-general" role="tab" aria-controls="tab-general" aria-selected="true"><i data-toggle="tooltip" title="{{ tab_general }}" class="bi bi-sliders"></i> {{ tab_general }}</a>
                     </li>
                     <li class="nav-item hidden" role="presentation">
-                        <a href="#tab-design" id="tab-design-btn" class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-design" role="tab" aria-controls="tab-design" aria-selected="false" tabindex="-1"><i data-toggle="tooltip" title="{{ tab_design }}" class="ti ti-palette"></i> {{ tab_design }}</a>
+                        <a href="#tab-design" id="tab-design-btn" class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-design" role="tab" aria-controls="tab-design" aria-selected="false" tabindex="-1"><i data-toggle="tooltip" title="{{ tab_design }}" class="bi bi-palette"></i> {{ tab_design }}</a>
                     </li>
                     <li class="nav-item" role="presentation">
-                        <a href="#tab-field" id="tab-field-btn" class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-field" role="tab" aria-controls="tab-field" aria-selected="false" tabindex="-1"><i data-toggle="tooltip" title="{{ tab_field }}" class="ti ti-list-details"></i> {{ tab_field }}</a>
+                        <a href="#tab-field" id="tab-field-btn" class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-field" role="tab" aria-controls="tab-field" aria-selected="false" tabindex="-1"><i data-toggle="tooltip" title="{{ tab_field }}" class="bi bi-list-ul"></i> {{ tab_field }}</a>
                     </li>
                     <li class="nav-item" role="presentation">
-                        <a href="#tab-module" id="tab-module-btn" class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-module" role="tab" aria-controls="tab-module" aria-selected="false" tabindex="-1"><i data-toggle="tooltip" title="{{ tab_module }}" class="ti ti-puzzle"></i> {{ tab_module }}</a>
+                        <a href="#tab-module" id="tab-module-btn" class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-module" role="tab" aria-controls="tab-module" aria-selected="false" tabindex="-1"><i data-toggle="tooltip" title="{{ tab_module }}" class="bi bi-puzzle"></i> {{ tab_module }}</a>
                     </li>
                     <li class="nav-item" role="presentation">
-                        <a href="#tab-payment" id="tab-payment-btn" class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-payment" role="tab" aria-controls="tab-payment" aria-selected="false" tabindex="-1"><i data-toggle="tooltip" title="{{ tab_payment }}" class="ti ti-credit-card"></i> {{ tab_payment }}</a>
+                        <a href="#tab-payment" id="tab-payment-btn" class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-payment" role="tab" aria-controls="tab-payment" aria-selected="false" tabindex="-1"><i data-toggle="tooltip" title="{{ tab_payment }}" class="bi bi-credit-card"></i> {{ tab_payment }}</a>
                     </li>
                     <li class="nav-item" role="presentation">
-                        <a href="#tab-shipping" id="tab-shipping-btn" class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-shipping" role="tab" aria-controls="tab-shipping" aria-selected="false" tabindex="-1"><i data-toggle="tooltip" title="{{ tab_shipping }}" class="ti ti-truck-delivery"></i> {{ tab_shipping }}</a>
+                        <a href="#tab-shipping" id="tab-shipping-btn" class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-shipping" role="tab" aria-controls="tab-shipping" aria-selected="false" tabindex="-1"><i data-toggle="tooltip" title="{{ tab_shipping }}" class="bi bi-truck"></i> {{ tab_shipping }}</a>
                     </li>
                     <li class="nav-item hidden" role="presentation">
-                        <a href="#tab-survey" id="tab-survey-btn" class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-survey" role="tab" aria-controls="tab-survey" aria-selected="false" tabindex="-1"><i data-toggle="tooltip" title="{{ tab_survey }}" class="ti ti-message-circle-question"></i></a>
+                        <a href="#tab-survey" id="tab-survey-btn" class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-survey" role="tab" aria-controls="tab-survey" aria-selected="false" tabindex="-1"><i data-toggle="tooltip" title="{{ tab_survey }}" class="bi bi-chat-dots"></i></a>
                     </li>
                     <li class="nav-item hidden" role="presentation">
-                        <a href="#tab-delivery" id="tab-delivery-btn" class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-delivery" role="tab" aria-controls="tab-delivery" aria-selected="false" tabindex="-1"><i data-toggle="tooltip" title="{{ tab_delivery }}" class="ti ti-truck"></i></a>
+                        <a href="#tab-delivery" id="tab-delivery-btn" class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-delivery" role="tab" aria-controls="tab-delivery" aria-selected="false" tabindex="-1"><i data-toggle="tooltip" title="{{ tab_delivery }}" class="bi bi-truck"></i></a>
                     </li>
                     <li class="nav-item hidden" role="presentation">
-                        <a href="#tab-countdown" id="tab-countdown-btn" class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-countdown" role="tab" aria-controls="tab-countdown" aria-selected="false" tabindex="-1"><i data-toggle="tooltip" title="{{ tab_countdown }}" class="ti ti-clock"></i></a>
+                        <a href="#tab-countdown" id="tab-countdown-btn" class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-countdown" role="tab" aria-controls="tab-countdown" aria-selected="false" tabindex="-1"><i data-toggle="tooltip" title="{{ tab_countdown }}" class="bi bi-clock"></i></a>
                     </li>
                     <li class="nav-item hidden" role="presentation">
-                        <a href="#tab-analytics" id="tab-analytics-btn" class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-analytics" role="tab" aria-controls="tab-analytics" aria-selected="false" tabindex="-1"><i data-toggle="tooltip" title="{{ tab_analytics }}" class="ti ti-chart-line"></i></a>
+                        <a href="#tab-analytics" id="tab-analytics-btn" class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-analytics" role="tab" aria-controls="tab-analytics" aria-selected="false" tabindex="-1"><i data-toggle="tooltip" title="{{ tab_analytics }}" class="bi bi-graph-up"></i></a>
                     </li>
                     <li class="nav-item" role="presentation">
-                        <a href="#tab-cities" id="tab-cities-btn" class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-cities" role="tab" aria-controls="tab-cities" aria-selected="false" tabindex="-1"><i data-toggle="tooltip" title="{{ tab_cities }}" class="ti ti-building"></i> {{ tab_cities }}</a>
+                        <a href="#tab-cities" id="tab-cities-btn" class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-cities" role="tab" aria-controls="tab-cities" aria-selected="false" tabindex="-1"><i data-toggle="tooltip" title="{{ tab_cities }}" class="bi bi-building"></i> {{ tab_cities }}</a>
                     </li>
                 </ul>
             </div>
@@ -82,68 +82,68 @@
                     <div class="tab-content">
                         <div class="tab-pane hidden" id="tab-home" role="tabpanel" aria-labelledby="tab-home-btn">
                             <div class="card xd-settings-card">
-                                <div class="card-header"><h3 class="card-title"><i class="ti ti-home me-2"></i>{{ text_tab_home_heading }}</h3></div>
+                                <div class="card-header"><h3 class="card-title"><i class="bi bi-house me-2"></i>{{ text_tab_home_heading }}</h3></div>
                                 <div class="card-body">
                                     <div class="row mb-4">
                                         <div class="col-xs-4 text-center">
                                             <a href="#tab-general" onclick="show('#tab-general');">
-                                                <i title="{{ text_tab_general_heading }}" data-toggle="tooltip" class="ti ti-adjustments"></i>
+                                                <i title="{{ text_tab_general_heading }}" data-toggle="tooltip" class="bi bi-sliders"></i>
                                             </a>
                                         </div>
                                         <div class="col-xs-4 text-center">
                                             <a href="#tab-design" onclick="show('#tab-design');">
-                                                <i title="{{ text_tab_design_heading }}" data-toggle="tooltip" class="ti ti-palette"></i>
+                                                <i title="{{ text_tab_design_heading }}" data-toggle="tooltip" class="bi bi-palette"></i>
                                             </a>
                                         </div>
                                         <div class="col-xs-4 text-center">
                                             <a href="#tab-field" onclick="show('#tab-field')">
-                                                <i title="{{ text_tab_field_heading }}" data-toggle="tooltip" class="ti ti-list-details"></i>
+                                                <i title="{{ text_tab_field_heading }}" data-toggle="tooltip" class="bi bi-list-ul"></i>
                                             </a>
                                         </div>
                                     </div><br/>
                                     <div class="row mb-4">
                                         <div class="col-xs-4 text-center">
                                             <a href="#tab-module" onclick="show('#tab-module')">
-                                                <i title="{{ text_tab_module_heading }}" data-toggle="tooltip" class="ti ti-puzzle"></i>
+                                                <i title="{{ text_tab_module_heading }}" data-toggle="tooltip" class="bi bi-puzzle"></i>
                                             </a>
                                         </div>
                                         <div class="col-xs-4 text-center">
                                             <a href="#tab-payment" onclick="show('#tab-payment')">
-                                                <i title="{{ text_tab_payment_heading }}" data-toggle="tooltip" class="ti ti-credit-card"></i>
+                                                <i title="{{ text_tab_payment_heading }}" data-toggle="tooltip" class="bi bi-credit-card"></i>
                                             </a>
                                         </div>
                                         <div class="col-xs-4 text-center">
                                             <a href="#tab-shipping" onclick="show('#tab-shipping')">
-                                                <i title="{{ text_tab_shipping_heading }}" data-toggle="tooltip" class="ti ti-truck-delivery"></i>
+                                                <i title="{{ text_tab_shipping_heading }}" data-toggle="tooltip" class="bi bi-truck"></i>
                                             </a>
                                         </div>
                                     </div><br/>
                                     <div class="row mb-4">
                                         <div class="col-xs-4 text-center">
                                             <a href="#tab-survey" onclick="show('#tab-survey')">
-                                                <i title="{{ text_tab_survey_heading }}" data-toggle="tooltip" class="ti ti-message-circle-question"></i>
+                                                <i title="{{ text_tab_survey_heading }}" data-toggle="tooltip" class="bi bi-chat-dots"></i>
                                             </a>
                                         </div>
                                         <div class="col-xs-4 text-center">
                                             <a href="#tab-delivery" onclick="show('#tab-delivery')">
-                                                <i title="{{ text_tab_delivery_heading }}" data-toggle="tooltip" class="ti ti-truck"></i>
+                                                <i title="{{ text_tab_delivery_heading }}" data-toggle="tooltip" class="bi bi-truck"></i>
                                             </a>
                                         </div>
                                         <div class="col-xs-4 text-center">
                                             <a href="#tab-countdown" onclick="show('#tab-countdown')">
-                                                <i title="{{ text_tab_countdown_heading }}" data-toggle="tooltip" class="ti ti-clock"></i>
+                                                <i title="{{ text_tab_countdown_heading }}" data-toggle="tooltip" class="bi bi-clock"></i>
                                             </a>
                                         </div>
                                     </div><br/>
                                     <div class="row mb-4">
                                         <div class="col-xs-4 text-center">
                                             <a href="#tab-analytics" onclick="show('#tab-analytics')">
-                                                <i title="{{ text_tab_analytics_heading }}" data-toggle="tooltip" class="ti ti-chart-line"></i>
+                                                <i title="{{ text_tab_analytics_heading }}" data-toggle="tooltip" class="bi bi-graph-up"></i>
                                             </a>
                                         </div>
                                         <div class="col-xs-4 text-center">
                                             <a href="#tab-about" onclick="show('#tab-about')">
-                                                <i title="About Quick Checkout" data-toggle="tooltip" class="ti ti-help-circle"></i>
+                                                <i title="{{ text_tab_about_heading|e('html_attr') }}" data-toggle="tooltip" class="bi bi-question-circle-fill"></i>
                                             </a>
                                         </div>
                                     </div>
@@ -152,7 +152,7 @@
                         </div>
                         <div class="tab-pane active" id="tab-general" role="tabpanel" aria-labelledby="tab-general-btn">
                             <div class="card xd-settings-card">
-                                <div class="card-header"><h3 class="card-title"><i class="ti ti-adjustments me-2"></i>{{ text_tab_general_heading }}</h3></div>
+                                <div class="card-header"><h3 class="card-title"><i class="bi bi-sliders me-2"></i>{{ text_tab_general_heading }}</h3></div>
                                 <div class="card-body">
                                     <div class="row mb-4">
                                         <label class="col-sm-2 col-form-label">{{ entry_status }}</label>
@@ -166,16 +166,10 @@
                                     </div>
                                     <div class="row mb-4">
                                         <label class="col-sm-2 col-form-label">
-                                            <span
-                                                title="{{ help_debug }}"
-                                                data-toggle="tooltip"
-                                                data-bs-toggle="tooltip"
-                                                data-bs-placement="top"
-                                                data-placement="top"
-                                                class="xd-help-tooltip"
-                                            >{{ entry_debug }}
-                                                <span class="xd-help-badge ms-1" aria-label="Help">?</span>
-                                            </span>
+                                            <span class="title">{{ entry_debug }}</span>
+                                            {% if help_debug %}
+                                                <i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_debug|e('html_attr') }}"></i>
+                                            {% endif %}
                                         </label>
                                         <div class="col-sm-10">
                                             <input type="hidden" name="xd_checkout[debug]" value="0">
@@ -202,7 +196,10 @@
                                     </div>                                    
                                     <div class="row mb-4">
                                         <label class="col-sm-2 col-form-label">
-                                            <span title="{{ help_save_data }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_save_data }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                            <span class="title">{{ entry_save_data }}</span>
+                                            {% if help_save_data %}
+                                                <i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_save_data|e('html_attr') }}"></i>
+                                            {% endif %}
                                         </label>
                                         <div class="col-sm-4">
                                             <input type="hidden" name="xd_checkout[save_data]" value="0">
@@ -212,7 +209,10 @@
                                             </div>
                                         </div>
                                         <label class="col-sm-2 col-form-label">
-                                            <span title="{{ help_edit_cart }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_edit_cart }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                            <span class="title">{{ entry_edit_cart }}</span>
+                                            {% if help_edit_cart %}
+                                                <i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_edit_cart|e('html_attr') }}"></i>
+                                            {% endif %}
                                         </label>
                                         <div class="col-sm-4">
                                             <input type="hidden" name="xd_checkout[edit_cart]" value="0">
@@ -224,7 +224,10 @@
                                     </div>
                                     <div class="row mb-4">
                                         <label class="col-sm-2 col-form-label">
-                                            <span title="{{ help_highlight_error }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_highlight_error }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                            <span class="title">{{ entry_highlight_error }}</span>
+                                            {% if help_highlight_error %}
+                                                <i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_highlight_error|e('html_attr') }}"></i>
+                                            {% endif %}
                                         </label>
                                         <div class="col-sm-4">
                                             <input type="hidden" name="xd_checkout[highlight_error]" value="0">
@@ -234,7 +237,10 @@
                                             </div>
                                         </div>
                                         <label class="col-sm-2 col-form-label">
-                                            <span title="{{ help_text_error }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_text_error }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                            <span class="title">{{ entry_text_error }}</span>
+                                            {% if help_text_error %}
+                                                <i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_text_error|e('html_attr') }}"></i>
+                                            {% endif %}
                                         </label>
                                         <div class="col-sm-4">
                                             <input type="hidden" name="xd_checkout[text_error]" value="0">
@@ -246,7 +252,10 @@
                                     </div>
                                     <div class="row mb-4">
                                         <label class="col-sm-2 col-form-label">
-                                            <span title="{{ help_auto_submit }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_auto_submit }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                            <span class="title">{{ entry_auto_submit }}</span>
+                                            {% if help_auto_submit %}
+                                                <i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_auto_submit|e('html_attr') }}"></i>
+                                            {% endif %}
                                         </label>
                                         <div class="col-sm-4">
                                             <input type="hidden" name="xd_checkout[auto_submit]" value="0">
@@ -256,7 +265,10 @@
                                             </div>
                                         </div>
                                         <label class="col-sm-2 col-form-label" for="input-payment-target">
-                                            <span title="{{ help_payment_target }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_payment_target }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                            <span class="title">{{ entry_payment_target }}</span>
+                                            {% if help_payment_target %}
+                                                <i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_payment_target|e('html_attr') }}"></i>
+                                            {% endif %}
                                         </label>
                                         <div class="col-sm-4">
                                             <input type="text" name="xd_checkout[payment_target]" id="input-payment-target" class="form-control" value="{{ xd_checkout.payment_target }}"/>
@@ -264,7 +276,10 @@
                                     </div>
                                     <div class="row mb-4">
                                         <label class="col-sm-2 col-form-label" for="input-proceed-button-text">
-                                            <span title="{{ help_proceed_button_text }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_proceed_button_text }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                            <span class="title">{{ entry_proceed_button_text }}</span>
+                                            {% if help_proceed_button_text %}
+                                                <i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_proceed_button_text|e('html_attr') }}"></i>
+                                            {% endif %}
                                         </label>
                                         <div class="col-sm-10">
                                             {% for language in languages %}
@@ -278,7 +293,10 @@
                                     <hr/>
                                     <div class="row mb-4">
                                         <label class="col-sm-2 col-form-label">
-                                            <span title="{{ help_load_screen }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_load_screen }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                            <span class="title">{{ entry_load_screen }}</span>
+                                            {% if help_load_screen %}
+                                                <i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_load_screen|e('html_attr') }}"></i>
+                                            {% endif %}
                                         </label>
                                         <div class="col-sm-4">
                                             <input type="hidden" name="xd_checkout[load_screen]" value="0">
@@ -288,7 +306,10 @@
                                             </div>
                                         </div>
                                         <label class="col-sm-2 col-form-label" for="input-loading-display">
-                                            <span title="{{ help_loading_display }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_loading_display }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                            <span class="title">{{ entry_loading_display }}</span>
+                                            {% if help_loading_display %}
+                                                <i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_loading_display|e('html_attr') }}"></i>
+                                            {% endif %}
                                         </label>
                                         <div class="col-sm-4">
                                             <select name="xd_checkout[loading_display]" id="input-loading-display" class="form-control">
@@ -302,11 +323,14 @@
                         </div>
                         <div class="tab-pane" id="tab-design" role="tabpanel" aria-labelledby="tab-design-btn">
                             <div class="card xd-settings-card">
-                                <div class="card-header"><h3 class="card-title"><i class="ti ti-palette me-2"></i>{{ text_tab_design_heading }}</h3></div>
+                                <div class="card-header"><h3 class="card-title"><i class="bi bi-palette me-2"></i>{{ text_tab_design_heading }}</h3></div>
                                 <div class="card-body">
                                     <div class="row mb-4">
                                         <label class="col-sm-2 col-form-label" for="input-layout">
-                                            <span title="{{ help_layout }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_layout }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                            <span class="title">{{ entry_layout }}</span>
+                                            {% if help_layout %}
+                                                <i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_layout|e('html_attr') }}"></i>
+                                            {% endif %}
                                         </label>
                                         <div class="col-sm-4">
                                             <select name="xd_checkout[layout]" id="input-layout" class="form-control">
@@ -316,7 +340,10 @@
                                             </select>
                                         </div>
                                         <label class="col-sm-2 col-form-label">
-                                            <span title="{{ help_responsive }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_responsive }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                            <span class="title">{{ entry_responsive }}</span>
+                                            {% if help_responsive %}
+                                                <i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_responsive|e('html_attr') }}"></i>
+                                            {% endif %}
                                         </label>
                                         <div class="col-sm-4">
                                             <input type="hidden" name="xd_checkout[responsive]" value="0">
@@ -328,7 +355,10 @@
                                     </div>
                                     <div class="row mb-4">
                                         <label class="col-sm-2 col-form-label">
-                                            <span title="{{ help_slide_effect }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_slide_effect }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                            <span class="title">{{ entry_slide_effect }}</span>
+                                            {% if help_slide_effect %}
+                                                <i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_slide_effect|e('html_attr') }}"></i>
+                                            {% endif %}
                                         </label>
                                         <div class="col-sm-4">
                                             <input type="hidden" name="xd_checkout[slide_effect]" value="0">
@@ -347,7 +377,7 @@
                         </div>
                         <div class="tab-pane table-responsive" id="tab-field" role="tabpanel" aria-labelledby="tab-field-btn">
                             <div class="card xd-settings-card">
-                                <div class="card-header"><h3 class="card-title"><i class="ti ti-list-details me-2"></i>{{ text_tab_field_heading }}</h3></div>
+                                <div class="card-header"><h3 class="card-title"><i class="bi bi-list-ul me-2"></i>{{ text_tab_field_heading }}</h3></div>
                                 <div class="card-body table-responsive">
                                     <table class="table table-bordered table-hover table-striped">
                                         <tr>
@@ -450,11 +480,14 @@
                         </div>
                         <div class="tab-pane" id="tab-module" role="tabpanel" aria-labelledby="tab-module-btn">
                             <div class="card xd-settings-card">
-                                <div class="card-header"><h3 class="card-title"><i class="ti ti-puzzle me-2"></i>{{ text_tab_module_heading }}</h3></div>
+                                <div class="card-header"><h3 class="card-title"><i class="bi bi-puzzle me-2"></i>{{ text_tab_module_heading }}</h3></div>
                                 <div class="card-body">
                                     <div class="row mb-4">
                                         <label class="col-sm-2 col-form-label">
-                                            <span title="{{ help_login_module }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_login_module }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                            <span class="title">{{ entry_login_module }}</span>
+                                            {% if help_login_module %}
+                                                <i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_login_module|e('html_attr') }}"></i>
+                                            {% endif %}
                                         </label>
                                         <div class="col-sm-4">
                                             <input type="hidden" name="xd_checkout[login_module]" value="0">
@@ -465,7 +498,10 @@
                                         </div>
 
                                         <label class="col-sm-2 col-form-label">
-                                            <span title="{{ help_cart }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_cart }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                            <span class="title">{{ entry_cart }}</span>
+                                            {% if help_cart %}
+                                                <i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_cart|e('html_attr') }}"></i>
+                                            {% endif %}
                                         </label>
                                         <div class="col-sm-4">
                                             <input type="hidden" name="xd_checkout[cart_module]" value="0">
@@ -478,7 +514,10 @@
                                     </div>
                                     <div class="row mb-4">
                                         <label class="col-sm-2 col-form-label">
-                                            <span title="{{ help_coupon }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_coupon }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                            <span class="title">{{ entry_coupon }}</span>
+                                            {% if help_coupon %}
+                                                <i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_coupon|e('html_attr') }}"></i>
+                                            {% endif %}
                                         </label>
                                         <div class="col-sm-4">
                                             <input type="hidden" name="xd_checkout[coupon_module]" value="0">
@@ -489,7 +528,10 @@
                                         </div>
 
                                         <label class="col-sm-2 col-form-label">
-                                            <span title="{{ help_voucher }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_voucher }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                            <span class="title">{{ entry_voucher }}</span>
+                                            {% if help_voucher %}
+                                                <i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_voucher|e('html_attr') }}"></i>
+                                            {% endif %}
                                         </label>
                                         <div class="col-sm-4">
                                             <input type="hidden" name="xd_checkout[voucher_module]" value="0">
@@ -502,7 +544,10 @@
                                     </div>
                                     <div class="row mb-4">
                                         <label class="col-sm-2 col-form-label">
-                                            <span title="{{ help_reward }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_reward }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                            <span class="title">{{ entry_reward }}</span>
+                                            {% if help_reward %}
+                                                <i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_reward|e('html_attr') }}"></i>
+                                            {% endif %}
                                         </label>
                                         <div class="col-sm-4">
                                             <input type="hidden" name="xd_checkout[reward_module]" value="0">
@@ -515,7 +560,10 @@
                                     </div>
                                     <div class="row mb-4">
                                         <label class="col-sm-2 col-form-label" for="input-html-header">
-                                            <span title="{{ help_html_header }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_html_header }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                            <span class="title">{{ entry_html_header }}</span>
+                                            {% if help_html_header %}
+                                                <i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_html_header|e('html_attr') }}"></i>
+                                            {% endif %}
                                         </label>
                                         <div class="col-sm-4">
                                             {% for language in languages %}
@@ -527,7 +575,10 @@
                                         </div>
 
                                         <label class="col-sm-2 col-form-label" for="input-html-footer">
-                                            <span title="{{ help_html_footer }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_html_footer }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                            <span class="title">{{ entry_html_footer }}</span>
+                                            {% if help_html_footer %}
+                                                <i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_html_footer|e('html_attr') }}"></i>
+                                            {% endif %}
                                         </label>
                                         <div class="col-sm-4">
                                             {% for language in languages %}
@@ -544,11 +595,14 @@
                         </div>
                         <div class="tab-pane" id="tab-payment" role="tabpanel" aria-labelledby="tab-payment-btn">
                             <div class="card xd-settings-card">
-                                <div class="card-header"><h3 class="card-title"><i class="ti ti-credit-card me-2"></i>{{ text_tab_payment_heading }}</h3></div>
+                                <div class="card-header"><h3 class="card-title"><i class="bi bi-credit-card me-2"></i>{{ text_tab_payment_heading }}</h3></div>
                                 <div class="card-body">
                                     <div class="row mb-4">
                                         <label class="col-sm-2 col-form-label">
-                                            <span title="{{ help_payment_module }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_payment_module }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                            <span class="title">{{ entry_payment_module }}</span>
+                                            {% if help_payment_module %}
+                                                <i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_payment_module|e('html_attr') }}"></i>
+                                            {% endif %}
                                         </label>
                                         <div class="col-sm-4">
                                             <input type="hidden" name="xd_checkout[payment_module]" value="0">
@@ -559,7 +613,10 @@
                                         </div>
 
                                         <label class="col-sm-2 col-form-label">
-                                            <span title="{{ help_payment_reload }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_payment_reload }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                            <span class="title">{{ entry_payment_reload }}</span>
+                                            {% if help_payment_reload %}
+                                                <i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_payment_reload|e('html_attr') }}"></i>
+                                            {% endif %}
                                         </label>
                                         <div class="col-sm-4">
                                             <input type="hidden" name="xd_checkout[payment_reload]" value="0">
@@ -572,7 +629,10 @@
                                     </div>
                                     <div class="row mb-4">
                                         <label class="col-sm-2 col-form-label" for="input-payment">
-                                            <span title="{{ help_payment }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_payment }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                            <span class="title">{{ entry_payment }}</span>
+                                            {% if help_payment %}
+                                                <i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_payment|e('html_attr') }}"></i>
+                                            {% endif %}
                                         </label>
                                         <div class="col-sm-4">
                                             <select name="xd_checkout[payment]" id="input-payment" class="form-control">
@@ -582,7 +642,10 @@
                                         </div>
 
                                         <label class="col-sm-2 col-form-label" for="input-payment-default">
-                                            <span title="{{ help_payment_default }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_payment_default }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                            <span class="title">{{ entry_payment_default }}</span>
+                                            {% if help_payment_default %}
+                                                <i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_payment_default|e('html_attr') }}"></i>
+                                            {% endif %}
                                         </label>
                                         <div class="col-sm-4">
                                             <select name="xd_checkout[payment_default]" id="input-payment-default" class="form-control">
@@ -597,16 +660,10 @@
                                         <tr>
                                             <th></th>
                                             <th>
-                                                <span
-                                                    title="{{ help_payment_logo }}"
-                                                    data-toggle="tooltip"
-                                                    data-bs-toggle="tooltip"
-                                                    data-bs-placement="top"
-                                                    data-placement="top"
-                                                    class="xd-help-tooltip"
-                                                >{{ entry_payment_logo }}
-                                                    <span class="xd-help-badge ms-1" aria-label="Help">?</span>
-                                                </span>
+                                                <span class="title">{{ entry_payment_logo }}</span>
+                                                {% if help_payment_logo %}
+                                                    <i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_payment_logo|e('html_attr') }}"></i>
+                                                {% endif %}
                                             </th>
                                         </tr>
                                         {% for payment_module in payment_modules %}
@@ -624,11 +681,14 @@
                         </div>
                         <div class="tab-pane" id="tab-shipping" role="tabpanel" aria-labelledby="tab-shipping-btn">
                             <div class="card xd-settings-card">
-                                <div class="card-header"><h3 class="card-title"><i class="ti ti-truck-delivery me-2"></i>{{ text_tab_shipping_heading }}</h3></div>
+                                <div class="card-header"><h3 class="card-title"><i class="bi bi-truck me-2"></i>{{ text_tab_shipping_heading }}</h3></div>
                                 <div class="card-body">
                                     <div class="row mb-4">
                                         <label class="col-sm-2 col-form-label">
-                                            <span title="{{ help_shipping_module }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_shipping_module }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                            <span class="title">{{ entry_shipping_module }}</span>
+                                            {% if help_shipping_module %}
+                                                <i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_shipping_module|e('html_attr') }}"></i>
+                                            {% endif %}
                                         </label>
                                         <div class="col-sm-4">
                                             <input type="hidden" name="xd_checkout[shipping_module]" value="0">
@@ -639,7 +699,10 @@
                                         </div>
 
                                         <label class="col-sm-2 col-form-label">
-                                            <span title="{{ help_shipping_reload }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_shipping_reload }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                            <span class="title">{{ entry_shipping_reload }}</span>
+                                            {% if help_shipping_reload %}
+                                                <i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_shipping_reload|e('html_attr') }}"></i>
+                                            {% endif %}
                                         </label>
                                         <div class="col-sm-4">
                                             <input type="hidden" name="xd_checkout[shipping_reload]" value="0">
@@ -652,7 +715,10 @@
                                     </div>
                                     <div class="row mb-4">
                                         <label class="col-sm-2 col-form-label" for="input-shipping">
-                                            <span title="{{ help_shipping }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_shipping }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                            <span class="title">{{ entry_shipping }}</span>
+                                            {% if help_shipping %}
+                                                <i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_shipping|e('html_attr') }}"></i>
+                                            {% endif %}
                                         </label>
                                         <div class="col-sm-4">
                                             <select name="xd_checkout[shipping]" id="input-shipping" class="form-control">
@@ -662,7 +728,10 @@
                                         </div>
 
                                         <label class="col-sm-2 col-form-label" for="input-shipping-default">
-                                            <span title="{{ help_shipping_default }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_shipping_default }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                            <span class="title">{{ entry_shipping_default }}</span>
+                                            {% if help_shipping_default %}
+                                                <i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_shipping_default|e('html_attr') }}"></i>
+                                            {% endif %}
                                         </label>
                                         <div class="col-sm-4">
                                             <select name="xd_checkout[shipping_default]" id="input-shipping-default" class="form-control">
@@ -677,16 +746,10 @@
                                         <tr>
                                             <th></th>
                                             <th>
-                                                <span
-                                                    title="{{ help_shipping_logo }}"
-                                                    data-toggle="tooltip"
-                                                    data-bs-toggle="tooltip"
-                                                    data-bs-placement="top"
-                                                    data-placement="top"
-                                                    class="xd-help-tooltip"
-                                                >{{ entry_shipping_logo }}
-                                                    <span class="xd-help-badge ms-1" aria-label="Help">?</span>
-                                                </span>
+                                                <span class="title">{{ entry_shipping_logo }}</span>
+                                                {% if help_shipping_logo %}
+                                                    <i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_shipping_logo|e('html_attr') }}"></i>
+                                                {% endif %}
                                             </th>
                                         </tr>
                                         {% for shipping_module in shipping_modules %}
@@ -704,7 +767,7 @@
                         </div>
                         <div class="tab-pane" id="tab-survey" role="tabpanel" aria-labelledby="tab-survey-btn">
                             <div class="card xd-settings-card">
-                                <div class="card-header"><h3 class="card-title"><i class="ti ti-message-circle-question me-2"></i>{{ text_tab_survey_heading }}</h3></div>
+                                <div class="card-header"><h3 class="card-title"><i class="bi bi-chat-dots me-2"></i>{{ text_tab_survey_heading }}</h3></div>
                                 <div class="card-body">
                                     <div class="row mb-4">
                                         <label class="col-sm-2 col-form-label">{{ entry_survey }}</label>
@@ -717,7 +780,10 @@
                                         </div>
 
                                         <label class="col-sm-2 col-form-label">
-                                            <span title="{{ help_survey_required }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_survey_required }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                            <span class="title">{{ entry_survey_required }}</span>
+                                            {% if help_survey_required %}
+                                                <i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_survey_required|e('html_attr') }}"></i>
+                                            {% endif %}
                                         </label>
                                         <div class="col-sm-4">
                                             <input type="hidden" name="xd_checkout[survey_required]" value="0">
@@ -730,7 +796,10 @@
                                     </div>
                                     <div class="row mb-4">
                                         <label class="col-sm-2 col-form-label" for="input-survey-text">
-                                            <span title="{{ help_survey_text }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_survey_text }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                            <span class="title">{{ entry_survey_text }}</span>
+                                            {% if help_survey_text %}
+                                                <i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_survey_text|e('html_attr') }}"></i>
+                                            {% endif %}
                                         </label>
                                         <div class="col-sm-4">
                                             {% for language in languages %}
@@ -742,7 +811,10 @@
                                         </div>
 
                                         <label class="col-sm-2 col-form-label" for="input-survey-type">
-                                            <span title="{{ help_survey_type }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_survey_type }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                            <span class="title">{{ entry_survey_type }}</span>
+                                            {% if help_survey_type %}
+                                                <i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_survey_type|e('html_attr') }}"></i>
+                                            {% endif %}
                                         </label>
                                         <div class="col-sm-4">
                                             <select name="xd_checkout[survey_type]" id="input-survey-type" class="form-control">
@@ -792,11 +864,14 @@
                         </div>
                         <div class="tab-pane" id="tab-delivery" role="tabpanel" aria-labelledby="tab-delivery-btn">
                             <div class="card xd-settings-card">
-                                <div class="card-header"><h3 class="card-title"><i class="ti ti-truck me-2"></i>{{ text_tab_delivery_heading }}</h3></div>
+                                <div class="card-header"><h3 class="card-title"><i class="bi bi-truck me-2"></i>{{ text_tab_delivery_heading }}</h3></div>
                                 <div class="card-body">
                                     <div class="row mb-4">
                                         <label class="col-sm-2 col-form-label">
-                                            <span title="{{ help_delivery }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_delivery }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                            <span class="title">{{ entry_delivery }}</span>
+                                            {% if help_delivery %}
+                                                <i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_delivery|e('html_attr') }}"></i>
+                                            {% endif %}
                                         </label>
                                         <div class="col-sm-4">
                                             <input type="hidden" name="xd_checkout[delivery]" value="0">
@@ -807,7 +882,10 @@
                                         </div>
 
                                         <label class="col-sm-2 col-form-label" for="input-delivery-time">
-                                            <span title="{{ help_delivery_time }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_delivery_time }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                            <span class="title">{{ entry_delivery_time }}</span>
+                                            {% if help_delivery_time %}
+                                                <i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_delivery_time|e('html_attr') }}"></i>
+                                            {% endif %}
                                         </label>
                                         <div class="col-sm-4">
                                             <select name="xd_checkout[delivery_time]" id="input-delivery-time" class="form-control">
@@ -821,7 +899,10 @@
                                     </div>
                                     <div class="row mb-4">
                                         <label class="col-sm-2 col-form-label">
-                                            <span title="{{ help_delivery_required }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_delivery_required }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                            <span class="title">{{ entry_delivery_required }}</span>
+                                            {% if help_delivery_required %}
+                                                <i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_delivery_required|e('html_attr') }}"></i>
+                                            {% endif %}
                                         </label>
                                         <div class="col-sm-4">
                                             <input type="hidden" name="xd_checkout[delivery_required]" value="0">
@@ -832,7 +913,10 @@
                                         </div>
 
                                         <label class="col-sm-2 col-form-label" for="input-delivery-unavailable">
-                                            <span title="{{ help_delivery_unavailable }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_delivery_unavailable }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                            <span class="title">{{ entry_delivery_unavailable }}</span>
+                                            {% if help_delivery_unavailable %}
+                                                <i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_delivery_unavailable|e('html_attr') }}"></i>
+                                            {% endif %}
                                         </label>
                                         <div class="col-sm-4">
                                             <textarea name="xd_checkout[delivery_unavailable]" rows="5" class="form-control">{{ xd_checkout.delivery_unavailable }}</textarea>
@@ -841,14 +925,20 @@
                                     </div>
                                     <div class="row mb-4">
                                         <label class="col-sm-2 col-form-label" for="input-delivery-min">
-                                            <span title="{{ help_delivery_min }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_delivery_min }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                            <span class="title">{{ entry_delivery_min }}</span>
+                                            {% if help_delivery_min %}
+                                                <i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_delivery_min|e('html_attr') }}"></i>
+                                            {% endif %}
                                         </label>
                                         <div class="col-sm-4">
                                             <input type="text" name="xd_checkout[delivery_min]" value="{{ xd_checkout.delivery_min }}" class="form-control"/>
                                         </div>
 
                                         <label class="col-sm-2 col-form-label" for="input-delivery-max">
-                                            <span title="{{ help_delivery_max }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_delivery_max }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                            <span class="title">{{ entry_delivery_max }}</span>
+                                            {% if help_delivery_max %}
+                                                <i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_delivery_max|e('html_attr') }}"></i>
+                                            {% endif %}
                                         </label>
                                         <div class="col-sm-4">
                                             <input type="text" name="xd_checkout[delivery_max]" value="{{ xd_checkout.delivery_max }}" class="form-control"/>
@@ -857,14 +947,20 @@
                                     </div>
                                     <div class="row mb-4">
                                         <label class="col-sm-2 col-form-label" for="input-delivery-min-hour">
-                                            <span title="{{ help_delivery_min_hour }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_delivery_min_hour }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                            <span class="title">{{ entry_delivery_min_hour }}</span>
+                                            {% if help_delivery_min_hour %}
+                                                <i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_delivery_min_hour|e('html_attr') }}"></i>
+                                            {% endif %}
                                         </label>
                                         <div class="col-sm-4">
                                             <input type="text" name="xd_checkout[delivery_min_hour]" value="{{ xd_checkout.delivery_min_hour }}" class="form-control"/>
                                         </div>
 
                                         <label class="col-sm-2 col-form-label" for="input-delivery-max-hour">
-                                            <span title="{{ help_delivery_max_hour }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_delivery_max_hour }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                            <span class="title">{{ entry_delivery_max_hour }}</span>
+                                            {% if help_delivery_max_hour %}
+                                                <i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_delivery_max_hour|e('html_attr') }}"></i>
+                                            {% endif %}
                                         </label>
                                         <div class="col-sm-4">
                                             <input type="text" name="xd_checkout[delivery_max_hour]" value="{{ xd_checkout.delivery_max_hour }}" class="form-control"/>
@@ -873,7 +969,10 @@
                                     </div>
                                     <div class="row mb-4">
                                         <label class="col-sm-2 col-form-label" for="input-delivery-days-of-week">
-                                            <span title="{{ help_delivery_days_of_week }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_delivery_days_of_week }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                            <span class="title">{{ entry_delivery_days_of_week }}</span>
+                                            {% if help_delivery_days_of_week %}
+                                                <i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_delivery_days_of_week|e('html_attr') }}"></i>
+                                            {% endif %}
                                         </label>
                                         <div class="col-sm-4">
                                             <input type="text" name="xd_checkout[delivery_days_of_week]" value="{{ xd_checkout.delivery_days_of_week }}" class="form-control"/>
@@ -920,11 +1019,14 @@
                         </div>
                         <div class="tab-pane" id="tab-countdown" role="tabpanel" aria-labelledby="tab-countdown-btn">
                             <div class="card xd-settings-card">
-                                <div class="card-header"><h3 class="card-title"><i class="ti ti-clock me-2"></i>{{ text_tab_countdown_heading }}</h3></div>
+                                <div class="card-header"><h3 class="card-title"><i class="bi bi-clock me-2"></i>{{ text_tab_countdown_heading }}</h3></div>
                                 <div class="card-body">
                                     <div class="row mb-4">
                                         <label class="col-sm-2 col-form-label">
-                                            <span title="{{ help_countdown }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_countdown }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                            <span class="title">{{ entry_countdown }}</span>
+                                            {% if help_countdown %}
+                                                <i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_countdown|e('html_attr') }}"></i>
+                                            {% endif %}
                                         </label>
                                         <div class="col-sm-4">
                                             <input type="hidden" name="xd_checkout[countdown]" value="0">
@@ -935,7 +1037,10 @@
                                         </div>
 
                                         <label class="col-sm-2 col-form-label" for="input-countdown-start">
-                                            <span title="{{ help_countdown_start }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_countdown_start }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                            <span class="title">{{ entry_countdown_start }}</span>
+                                            {% if help_countdown_start %}
+                                                <i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_countdown_start|e('html_attr') }}"></i>
+                                            {% endif %}
                                         </label>
                                         <div class="col-sm-4">
                                             <select name="xd_checkout[countdown_start]" id="input-countdown-start" class="form-control">
@@ -947,14 +1052,20 @@
                                     </div>
                                     <div class="row mb-4" id="countdown-date">
                                         <label class="col-sm-2 col-form-label" for="input-countdown-date-start">
-                                            <span title="{{ help_countdown_date_start }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_countdown_date_start }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                            <span class="title">{{ entry_countdown_date_start }}</span>
+                                            {% if help_countdown_date_start %}
+                                                <i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_countdown_date_start|e('html_attr') }}"></i>
+                                            {% endif %}
                                         </label>
                                         <div class="col-sm-4">
                                             <input type="text" name="xd_checkout[countdown_date_start]" value="{{ xd_checkout.countdown_date_start }}" class="date form-control" data-date-format="YYYY-MM-DD HH:mm:ss"/>
                                         </div>
 
                                         <label class="col-sm-2 col-form-label" for="input-countdown-date-end">
-                                            <span title="{{ help_countdown_date_end }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_countdown_date_end }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                            <span class="title">{{ entry_countdown_date_end }}</span>
+                                            {% if help_countdown_date_end %}
+                                                <i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_countdown_date_end|e('html_attr') }}"></i>
+                                            {% endif %}
                                         </label>
                                         <div class="col-sm-4">
                                             <input type="text" name="xd_checkout[countdown_date_end]" value="{{ xd_checkout.countdown_date_end }}" class="date form-control" data-date-format="YYYY-MM-DD HH:mm:ss"/>
@@ -964,7 +1075,10 @@
                                     <div class="row mb-4" id="countdown-time">
                                         <div class="form-group col-sm-12">
                                         <label class="col-sm-2 col-form-label" for="input-countdown-time">
-                                                <span title="{{ help_countdown_time }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_countdown_time }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                                <span class="title">{{ entry_countdown_time }}</span>
+                                                {% if help_countdown_time %}
+                                                    <i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_countdown_time|e('html_attr') }}"></i>
+                                                {% endif %}
                                             </label>
                                             <div class="col-sm-10">
                                                 <input type="text" name="xd_checkout[countdown_time]" value="{{ xd_checkout.countdown_time }}" class="form-control"/>
@@ -974,7 +1088,10 @@
                                     <div class="row mb-4">
                                         <div class="form-group col-sm-12">
                                         <label class="col-sm-2 col-form-label" for="input-countdown-text">
-                                                <span title="{{ help_countdown_text }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-placement="top" class="xd-help-tooltip">{{ entry_countdown_text }}<span class="xd-help-badge ms-1" aria-label="Help">?</span></span>
+                                                <span class="title">{{ entry_countdown_text }}</span>
+                                                {% if help_countdown_text %}
+                                                    <i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_countdown_text|e('html_attr') }}"></i>
+                                                {% endif %}
                                             </label>
                                             <div class="col-sm-10">
                                                 {% for language in languages %}
@@ -991,7 +1108,7 @@
                         </div>
                         <div class="tab-pane text-center" id="tab-analytics" role="tabpanel" aria-labelledby="tab-analytics-btn">
                             <div class="card xd-settings-card">
-                                <div class="card-header"><h3 class="card-title"><i class="ti ti-chart-line me-2"></i>{{ text_tab_analytics_heading }}</h3></div>
+                                <div class="card-header"><h3 class="card-title"><i class="bi bi-graph-up me-2"></i>{{ text_tab_analytics_heading }}</h3></div>
                                 <div class="card-body">
                                     {% if analytics %}
                                         <a href="{{ analytics }}" class="btn btn-lg btn-success">{{ text_recover_abandoned_cart }}</a>
@@ -1004,7 +1121,7 @@
                         </div>
                         <div class="tab-pane" id="tab-cities" role="tabpanel" aria-labelledby="tab-cities-btn">
                             <div class="card xd-settings-card">
-                                <div class="card-header"><h3 class="card-title"><i class="ti ti-building me-2"></i>{{ text_tab_cities_heading }}</h3></div>
+                                <div class="card-header"><h3 class="card-title"><i class="bi bi-building me-2"></i>{{ text_tab_cities_heading }}</h3></div>
                                 <div class="card-body">
                                     <div class="row mb-4">
                                         <label class="col-sm-2 col-form-label" for="input-cdek-client-id">
@@ -1035,7 +1152,7 @@
 
                                         <div class="col-sm-6 text-right">
                                             <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#uploadCitiesModal">
-                                                <i title="{{ entry_upload_cities }}" data-toggle="tooltip" class="ti ti-info-circle"></i> {{ entry_upload_cities }}
+                                                <i title="{{ entry_upload_cities }}" data-toggle="tooltip" class="bi bi-info-circle"></i> {{ entry_upload_cities }}
                                             </button>
                                         </div>
                                     </div>
@@ -1067,7 +1184,7 @@
                                                     <div class="input-group">
                                                         <input type="text" id="cities-capital-search" class="form-control" placeholder="{{ text_cities_capital_placeholder|e('html_attr') }}" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="cities-capital-suggestions" aria-expanded="false"/>
                                                         <button type="button" id="cities-capital-set" class="btn btn-primary" disabled="disabled">
-                                                            <i class="ti ti-map-pin me-1"></i>{{ text_cities_set_capital }}
+                                                            <i class="bi bi-geo-alt me-1"></i>{{ text_cities_set_capital }}
                                                         </button>
                                                     </div>
                                                     <ul id="cities-capital-suggestions" class="cities-capital-suggestions hidden" role="listbox"></ul>

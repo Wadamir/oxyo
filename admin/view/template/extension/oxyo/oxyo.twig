@@ -3,10 +3,10 @@
 	<div class="page-header xd-page-header">
 		<div class="container-fluid">
 			<div class="float-end xd-page-actions">
-				<button type="submit" form="form-oxyo" name="save_continue" value="1" data-toggle="tooltip" data-bs-toggle="tooltip" data-placement="top" title="{{ button_save_continue }}" class="btn btn-success"><i class="ti ti-device-floppy"></i></button>
-				<button type="submit" form="form-oxyo" name="save" value="1" data-toggle="tooltip" data-bs-toggle="tooltip" data-placement="top" title="{{ button_save_and_exit }}" class="btn btn-primary"><i class="ti ti-device-floppy"></i> <i class="ti ti-arrow-back"></i></button>
-				<a href="{{ cancel }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-placement="top" title="{{ button_cancel }}" class="btn btn-secondary"><i class="ti ti-arrow-back"></i></a>
-				<a href="http://oxyo.openthemer.com/help" target="_blank" data-toggle="tooltip" data-bs-toggle="tooltip" data-placement="top" title="{{ text_documentation }}" class="btn btn-secondary"><i class="ti ti-help-circle"></i></a>
+				<button type="submit" form="form-oxyo" name="save_continue" value="1" data-toggle="tooltip" data-bs-toggle="tooltip" data-placement="top" title="{{ button_save_continue }}" class="btn btn-icon btn-success"><i class="bi bi-floppy"></i></button>
+				<button type="submit" form="form-oxyo" name="save" value="1" data-toggle="tooltip" data-bs-toggle="tooltip" data-placement="top" title="{{ button_save_and_exit }}" class="btn btn-icon btn-primary"><i class="bi bi-floppy"></i>&nbsp;<i class="bi bi-arrow-return-left"></i></button>
+				<a href="{{ cancel }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-placement="top" title="{{ button_cancel }}" class="btn btn-icon btn-secondary"><i class="bi bi-arrow-return-left"></i></a>
+				<a href="http://oxyo.openthemer.com/help" target="_blank" data-toggle="tooltip" data-bs-toggle="tooltip" data-placement="top" title="{{ text_documentation }}" class="btn btn-icon btn-light"><i class="bi bi-card-checklist"></i></a>
 			</div>
 			<h1>{{ heading_title }}</h1>
 			<ol class="breadcrumb xd-breadcrumb">
@@ -30,12 +30,12 @@
 			<div class="card-header">
 				<div class="d-flex align-items-center justify-content-between flex-wrap gap-3 w-100">
 					<h3 class="card-title mb-0">
-						<i class="ti ti-settings me-2"></i>{{ heading_title }}
+						<i class="bi bi-gear"></i>
+                        {{ heading_title }}
+                        <span class="xd-oxyo-theme-version text-secondary d-none d-md-inline">{{ oxyo_theme_version }}</span>
 					</h3>
-
 					<div class="xd-oxyo-store-select d-flex align-items-center gap-2">
-						<span class="xd-oxyo-theme-version text-secondary d-none d-md-inline">{{ oxyo_theme_version }}</span>
-						<label class="col-form-label mb-0" for="input-store-id">{{ text_store }}</label>
+						<label class="col-form-label not-dotted mb-0" for="input-store-id">{{ text_store }}</label>
 						<select name="store_id" id="input-store-id" form="form-oxyo" class="form-select">
 							{% for result in stores %}
 								{% if result.store_id == store_id %}

@@ -3,9 +3,9 @@
 
 {# Product listing pages #}
 <div class="row mb-3">
-	<label class="col-sm-3 col-form-label"><span data-toggle="tooltip" title="{{ tooltip_product_listing }}">{{ text_product_listing }}</span>
+	<label class="col-sm-4 col-form-label"><span class="title">{{ text_product_listing }}</span>{% if tooltip_product_listing %}<i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ tooltip_product_listing|e('html_attr') }}"></i>{% endif %}
 	</label>
-	<div class="col-sm-9">
+	<div class="col-sm-8">
 		<select name="settings[oxyo][oxyo_titles_listings]" class="form-control">
 			<option value="default_bc"{% if oxyo_titles_listings == 'default_bc' %} selected="selected"{% endif %}>{{ option_default_boxed }}</option>
 			<option value="default_bc full_width_bc"{% if oxyo_titles_listings == 'default_bc full_width_bc' %} selected="selected"{% endif %}>{{ option_default_full }}</option>
@@ -45,10 +45,10 @@
 
 {# Back button #}
 <legend class="hidden d-none">{{ heading_back }}</legend>
-<div class="form-group hidden d-none">
-	<label class="col-sm-3 col-form-label">
-		<span data-toggle="tooltip" title="{{ tooltip_back }}">{{ text_back }}</span></label>
-	<div class="col-sm-9">
+<div class="row mb-3 hidden d-none">
+	<label class="col-sm-4 col-form-label">
+		<span class="title">{{ text_back }}</span>{% if tooltip_back %}<i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ tooltip_back|e('html_attr') }}"></i>{% endif %}</label>
+	<div class="col-sm-8">
 		<input type="hidden" name="settings[oxyo][oxyo_back_btn]" value="0">
 		<div class="form-check form-switch d-flex align-items-center gap-2 ps-0">
 			<input type="checkbox"

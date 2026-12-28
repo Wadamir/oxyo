@@ -4,8 +4,8 @@
 <br/>
 <div>{{ text_footer_custom_block_top_tooltip }}</div>
 <div class="row mb-3">
-	<label class="col-sm-3 col-form-label"><span>{{ text_footer_block_1_background_image }}</span></label>
-    <div class="col-sm-9">
+	<label class="col-sm-4 col-form-label"><span>{{ text_footer_block_1_background_image }}</span></label>
+    <div class="col-sm-8">
         <a href="" id="thumb-footer-block1-img" data-toggle="image" class="img-thumbnail">
             <img src="{{ footer_block_1_bg_thumb }}" alt="" title="" data-placeholder="{{ placeholder }}"/>
         </a>
@@ -13,9 +13,9 @@
     </div>
 </div>
 
-<div class="form-group">
-    <label class="col-sm-3 col-form-label"><span>{{ text_footer_block_1_display }}</span></label>
-    <div class="col-sm-9">
+<div class="row mb-3">
+    <label class="col-sm-4 col-form-label"><span>{{ text_footer_block_1_display }}</span></label>
+    <div class="col-sm-8">
         <select name="settings[oxyo][footer_block_1_display]" class="form-control">
             <option value="home" {% if footer_block_1_display == 'home' %}selected="selected"{% endif %}>{{ text_footer_block_1_display_home }}</option>
             <option value="all" {% if footer_block_1_display != 'home' %}selected="selected"{% endif %}>{{ text_footer_block_1_display_all }}</option>
@@ -23,9 +23,9 @@
     </div>
 </div>
 
-<div class="form-group">
-    <label class="col-sm-3 col-form-label"><span>{{ text_footer_block_1_full_width }}</span></label>
-	<div class="col-sm-9">
+<div class="row mb-3">
+    <label class="col-sm-4 col-form-label"><span>{{ text_footer_block_1_full_width }}</span></label>
+	<div class="col-sm-8">
 		<input type="hidden" name="settings[oxyo][footer_block_1_full_width]" value="0">
 		<div class="form-check form-switch d-flex align-items-center gap-2 ps-0">
 			<input type="checkbox"
@@ -42,8 +42,8 @@
 </div>
 
 <div class="row mb-3">
-	<label class="col-sm-3 col-form-label"><span>{{ text_footer_block_1_content_full_width }}</span></label>
-	<div class="col-sm-9">
+	<label class="col-sm-4 col-form-label"><span>{{ text_footer_block_1_content_full_width }}</span></label>
+	<div class="col-sm-8">
 		<input type="hidden" name="settings[oxyo][footer_block_1_content_full_width]" value="0">
 		<div class="form-check form-switch d-flex align-items-center gap-2 ps-0">
 			<input type="checkbox"
@@ -81,7 +81,7 @@
                 >{{ text_enable_editor }}</a>
             </div>
 
-            <div class="form-group">
+            <div class="row mb-3">
                 <div class="col-sm-12">
                     <textarea
                         id="editor-textarea-footer1-{{ language.language_id }}"
@@ -157,14 +157,14 @@
 {# Footer links switcher #}
 <!-- Hidden block -->
 <legend class="sub d-none hidden">{{ text_footer_links }}</legend>
-<div class="form-group d-none hidden">
-    <div class="col-sm-3">
-        <label class="control-label text-right p-0 w-100">
-            <span data-toggle="tooltip" title="{{ help_overwrite_footer_links }}">{{ entry_overwrite_footer_links }}</span>
+<div class="row mb-3 d-none hidden">
+    <div class="col-sm-4">
+        <label class="col-form-label text-right p-0 w-100">
+            <span class="title">{{ entry_overwrite_footer_links }}</span>{% if help_overwrite_footer_links %}<i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_overwrite_footer_links|e('html_attr') }}"></i>{% endif %}
         </label>
     </div>
 
-    <div class="col-sm-9">
+    <div class="col-sm-8">
         <input type="hidden" name="settings[oxyo][overwrite_footer_links]" value="0">
 
         <div class="form-check form-switch d-flex align-items-center gap-3 ps-0">
@@ -181,10 +181,10 @@
     </div>
 </div>
 <div id="custom_footer_links_holder" {% if overwrite_footer_links is defined and overwrite_footer_links == '1' %}style="display:block"{% else %}style="display:none"{% endif %}>
-    <div class="form-group">
-        <label class="col-sm-3 col-form-label"><span></span></label>
+    <div class="row mb-3">
+        <label class="col-sm-4 col-form-label"><span></span></label>
 
-        <div class="col-sm-9">
+        <div class="col-sm-8">
             <ul class="nav content-tabs" id="footer-column-tabs">
                 {% set footer_column_row = 1 %}
                 {% for oxyo_footer_column in oxyo_footer_columns %}
@@ -254,7 +254,7 @@
                                         <tr>
                                             <td width="48%"><h4>{{ text_column_links }}</h4></td>
                                             <td width="48%">
-                                                <span data-toggle="tooltip" title="{{ help_link_target }}">{{ text_link_target }}</span>
+                                                <span class="title">{{ text_link_target }}</span>{% if help_link_target %}<i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_link_target|e('html_attr') }}"></i>{% endif %}
                                             </td>
                                             <td width="4%">
                                                 <span style="white-space:nowrap">{{ column_sort_order }}</span>
@@ -359,9 +359,9 @@
             <div class="tab-pane" id="footer-block2-language{{ language.language_id }}">
                 <div>{{ text_footer_custom_block_right_tooltip }}</div>
 
-                <div class="form-group">
-                    <label class="col-sm-3 col-form-label"><span>{{ entry_heading }}</span></label>
-                    <div class="col-sm-9">
+                <div class="row mb-3">
+                    <label class="col-sm-4 col-form-label"><span>{{ entry_heading }}</span></label>
+                    <div class="col-sm-8">
                         <input
                             class="form-control"
                             name="settings[oxyo][footer_block_title][{{ language.language_id }}]"
@@ -378,7 +378,7 @@
                     >{{ text_enable_editor }}</a>
                 </div>
 
-                <div class="form-group">
+                <div class="row mb-3">
                     <div class="col-sm-12">
                         <textarea
                             id="editor-textarea-footer2-{{ language.language_id }}"
@@ -388,12 +388,12 @@
                     </div>
                 </div>
 
-                <div class="form-group hidden d-none">
-                    <label class="col-sm-3 col-form-label"><span data-toggle="tooltip" title="{{ help_contact_details }}">
+                <div class="row mb-3 hidden d-none">
+                    <label class="col-sm-4 col-form-label"><span class="title">
                             {{ text_contact_details }}
-                        </span></label>
+                        </span>{% if help_contact_details %}<i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_contact_details|e('html_attr') }}"></i>{% endif %}</label>
 
-                    <div class="col-sm-9">
+                    <div class="col-sm-8">
                         <input class="form-control" name="settings[oxyo][footer_infoline_1][{{ language.language_id }}]" value="{{ footer_infoline_1[language.language_id] ? footer_infoline_1[language.language_id] }}"/>
                         <input class="form-control" name="settings[oxyo][footer_infoline_2][{{ language.language_id }}]" value="{{ footer_infoline_2[language.language_id] ? footer_infoline_2[language.language_id] }}"/>
                         <input class="form-control" name="settings[oxyo][footer_infoline_3][{{ language.language_id }}]" value="{{ footer_infoline_3[language.language_id] ? footer_infoline_3[language.language_id] }}"/>
@@ -404,12 +404,12 @@
     </div>
 </div>
 
-<div class="form-group hidden d-none">
-    <label class="col-sm-3 col-form-label"><span data-toggle="tooltip" title="{{ help_payment_icons }}">
+<div class="row mb-3 hidden d-none">
+    <label class="col-sm-4 col-form-label"><span class="title">
             {{ entry_payment_icons }}
-        </span></label>
+        </span>{% if help_payment_icons %}<i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_payment_icons|e('html_attr') }}"></i>{% endif %}</label>
 
-    <div class="col-sm-9">
+    <div class="col-sm-8">
         <a href="" id="thumb-payment-img" data-toggle="image" class="img-thumbnail">
             <img src="{{ payment_thumb }}" alt="" title="" data-placeholder="{{ placeholder }}"/>
         </a>
@@ -419,12 +419,12 @@
 
 <legend class="sub">{{ text_footer_copyright_legend }}</legend>
 
-<div class="form-group">
-    <label class="col-sm-3 col-form-label"><span data-toggle="tooltip" title="{{ help_footer_copyright }}">
+<div class="row mb-3">
+    <label class="col-sm-4 col-form-label"><span class="title">
             {{ entry_footer_copyright }}
-        </span></label>
+        </span>{% if help_footer_copyright %}<i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_footer_copyright|e('html_attr') }}"></i>{% endif %}</label>
 
-    <div class="col-sm-9">
+    <div class="col-sm-8">
         {% for language in languages %}
             <div class="input-group">
                 <span class="input-group-addon">
@@ -480,7 +480,7 @@
 		html += '<thead>';
 		html += '<tr>';
 		html += '<td width="48%"><h4>{{ text_column_links }}</h4></td>';
-		html += '<td width="48%"><span data-toggle="tooltip" title="{{ help_link_target }}">{{ text_link_target }}</span></td>';
+		html += '<td width="48%"><span class="title">{{ text_link_target }}</span>{% if help_link_target %}<i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_link_target|e('html_attr') }}"></i>{% endif %}</td>';
 		html += '<td width="4%"><span style="white-space:nowrap">{{ column_sort_order }}</span></td>';
 		html += '</tr>';
 		html += '</thead>';

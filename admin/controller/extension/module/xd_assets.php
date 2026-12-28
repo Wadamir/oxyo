@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Shared asset loader for the XD modules (Bootstrap 5 + Tabler inside the OpenCart 3 shell).
  *
  * The admin shell stays on Bootstrap 3 / jQuery; only the module output uses Bootstrap 5.
  * Keeping the asset list in one place guarantees the same load order on every XD page:
  *
- *   styles : tabler -> vendors -> icons -> (legacy jQuery plugins) -> xd overrides -> module css
+ *   styles : tabler -> vendors -> icons (Bootstrap Icons) -> (legacy jQuery plugins) -> xd overrides -> module css
  *   scripts: bootstrap.bundle (BS5 JS) -> (legacy jQuery plugins) -> xd_bootstrap5 bridge -> module js
  *
  * Usage (plain require, nothing is registered in the OpenCart autoloader):
@@ -28,6 +29,8 @@ class XdAssets
         $options = array_merge(array(
             'bundle'      => true,
             'vendors'     => true,
+            'icons'       => true,
+            'tabler_icons' => false,
             'colorpicker' => false,
             'styles'      => array(),
             'scripts'     => array(),
@@ -37,8 +40,12 @@ class XdAssets
         $styles = array(
             'tabler'      => 'view/javascript/xd_modules/css/tabler.min.css',
             'vendors'     => 'view/javascript/xd_modules/css/tabler-vendors.min.css',
-            'icons'       => 'view/javascript/xd_modules/css/tabler-icons.min.css',
-            'colorpicker' => 'view/javascript/oxyo/css/bootstrap-colorpicker.min.css',
+            // Единственный разрешённый набор иконок в XD-модулях — Bootstrap Icons.
+            // Локальная копия: шрифт лежит в view/javascript/xd_modules/css/fonts/.
+            'icons'        => 'view/javascript/xd_modules/css/bootstrap-icons.min.css',
+            // Legacy-набор Tabler Icons: только для старых страниц, новым модулям не нужен.
+            'tabler_icons' => 'view/javascript/xd_modules/css/tabler-icons.min.css',
+            'colorpicker'  => 'view/javascript/oxyo/css/bootstrap-colorpicker.min.css',
             'variables'   => 'view/javascript/xd_modules/css/xd_variables.css',
             'bootstrap5'  => 'view/javascript/xd_modules/css/xd_bootstrap5.css',
         );
@@ -51,6 +58,14 @@ class XdAssets
             }
 
             if ($key === 'vendors' && !$options['vendors']) {
+                continue;
+            }
+
+            if ($key === 'icons' && !$options['icons']) {
+                continue;
+            }
+
+            if ($key === 'tabler_icons' && !$options['tabler_icons']) {
                 continue;
             }
 

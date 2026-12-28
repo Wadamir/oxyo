@@ -37,7 +37,7 @@
 </div>
 
 <legend class="sub">Layout</legend>
-<div class="form-group">
+<div class="row mb-3">
 	<label class="col-sm-3 col-form-label"><span>Layout Style</span></label>
 	<div class="col-sm-9">
 		<input type="hidden" name="settings[oxyo][oxyo_main_layout]" value="0">
@@ -67,8 +67,8 @@
 </div>
 
 <legend class="sub">Sticky Columns</legend>
-<div class="form-group">
-	<label class="col-sm-3 col-form-label"><span data-toggle="tooltip" title="Sticky columns stays within the viewport when scrolling down">Sticky Columns</span></label>
+<div class="row mb-3">
+	<label class="col-sm-3 col-form-label"><span class="title">Sticky Columns</span> <i class="bi bi-question-circle-fill" data-toggle="tooltip" title="Sticky columns stays within the viewport when scrolling down"></i></label>
 	<div class="col-sm-9">
 		<input type="hidden" name="settings[oxyo][oxyo_sticky_columns]" value="0">
 		<div class="form-check form-switch d-flex align-items-center gap-2 ps-0">
@@ -86,15 +86,15 @@
 </div>
 
 <div class="row mb-3">
-	<label class="col-sm-3 col-form-label"><span data-toggle="tooltip" title="Use offset if sticky header is enabled to avoid overlapping columns/header. Enter a value in pixels, for example 100">Sticky Offset Top</span></label>
+	<label class="col-sm-3 col-form-label"><span class="title">Sticky Offset Top</span> <i class="bi bi-question-circle-fill" data-toggle="tooltip" title="Use offset if sticky header is enabled to avoid overlapping columns/header. Enter a value in pixels, for example 100"></i></label>
 	<div class="col-sm-9 toggle-btn">
 		<input class="form-control" style="width:120px" name="settings[oxyo][oxyo_sticky_columns_offset]" value="{{ oxyo_sticky_columns_offset ? oxyo_sticky_columns_offset : '100' }}"/>
 	</div>
 </div>
 
 <legend class="sub">Widget Titles</legend>
-<div class="form-group">
-	<label class="col-sm-3 col-form-label"><span data-toggle="tooltip" title="Select heading style on modules">Widget heading style</span></label>
+<div class="row mb-3">
+	<label class="col-sm-3 col-form-label"><span class="title">Widget heading style</span> <i class="bi bi-question-circle-fill" data-toggle="tooltip" title="Select heading style on modules"></i></label>
 	<div class="col-sm-9">
 		<select name="settings[oxyo][oxyo_widget_title_style]" class="form-control">
 			<option value="0" {% if oxyo_widget_title_style == '0' %} selected="selected" {% endif %}>Style 1 - (Cross Separator)</option>
@@ -105,8 +105,8 @@
 </div>
 
 <legend class="sub">Product Listing Style</legend>
-<div class="form-group">
-	<label class="col-sm-3 col-form-label"><span data-toggle="tooltip" title="Select how to show products in product listings, like category pages, related products etc.">Product listing style</span></label>
+<div class="row mb-3">
+	<label class="col-sm-3 col-form-label"><span class="title">Product listing style</span> <i class="bi bi-question-circle-fill" data-toggle="tooltip" title="Select how to show products in product listings, like category pages, related products etc."></i></label>
 	<div class="col-sm-9">
 		<select name="settings[oxyo][oxyo_list_style]" class="form-control">
 			<option value="1" {% if oxyo_list_style == '1' %} selected="selected" {% endif %}>Style 1 - Default style</option>
@@ -119,8 +119,8 @@
 	</div>
 </div>
 
-<div class="form-group">
-	<label class="col-sm-3 col-form-label"><span data-toggle="tooltip" title="Show the first additional image when hovering a product">Swap image on hover</span></label>
+<div class="row mb-3">
+	<label class="col-sm-3 col-form-label"><span class="title">Swap image on hover</span> <i class="bi bi-question-circle-fill" data-toggle="tooltip" title="Show the first additional image when hovering a product"></i></label>
 	<div class="col-sm-9">
 		<input type="hidden" name="settings[oxyo][oxyo_thumb_swap]" value="0">
 		<div class="form-check form-switch d-flex align-items-center gap-2 ps-0">
@@ -138,7 +138,7 @@
 </div>
 
 <div class="row mb-3">
-	<label class="col-sm-3 col-form-label"><span data-toggle="tooltip" title="Keep the product names in listings within one line (using only CSS)">Cut product names</span></label>
+	<label class="col-sm-3 col-form-label"><span class="title">Cut product names</span> <i class="bi bi-question-circle-fill" data-toggle="tooltip" title="Keep the product names in listings within one line (using only CSS)"></i></label>
 	<div class="col-sm-9">
 		<input type="hidden" name="settings[oxyo][oxyo_cut_names]" value="0">
 		<div class="form-check form-switch d-flex align-items-center gap-2 ps-0">
@@ -156,7 +156,7 @@
 </div>
 
 <div class="row mb-3">
-	<label class="col-sm-3 col-form-label"><span data-toggle="tooltip" title="On smaller mobile devices, select to view 1 or 2 items per row">Minimum items per row</span></label>
+	<label class="col-sm-3 col-form-label"><span class="title">Minimum items per row</span> <i class="bi bi-question-circle-fill" data-toggle="tooltip" title="On smaller mobile devices, select to view 1 or 2 items per row"></i></label>
 	<div class="col-sm-9 toggle-btn both-blue">
 		<label><input type="radio" name="settings[oxyo][items_mobile_fw]" value="1" {% if items_mobile_fw == '1' %} checked="checked" {% endif %}/><span>1 item</span>
 		</label>
@@ -188,7 +188,7 @@
 
 	<legend class="third">Body Background (when using boxed layout)</legend>
 
-	<div class="form-group">
+	<div class="row mb-3">
 		<label class="col-sm-3 col-form-label"><span>Background</span></label>
 		<div class="col-sm-9">
 			<div class="input-group form-inline colorfield">
@@ -201,7 +201,7 @@
 	</div>
 
 
-	<div class="form-group">
+	<div class="row mb-3">
 		<label class="col-sm-3 col-form-label"><span>Background Image</span></label>
 		<div class="col-sm-9">
 			<div class="row">
@@ -255,7 +255,7 @@
 
 
 	<legend class="third">Top Line Promo Message</legend>
-	<div class="form-group">
+	<div class="row mb-3">
 		<label class="col-sm-3 col-form-label"><span>Background</span></label>
 		<div class="col-sm-9">
 			<div class="input-group form-inline colorfield">
@@ -267,7 +267,7 @@
 		</div>
 	</div>
 
-	<div class="form-group">
+	<div class="row mb-3">
 		<label class="col-sm-3 col-form-label"><span>Color</span></label>
 		<div class="col-sm-9">
 			<div class="input-group form-inline colorfield">
@@ -280,7 +280,7 @@
 	</div>
 
 	<legend class="third">Top Line</legend>
-	<div class="form-group">
+	<div class="row mb-3">
 		<label class="col-sm-3 col-form-label"><span>Background</span></label>
 		<div class="col-sm-9">
 			<div class="input-group form-inline colorfield">
@@ -292,7 +292,7 @@
 		</div>
 	</div>
 
-	<div class="form-group">
+	<div class="row mb-3">
 		<label class="col-sm-3 col-form-label"><span>Color</span></label>
 		<div class="col-sm-9">
 			<div class="input-group form-inline colorfield">
@@ -305,7 +305,7 @@
 	</div>
 
 	<legend class="third">Header Area</legend>
-	<div class="form-group">
+	<div class="row mb-3">
 		<label class="col-sm-3 col-form-label"><span>Background</span></label>
 		<div class="col-sm-9">
 			<div class="input-group form-inline colorfield">
@@ -317,7 +317,7 @@
 		</div>
 	</div>
 
-	<div class="form-group">
+	<div class="row mb-3">
 		<label class="col-sm-3 col-form-label"><span>Color</span></label>
 		<div class="col-sm-9">
 			<div class="input-group form-inline colorfield">
@@ -329,8 +329,8 @@
 		</div>
 	</div>
 
-	<div class="form-group">
-		<label class="col-sm-3 col-form-label"><span data-toggle="tooltip" title="Color on details in header, for example product counters">Header accent color</span></label>
+	<div class="row mb-3">
+		<label class="col-sm-3 col-form-label"><span class="title">Header accent color</span> <i class="bi bi-question-circle-fill" data-toggle="tooltip" title="Color on details in header, for example product counters"></i></label>
 		<div class="col-sm-9">
 			<div class="input-group form-inline colorfield">
 				<span class="input-group-addon">
@@ -342,7 +342,7 @@
 	</div>
 
 	<legend class="third">Menu</legend>
-	<div class="form-group">
+	<div class="row mb-3">
 		<label class="col-sm-3 col-form-label"><span>Background</span></label>
 		<div class="col-sm-9">
 			<div class="input-group form-inline colorfield">
@@ -354,7 +354,7 @@
 		</div>
 	</div>
 
-	<div class="form-group">
+	<div class="row mb-3">
 		<label class="col-sm-3 col-form-label"><span>Color</span></label>
 		<div class="col-sm-9">
 			<div class="input-group form-inline colorfield">
@@ -366,7 +366,7 @@
 		</div>
 	</div>
 
-    <div class="form-group">
+    <div class="row mb-3">
         <label class="col-sm-3 col-form-label"><span>Accent color</span></label>
         <div class="col-sm-9">
             <div class="input-group form-inline colorfield">
@@ -378,8 +378,8 @@
         </div>
     </div>
 
-	<div class="form-group">
-		<label class="col-sm-3 col-form-label"><span data-toggle="tooltip" title="(When using header 6)">Search field color scheme</span></label>
+	<div class="row mb-3">
+		<label class="col-sm-3 col-form-label"><span class="title">Search field color scheme</span> <i class="bi bi-question-circle-fill" data-toggle="tooltip" title="(When using header 6)"></i></label>
 		<div class="col-sm-9">
 			<select name="settings[oxyo][oxyo_search_scheme]" class="form-control">
 				<option value="dark-search" {% if oxyo_search_scheme == 'dark-search' %} selected="selected" {% endif %}>Dark</option>
@@ -388,7 +388,7 @@
 		</div>
 	</div>
 
-	<div class="form-group">
+	<div class="row mb-3">
 		<label class="col-sm-3 col-form-label"><span>Menu sale label</span></label>
 		<div class="col-sm-9">
 			<div class="input-group form-inline colorfield">
@@ -400,7 +400,7 @@
 		</div>
 	</div>
 
-	<div class="form-group">
+	<div class="row mb-3">
 		<label class="col-sm-3 col-form-label"><span>Menu new label</span></label>
 		<div class="col-sm-9">
 			<div class="input-group form-inline colorfield">
@@ -414,7 +414,7 @@
 
 	<legend class="third">Breadcrumbs (When Holding Titles)</legend>
 
-	<div class="form-group">
+	<div class="row mb-3">
 		<label class="col-sm-3 col-form-label"><span>Background</span></label>
 		<div class="col-sm-9">
 			<div class="input-group form-inline colorfield">
@@ -426,8 +426,8 @@
 		</div>
 	</div>
 
-	<div class="form-group">
-		<label class="col-sm-3 col-form-label"><br/><span data-toggle="tooltip" title="Inline titles helper">Background image</span></label>
+	<div class="row mb-3">
+		<label class="col-sm-3 col-form-label"><br/><span class="title">Background image</span> <i class="bi bi-question-circle-fill" data-toggle="tooltip" title="Inline titles helper"></i></label>
 		<div class="col-sm-9">
 			<div class="row">
 				<div class="col-sm-2">
@@ -477,7 +477,7 @@
 			</div>
 		</div>
 	</div>
-	<div class="form-group">
+	<div class="row mb-3">
 		<label class="col-sm-3 col-form-label"><span>Color</span></label>
 		<div class="col-sm-9">
 			<div class="input-group form-inline colorfield">
@@ -491,8 +491,8 @@
 
 
 	<legend class="third">Content Area</legend>
-	<div class="form-group">
-		<label class="col-sm-3 col-form-label"><span data-toggle="tooltip" title="Color when hovering links etc">Primary accent color</span></label>
+	<div class="row mb-3">
+		<label class="col-sm-3 col-form-label"><span class="title">Primary accent color</span> <i class="bi bi-question-circle-fill" data-toggle="tooltip" title="Color when hovering links etc"></i></label>
 		<div class="col-sm-9">
 			<div class="input-group form-inline colorfield">
 				<span class="input-group-addon">
@@ -503,8 +503,8 @@
 		</div>
 	</div>
 
-	<div class="form-group">
-		<label class="col-sm-3 col-form-label"><span data-toggle="tooltip" title="On produts in product listings and product pages">Sale badge background</span></label>
+	<div class="row mb-3">
+		<label class="col-sm-3 col-form-label"><span class="title">Sale badge background</span> <i class="bi bi-question-circle-fill" data-toggle="tooltip" title="On produts in product listings and product pages"></i></label>
 		<div class="col-sm-9">
 			<div class="input-group form-inline colorfield">
 				<span class="input-group-addon">
@@ -515,8 +515,8 @@
 		</div>
 	</div>
 
-	<div class="form-group">
-		<label class="col-sm-3 col-form-label"><span data-toggle="tooltip" title="On produts in product listings and product pages">Sale badge color</span></label>
+	<div class="row mb-3">
+		<label class="col-sm-3 col-form-label"><span class="title">Sale badge color</span> <i class="bi bi-question-circle-fill" data-toggle="tooltip" title="On produts in product listings and product pages"></i></label>
 		<div class="col-sm-9">
 			<div class="input-group form-inline colorfield">
 				<span class="input-group-addon">
@@ -527,8 +527,8 @@
 		</div>
 	</div>
 
-	<div class="form-group">
-		<label class="col-sm-3 col-form-label"><span data-toggle="tooltip" title="On produts in product listings and product pages">New badge background</span></label>
+	<div class="row mb-3">
+		<label class="col-sm-3 col-form-label"><span class="title">New badge background</span> <i class="bi bi-question-circle-fill" data-toggle="tooltip" title="On produts in product listings and product pages"></i></label>
 		<div class="col-sm-9">
 			<div class="input-group form-inline colorfield">
 				<span class="input-group-addon">
@@ -539,8 +539,8 @@
 		</div>
 	</div>
 
-	<div class="form-group">
-		<label class="col-sm-3 col-form-label"><span data-toggle="tooltip" title="On produts in product listings and product pages">New badge color</span></label>
+	<div class="row mb-3">
+		<label class="col-sm-3 col-form-label"><span class="title">New badge color</span> <i class="bi bi-question-circle-fill" data-toggle="tooltip" title="On produts in product listings and product pages"></i></label>
 		<div class="col-sm-9">
 			<div class="input-group form-inline colorfield">
 				<span class="input-group-addon">
@@ -551,7 +551,7 @@
 		</div>
 	</div>
 
-	<div class="form-group">
+	<div class="row mb-3">
 		<label class="col-sm-3 col-form-label"><span>Price color</span></label>
 		<div class="col-sm-9">
 			<div class="input-group form-inline colorfield">
@@ -563,8 +563,8 @@
 		</div>
 	</div>
 
-	<div class="form-group">
-		<label class="col-sm-3 col-form-label"><span data-toggle="tooltip" title="When using vertical mega menu modules, or when using header alternative 5">Vertical menu background</span></label>
+	<div class="row mb-3">
+		<label class="col-sm-3 col-form-label"><span class="title">Vertical menu background</span> <i class="bi bi-question-circle-fill" data-toggle="tooltip" title="When using vertical mega menu modules, or when using header alternative 5"></i></label>
 		<div class="col-sm-9">
 			<div class="input-group form-inline colorfield">
 				<span class="input-group-addon">
@@ -575,8 +575,8 @@
 		</div>
 	</div>
 
-	<div class="form-group">
-		<label class="col-sm-3 col-form-label"><span data-toggle="tooltip" title="When using vertical mega menu modules, or when using header alternative 5">Vertical menu background on hover</span></label>
+	<div class="row mb-3">
+		<label class="col-sm-3 col-form-label"><span class="title">Vertical menu background on hover</span> <i class="bi bi-question-circle-fill" data-toggle="tooltip" title="When using vertical mega menu modules, or when using header alternative 5"></i></label>
 		<div class="col-sm-9">
 			<div class="input-group form-inline colorfield">
 				<span class="input-group-addon">
@@ -589,7 +589,7 @@
 
 
 	<legend class="third">Buttons</legend>
-	<div class="form-group">
+	<div class="row mb-3">
 		<label class="col-sm-3 col-form-label"><span>Default buttons: Background</span></label>
 		<div class="col-sm-9">
 			<div class="input-group form-inline colorfield">
@@ -601,7 +601,7 @@
 		</div>
 	</div>
 
-	<div class="form-group">
+	<div class="row mb-3">
 		<label class="col-sm-3 col-form-label"><span>Default buttons: Color</span></label>
 		<div class="col-sm-9">
 			<div class="input-group form-inline colorfield">
@@ -613,7 +613,7 @@
 		</div>
 	</div>
 
-	<div class="form-group">
+	<div class="row mb-3">
 		<label class="col-sm-3 col-form-label"><span>Default buttons: Hover background</span></label>
 		<div class="col-sm-9">
 			<div class="input-group form-inline colorfield">
@@ -625,7 +625,7 @@
 		</div>
 	</div>
 
-	<div class="form-group">
+	<div class="row mb-3">
 		<label class="col-sm-3 col-form-label"><span>Default buttons: Hover color</span></label>
 		<div class="col-sm-9">
 			<div class="input-group form-inline colorfield">
@@ -637,7 +637,7 @@
 		</div>
 	</div>
 
-	<div class="form-group">
+	<div class="row mb-3">
 		<label class="col-sm-3 col-form-label"><span>Action buttons: Background</span></label>
 		<div class="col-sm-9">
 			<div class="input-group form-inline colorfield">
@@ -651,7 +651,7 @@
 
 
 	<legend class="third">Footer</legend>
-	<div class="form-group">
+	<div class="row mb-3">
 		<label class="col-sm-3 col-form-label"><span>Background</span></label>
 		<div class="col-sm-9">
 			<div class="input-group form-inline colorfield">
@@ -663,7 +663,7 @@
 		</div>
 	</div>
 
-	<div class="form-group">
+	<div class="row mb-3">
 		<label class="col-sm-3 col-form-label"><span>Color</span></label>
 		<div class="col-sm-9">
 			<div class="input-group form-inline colorfield">
@@ -675,7 +675,7 @@
 		</div>
 	</div>
 
-	<div class="form-group">
+	<div class="row mb-3">
 		<label class="col-sm-3 col-form-label"><span>Heading / Links separator color</span></label>
 		<div class="col-sm-9">
 			<div class="input-group form-inline colorfield">

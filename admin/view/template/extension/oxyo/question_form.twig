@@ -26,7 +26,7 @@
       <div class="panel-body">
         <form action="{{ action }}" method="post" enctype="multipart/form-data" id="form-question" class="form-horizontal">
           <div class="form-group required">
-            <label class="col-sm-2 control-label" for="input-author">{{ entry_author }}</label>
+            <label class="col-sm-2 col-form-label" for="input-author">{{ entry_author }}</label>
             <div class="col-sm-10">
               <input type="text" name="author" value="{{ author }}" placeholder="{{ entry_author }}" id="input-author" class="form-control" />
               {% if error_author %}
@@ -36,7 +36,7 @@
           </div>
           
           <div class="form-group required">
-            <label class="col-sm-2 control-label" for="input-email">{{ entry_email }}</label>
+            <label class="col-sm-2 col-form-label" for="input-email">{{ entry_email }}</label>
             <div class="col-sm-10">
               <input type="text" name="email" value="{{ email }}" placeholder="{{ entry_email }}" id="input-email" class="form-control" />
               {% if error_email %}
@@ -46,7 +46,7 @@
           </div>
           
           <div class="form-group required">
-            <label class="col-sm-2 control-label" for="input-product"><span data-toggle="tooltip" title="{{ help_product }}">{{ entry_product }}</span></label>
+            <label class="col-sm-2 col-form-label" for="input-product"><span class="title">{{ entry_product }}</span>{% if help_product %}<i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_product|e('html_attr') }}"></i>{% endif %}</label>
             <div class="col-sm-10">
               <input type="text" name="product" value="{{ product }}" placeholder="{{ entry_product }}" id="input-product" class="form-control" />
               <input type="hidden" name="product_id" value="{{ product_id}}" />
@@ -57,7 +57,7 @@
           </div>
           
           <div class="form-group required">
-            <label class="col-sm-2 control-label" for="input-text">{{ entry_text }}</label>
+            <label class="col-sm-2 col-form-label" for="input-text">{{ entry_text }}</label>
             <div class="col-sm-10">
               <textarea name="text" cols="60" rows="8" placeholder="{{ entry_text }}" id="input-text" class="form-control">{{ text }}</textarea>
               {% if error_text %}
@@ -67,7 +67,7 @@
           </div>
           
           <div class="form-group">
-            <label class="col-sm-2 control-label" for="input-text">{{ entry_answer }}</label>
+            <label class="col-sm-2 col-form-label" for="input-text">{{ entry_answer }}</label>
             <div class="col-sm-10">
               <textarea name="answer" cols="60" rows="8" placeholder="{{ entry_answer}}" id="input-answer" class="form-control">{{ answer }}</textarea>
             </div>
@@ -75,7 +75,7 @@
           
 
           <div class="form-group">
-            <label class="col-sm-2 control-label" for="input-status">{{ entry_status }}</label>
+            <label class="col-sm-2 col-form-label" for="input-status">{{ entry_status }}</label>
             <div class="col-sm-10">
               <select name="status" id="input-status" class="form-control">
                 {% if status %}
@@ -91,7 +91,7 @@
           
           
           <div class="form-group">
-            <label class="col-sm-2 control-label" for="input-status"><span data-toggle="tooltip" title="{{ entry_notify_help }}">{{ entry_notify }}</span></label>
+            <label class="col-sm-2 col-form-label" for="input-status"><span class="title">{{ entry_notify }}</span>{% if entry_notify_help %}<i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ entry_notify_help|e('html_attr') }}"></i>{% endif %}</label>
             <div class="col-sm-10">
               <select name="notify" id="input-notify" class="form-control">
                 {% if notify %}

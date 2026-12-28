@@ -48,7 +48,7 @@
 						{% for language in languages %}
 							<div class="tab-pane" id="language{{ language.language_id }}">
 								<div class="form-group required">
-									<label class="col-sm-2 control-label" for="input-name{{ language.language_id }}">{{ entry_name }}</label>
+									<label class="col-sm-2 col-form-label" for="input-name{{ language.language_id }}">{{ entry_name }}</label>
 									<div class="col-sm-10">
 										<input type="text" name="tab_description[{{ language.language_id }}][name]" value="{{ tab_description[language.language_id] ? tab_description[language.language_id].name }}" placeholder="{{ entry_name }}" id="input-name{{ language.language_id }}" class="form-control"/>
 										{% if error_name[language.language_id] %}
@@ -57,7 +57,7 @@
 									</div>
 								</div>
 								<div class="form-group">
-									<label class="col-sm-2 control-label" for="input-description{{ language.language_id }}">{{ entry_description }}</label>
+									<label class="col-sm-2 col-form-label" for="input-description{{ language.language_id }}">{{ entry_description }}</label>
 									<div class="col-sm-10">
 										<textarea name="tab_description[{{ language.language_id }}][description]" data-toggle="summernote" placeholder="{{ entry_description }}" id="input-description{{ language.language_id }}" class="form-control">{{ tab_description[language.language_id] ? tab_description[language.language_id].description }}</textarea>
 									</div>
@@ -66,8 +66,8 @@
 						{% endfor %}
 					</div>
 					<div class="form-group">
-						<label class="col-sm-2 control-label" for="input-status">
-							<span data-toggle="tooltip" title="{{ help_global }}">{{ entry_global }}</span>
+						<label class="col-sm-2 col-form-label" for="input-status">
+							<span class="title">{{ entry_global }}</span>{% if help_global %}<i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_global|e('html_attr') }}"></i>{% endif %}
 						</label>
 						<div class="col-sm-10">
 							<select name="global" id="input-global" class="form-control">
@@ -82,8 +82,8 @@
 						</div>
 					</div>
 					<div class="form-group">
-						<label class="col-sm-2 control-label" for="input-related">
-							<span data-toggle="tooltip" title="{{ help_related }}">{{ entry_related }}</span>
+						<label class="col-sm-2 col-form-label" for="input-related">
+							<span class="title">{{ entry_related }}</span>{% if help_related %}<i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_related|e('html_attr') }}"></i>{% endif %}
 						</label>
 						<div class="col-sm-10">
 							<input type="text" name="related" value="" placeholder="{{ entry_related }}" id="input-related" class="form-control"/>
@@ -99,8 +99,8 @@
 						</div>
 					</div>
 					<div class="form-group">
-						<label class="col-sm-2 control-label">
-							<span data-toggle="tooltip" title="{{ help_related }}">{{ entry_related_categories }}</span>
+						<label class="col-sm-2 col-form-label">
+							<span class="title">{{ entry_related_categories }}</span>{% if help_related %}<i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_related|e('html_attr') }}"></i>{% endif %}
 						</label>
 						<div class="col-sm-10">
 							<input type="text" name="related-categories" value="" placeholder="{{ entry_related_categories }}" class="form-control"/>
@@ -116,13 +116,13 @@
 						</div>
 					</div>
 					<div class="form-group">
-						<label class="col-sm-2 control-label" for="input-sort-order">{{ entry_sort_order }}</label>
+						<label class="col-sm-2 col-form-label" for="input-sort-order">{{ entry_sort_order }}</label>
 						<div class="col-sm-10">
 							<input type="text" name="sort_order" value="{{ sort_order }}" placeholder="{{ entry_sort_order }}" id="input-sort-order" class="form-control"/>
 						</div>
 					</div>
 					<div class="form-group">
-						<label class="col-sm-2 control-label" for="input-status">{{ entry_status }}</label>
+						<label class="col-sm-2 col-form-label" for="input-status">{{ entry_status }}</label>
 						<div class="col-sm-10">
 							<select name="status" id="input-status" class="form-control">
 								{% if status %}

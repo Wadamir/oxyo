@@ -133,9 +133,9 @@ $_['text_main_header_area']                 = 'Основная область �
 $_['entry_main_area_width']                 = 'Ширина основной области';
 $_['entry_main_header_height']              = 'Высота основной области';
 $_['help_main_header_height']               = 'Введите значение в пикселях, например 100';
-$_['text_desktop_view']                     = 'Десктопное отображение';
-$_['text_mobile_view']                      = 'Мобильное отображение';
-$_['text_sticky_header']                    = 'Прилипшая шапка';
+$_['text_desktop_view']                     = 'Десктоп';
+$_['text_mobile_view']                      = 'Мобильный';
+$_['text_sticky_header']                    = 'Прилипшая';
 $_['help_sticky_header']                    = 'Шапка остаётся закреплённой при прокрутке страницы';
 
 // Logo
@@ -233,6 +233,9 @@ $_['option_title_in_short']         = 'Заголовок внутри хлеб�
 $_['option_title_in_normal']        = 'Заголовок внутри хлебных крошек + нормальная высота';
 $_['option_title_in_tall']          = 'Заголовок внутри хлебных крошек + большая высота';
 $_['option_title_in_extra_tall']    = 'Заголовок внутри хлебных крошек + очень большая высота';
+
+$_['text_back_button']              = 'Кнопка "Назад"';
+$_['help_back_button']              = 'Добавляет кнопку "Назад" в хлебные крошки';
 
 
 

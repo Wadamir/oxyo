@@ -41,7 +41,9 @@ $data['stylesheet_version'] = is_file($stylesheet_path) ? filemtime($stylesheet_
 
 // Bootstrap Icons (per OpenCart conventions styles are added in the controller via document->addStyle).
 // Required for fallback icons such as <i class="bi bi-instagram"></i> in contacts, footer and mobile menu.
-$this->document->addStyle('https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css');
+// Local copy: the font lives next to the css in catalog/view/javascript/xd_modules/css/fonts/.
+// The catalog cannot reach admin/view/javascript, so the assets are duplicated here.
+$this->document->addStyle('catalog/view/javascript/xd_modules/css/bootstrap-icons.min.css');
 
 // Data for Oxyo Header
 $data['oxyo_header'] = $this->config->get('oxyo_header');
@@ -367,7 +369,7 @@ if (($this->config->get('primary_menu') > 0) || ($this->config->get('secondary_m
     $data['salebadge_status'] = $this->config->get('salebadge_status');
     $this->load->model('extension/oxyo/oxyo_megamenu');
     $data['lang_id'] = $this->config->get('config_language_id');
-    $data['logo_maxwidth'] = $this->config->get('logo_maxwidth');
+    $data['logo_max_width'] = $this->config->get('logo_max_width');
 }
 if ($this->config->get('primary_menu') > 0) {
     $data['primary_menu_desktop'] = $this->model_extension_oxyo_oxyo_megamenu->getMenu($this->config->get('primary_menu'), $mobile = false);
@@ -480,7 +482,7 @@ if ($mandatory_css_cached !== false && $mandatory_css_cached !== null) {
     $main_header_height = (int)$this->config->get('main_header_height');
     $header_h_sticky    = (int)$this->config->get('main_header_height_sticky');
     $header_h_mobile    = (int)$this->config->get('main_header_height_mobile');
-    $logo_maxwidth      = (int)$this->config->get('logo_maxwidth');
+    $logo_max_width      = (int)$this->config->get('logo_max_width');
 
     $mandatory_css = '';
     if ($top_line_height > 0) {
@@ -521,8 +523,8 @@ if ($mandatory_css_cached !== false && $mandatory_css_cached !== null) {
     if ($menu_height_sticky !== '' && $menu_height_sticky !== 'auto') {
         $mandatory_css .= '@media (min-width: 992px) {.sticky-enabled.sticky-active .header3 .sticky-header-placeholder,.sticky-enabled.offset250 .header5 .header-main {padding-bottom:' . $this->config->get('menu_height_sticky') . 'px;}}';
     }
-    if ($logo_maxwidth > 0) {
-        $mandatory_css .= '#logo img {max-width:' . $logo_maxwidth . 'px;}';
+    if ($logo_max_width > 0) {
+        $mandatory_css .= '#logo img {max-width:' . $logo_max_width . 'px;}';
     }
     $this->cache->set($mandatory_css_key, $mandatory_css);
     $data['oxyo_mandatory_css'] = $mandatory_css;

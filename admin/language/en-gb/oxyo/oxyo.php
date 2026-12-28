@@ -234,6 +234,9 @@ $_['option_title_in_normal']        = 'Page Title Inside Breadcrumb + Normal Hei
 $_['option_title_in_tall']          = 'Page Title Inside Breadcrumb + Tall Height';
 $_['option_title_in_extra_tall']    = 'Page Title Inside Breadcrumb + Extra Tall Height';
 
+$_['text_back_button']              = 'Back Button';
+$_['help_back_button']              = 'Adds a back button in the breadcrumbs';
+
 
 
 /*** Tab Product card settings ***/

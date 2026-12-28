@@ -11,7 +11,7 @@
                                 <span class="xd-review-author">{{ review.author }}</span>
                                 <div class="xd-review-stars">
                                     {% for star in 1..5 %}
-                                        {% if review.rating >= star %}<i class="fa fa-star"></i>{% else %}<i class="fa fa-star-o"></i>{% endif %}
+                                        {% if review.rating >= star %}<i class="bi bi-star-fill"></i>{% else %}<i class="bi bi-star"></i>{% endif %}
                                     {% endfor %}
                                 </div>
                             </div>
@@ -35,8 +35,8 @@
             </div>
             {% if reviews|length > 1 %}
                 <div class="xd-review-swiper-pager">
-                    <div class="xd-review-swiper-button-prev"><i class="fa fa-angle-left"></i></div>
-                    <div class="xd-review-swiper-button-next"><i class="fa fa-angle-right"></i></div>
+                    <div class="xd-review-swiper-button-prev"><i class="bi bi-chevron-left"></i></div>
+                    <div class="xd-review-swiper-button-next"><i class="bi bi-chevron-right"></i></div>
                 </div>
             {% endif %}
         </div>
@@ -50,7 +50,7 @@
                             <span class="xd-review-author">{{ review.author }}</span>
                             <div class="xd-review-stars">
                                 {% for star in 1..5 %}
-                                    {% if review.rating >= star %}<i class="fa fa-star"></i>{% else %}<i class="fa fa-star-o"></i>{% endif %}
+                                    {% if review.rating >= star %}<i class="bi bi-star-fill"></i>{% else %}<i class="bi bi-star"></i>{% endif %}
                                 {% endfor %}
                             </div>
                         </div>

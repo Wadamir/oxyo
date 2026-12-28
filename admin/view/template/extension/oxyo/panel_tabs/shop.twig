@@ -1,8 +1,8 @@
 <legend>{{ text_tab_shop }}</legend>
 
 <div class="row mb-3">
-	<label class="col-sm-3 col-form-label"><span>{{ text_theme_status }}</span></label>
-	<div class="col-sm-9">
+	<label class="col-sm-4 col-form-label"><span>{{ text_theme_status }}</span></label>
+	<div class="col-sm-8">
 		<input type="hidden" name="settings[theme_default][theme_default_directory]" value="default">
 		<div class="form-check form-switch d-flex align-items-center gap-2 ps-0">
 			<input type="checkbox"
@@ -54,22 +54,26 @@
     {% set tooltip = attribute(_context, 'entry_' ~ key ~ '_tooltip')|default('') %}
     {% set value = attribute(_context, key)|default('') %}
 
-    <div class="form-group new-form-group">
-        <label class="new-title">
+    <div class="row mb-3">
+        <label class="col-sm-4 col-form-label">
             <span class="title">{{ label }}</span>
             {% if tooltip %}
-                <i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ tooltip }}"></i>
+                <i class="bi bi-question-circle-fill" data-toggle="tooltip" data-placement="top" title="{{ tooltip|e('html_attr') }}" aria-label="{{ tooltip|e('html_attr') }}"></i>
             {% endif %}
         </label>
 
         {% if type == 'select' %}
-            <select class="form-control" name="settings[oxyo][{{ key }}]">
-                {% for opt in field.options %}
-                    <option value="{{ opt.value }}" {% if value == opt.value %}selected="selected"{% endif %}>{{ opt.text }}</option>
-                {% endfor %}
-            </select>
+            <div class="col-sm-8">
+                <select class="form-control" name="settings[oxyo][{{ key }}]">
+                    {% for opt in field.options %}
+                        <option value="{{ opt.value }}" {% if value == opt.value %}selected="selected"{% endif %}>{{ opt.text }}</option>
+                    {% endfor %}
+                </select>
+            </div>
         {% else %}
-            <input class="form-control" name="settings[oxyo][{{ key }}]" value="{{ value }}"/>
+            <div class="col-sm-8">
+                <input class="form-control" name="settings[oxyo][{{ key }}]" value="{{ value }}"/>
+            </div>
         {% endif %}
     </div>
 {% endfor %}
@@ -81,25 +85,31 @@
     <fieldset style="border: 1px solid #ddd; padding: 15px; margin-bottom: 15px; border-radius: 4px;">
         <legend class="sub" style="padding: 12px;">{{ text_dadata_account }} {{ account_index + 1 }}</legend>
         
-        <div class="form-group new-form-group">
-            <label class="new-title">
+        <div class="row mb-3">
+            <label class="col-sm-4 col-form-label">
                 <span class="title">{{ text_dadata_email }}</span>
             </label>
-            <input class="form-control" type="email" name="settings[oxyo][oxyo_dadata_accounts][{{ account_index }}][email]" value="{{ (oxyo_dadata_accounts[account_index].email|default(''))|e }}"/>
+            <div class="col-sm-8">
+                <input class="form-control" type="email" name="settings[oxyo][oxyo_dadata_accounts][{{ account_index }}][email]" value="{{ (oxyo_dadata_accounts[account_index].email|default(''))|e }}"/>
+            </div>
         </div>
         
-        <div class="form-group new-form-group">
-            <label class="new-title">
+        <div class="row mb-3">
+            <label class="col-sm-4 col-form-label">
                 <span class="title">{{ text_dadata_api_key }}</span>
             </label>
-            <input class="form-control" type="text" name="settings[oxyo][oxyo_dadata_accounts][{{ account_index }}][api_key]" value="{{ (oxyo_dadata_accounts[account_index].api_key|default(''))|e }}" placeholder="Replace with Dadata API key"/>
+            <div class="col-sm-8">
+                <input class="form-control" type="text" name="settings[oxyo][oxyo_dadata_accounts][{{ account_index }}][api_key]" value="{{ (oxyo_dadata_accounts[account_index].api_key|default(''))|e }}" placeholder="Replace with Dadata API key"/>
+            </div>
         </div>
         
-        <div class="form-group new-form-group">
-            <label class="new-title">
+        <div class="row mb-3">
+            <label class="col-sm-4 col-form-label">
                 <span class="title">{{ text_dadata_secret_key }}</span>
             </label>
-            <input class="form-control" type="text" name="settings[oxyo][oxyo_dadata_accounts][{{ account_index }}][secret_key]" value="{{ (oxyo_dadata_accounts[account_index].secret_key|default(''))|e }}" placeholder="Replace with Dadata secret key"/>
+            <div class="col-sm-8">
+                <input class="form-control" type="text" name="settings[oxyo][oxyo_dadata_accounts][{{ account_index }}][secret_key]" value="{{ (oxyo_dadata_accounts[account_index].secret_key|default(''))|e }}" placeholder="Replace with Dadata secret key"/>
+            </div>
         </div>
     </fieldset>
 {% endfor %}

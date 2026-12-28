@@ -236,15 +236,16 @@ html {
 }
 
 /* Labels and form controls */
-.xd-admin .col-form-label,
-.xd-admin .form-label {
+.col-form-label,
+.form-label {
     display: flex;
 
     flex-direction: row;
     flex-wrap: nowrap;
 
+    gap: 0.25em;
     align-content: center;
-    align-items: center;
+    align-items: flex-end;
     justify-content: flex-start;
 
     margin-bottom: 0;
@@ -256,26 +257,44 @@ html {
     line-height: var(--xd-label-line-height);
 }
 
-.xd-admin .col-form-label>span {
+.col-form-label>span {
     display: inline-block;
 
-    white-space: nowrap;
+    flex-shrink: 1;
+
+    /* Keep the label on one line while it fits: size to content, but never
+       wider than the column (34px = margin-left + min-width of the ::after line) */
+    width: max-content;
+    min-width: 0;
+    max-width: calc(100% - 34px);
+
+    text-wrap: pretty;
+    overflow-wrap: break-word;
+    white-space: normal;
 }
 
-.xd-admin .col-form-label:after,
-.xd-admin .form-label:after {
+.col-form-label:after,
+.form-label:after {
     display: block;
 
-    width: 100%;
+    flex: 1 1 auto;
+
+    min-width: 24px;
     height: 12px;
 
-    margin-left: 10px;
+    /* margin-left: 10px; */
 
     content: '';
 
     border-bottom: 1px dashed #666;
 }
 
+.col-form-label.not-dotted:after {
+    content: none;
+}
+
+/* Legacy: запись подсказки «текст + значок ?». В новых модулях используется
+   <span class="title"> + <i class="bi bi-question-circle-fill" data-toggle="tooltip">. */
 .xd-admin .xd-help-tooltip {
     position: relative;
 
@@ -334,6 +353,10 @@ html {
 
     margin-top: calc(var(--tblr-btn-input-padding-y) + var(--tblr-border-width));
     margin-bottom: calc(var(--tblr-btn-input-padding-y) + var(--tblr-border-width));
+}
+
+.form-check-label {
+    margin-bottom: 0;
 }
 
 /* Form check input */
@@ -429,6 +452,12 @@ html {
     --tblr-input-group-addon-font-size: 12px;
 }
 
+.colorfield .input-group-addon {
+    min-width: 34px;
+
+    padding: 6px;
+}
+
 /* Buttons */
 .btn {
     --tblr-btn-padding-x: 6px;
@@ -452,6 +481,14 @@ html {
 
 .btn>.ti {
     font-size: 16px;
+}
+
+.btn.btn-icon {
+    min-height: 30px;
+
+    padding: 0.25em 0.5em;
+
+    font-size: 14px;
 }
 
 /* Cards and panels */

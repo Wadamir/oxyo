@@ -3,8 +3,11 @@
 <!-- Hidden block -->
 <legend class="sub d-none hidden">{{ text_oxyo_legend_catalog_mode }}</legend>
 <div class="row mb-3 d-none hidden">
-	<label class="col-sm-3 col-form-label"><span data-toggle="tooltip" title="{{ help_oxyo_catalog_mode }}">{{ entry_oxyo_catalog_mode }}</span></label>
-	<div class="col-sm-9">
+	<label class="col-sm-4 col-form-label">
+		<span class="title">{{ entry_oxyo_catalog_mode }}</span>
+		{% if help_oxyo_catalog_mode %}<i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_oxyo_catalog_mode|e('html_attr') }}"></i>{% endif %}
+	</label>
+	<div class="col-sm-8">
 		<input type="hidden" name="settings[oxyo][catalog_mode]" value="0">
 		<div class="form-check form-switch d-flex align-items-center gap-2 ps-0">
 			<input type="checkbox"
@@ -22,8 +25,8 @@
 <!-- End of hidden block -->
 
 <div class="row mb-3">
-	<label class="col-sm-3 col-form-label"><span>{{ text_product_quickview_status }}</span></label>
-	<div class="col-sm-9">
+	<label class="col-sm-4 col-form-label"><span>{{ text_product_quickview_status }}</span></label>
+	<div class="col-sm-8">
 		<input type="hidden" name="settings[oxyo][quickview_status]" value="0">
 		<div class="form-check form-switch d-flex align-items-center gap-2 ps-0">
 			<input type="checkbox"
@@ -40,7 +43,7 @@
 </div>
 
 <!-- Stickers -->
-<div class="form-group">
+<div class="row mb-3">
 	<div class="col-sm-12">
 		<table id="oxyo_stickers_sale" class="table table-striped table-bordered">
 			<thead>
@@ -177,8 +180,8 @@
 
 <!-- Hidden block -->
 <div class="row mb-3 hidden d-none">
-	<label class="col-sm-3 col-form-label"><span>{{ entry_oxyo_sale_label }}</span></label>
-	<div class="col-sm-9">
+	<label class="col-sm-4 col-form-label"><span>{{ entry_oxyo_sale_label }}</span></label>
+	<div class="col-sm-8">
 		<select name="settings[oxyo][salebadge_status]" class="form-control">
 			<option value="0" {% if salebadge_status == '0' %} selected="selected" {% endif %}>{{ text_disabled }}</option>
 			<option value="1" {% if salebadge_status == '1' %} selected="selected" {% endif %}>{{ text_oxyo_sale_label_text }}</option>
@@ -186,15 +189,18 @@
 		</select>
 	</div>
 </div>
-<div class="form-group new-form-group hidden d-none">
-	<label class="col-sm-3 col-form-label"><span data-toggle="tooltip" title="{{ help_oxyo_new_label_period }}">{{ entry_oxyo_new_label_period }}</span></label>
-	<div class="col-sm-9">
+<div class="row mb-3 new-form-group hidden d-none">
+	<label class="col-sm-4 col-form-label">
+		<span class="title">{{ entry_oxyo_new_label_period }}</span>
+		{% if help_oxyo_new_label_period %}<i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_oxyo_new_label_period|e('html_attr') }}"></i>{% endif %}
+	</label>
+	<div class="col-sm-8">
 		<input class="form-control" name="settings[oxyo][newlabel_status]" value="{{ newlabel_status ? newlabel_status : '0' }}"/>
 	</div>
 </div>
-<div class="form-group new-form-group hidden d-none">
-	<label class="col-sm-3 col-form-label"><span>{{ entry_oxyo_out_of_stock_label }}</span></label>
-	<div class="col-sm-9">
+<div class="row mb-3 new-form-group hidden d-none">
+	<label class="col-sm-4 col-form-label"><span>{{ entry_oxyo_out_of_stock_label }}</span></label>
+	<div class="col-sm-8">
 		<input type="hidden" name="settings[oxyo][stock_badge_status]" value="0">
 		<div class="form-check form-switch d-flex align-items-center gap-2 ps-0">
 			<input type="checkbox"
@@ -214,8 +220,11 @@
 <!-- Hidden block -->
 <legend class="sub d-none hidden">{{ text_oxyo_legend_specials_countdown }}</legend>
 <div class="row mb-3 d-none hidden">
-	<label class="col-sm-3 col-form-label"><span data-toggle="tooltip" title="{{ help_oxyo_specials_countdown_status }}">{{ entry_oxyo_specials_countdown_status }}</span></label>
-	<div class="col-sm-9">
+	<label class="col-sm-4 col-form-label">
+		<span class="title">{{ entry_oxyo_specials_countdown_status }}</span>
+		{% if help_oxyo_specials_countdown_status %}<i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_oxyo_specials_countdown_status|e('html_attr') }}"></i>{% endif %}
+	</label>
+	<div class="col-sm-8">
 		<input type="hidden" name="settings[oxyo][countdown_status]" value="0">
 		<div class="form-check form-switch d-flex align-items-center gap-2 ps-0">
 			<input type="checkbox"
@@ -232,13 +241,12 @@
 </div>
 <!-- End of hidden block -->
 
-<div class="form-group select-group">
-	<div class="col-sm-3">
-		<p class="control-label">
-			<span data-toggle="tooltip" title="{{ text_cart_action_tooltip }}">{{ text_cart_action }}</span>
-		</p>
+<div class="row mb-3 select-group">
+	<div class="col-sm-4">
+		<span class="title">{{ text_cart_action }}</span>
+		{% if text_cart_action_tooltip %}<i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ text_cart_action_tooltip|e('html_attr') }}"></i>{% endif %}
 	</div>
-	<div class="col-sm-9 toggle-btn">
+	<div class="col-sm-8 toggle-btn">
 		<select name="settings[oxyo][oxyo_cart_action]" class="form-control">
 			<option value="0" {% if oxyo_cart_action == '0' %} selected="selected" {% endif %}>{{ text_cart_stay_notification }}</option>
 			<option value="redirect_cart" {% if oxyo_cart_action == 'redirect_cart' %} selected="selected" {% endif %}>{{ text_cart_redirect_cart }}</option>
@@ -248,8 +256,8 @@
 </div>
 
 <div class="row mb-3">
-	<label class="col-sm-3 col-form-label"><span>{{ entry_oxyo_out_of_stock_label }}</span></label>
-	<div class="col-sm-9">
+	<label class="col-sm-4 col-form-label"><span>{{ entry_oxyo_out_of_stock_label }}</span></label>
+	<div class="col-sm-8">
 		<input type="hidden" name="settings[oxyo][stock_badge_status]" value="0">
 		<div class="form-check form-switch d-flex align-items-center gap-2 ps-0">
 			<input type="checkbox"
@@ -266,8 +274,8 @@
 </div>
 
 <div class="row mb-3">
-	<label class="col-sm-3 col-form-label"><span>{{ text_buyoneclick_status }}</span></label>
-	<div class="col-sm-9">
+	<label class="col-sm-4 col-form-label"><span>{{ text_buyoneclick_status }}</span></label>
+	<div class="col-sm-8">
 		<input type="hidden" name="settings[oxyo][buyoneclick_status]" value="0">
 		<div class="form-check form-switch d-flex align-items-center gap-2 ps-0">
 			<input type="checkbox"
@@ -284,8 +292,8 @@
 </div>
 
 <div class="row mb-3">
-	<label class="col-sm-3 col-form-label"><span>{{ text_wb_status }}</span></label>
-	<div class="col-sm-9">
+	<label class="col-sm-4 col-form-label"><span>{{ text_wb_status }}</span></label>
+	<div class="col-sm-8">
 		<input type="hidden" name="settings[oxyo][wb_status]" value="0">
 		<div class="form-check form-switch d-flex align-items-center gap-2 ps-0">
 			<input type="checkbox"
@@ -302,8 +310,8 @@
 </div>
 
 <div class="row mb-3">
-	<label class="col-sm-3 col-form-label"><span>{{ text_wishlist_status }}</span></label>
-	<div class="col-sm-9">
+	<label class="col-sm-4 col-form-label"><span>{{ text_wishlist_status }}</span></label>
+	<div class="col-sm-8">
 		<input type="hidden" name="settings[oxyo][wishlist_status]" value="0">
 		<div class="form-check form-switch d-flex align-items-center gap-2 ps-0">
 			<input type="checkbox"
@@ -321,7 +329,10 @@
 
 <!-- Hidden block -->
 <div class="row mb-3 d-none hidden">
-	<label class="col-sm-3 col-form-label"><span data-toggle="tooltip" title="{{ help_oxyo_wishlist_action }}">{{ entry_oxyo_wishlist_action }}</span></label>
+	<label class="col-sm-4 col-form-label">
+		<span class="title">{{ entry_oxyo_wishlist_action }}</span>
+		{% if help_oxyo_wishlist_action %}<i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_oxyo_wishlist_action|e('html_attr') }}"></i>{% endif %}
+	</label>
 	<div class="col-sm-9 toggle-btn">
 		<select name="settings[oxyo][oxyo_wishlist_action]" class="form-control">
 			<option value="0" {% if oxyo_wishlist_action == '0' %} selected="selected" {% endif %}>{{ text_oxyo_wishlist_action_stay }}</option>
@@ -333,8 +344,8 @@
 
 
 <div class="row mb-3">
-	<label class="col-sm-3 col-form-label"><span>{{ text_compare_status }}</span></label>
-	<div class="col-sm-9">
+	<label class="col-sm-4 col-form-label"><span>{{ text_compare_status }}</span></label>
+	<div class="col-sm-8">
 		<input type="hidden" name="settings[oxyo][compare_status]" value="0">
 		<div class="form-check form-switch d-flex align-items-center gap-2 ps-0">
 			<input type="checkbox"
@@ -352,8 +363,11 @@
 
 
 <!-- Hidden block -->
-<div class="form-group d-none hidden">
-	<label class="col-sm-3 col-form-label"><span data-toggle="tooltip" title="{{ help_oxyo_compare_action }}">{{ entry_oxyo_compare_action }}</span></label>
+<div class="row mb-3 d-none hidden">
+	<label class="col-sm-4 col-form-label">
+		<span class="title">{{ entry_oxyo_compare_action }}</span>
+		{% if help_oxyo_compare_action %}<i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_oxyo_compare_action|e('html_attr') }}"></i>{% endif %}
+	</label>
 	<div class="col-sm-9 toggle-btn">
 		<select name="settings[oxyo][oxyo_compare_action]" class="form-control">
 			<option value="0" {% if oxyo_compare_action == '0' %} selected="selected" {% endif %}>{{ text_oxyo_compare_action_stay }}</option>
@@ -366,9 +380,9 @@
 
 <!-- Hidden block -->
 <legend class="sub d-none hidden">{{ text_oxyo_legend_product_images }}</legend>
-<div class="form-group d-none hidden">
-	<label class="col-sm-3 col-form-label"><span>{{ entry_oxyo_images_layout }}</span></label>
-	<div class="col-sm-9">
+<div class="row mb-3 d-none hidden">
+	<label class="col-sm-4 col-form-label"><span>{{ entry_oxyo_images_layout }}</span></label>
+	<div class="col-sm-8">
 		<select name="settings[oxyo][product_layout]" class="form-control">
 			<option value="images-left" {% if product_layout == 'images-left' %} selected="selected" {% endif %}>{{ text_oxyo_images_left }}</option>
 			<option value="images-bottom" {% if product_layout == 'images-bottom' %} selected="selected" {% endif %}>{{ text_oxyo_images_bottom }}</option>
@@ -376,9 +390,9 @@
 		</select>
 	</div>
 </div>
-<div class="form-group d-none hidden">
-	<label class="col-sm-3 col-form-label"><span>{{ entry_oxyo_hover_zoom }}</span></label>
-	<div class="col-sm-9">
+<div class="row mb-3 d-none hidden">
+	<label class="col-sm-4 col-form-label"><span>{{ entry_oxyo_hover_zoom }}</span></label>
+	<div class="col-sm-8">
 		<input type="hidden" name="settings[oxyo][oxyo_hover_zoom]" value="0">
 		<div class="form-check form-switch d-flex align-items-center gap-2 ps-0">
 			<input type="checkbox"
@@ -402,10 +416,11 @@
 
 
 <div class="row mb-3">
-	<label class="col-sm-3 col-form-label">
-		<span data-toggle="tooltip" title="{{ help_oxyo_view_meta_description }}">{{ entry_oxyo_view_meta_description }}</span>
+	<label class="col-sm-4 col-form-label">
+		<span class="title">{{ entry_oxyo_view_meta_description }}</span>
+		{% if help_oxyo_view_meta_description %}<i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_oxyo_view_meta_description|e('html_attr') }}"></i>{% endif %}
 	</label>
-	<div class="col-sm-9">
+	<div class="col-sm-8">
 		<input type="hidden" name="settings[oxyo][meta_description_status]" value="0">
 		<div class="form-check form-switch d-flex align-items-center gap-2 ps-0">
 			<input type="checkbox"
@@ -423,8 +438,11 @@
 
 
 <div class="row mb-3">
-	<label class="col-sm-3 col-form-label"><span data-toggle="tooltip" title="{{ help_oxyo_product_page_countdown }}">{{ entry_oxyo_product_page_countdown }}</span></label>
-	<div class="col-sm-9">
+	<label class="col-sm-4 col-form-label">
+		<span class="title">{{ entry_oxyo_product_page_countdown }}</span>
+		{% if help_oxyo_product_page_countdown %}<i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_oxyo_product_page_countdown|e('html_attr') }}"></i>{% endif %}
+	</label>
+	<div class="col-sm-8">
 		<input type="hidden" name="settings[oxyo][product_page_countdown]" value="0">
 		<div class="form-check form-switch d-flex align-items-center gap-2 ps-0">
 			<input type="checkbox"
@@ -442,8 +460,8 @@
 
 
 <div class="row mb-3">
-	<label class="col-sm-3 col-form-label"><span>{{ entry_oxyo_share_buttons }}</span></label>
-	<div class="col-sm-9">
+	<label class="col-sm-4 col-form-label"><span>{{ entry_oxyo_share_buttons }}</span></label>
+	<div class="col-sm-8">
 		<input type="hidden" name="settings[oxyo][oxyo_share_btn]" value="0">
 		<div class="form-check form-switch d-flex align-items-center gap-2 ps-0">
 			<input type="checkbox"
@@ -462,8 +480,8 @@
 
 <!-- Hidden block -->
 <div class="row mb-3 d-none hidden">
-	<label class="col-sm-3 col-form-label"><span>{{ entry_oxyo_sharing_style }}</span></label>
-	<div class="col-sm-9">
+	<label class="col-sm-4 col-form-label"><span>{{ entry_oxyo_sharing_style }}</span></label>
+	<div class="col-sm-8">
 		<select name="settings[oxyo][oxyo_sharing_style]" class="form-control">
 			<option value="small" {% if oxyo_sharing_style == 'small' %} selected="selected" {% endif %}>{{ text_oxyo_sharing_style_default }}</option>
 			<option value="large" {% if oxyo_sharing_style == 'large' %} selected="selected" {% endif %}>{{ text_oxyo_sharing_style_large }}</option>
@@ -474,8 +492,11 @@
 
 
 <div class="row mb-3">
-	<label class="col-sm-3 col-form-label"><span data-toggle="tooltip" title="{{ help_oxyo_ex_tax_status }}">{{ entry_oxyo_ex_tax_status }}</span></label>
-	<div class="col-sm-9">
+	<label class="col-sm-4 col-form-label">
+		<span class="title">{{ entry_oxyo_ex_tax_status }}</span>
+		{% if help_oxyo_ex_tax_status %}<i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_oxyo_ex_tax_status|e('html_attr') }}"></i>{% endif %}
+	</label>
+	<div class="col-sm-8">
 		<input type="hidden" name="settings[oxyo][ex_tax_status]" value="0">
 		<div class="form-check form-switch d-flex align-items-center gap-2 ps-0">
 			<input type="checkbox"
@@ -493,8 +514,11 @@
 
 
 <div class="row mb-3">
-	<label class="col-sm-3 col-form-label"><span data-toggle="tooltip" title="{{ help_oxyo_live_price_update }}">{{ entry_oxyo_live_price_update }}</span></label>
-	<div class="col-sm-9">
+	<label class="col-sm-4 col-form-label">
+		<span class="title">{{ entry_oxyo_live_price_update }}</span>
+		{% if help_oxyo_live_price_update %}<i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_oxyo_live_price_update|e('html_attr') }}"></i>{% endif %}
+	</label>
+	<div class="col-sm-8">
 		<input type="hidden" name="settings[oxyo][oxyo_price_update]" value="0">
 		<div class="form-check form-switch d-flex align-items-center gap-2 ps-0">
 			<input type="checkbox"
@@ -537,18 +561,18 @@
 
 <!-- Hidden block -->
 <legend class="sub d-none hidden">{{ text_oxyo_legend_product_tabs }}</legend>
-<div class="form-group d-none hidden">
-	<label class="col-sm-3 col-form-label"><span>{{ entry_oxyo_tabs_layout }}</span></label>
-	<div class="col-sm-9">
+<div class="row mb-3 d-none hidden">
+	<label class="col-sm-4 col-form-label"><span>{{ entry_oxyo_tabs_layout }}</span></label>
+	<div class="col-sm-8">
 		<select name="settings[oxyo][full_width_tabs]" class="form-control">
 			<option value="1" {% if full_width_tabs == '1' %} selected="selected" {% endif %}>{{ text_oxyo_tabs_full_width }}</option>
 			<option value="0" {% if full_width_tabs == '0' %} selected="selected" {% endif %}>{{ text_oxyo_tabs_inline }}</option>
 		</select>
 	</div>
 </div>
-<div class="form-group d-none hidden">
-	<label class="col-sm-3 col-form-label"><span>{{ entry_oxyo_tabs_style }}</span></label>
-	<div class="col-sm-9">
+<div class="row mb-3 d-none hidden">
+	<label class="col-sm-4 col-form-label"><span>{{ entry_oxyo_tabs_style }}</span></label>
+	<div class="col-sm-8">
 		<select name="settings[oxyo][product_tabs_style]" class="form-control">
 			<option value="" {% if product_tabs_style == '' %} selected="selected" {% endif %}>{{ text_oxyo_tabs_style_default }}</option>
 			<option value="nav-tabs-lg text-center" {% if product_tabs_style == 'nav-tabs-lg text-center' %} selected="selected" {% endif %}>{{ text_oxyo_tabs_style_centered_lg }}</option>
@@ -561,9 +585,9 @@
 
 <!-- Hidden block -->
 <legend class="sub d-none hidden">{{ text_oxyo_legend_product_questions }}</legend>
-<div class="form-group d-none hidden">
-	<label class="col-sm-3 col-form-label"><span data-toggle="tooltip" title="{{ help_oxyo_product_question_status }}">{{ entry_oxyo_product_question_status }}</span></label>
-	<div class="col-sm-9">
+<div class="row mb-3 d-none hidden">
+	<label class="col-sm-4 col-form-label"><span class="title">{{ entry_oxyo_product_question_status }}</span>{% if help_oxyo_product_question_status %}<i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_oxyo_product_question_status|e('html_attr') }}"></i>{% endif %}</label>
+	<div class="col-sm-8">
 		<input type="hidden" name="settings[oxyo][product_question_status]" value="0">
 		<div class="form-check form-switch d-flex align-items-center gap-2 ps-0">
 			<input type="checkbox"
@@ -578,9 +602,9 @@
 		</div>
 	</div>
 </div>
-<div class="form-group d-none hidden">
-	<label class="col-sm-3 col-form-label"><span>{{ entry_oxyo_questions_per_page }}</span></label>
-	<div class="col-sm-9">
+<div class="row mb-3 d-none hidden">
+	<label class="col-sm-4 col-form-label"><span>{{ entry_oxyo_questions_per_page }}</span></label>
+	<div class="col-sm-8">
 		<input class="form-control" name="settings[oxyo][questions_per_page]" value="{{ questions_per_page ? questions_per_page : '5' }}"/>
 	</div>
 </div>
@@ -589,8 +613,8 @@
 
 <!-- Hidden block -->
 <div class="row mb-3 d-none hidden">
-	<label class="col-sm-3 col-form-label"><span data-toggle="tooltip" title="{{ help_oxyo_questions_new_status }}">{{ entry_oxyo_questions_new_status }}</span></label>
-	<div class="col-sm-9">
+	<label class="col-sm-4 col-form-label"><span class="title">{{ entry_oxyo_questions_new_status }}</span>{% if help_oxyo_questions_new_status %}<i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_oxyo_questions_new_status|e('html_attr') }}"></i>{% endif %}</label>
+	<div class="col-sm-8">
 		<input type="hidden" name="settings[oxyo][questions_new_status]" value="0">
 		<div class="form-check form-switch d-flex align-items-center gap-2 ps-0">
 			<input type="checkbox"
@@ -610,9 +634,9 @@
 
 <!-- Hidden block -->
 <legend class="sub d-none hidden">{{ text_oxyo_legend_related_products }}</legend>
-<div class="form-group d-none hidden">
-	<label class="col-sm-3 col-form-label"><span>{{ entry_oxyo_related_products_per_row }}</span></label>
-	<div class="col-sm-9">
+<div class="row mb-3 d-none hidden">
+	<label class="col-sm-4 col-form-label"><span>{{ entry_oxyo_related_products_per_row }}</span></label>
+	<div class="col-sm-8">
 		<select name="settings[oxyo][oxyo_rel_prod_grid]" class="form-control">
 			<option value="2" {% if oxyo_rel_prod_grid == '2' %} selected="selected" {% endif %}>2</option>
 			<option value="3" {% if oxyo_rel_prod_grid == '3' %} selected="selected" {% endif %}>3</option>

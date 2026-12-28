@@ -3,9 +3,9 @@
     <div class="page-header xd-page-header">
         <div class="container-fluid">
             <div class="float-end xd-page-actions">
-                <button type="submit" form="form-module" name="save_continue" value="1" data-toggle="tooltip" data-bs-toggle="tooltip" data-placement="top" title="{{ button_save_continue }}" class="btn btn-success"><i class="ti ti-device-floppy"></i></button>
-                <button type="submit" form="form-module" name="save" value="1" data-toggle="tooltip" data-bs-toggle="tooltip" data-placement="top" title="{{ button_save_and_cancel }}" class="btn btn-primary"><i class="ti ti-device-floppy"></i> <i class="ti ti-arrow-back"></i></button>
-                <a href="{{ cancel }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-placement="top" title="{{ button_cancel }}" class="btn btn-secondary"><i class="ti ti-arrow-back"></i></a>
+                <button type="submit" form="form-module" name="save_continue" value="1" data-toggle="tooltip" data-bs-toggle="tooltip" data-placement="top" title="{{ button_save_continue }}" class="btn btn-success"><i class="bi bi-floppy"></i></button>
+                <button type="submit" form="form-module" name="save" value="1" data-toggle="tooltip" data-bs-toggle="tooltip" data-placement="top" title="{{ button_save_and_cancel }}" class="btn btn-primary"><i class="bi bi-floppy"></i> <i class="bi bi-arrow-left"></i></button>
+                <a href="{{ cancel }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-placement="top" title="{{ button_cancel }}" class="btn btn-secondary"><i class="bi bi-arrow-left"></i></a>
             </div>
             <h1>{{ heading_title }}</h1>
             <ol class="breadcrumb xd-breadcrumb">
@@ -17,14 +17,14 @@
     </div>
     <div class="container-fluid">
         {% if error_warning %}
-            <div class="alert alert-danger alert-dismissible" role="alert"><i class="ti ti-alert-circle me-2"></i>{{ error_warning }}<button type="button" class="btn-close" data-dismiss="alert" data-bs-dismiss="alert" aria-label="Close"></button></div>
+            <div class="alert alert-danger alert-dismissible" role="alert"><i class="bi bi-exclamation-circle me-2"></i>{{ error_warning }}<button type="button" class="btn-close" data-dismiss="alert" data-bs-dismiss="alert" aria-label="Close"></button></div>
         {% endif %}
         {% if success %}
-            <div class="alert alert-success alert-dismissible" role="alert"><i class="ti ti-circle-check me-2"></i>{{ success }}<button type="button" class="btn-close" data-dismiss="alert" data-bs-dismiss="alert" aria-label="Close"></button></div>
+            <div class="alert alert-success alert-dismissible" role="alert"><i class="bi bi-check-circle me-2"></i>{{ success }}<button type="button" class="btn-close" data-dismiss="alert" data-bs-dismiss="alert" aria-label="Close"></button></div>
         {% endif %}
 
         <div class="card xd-settings-card">
-            <div class="card-header"><h3 class="card-title"><i class="ti ti-pencil me-2"></i>{{ text_edit }}</h3></div>
+            <div class="card-header"><h3 class="card-title"><i class="bi bi-pencil me-2"></i>{{ text_edit }}</h3></div>
             <div class="card-body">
                 <form action="{{ action }}" method="post" enctype="multipart/form-data" id="form-module">
                     <div class="row mb-4">
@@ -110,7 +110,7 @@
                                             <span class="input-group-text xd-color-swatch" role="button" tabindex="0" aria-label="{{ entry_background_color }}"></span>
                                             <input type="text" name="xd_before_after[background_color]" value="{{ background_color }}" id="input-background-color" class="form-control xd-color-value" spellcheck="false" autocomplete="off">
                                             <button type="button" class="btn btn-danger xd-reset-color" data-target="#input-background-color" data-toggle="tooltip" data-bs-toggle="tooltip" data-placement="top" title="{{ button_reset_color }}">
-                                                <i class="ti ti-trash"></i>
+                                                <i class="bi bi-trash"></i>
                                             </button>
                                         </div>
                                         <label class="form-label mb-0" for="input-background-color">{{ entry_background_color_short }}</label>
@@ -122,7 +122,7 @@
                                             <span class="input-group-text xd-color-swatch" role="button" tabindex="0" aria-label="{{ entry_text_color }}"></span>
                                             <input type="text" name="xd_before_after[text_color]" value="{{ text_color }}" id="input-text-color" class="form-control xd-color-value" spellcheck="false" autocomplete="off">
                                             <button type="button" class="btn btn-danger xd-reset-color" data-target="#input-text-color" data-toggle="tooltip" data-bs-toggle="tooltip" data-placement="top" title="{{ button_reset_color }}">
-                                                <i class="ti ti-trash"></i>
+                                                <i class="bi bi-trash"></i>
                                             </button>
                                         </div>
                                         <label class="form-label mb-0" for="input-text-color">{{ entry_text_color }}</label>
@@ -166,7 +166,7 @@
                                                 </td>
                                                 <td class="text-end"><input type="text" name="xd_before_after[items][{{ item_row }}][sort_order]" value="{{ item.sort_order }}" placeholder="{{ entry_sort_order }}" class="form-control"></td>
                                                 <td class="text-start">
-                                                    <button type="button" onclick="$('#xd-item-row{{ item_row }}').remove();" data-toggle="tooltip" data-bs-toggle="tooltip" data-placement="top" title="{{ button_remove }}" class="btn btn-danger"><i class="ti ti-minus"></i></button>
+                                                    <button type="button" onclick="$('#xd-item-row{{ item_row }}').remove();" data-toggle="tooltip" data-bs-toggle="tooltip" data-placement="top" title="{{ button_remove }}" class="btn btn-danger"><i class="bi bi-dash-lg"></i></button>
                                                 </td>
                                             </tr>
                                             {% set item_row = item_row + 1 %}
@@ -176,7 +176,7 @@
                                         <tr>
                                             <td colspan="3"></td>
                                             <td class="text-start">
-                                                <button type="button" onclick="addXdItem();" data-toggle="tooltip" data-bs-toggle="tooltip" data-placement="top" title="{{ button_image_add }}" class="btn btn-primary"><i class="ti ti-plus"></i></button>
+                                                <button type="button" onclick="addXdItem();" data-toggle="tooltip" data-bs-toggle="tooltip" data-placement="top" title="{{ button_image_add }}" class="btn btn-primary"><i class="bi bi-plus-lg"></i></button>
                                             </td>
                                         </tr>
                                     </tfoot>
@@ -328,7 +328,7 @@ function addXdItem() {
   html += '<td class="text-start"><a href="" id="thumb-before' + xdItemRow + '" data-toggle="image" class="img-thumbnail"><img src="{{ placeholder|escape('js') }}" alt="" title="" data-placeholder="{{ placeholder|escape('js') }}"></a><input type="hidden" name="xd_before_after[items][' + xdItemRow + '][before_image]" value="" id="input-before' + xdItemRow + '"><input type="hidden" name="xd_before_after[items][' + xdItemRow + '][xd_before_after_id]" value="0"></td>';
   html += '<td class="text-start"><a href="" id="thumb-after' + xdItemRow + '" data-toggle="image" class="img-thumbnail"><img src="{{ placeholder|escape('js') }}" alt="" title="" data-placeholder="{{ placeholder|escape('js') }}"></a><input type="hidden" name="xd_before_after[items][' + xdItemRow + '][after_image]" value="" id="input-after' + xdItemRow + '"></td>';
   html += '<td class="text-end"><input type="text" name="xd_before_after[items][' + xdItemRow + '][sort_order]" value="0" placeholder="{{ entry_sort_order|escape('js') }}" class="form-control"></td>';
-  html += '<td class="text-start"><button type="button" onclick="$(\'#xd-item-row' + xdItemRow + '\').remove();" data-toggle="tooltip" data-bs-toggle="tooltip" data-placement="top" title="{{ button_remove|escape('js') }}" class="btn btn-danger"><i class="ti ti-minus"></i></button></td>';
+  html += '<td class="text-start"><button type="button" onclick="$(\'#xd-item-row' + xdItemRow + '\').remove();" data-toggle="tooltip" data-bs-toggle="tooltip" data-placement="top" title="{{ button_remove|escape('js') }}" class="btn btn-danger"><i class="bi bi-dash-lg"></i></button></td>';
   html += '</tr>';
 
   $('#xd-before-after-items tbody').append(html);

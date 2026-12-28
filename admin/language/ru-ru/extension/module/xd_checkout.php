@@ -31,6 +31,7 @@ $_['text_default_store'] = 'Магазин по умолчанию';
 $_['text_extension'] = 'Расширения';
 $_['text_success'] = 'Успешно: Вы изменили модуль XD Оформление заказа!';
 $_['text_edit'] = 'Редактировать модуль XD Оформление заказа';
+$_['text_tab_about_heading'] = 'О модуле Quick Checkout';
 $_['text_tab_analytics_heading'] = 'Аналитика';
 $_['text_tab_cities_heading'] = 'Города';
 $_['text_tab_countdown_heading'] = 'Настройки таймера';
