@@ -56,7 +56,11 @@ $_['text_tab_design_colors']                = 'Design & Colors';
 $_['text_tab_typography']                   = 'Typography';
 $_['text_tab_image_sizes']                  = 'Image Sizes';
 $_['text_tab_custom_css']                   = 'Custom CSS';
+$_['entry_custom_css_status']               = 'Custom CSS Status';
+$_['entry_custom_css']                      = 'CSS';
 $_['text_tab_custom_js']                    = 'Custom Javascript';
+$_['entry_custom_js_status']                = 'Custom Javascript Status';
+$_['entry_custom_js']                       = 'Javascript';
 $_['text_tab_one_click']                    = 'One Click Installer';
 
 
@@ -374,6 +378,26 @@ $_['text_oxyo_questions_published']          = 'Published';
 $_['entry_oxyo_related_products_per_row']    = 'Products per row';
 
 
+/*** Tab Category Pages settings ***/
+// Category description
+$_['text_oxyo_category_description']                = 'Category Description';
+$_['entry_oxyo_category_thumb_status']              = 'Category thumb';
+$_['help_oxyo_category_thumb_status']               = 'Enable/Disable to include the category thumb in the category description.';
+
+// Sub categories
+$_['text_oxyo_legend_category_subs']                = 'Sub Categories On Category Pages';
+$_['entry_oxyo_category_subs_status']               = 'Show sub categories';
+$_['entry_oxyo_category_subs_grid']                 = 'Sub categories per row';
+
+// Product listings
+$_['text_oxyo_legend_category_listings']            = 'Product Listings';
+$_['entry_oxyo_category_prod_grid']                 = 'Products per row';
+$_['help_oxyo_category_prod_grid']                  = 'Number of products per row will also apply on search result pages, specials page and manufacturer pages';
+$_['entry_theme_default_product_limit']             = 'Products per page';
+$_['entry_theme_default_product_description_length'] = 'List Description Limit';
+$_['help_theme_default_product_description_length'] = 'In the list view, short description character limit (categories, special etc)';
+
+
 /*** Tab Image Sizes Settings ***/
 $_['text_image_sizes_settings']                  = 'Image Sizes';
 $_['entry_oxyo_optimize_images']                 = 'Optimize images';
@@ -426,11 +450,15 @@ $_['entry_image_store']                          = 'Store Image (W x H)';
 /*** Tab Contact page settings ***/
 $_['text_contact_page']                 = 'Contact Page';
 
+// Contact details
+$_['text_contact_contacts']             = 'Show on contact page';
+
+// Custom block
+$_['text_contact_custom_block']         = 'Custom Block';
+$_['text_contact_custom_block_tooltip'] = 'This block is displayed on the contact page.';
+
 // Contact form
 $_['text_contact_form']                 = 'Contact Form';
-
-// Contact details
-$_['text_contact_contacts']             = 'Contacts on contact page';
 
 // Form
 $_['entry_form_status']                 = 'Contact Form Status';

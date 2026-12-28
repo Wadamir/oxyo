@@ -1,10 +1,9 @@
 <legend>{{ text_footer_settings }}</legend>
 
 <legend class="sub">{{ text_footer_custom_block_top }}</legend>
-<br/>
-<div>{{ text_footer_custom_block_top_tooltip }}</div>
+<p>{{ text_footer_custom_block_top_tooltip }}</p>
 <div class="row mb-3">
-	<label class="col-sm-4 col-form-label"><span>{{ text_footer_block_1_background_image }}</span></label>
+    <label class="col-sm-4 col-form-label"><span>{{ text_footer_block_1_background_image }}</span></label>
     <div class="col-sm-8">
         <a href="" id="thumb-footer-block1-img" data-toggle="image" class="img-thumbnail">
             <img src="{{ footer_block_1_bg_thumb }}" alt="" title="" data-placeholder="{{ placeholder }}"/>
@@ -16,7 +15,7 @@
 <div class="row mb-3">
     <label class="col-sm-4 col-form-label"><span>{{ text_footer_block_1_display }}</span></label>
     <div class="col-sm-8">
-        <select name="settings[oxyo][footer_block_1_display]" class="form-control">
+        <select name="settings[oxyo][footer_block_1_display]" class="form-select">
             <option value="home" {% if footer_block_1_display == 'home' %}selected="selected"{% endif %}>{{ text_footer_block_1_display_home }}</option>
             <option value="all" {% if footer_block_1_display != 'home' %}selected="selected"{% endif %}>{{ text_footer_block_1_display_all }}</option>
         </select>
@@ -25,54 +24,57 @@
 
 <div class="row mb-3">
     <label class="col-sm-4 col-form-label"><span>{{ text_footer_block_1_full_width }}</span></label>
-	<div class="col-sm-8">
-		<input type="hidden" name="settings[oxyo][footer_block_1_full_width]" value="0">
-		<div class="form-check form-switch d-flex align-items-center gap-2 ps-0">
-			<input type="checkbox"
-			       name="settings[oxyo][footer_block_1_full_width]"
-			       value="1"
-			       id="footer_footer_block_1_full_width_1"
-			       class="form-check-input"
-			       {% if footer_block_1_full_width == '1' %}checked{% endif %}>
-			<label class="form-check-label" for="footer_footer_block_1_full_width_1">
-				<span class="xd-switch-on">{{ text_yes }}</span><span class="xd-switch-off">{{ text_no }}</span>
-			</label>
-		</div>
-	</div>
+    <div class="col-sm-8">
+        <input type="hidden" name="settings[oxyo][footer_block_1_full_width]" value="0">
+        <div class="form-check form-switch d-flex align-items-center gap-2 ps-0">
+            <input
+                type="checkbox"
+                name="settings[oxyo][footer_block_1_full_width]"
+                value="1"
+                id="footer_footer_block_1_full_width_1"
+                class="form-check-input"
+                {% if footer_block_1_full_width == '1' %}checked{% endif %}
+            >
+            <label class="form-check-label" for="footer_footer_block_1_full_width_1">
+                <span class="xd-switch-on">{{ text_enabled }}</span><span class="xd-switch-off">{{ text_disabled }}</span>
+            </label>
+        </div>
+    </div>
 </div>
 
 <div class="row mb-3">
-	<label class="col-sm-4 col-form-label"><span>{{ text_footer_block_1_content_full_width }}</span></label>
-	<div class="col-sm-8">
-		<input type="hidden" name="settings[oxyo][footer_block_1_content_full_width]" value="0">
-		<div class="form-check form-switch d-flex align-items-center gap-2 ps-0">
-			<input type="checkbox"
-			       name="settings[oxyo][footer_block_1_content_full_width]"
-			       value="1"
-			       id="footer_footer_block_1_content_full_width_1"
-			       class="form-check-input"
-			       {% if footer_block_1_content_full_width == '1' %}checked{% endif %}>
-			<label class="form-check-label" for="footer_footer_block_1_content_full_width_1">
-				<span class="xd-switch-on">{{ text_yes }}</span><span class="xd-switch-off">{{ text_no }}</span>
-			</label>
-		</div>
-	</div>
+    <label class="col-sm-4 col-form-label"><span>{{ text_footer_block_1_content_full_width }}</span></label>
+    <div class="col-sm-8">
+        <input type="hidden" name="settings[oxyo][footer_block_1_content_full_width]" value="0">
+        <div class="form-check form-switch d-flex align-items-center gap-2 ps-0">
+            <input
+                type="checkbox"
+                name="settings[oxyo][footer_block_1_content_full_width]"
+                value="1"
+                id="footer_footer_block_1_content_full_width_1"
+                class="form-check-input"
+                {% if footer_block_1_content_full_width == '1' %}checked{% endif %}
+            >
+            <label class="form-check-label" for="footer_footer_block_1_content_full_width_1">
+                <span class="xd-switch-on">{{ text_enabled }}</span><span class="xd-switch-off">{{ text_disabled }}</span>
+            </label>
+        </div>
+    </div>
 </div>
 
 <ul class="nav nav-tabs language-tabs">
     {% for language in languages %}
-        <li>
-            <a href="#footer-block1-language{{ language.language_id }}" data-toggle="tab">
+        <li class="nav-item">
+            <a href="#footer-block1-language{{ language.language_id }}" class="nav-link{% if loop.first %} active{% endif %}" data-bs-toggle="tab" data-bs-target="#footer-block1-language{{ language.language_id }}"{% if loop.first %} aria-selected="true"{% endif %}>
                 <img src="language/{{ language.code }}/{{ language.code }}.png" title="{{ language.name }}"/>
                 {{ language.name }}
             </a>
         </li>
     {% endfor %}
 </ul>
-
 <div class="tab-content">
     {% for language in languages %}
-        <div class="tab-pane" id="footer-block1-language{{ language.language_id }}">
+        <div class="tab-pane{% if loop.first %} active show{% endif %}" id="footer-block1-language{{ language.language_id }}">
             <div>
                 <a
                     class="editor-toggle btn btn-primary"
@@ -152,8 +154,6 @@
     </tbody>
 </table>
 
-
-
 {# Footer links switcher #}
 <!-- Hidden block -->
 <legend class="sub d-none hidden">{{ text_footer_links }}</legend>
@@ -168,12 +168,14 @@
         <input type="hidden" name="settings[oxyo][overwrite_footer_links]" value="0">
 
         <div class="form-check form-switch d-flex align-items-center gap-3 ps-0">
-            <input type="checkbox"
-                   id="overwrite_footer_links_1"
-                   name="settings[oxyo][overwrite_footer_links]"
-                   value="1"
-                   class="form-check-input"
-                   {% if overwrite_footer_links is defined and overwrite_footer_links == '1' %}checked{% endif %}>
+            <input
+                type="checkbox"
+                id="overwrite_footer_links_1"
+                name="settings[oxyo][overwrite_footer_links]"
+                value="1"
+                class="form-check-input"
+                {% if overwrite_footer_links is defined and overwrite_footer_links == '1' %}checked{% endif %}
+            >
             <label class="form-check-label" for="overwrite_footer_links_1">
                 <span class="xd-switch-on">{{ text_enabled }}</span><span class="xd-switch-off">{{ text_disabled }}</span>
             </label>
@@ -224,7 +226,7 @@
                                             <td class="first">
                                                 {% for language in languages %}
                                                     <div class="input-group">
-                                                        <span class="input-group-addon">
+                                                        <span class="input-group-text">
                                                             <img src="language/{{ language.code }}/{{ language.code }}.png" title="{{ language.language_id }}"/>
                                                         </span>
                                                         <input
@@ -272,7 +274,7 @@
                                                     <td class="first">
                                                         {% for language in languages %}
                                                             <div class="input-group">
-                                                                <span class="input-group-addon">
+                                                                <span class="input-group-text">
                                                                     <img src="language/{{ language.code }}/{{ language.code }}.png" title="{{ language.language_id }}"/>
                                                                 </span>
                                                                 <input
@@ -339,24 +341,24 @@
 </div>
 <!-- End hidden block -->
 
-<div class="d-none__ hidden__">
+<!-- Hidden block for footer custom block right -->
+<div class="d-none hidden">
     <legend class="sub">{{ text_footer_custom_block_right }}</legend>
     <br/>
 
     <ul class="nav nav-tabs language-tabs">
         {% for language in languages %}
-            <li>
-                <a href="#footer-block2-language{{ language.language_id }}" data-toggle="tab">
+            <li class="nav-item">
+                <a href="#footer-block2-language{{ language.language_id }}" class="nav-link{% if loop.first %} active{% endif %}" data-bs-toggle="tab" data-bs-target="#footer-block2-language{{ language.language_id }}"{% if loop.first %} aria-selected="true"{% endif %}>
                     <img src="language/{{ language.code }}/{{ language.code }}.png" title="{{ language.name }}"/>
                     {{ language.name }}
                 </a>
             </li>
         {% endfor %}
     </ul>
-
     <div class="tab-content">
         {% for language in languages %}
-            <div class="tab-pane" id="footer-block2-language{{ language.language_id }}">
+            <div class="tab-pane{% if loop.first %} active show{% endif %}" id="footer-block2-language{{ language.language_id }}">
                 <div>{{ text_footer_custom_block_right_tooltip }}</div>
 
                 <div class="row mb-3">
@@ -403,7 +405,9 @@
         {% endfor %}
     </div>
 </div>
+<!-- End of hidden block for footer custom block right -->
 
+<!-- Payment Icons -->
 <div class="row mb-3 hidden d-none">
     <label class="col-sm-4 col-form-label"><span class="title">
             {{ entry_payment_icons }}
@@ -416,18 +420,21 @@
         <input type="hidden" name="settings[oxyo][oxyo_payment_img]" value="{{ oxyo_payment_img }}" id="input-payment-img"/>
     </div>
 </div>
+<!-- End of Payment Icons -->
 
 <legend class="sub">{{ text_footer_copyright_legend }}</legend>
-
 <div class="row mb-3">
-    <label class="col-sm-4 col-form-label"><span class="title">
+    <label class="col-sm-4 col-form-label">
+        <span class="title">
             {{ entry_footer_copyright }}
-        </span>{% if help_footer_copyright %}<i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_footer_copyright|e('html_attr') }}"></i>{% endif %}</label>
+        </span>
+        {% if help_footer_copyright %}<i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_footer_copyright|e('html_attr') }}"></i>{% endif %}
+    </label>
 
     <div class="col-sm-8">
         {% for language in languages %}
             <div class="input-group">
-                <span class="input-group-addon">
+                <span class="input-group-text">
                     <img src="language/{{ language.code }}/{{ language.code }}.png" title="{{ language.language_id }}"/>
                 </span>
                 <input
@@ -463,7 +470,7 @@
 
 		{% for language in languages %}
             html += '<div class="input-group">';
-            html += '<span class="input-group-addon"><img src="language/{{ language.code }}/{{ language.code }}.png" title="{{ language.name }}"/></span>';
+            html += '<span class="input-group-text"><img src="language/{{ language.code }}/{{ language.code }}.png" title="{{ language.name }}"/></span>';
             html += '<input type="text" class="form-control" name="settings[oxyo][oxyo_footer_columns][' + footer_column_row + '][title][{{ language.language_id }}]"/>';
             html += '</div>';
 		{% endfor %}
@@ -533,7 +540,7 @@
         {% for language in languages %}
             html += '<div class="input-group">';
             html +=
-                '<span class="input-group-addon"><img src="language/{{ language.code }}/{{ language.code }}.png" title="{{ language.name }}"/></span>';
+                '<span class="input-group-text"><img src="language/{{ language.code }}/{{ language.code }}.png" title="{{ language.name }}"/></span>';
             html +=
                 '<input type="text" class="form-control" name="settings[oxyo][oxyo_footer_columns][' +
                 footer_column_row +

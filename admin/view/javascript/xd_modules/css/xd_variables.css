@@ -518,6 +518,62 @@ html {
     color: var(--xd-card-title-color);
 }
 
+/* Vertical tabs */
+.xd-vertical-tabs-nav>ul>li>.nav-link {
+    border-bottom: none;
+}
+
+.xd-vertical-tabs-nav>ul>li>.nav-link:hover,
+.xd-vertical-tabs-nav>ul>li>.nav-link:focus,
+.xd-vertical-tabs-nav>ul>li>.nav-link.active {
+    font-weight: 600;
+
+    color: var(--tblr-nav-link-hover-color);
+
+    outline: none;
+
+    border-color: var(--tblr-nav-tabs-link-active-border-color);
+}
+
+@media (min-width: 576px) {
+    .xd-vertical-tabs-nav {
+        padding-right: 0;
+    }
+
+    .xd-vertical-tabs-nav>ul {
+        padding: var(--tblr-card-cap-padding-y) 0 calc(var(--tblr-card-cap-padding-x) * 0.5) calc(var(--tblr-card-cap-padding-x) * 0.5);
+
+        border-bottom: none;
+    }
+
+    .xd-vertical-tabs-nav>ul>li>.nav-link {
+        z-index: 1;
+
+        margin-right: -1px;
+
+        border-color: transparent;
+        border-right: none;
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+        border-bottom-left-radius: var(--tblr-nav-tabs-border-radius);
+    }
+
+    .xd-vertical-tabs-nav>ul>li>.nav-link:hover,
+    .xd-vertical-tabs-nav>ul>li>.nav-link:focus,
+    .xd-vertical-tabs-nav>ul>li>.nav-link.active {
+        /* border-color: var(--tblr-nav-tabs-link-active-border-color); */
+        border-bottom: 1px solid #dddddd;
+    }
+
+    .xd-vertical-tabs-content {
+        padding: 12px 24px;
+
+        background-color: #ffffff;
+        border: 1px solid #dddddd;
+        border-radius: 6px;
+    }
+}
+
 /* Badges */
 .xd-admin .badge {
     --bs-badge-padding-x: var(--xd-badge-padding-x);

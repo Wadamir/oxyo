@@ -192,28 +192,31 @@
 </div>
 
 <ul class="nav nav-tabs language-tabs">
-{% for language in languages %}
-<li><a href="#oxyo_popup_note_block{{ language.language_id }}" data-toggle="tab"><img src="language/{{ language.code }}/{{ language.code }}.png" title="{{ language.name }}" /> {{ language.name }}</a></li>
-{% endfor %}
+    {% for language in languages %}
+        <li class="nav-item">
+            <a href="#oxyo_popup_note_block{{ language.language_id }}" class="nav-link{% if loop.first %} active{% endif %}" data-bs-toggle="tab" data-bs-target="#oxyo_popup_note_block{{ language.language_id }}"{% if loop.first %} aria-selected="true"{% endif %}>
+                <img src="language/{{ language.code }}/{{ language.code }}.png" title="{{ language.name }}"/>
+                {{ language.name }}
+            </a>
+        </li>
+    {% endfor %}
 </ul>
 <div class="tab-content">
-{% for language in languages %}
-<div class="tab-pane" id="oxyo_popup_note_block{{ language.language_id }}">
-<div class="row mb-3">
-<label class="col-sm-4 col-form-label"><span>Heading</span></label>
-<div class="col-sm-8">
-  <input class="form-control" name="settings[oxyo][oxyo_popup_note_title][{{ language.language_id }}]" value="{{ oxyo_popup_note_title[language.language_id] ? oxyo_popup_note_title[language.language_id] }}" />
-</div>
-</div>
-
-  <div class="row mb-3">
-    <label class="col-sm-4 col-form-label"><span class="title">Popup content</span> <i class="bi bi-question-circle-fill" data-toggle="tooltip" title="Use shortcode {signup} to add a newsletter signup field"></i>
-    <br /><a class="editor-toggle" id="enable-editor-popup-1" onclick="enable_editor('popup','1')">Enable HTML editor</a></label>
-    <div class="col-sm-8">
-      <textarea id="editor-textarea-popup-1" name="settings[oxyo][oxyo_popup_note_block][{{ language.language_id }}]" class="form-control code">{{ oxyo_popup_note_block[language.language_id] ? oxyo_popup_note_block[language.language_id] }}</textarea>
-    </div>
-  </div>
-  
- </div>
-{% endfor %}
+    {% for language in languages %}
+        <div class="tab-pane{% if loop.first %} active show{% endif %}" id="oxyo_popup_note_block{{ language.language_id }}">
+            <div class="row mb-3">
+                <label class="col-sm-4 col-form-label"><span>Heading</span></label>
+                <div class="col-sm-8">
+                    <input class="form-control" name="settings[oxyo][oxyo_popup_note_title][{{ language.language_id }}]" value="{{ oxyo_popup_note_title[language.language_id] ? oxyo_popup_note_title[language.language_id] }}"/>
+                </div>
+            </div>
+            <div class="row mb-3">
+                <label class="col-sm-4 col-form-label"><span class="title">Popup content</span> <i class="bi bi-question-circle-fill" data-toggle="tooltip" title="Use shortcode {signup} to add a newsletter signup field"></i>
+                    <br/><a class="editor-toggle" id="enable-editor-popup-1" onclick="enable_editor('popup','1')">Enable HTML editor</a></label>
+                <div class="col-sm-8">
+                    <textarea id="editor-textarea-popup-1" name="settings[oxyo][oxyo_popup_note_block][{{ language.language_id }}]" class="form-control code">{{ oxyo_popup_note_block[language.language_id] ? oxyo_popup_note_block[language.language_id] }}</textarea>
+                </div>
+            </div>
+        </div>
+    {% endfor %}
 </div>

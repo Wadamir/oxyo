@@ -56,7 +56,11 @@ $_['text_tab_design_colors']                = 'Дизайн и цвета';
 $_['text_tab_typography']                   = 'Шрифты';
 $_['text_tab_image_sizes']                  = 'Изображения';
 $_['text_tab_custom_css']                   = 'Пользовательский CSS';
+$_['entry_custom_css_status']               = 'Статус пользовательского CSS';
+$_['entry_custom_css']                      = 'CSS';
 $_['text_tab_custom_js']                    = 'Пользовательский JavaScript';
+$_['entry_custom_js_status']                = 'Статус пользовательского JavaScript';
+$_['entry_custom_js']                       = 'JavaScript';
 $_['text_tab_one_click']                    = 'Установка в один клик';
 
 
@@ -374,6 +378,26 @@ $_['text_oxyo_questions_published']          = 'Опубликовано';
 $_['entry_oxyo_related_products_per_row']    = 'Товаров в строке';
 
 
+/*** Tab Category Pages settings ***/
+// Category description
+$_['text_oxyo_category_description']                = 'Описание категории';
+$_['entry_oxyo_category_thumb_status']              = 'Изображение категории';
+$_['help_oxyo_category_thumb_status']               = 'Включает/выключает вывод изображения категории в описании категории.';
+
+// Sub categories
+$_['text_oxyo_legend_category_subs']                = 'Подкатегории на страницах категорий';
+$_['entry_oxyo_category_subs_status']               = 'Показывать подкатегории';
+$_['entry_oxyo_category_subs_grid']                 = 'Подкатегорий в строке';
+
+// Product listings
+$_['text_oxyo_legend_category_listings']            = 'Списки товаров';
+$_['entry_oxyo_category_prod_grid']                 = 'Товаров в строке';
+$_['help_oxyo_category_prod_grid']                  = 'Количество товаров в строке также применяется на страницах результатов поиска, акций и производителей';
+$_['entry_theme_default_product_limit']             = 'Товаров на странице';
+$_['entry_theme_default_product_description_length'] = 'Лимит описания в списке';
+$_['help_theme_default_product_description_length'] = 'Ограничение длины краткого описания в режиме списка (категории, акции и т.д.)';
+
+
 /*** Tab Image Sizes Settings ***/
 $_['text_image_sizes_settings']                  = 'Размеры изображений';
 $_['entry_oxyo_optimize_images']                 = 'Оптимизировать изображения';
@@ -426,11 +450,15 @@ $_['entry_image_store']                          = 'Изображение ма�
 /*** Tab Contact page settings ***/
 $_['text_contact_page']                 = 'Страница контактов';
 
+// Contact details
+$_['text_contact_contacts']             = 'Показывать на странице контактов';
+
+// Custom block
+$_['text_contact_custom_block']         = 'Пользовательский блок';
+$_['text_contact_custom_block_tooltip'] = 'Этот блок отображается на странице контактов.';
+
 // Contact form
 $_['text_contact_form']                 = 'Форма обратной связи';
-
-// Contact details
-$_['text_contact_contacts']             = 'Контакты на странице контактов';
 
 // Form
 $_['entry_form_status']                 = 'Статус формы обратной связи';

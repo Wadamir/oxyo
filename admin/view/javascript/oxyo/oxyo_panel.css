@@ -245,16 +245,8 @@ legend.third {
     padding: 0px 30px 30px;
 }
 
-.nav-tabs {
-    margin-bottom: 10px;
-}
-
-.nav-tabs li a {
-    outline: none;
-}
-
 /* Oxyo panel: vertical XD tabs */
-.xd-oxyo-tabs-card .xd-oxyo-tabs-nav {
+/* .xd-oxyo-tabs-card .xd-oxyo-tabs-nav {
     padding-left: 0;
 }
 
@@ -318,7 +310,7 @@ legend.third {
     .xd-oxyo-tabs-card .xd-oxyo-tabs-content {
         padding-left: 12px;
     }
-}
+} */
 
 .toggle-btn {
     font-size: 0;

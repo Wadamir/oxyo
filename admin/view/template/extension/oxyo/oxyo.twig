@@ -26,7 +26,7 @@
 			<div class="alert alert-success alert-dismissible" role="alert"><i class="ti ti-circle-check me-2"></i>{{ success }}<button type="button" class="btn-close" data-dismiss="alert" data-bs-dismiss="alert" aria-label="Close"></button></div>
 		{% endif %}
 
-		<div class="card xd-oxyo-tabs-card">
+		<div class="card">
 			<div class="card-header">
 				<div class="d-flex align-items-center justify-content-between flex-wrap gap-3 w-100">
 					<h3 class="card-title mb-0">
@@ -34,7 +34,7 @@
                         {{ heading_title }}
                         <span class="xd-oxyo-theme-version text-secondary d-none d-md-inline">{{ oxyo_theme_version }}</span>
 					</h3>
-					<div class="xd-oxyo-store-select d-flex align-items-center gap-2">
+					<div class="d-flex align-items-center gap-2">
 						<label class="col-form-label not-dotted mb-0" for="input-store-id">{{ text_store }}</label>
 						<select name="store_id" id="input-store-id" form="form-oxyo" class="form-select">
 							{% for result in stores %}
@@ -50,54 +50,54 @@
 			</div>
 			<div class="card-body">
 				<div class="row g-4">
-					<div class="col-12 col-lg-3 xd-oxyo-tabs-nav">
-						<ul class="nav nav-tabs flex-wrap flex-lg-column" role="tablist">
-						<li class="nav-item" role="presentation">
-							<a href="#tab-shop" id="tab-shop-btn" class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab-shop" role="tab" aria-controls="tab-shop" aria-selected="true"><i class="ti ti-adjustments me-2"></i>{{ text_tab_shop }}</a>
-						</li>
-						<li class="nav-item" role="presentation">
-							<a href="#tab-header" id="tab-header-btn" class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-header" role="tab" aria-controls="tab-header" aria-selected="false" tabindex="-1"><i class="ti ti-layout-navbar me-2"></i>{{ text_tab_header }}</a>
-						</li>
-						<li class="nav-item" role="presentation">
-							<a href="#tab-page-titles" id="tab-page-titles-btn" class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-page-titles" role="tab" aria-controls="tab-page-titles" aria-selected="false" tabindex="-1"><i class="ti ti-link me-2"></i>{{ text_tab_breadcrumbs }}</a>
-						</li>
-						<li class="nav-item" role="presentation">
-							<a href="#tab-product-pages" id="tab-product-pages-btn" class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-product-pages" role="tab" aria-controls="tab-product-pages" aria-selected="false" tabindex="-1"><i class="ti ti-copy me-2"></i>{{ text_tab_product_pages }}</a>
-						</li>
-						<li class="nav-item" role="presentation">
-							<a href="#tab-category-pages" id="tab-category-pages-btn" class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-category-pages" role="tab" aria-controls="tab-category-pages" aria-selected="false" tabindex="-1"><i class="ti ti-layout-grid me-2"></i>{{ text_tab_category_pages }}</a>
-						</li>
-						<li class="nav-item" role="presentation">
-							<a href="#tab-contact-page" id="tab-contact-page-btn" class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-contact-page" role="tab" aria-controls="tab-contact-page" aria-selected="false" tabindex="-1"><i class="ti ti-mail me-2"></i>{{ text_tab_contact_page }}</a>
-						</li>
-						<li class="nav-item" role="presentation">
-							<a href="#tab-footer" id="tab-footer-btn" class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-footer" role="tab" aria-controls="tab-footer" aria-selected="false" tabindex="-1"><i class="ti ti-layout-bottombar me-2"></i>{{ text_tab_footer }}</a>
-						</li>
-						<li class="nav-item" role="presentation">
-							<a href="#tab-notifications" id="tab-notifications-btn" class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-notifications" role="tab" aria-controls="tab-notifications" aria-selected="false" tabindex="-1"><i class="ti ti-message-circle me-2"></i>{{ text_tab_notifications }}</a>
-						</li>
-						<li class="nav-item" role="presentation">
-							<a href="#tab-styles" id="tab-styles-btn" class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-styles" role="tab" aria-controls="tab-styles" aria-selected="false" tabindex="-1"><i class="ti ti-palette me-2"></i>{{ text_tab_design_colors }}</a>
-						</li>
-						<li class="nav-item" role="presentation">
-							<a href="#tab-typography" id="tab-typography-btn" class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-typography" role="tab" aria-controls="tab-typography" aria-selected="false" tabindex="-1"><i class="ti ti-typography me-2"></i>{{ text_tab_typography }}</a>
-						</li>
-						<li class="nav-item" role="presentation">
-							<a href="#tab-image-sizes" id="tab-image-sizes-btn" class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-image-sizes" role="tab" aria-controls="tab-image-sizes" aria-selected="false" tabindex="-1"><i class="ti ti-photo me-2"></i>{{ text_tab_image_sizes }}</a>
-						</li>
-						<li class="nav-item d-none" role="presentation">
-							<a href="#tab-custom-css" id="tab-custom-css-btn" class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-custom-css" role="tab" aria-controls="tab-custom-css" aria-selected="false" tabindex="-1"><i class="ti ti-brush me-2"></i>{{ text_tab_custom_css }}</a>
-						</li>
-						<li class="nav-item d-none" role="presentation">
-							<a href="#tab-custom-javascript" id="tab-custom-javascript-btn" class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-custom-javascript" role="tab" aria-controls="tab-custom-javascript" aria-selected="false" tabindex="-1"><i class="ti ti-code me-2"></i>{{ text_tab_custom_js }}</a>
-						</li>
-						<li class="nav-item d-none" role="presentation">
-							<a href="#tab-one-click-installer" id="tab-one-click-installer-btn" class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-one-click-installer" role="tab" aria-controls="tab-one-click-installer" aria-selected="false" tabindex="-1"><i class="ti ti-wand me-2"></i>{{ text_tab_one_click }}</a>
-						</li>
+					<div class="col-12 col-sm-2 col-lg-3 xd-vertical-tabs-nav">
+						<ul class="nav nav-tabs flex-wrap flex-sm-column" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <a href="#tab-shop" id="tab-shop-btn" class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab-shop" role="tab" aria-controls="tab-shop" aria-selected="true" title="{{ text_tab_shop }}"><i class="bi bi-shop"></i><span class="d-none d-lg-inline ms-2">{{ text_tab_shop }}</span></a>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <a href="#tab-header" id="tab-header-btn" class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-header" role="tab" aria-controls="tab-header" aria-selected="false" tabindex="-1" title="{{ text_tab_header }}"><i class="bi bi-layout-text-window-reverse"></i><span class="d-none d-lg-inline ms-2">{{ text_tab_header }}</span></a>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <a href="#tab-page-titles" id="tab-page-titles-btn" class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-page-titles" role="tab" aria-controls="tab-page-titles" aria-selected="false" tabindex="-1" title="{{ text_tab_breadcrumbs }}"><i class="bi bi-signpost-split"></i><span class="d-none d-lg-inline ms-2">{{ text_tab_breadcrumbs }}</span></a>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <a href="#tab-product-pages" id="tab-product-pages-btn" class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-product-pages" role="tab" aria-controls="tab-product-pages" aria-selected="false" tabindex="-1" title="{{ text_tab_product_pages }}"><i class="bi bi-box-seam"></i><span class="d-none d-lg-inline ms-2">{{ text_tab_product_pages }}</span></a>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <a href="#tab-category-pages" id="tab-category-pages-btn" class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-category-pages" role="tab" aria-controls="tab-category-pages" aria-selected="false" tabindex="-1" title="{{ text_tab_category_pages }}"><i class="bi bi-grid-3x3-gap"></i><span class="d-none d-lg-inline ms-2">{{ text_tab_category_pages }}</span></a>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <a href="#tab-contact-page" id="tab-contact-page-btn" class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-contact-page" role="tab" aria-controls="tab-contact-page" aria-selected="false" tabindex="-1" title="{{ text_tab_contact_page }}"><i class="bi bi-envelope"></i><span class="d-none d-lg-inline ms-2">{{ text_tab_contact_page }}</span></a>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <a href="#tab-footer" id="tab-footer-btn" class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-footer" role="tab" aria-controls="tab-footer" aria-selected="false" tabindex="-1" title="{{ text_tab_footer }}"><i class="bi bi-window-dock"></i><span class="d-none d-lg-inline ms-2">{{ text_tab_footer }}</span></a>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <a href="#tab-notifications" id="tab-notifications-btn" class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-notifications" role="tab" aria-controls="tab-notifications" aria-selected="false" tabindex="-1" title="{{ text_tab_notifications }}"><i class="bi bi-chat-dots"></i><span class="d-none d-lg-inline ms-2">{{ text_tab_notifications }}</span></a>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <a href="#tab-styles" id="tab-styles-btn" class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-styles" role="tab" aria-controls="tab-styles" aria-selected="false" tabindex="-1" title="{{ text_tab_design_colors }}"><i class="bi bi-palette"></i><span class="d-none d-lg-inline ms-2">{{ text_tab_design_colors }}</span></a>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <a href="#tab-typography" id="tab-typography-btn" class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-typography" role="tab" aria-controls="tab-typography" aria-selected="false" tabindex="-1" title="{{ text_tab_typography }}"><i class="bi bi-fonts"></i><span class="d-none d-lg-inline ms-2">{{ text_tab_typography }}</span></a>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <a href="#tab-image-sizes" id="tab-image-sizes-btn" class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-image-sizes" role="tab" aria-controls="tab-image-sizes" aria-selected="false" tabindex="-1" title="{{ text_tab_image_sizes }}"><i class="bi bi-image"></i><span class="d-none d-lg-inline ms-2">{{ text_tab_image_sizes }}</span></a>
+                            </li>
+                            <li class="nav-item d-none" role="presentation">
+                                <a href="#tab-custom-css" id="tab-custom-css-btn" class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-custom-css" role="tab" aria-controls="tab-custom-css" aria-selected="false" tabindex="-1" title="{{ text_tab_custom_css }}"><i class="bi bi-brush"></i><span class="d-none d-lg-inline ms-2">{{ text_tab_custom_css }}</span></a>
+                            </li>
+                            <li class="nav-item d-none" role="presentation">
+                                <a href="#tab-custom-javascript" id="tab-custom-javascript-btn" class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-custom-javascript" role="tab" aria-controls="tab-custom-javascript" aria-selected="false" tabindex="-1" title="{{ text_tab_custom_js }}"><i class="bi bi-code-slash"></i><span class="d-none d-lg-inline ms-2">{{ text_tab_custom_js }}</span></a>
+                            </li>
+                            <li class="nav-item d-none" role="presentation">
+                                <a href="#tab-one-click-installer" id="tab-one-click-installer-btn" class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-one-click-installer" role="tab" aria-controls="tab-one-click-installer" aria-selected="false" tabindex="-1" title="{{ text_tab_one_click }}"><i class="bi bi-magic"></i><span class="d-none d-lg-inline ms-2">{{ text_tab_one_click }}</span></a>
+                            </li>
 						</ul>
 					</div>
 
-					<div class="col-12 col-lg-9 xd-oxyo-tabs-content">
+					<div class="col-12 col-sm-10 col-lg-9 xd-vertical-tabs-content">
 						<form action="{{ action }}" method="post" enctype="multipart/form-data" id="form-oxyo" class="form-horizontal">
 							<div class="tab-content">
 								<div class="tab-pane active show" id="tab-shop" role="tabpanel" aria-labelledby="tab-shop-btn">
@@ -184,9 +184,13 @@
 		}
 
 		var $card = $('.xd-oxyo-tabs-card');
-		var $link = $card.find('[data-bs-toggle="tab"][data-bs-target="' + target + '"], [data-bs-toggle="tab"][href="' + target + '"]').first();
-		var $links = $card.find('[data-bs-toggle="tab"]');
-		var $panes = $card.find('.tab-pane');
+		// Only the top level tab strip/panes belong to this controller. Language tabs rendered
+		// inside a panel carry the same markup, so a plain find() would reset them as well and
+		// leave every nested pane hidden.
+		var $mainNav = $card.find('.xd-oxyo-tabs-nav');
+		var $link = $mainNav.find('[data-bs-toggle="tab"][data-bs-target="' + target + '"], [data-bs-toggle="tab"][href="' + target + '"]').first();
+		var $links = $mainNav.find('[data-bs-toggle="tab"]');
+		var $panes = $('.xd-oxyo-tabs-content > .tab-content > .tab-pane');
 
 		$links.removeClass('active').attr('aria-selected', 'false').attr('tabindex', '-1');
 		$panes.removeClass('active show');
@@ -198,7 +202,9 @@
 		$(target).addClass('active show');
 	}
 
-	$('.xd-oxyo-tabs-card [data-bs-toggle="tab"]').on('click', function (event) {
+	// Bound to the top level strip only: nested language tabs are handled by the generic
+	// Bootstrap tab behaviour and must not switch the whole module tab.
+	$('.xd-oxyo-tabs-card .xd-oxyo-tabs-nav [data-bs-toggle="tab"]').on('click', function (event) {
 		event.preventDefault();
 		activateXdTab(this);
 	});

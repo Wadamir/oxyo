@@ -99,6 +99,20 @@ class ControllerExtensionOxyoOxyo extends Controller
         $data['text_show_in_header'] = $this->language->get('text_show_in_header');
         $data['text_show_in_footer'] = $this->language->get('text_show_in_footer');
 
+        // Category Pages tab
+        $data['text_oxyo_category_description'] = $this->language->get('text_oxyo_category_description');
+        $data['entry_oxyo_category_thumb_status'] = $this->language->get('entry_oxyo_category_thumb_status');
+        $data['help_oxyo_category_thumb_status'] = $this->language->get('help_oxyo_category_thumb_status');
+        $data['text_oxyo_legend_category_subs'] = $this->language->get('text_oxyo_legend_category_subs');
+        $data['entry_oxyo_category_subs_status'] = $this->language->get('entry_oxyo_category_subs_status');
+        $data['entry_oxyo_category_subs_grid'] = $this->language->get('entry_oxyo_category_subs_grid');
+        $data['text_oxyo_legend_category_listings'] = $this->language->get('text_oxyo_legend_category_listings');
+        $data['entry_oxyo_category_prod_grid'] = $this->language->get('entry_oxyo_category_prod_grid');
+        $data['help_oxyo_category_prod_grid'] = $this->language->get('help_oxyo_category_prod_grid');
+        $data['entry_theme_default_product_limit'] = $this->language->get('entry_theme_default_product_limit');
+        $data['entry_theme_default_product_description_length'] = $this->language->get('entry_theme_default_product_description_length');
+        $data['help_theme_default_product_description_length'] = $this->language->get('help_theme_default_product_description_length');
+
         // Data strings
         $data['oxyo_theme_version'] = $this->getConfig('oxyo_theme_version');
         $data['theme_default_directory'] = $this->getConfig('theme_default_directory');
@@ -303,7 +317,7 @@ class ControllerExtensionOxyoOxyo extends Controller
 
         $data['placeholder'] = $this->model_tool_image->resize('no_image.png', 100, 100);
 
-        // Informations for contact form
+        // informations for contact form
         $this->load->model('catalog/information');
         $data['informations'] = $this->model_catalog_information->getInformations();
 
@@ -713,7 +727,11 @@ class ControllerExtensionOxyoOxyo extends Controller
         $data['text_tab_typography'] = $this->language->get('text_tab_typography');
         $data['text_tab_image_sizes'] = $this->language->get('text_tab_image_sizes');
         $data['text_tab_custom_css'] = $this->language->get('text_tab_custom_css');
+        $data['entry_custom_css_status'] = $this->language->get('entry_custom_css_status');
+        $data['entry_custom_css'] = $this->language->get('entry_custom_css');
         $data['text_tab_custom_js'] = $this->language->get('text_tab_custom_js');
+        $data['entry_custom_js_status'] = $this->language->get('entry_custom_js_status');
+        $data['entry_custom_js'] = $this->language->get('entry_custom_js');
         $data['text_tab_one_click'] = $this->language->get('text_tab_one_click');
 
         $data['button_save'] = $this->language->get('button_save');
