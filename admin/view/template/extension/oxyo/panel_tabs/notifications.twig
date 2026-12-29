@@ -211,10 +211,24 @@
                 </div>
             </div>
             <div class="row mb-3">
-                <label class="col-sm-4 col-form-label"><span class="title">Popup content</span> <i class="bi bi-question-circle-fill" data-toggle="tooltip" title="Use shortcode {signup} to add a newsletter signup field"></i>
-                    <br/><a class="editor-toggle" id="enable-editor-popup-1" onclick="enable_editor('popup','1')">Enable HTML editor</a></label>
+                <label class="col-sm-4 col-form-label"><span class="title">Popup content</span> <i class="bi bi-question-circle-fill" data-toggle="tooltip" title="Use shortcode {signup} to add a newsletter signup field"></i></label>
                 <div class="col-sm-8">
-                    <textarea id="editor-textarea-popup-1" name="settings[oxyo][oxyo_popup_note_block][{{ language.language_id }}]" class="form-control code">{{ oxyo_popup_note_block[language.language_id] ? oxyo_popup_note_block[language.language_id] }}</textarea>
+                    <div class="form-check form-switch editor-toggle-switch d-flex align-items-center gap-2 ps-0 mb-2">
+                        <input
+                            type="checkbox"
+                            role="switch"
+                            class="form-check-input editor-toggle"
+                            id="enable-editor-popup-{{ language.language_id }}"
+                            data-area="popup"
+                            data-lang="{{ language.language_id }}"
+                            aria-controls="editor-textarea-popup-{{ language.language_id }}"
+                            aria-checked="false"
+                        >
+                        <label class="form-check-label" for="enable-editor-popup-{{ language.language_id }}">
+                            <span class="xd-switch-on">{{ text_disable_editor }}</span><span class="xd-switch-off">{{ text_enable_editor }}</span>
+                        </label>
+                    </div>
+                    <textarea id="editor-textarea-popup-{{ language.language_id }}" name="settings[oxyo][oxyo_popup_note_block][{{ language.language_id }}]" class="form-control code">{{ oxyo_popup_note_block[language.language_id] ? oxyo_popup_note_block[language.language_id] }}</textarea>
                 </div>
             </div>
         </div>

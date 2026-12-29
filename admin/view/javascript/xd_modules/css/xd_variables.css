@@ -293,8 +293,7 @@ html {
     content: none;
 }
 
-/* Legacy: запись подсказки «текст + значок ?». В новых модулях используется
-   <span class="title"> + <i class="bi bi-question-circle-fill" data-toggle="tooltip">. */
+/* Help tooltip */
 .xd-admin .xd-help-tooltip {
     position: relative;
 

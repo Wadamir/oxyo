@@ -74,11 +74,23 @@
                             <input class="form-control" name="settings[oxyo][contact_block_title][{{ language.language_id }}]" value="{{ contact_block_title[language.language_id] ? contact_block_title[language.language_id] }}"/>
                         </div>
                     </div>
-                    <div>
-                        <a class="editor-toggle btn btn-primary" id="enable-editor-contact-block-{{ language.language_id }}" onclick="enable_editor('contact-block','{{ language.language_id }}')">{{ text_enable_editor }}</a>
-                    </div>
                     <div class="row mb-3">
                         <div class="col-sm-12">
+                            <div class="form-check form-switch editor-toggle-switch d-flex align-items-center gap-2 ps-0 mb-2">
+                                <input
+                                    type="checkbox"
+                                    role="switch"
+                                    class="form-check-input editor-toggle"
+                                    id="enable-editor-contact-block-{{ language.language_id }}"
+                                    data-area="contact-block"
+                                    data-lang="{{ language.language_id }}"
+                                    aria-controls="editor-textarea-contact-block-{{ language.language_id }}"
+                                    aria-checked="false"
+                                >
+                                <label class="form-check-label" for="enable-editor-contact-block-{{ language.language_id }}">
+                                    <span class="xd-switch-on">{{ text_disable_editor }}</span><span class="xd-switch-off">{{ text_enable_editor }}</span>
+                                </label>
+                            </div>
                             <textarea id="editor-textarea-contact-block-{{ language.language_id }}" name="settings[oxyo][contact_block][{{ language.language_id }}]" class="form-control code">{{ contact_block[language.language_id] ? contact_block[language.language_id] }}</textarea>
                         </div>
                     </div>

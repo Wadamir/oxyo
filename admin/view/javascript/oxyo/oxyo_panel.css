@@ -56,12 +56,30 @@ label {
     font-weight: normal;
 }
 
-label .editor-toggle {
-    display: inline-block;
-
-    margin: 10px 0;
-
+.editor-toggle-switch .editor-toggle {
     cursor: pointer;
+}
+
+.editor-toggle-switch .form-check-label {
+    cursor: pointer;
+    user-select: none;
+}
+
+/* Switch label is rendered from the checkbox state, so JS never rewrites the text. */
+.form-check-label .xd-switch-on {
+    display: none;
+}
+
+.form-check-label .xd-switch-off {
+    display: inline;
+}
+
+.form-check-input:checked~.form-check-label .xd-switch-on {
+    display: inline;
+}
+
+.form-check-input:checked~.form-check-label .xd-switch-off {
+    display: none;
 }
 
 legend {

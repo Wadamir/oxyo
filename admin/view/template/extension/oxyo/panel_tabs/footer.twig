@@ -61,39 +61,56 @@
         </div>
     </div>
 </div>
+<div class="card xd-module-tabs-card">
+    <div class="card-header d-flex align-items-center justify-content-between gap-3">
+        <ul class="nav nav-tabs card-header-tabs" role="tablist">
+            {% for language in languages %}
+                <li class="nav-item" role="tab" aria-controls="footer-block1-language{{ language.language_id }}">
+                    <a href="#footer-block1-language{{ language.language_id }}" class="nav-link{% if loop.first %} active{% endif %}" data-bs-toggle="tab" data-bs-target="#footer-block1-language{{ language.language_id }}"{% if loop.first %} aria-selected="true"{% endif %}>
+                        <img src="language/{{ language.code }}/{{ language.code }}.png" title="{{ language.name }}"/>
+                        {{ language.name }}
+                    </a>
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+    <div class="card-body">
+        <div class="tab-content">
+            {% for language in languages %}
+                <div class="tab-pane{% if loop.first %} active show{% endif %}" id="footer-block1-language{{ language.language_id }}">
+                    <div class="row mb-3">
+                        <div class="col-12">
+                            <div class="form-check form-switch editor-toggle-switch d-flex align-items-center gap-2 ps-0">
+                                <input
+                                    type="checkbox"
+                                    role="switch"
+                                    class="form-check-input editor-toggle"
+                                    id="enable-editor-footer1-{{ language.language_id }}"
+                                    data-area="footer1"
+                                    data-lang="{{ language.language_id }}"
+                                    aria-controls="editor-textarea-footer1-{{ language.language_id }}"
+                                    aria-checked="false"
+                                >
+                                <label class="form-check-label" for="enable-editor-footer1-{{ language.language_id }}">
+                                    <span class="xd-switch-on">{{ text_disable_editor }}</span><span class="xd-switch-off">{{ text_enable_editor }}</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
 
-<ul class="nav nav-tabs language-tabs">
-    {% for language in languages %}
-        <li class="nav-item">
-            <a href="#footer-block1-language{{ language.language_id }}" class="nav-link{% if loop.first %} active{% endif %}" data-bs-toggle="tab" data-bs-target="#footer-block1-language{{ language.language_id }}"{% if loop.first %} aria-selected="true"{% endif %}>
-                <img src="language/{{ language.code }}/{{ language.code }}.png" title="{{ language.name }}"/>
-                {{ language.name }}
-            </a>
-        </li>
-    {% endfor %}
-</ul>
-<div class="tab-content">
-    {% for language in languages %}
-        <div class="tab-pane{% if loop.first %} active show{% endif %}" id="footer-block1-language{{ language.language_id }}">
-            <div>
-                <a
-                    class="editor-toggle btn btn-primary"
-                    id="enable-editor-footer1-{{ language.language_id }}"
-                    onclick="enable_editor('footer1','{{ language.language_id }}')"
-                >{{ text_enable_editor }}</a>
-            </div>
-
-            <div class="row mb-3">
-                <div class="col-sm-12">
-                    <textarea
-                        id="editor-textarea-footer1-{{ language.language_id }}"
-                        name="settings[oxyo][footer_block_1][{{ language.language_id }}]"
-                        class="form-control code"
-                    >{{ footer_block_1[language.language_id] ? footer_block_1[language.language_id] }}</textarea>
+                    <div class="row">
+                        <div class="col-12">
+                            <textarea
+                                id="editor-textarea-footer1-{{ language.language_id }}"
+                                name="settings[oxyo][footer_block_1][{{ language.language_id }}]"
+                                class="form-control code"
+                            >{{ footer_block_1[language.language_id] ? footer_block_1[language.language_id] }}</textarea>
+                        </div>
+                    </div>
                 </div>
-            </div>
-        </div>
-    {% endfor %}
+            {% endfor %}
+        </div>  
+    </div>
 </div>
 
 
@@ -372,12 +389,22 @@
                     </div>
                 </div>
 
-                <div>
-                    <a
-                        class="editor-toggle btn btn-primary"
-                        id="enable-editor-footer2-{{ language.language_id }}"
-                        onclick="enable_editor('footer2','{{ language.language_id }}')"
-                    >{{ text_enable_editor }}</a>
+                <div class="mb-3">
+                    <div class="form-check form-switch editor-toggle-switch d-flex align-items-center gap-2 ps-0">
+                        <input
+                            type="checkbox"
+                            role="switch"
+                            class="form-check-input editor-toggle"
+                            id="enable-editor-footer2-{{ language.language_id }}"
+                            data-area="footer2"
+                            data-lang="{{ language.language_id }}"
+                            aria-controls="editor-textarea-footer2-{{ language.language_id }}"
+                            aria-checked="false"
+                        >
+                        <label class="form-check-label" for="enable-editor-footer2-{{ language.language_id }}">
+                            <span class="xd-switch-on">{{ text_disable_editor }}</span><span class="xd-switch-off">{{ text_enable_editor }}</span>
+                        </label>
+                    </div>
                 </div>
 
                 <div class="row mb-3">

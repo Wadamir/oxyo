@@ -245,12 +245,19 @@
 	var enable_editor = function (area, lang_id) {
 		var editorToggle = $('#enable-editor-' + area + '-' + lang_id);
 		var textarea = $('#editor-textarea-' + area + '-' + lang_id);
+		// The switch is a checkbox now, but legacy <a class="editor-toggle"> toggles may still exist.
+		var enable = editorToggle.is(':checkbox') ? editorToggle.prop('checked') : !editorToggle.hasClass('active');
 
-		if (editorToggle.hasClass('active')) {
-			editorToggle.text('{{ text_enable_editor|e('js') }}').removeClass('active');
-			textarea.summernote('destroy');
+		if (!enable) {
+			editorToggle.removeClass('active').attr('aria-checked', 'false');
+
+			if (textarea.next('.note-editor').length) {
+				textarea.summernote('destroy');
+			}
+		} else if (textarea.next('.note-editor').length) {
+			editorToggle.addClass('active').attr('aria-checked', 'true');
 		} else {
-			editorToggle.text('{{ text_disable_editor|e('js') }}').addClass('active');
+			editorToggle.addClass('active').attr('aria-checked', 'true');
 			textarea.summernote({
 				disableDragAndDrop: true,
 				styleWithSpan: false,
@@ -324,13 +331,23 @@
 			});
 		}
 	};
-</script>
 
-<style>
-	/* Переключатель: подпись меняется без перезагрузки страницы */
-	.form-check-label .xd-switch-on { display: none; }
-	.form-check-label .xd-switch-off { display: inline; }
-	.form-check-input:checked ~ .form-check-label .xd-switch-on { display: inline; }
-	.form-check-input:checked ~ .form-check-label .xd-switch-off { display: none; }
-</style>
+	// Editor switches: one delegated handler instead of inline onclick attributes.
+	$(document).on('change', '.editor-toggle-switch .editor-toggle', function () {
+		var $toggle = $(this);
+
+		enable_editor($toggle.data('area'), String($toggle.data('lang')));
+	});
+
+	// Submit the current summernote markup, the raw textarea may still be empty.
+	$('#form-oxyo').on('submit', function () {
+		$('#form-oxyo textarea.form-control.code').each(function () {
+			var $textarea = $(this);
+
+			if ($textarea.next('.note-editor').length) {
+				$textarea.val($textarea.summernote('code'));
+			}
+		});
+	});
+</script>
 {{ footer }}
