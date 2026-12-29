@@ -1,5 +1,5 @@
-<legend>{{ text_contact_page }}</legend>
-<legend class="sub">{{ text_contact_contacts }}</legend>
+<h2>{{ text_contact_page }}</h2>
+<h3 class="sub">{{ text_contact_contacts }}</h3>
 {# Rows #}
 {% set matrix_rows = [
     {'key': 'main_address',  'label': entry_main_address},
@@ -49,7 +49,7 @@
     </tbody>
 </table>
 
-<legend class="sub">{{ text_contact_custom_block }}</legend>
+<h3 class="sub">{{ text_contact_custom_block }}</h3>
 <p>{{ text_contact_custom_block_tooltip }}</p>
 <div class="card">
     <div class="card-header">
@@ -100,7 +100,7 @@
     </div>
 </div>
 
-<legend class="sub">{{ text_contact_form }}</legend>
+<h3 class="sub">{{ text_contact_form }}</h3>
 <div class="row mb-3">
     <label class="col-sm-4 col-form-label"><span>{{ entry_form_status }}</span></label>
     <div class="col-sm-8">
@@ -137,7 +137,7 @@
     </div>
 </div>
 
-<legend class="sub">{{ text_contact_map }}</legend>
+<h3 class="sub">{{ text_contact_map }}</h3>
 <div class="row mb-3">
     <label class="col-sm-4 col-form-label"><span>{{ entry_map_layout }}</span></label>
     <div class="col-sm-8">

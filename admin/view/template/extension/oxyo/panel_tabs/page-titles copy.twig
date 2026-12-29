@@ -1,5 +1,5 @@
 {# Heading #}
-<legend>{{ heading_breadcrumbs }}</legend>
+<h2>{{ heading_breadcrumbs }}</h2>
 
 {# Product listing pages #}
 <div class="row mb-3">
@@ -44,7 +44,7 @@
 {% include 'extension/oxyo/panel_tabs/page-titles_template.twig' with { page: 'default', value: oxyo_titles_default, texts: texts } %}
 
 {# Back button #}
-<legend class="hidden d-none">{{ heading_back }}</legend>
+<h2 class="hidden d-none">{{ heading_back }}</h2>
 <div class="row mb-3 hidden d-none">
 	<label class="col-sm-4 col-form-label">
 		<span class="title">{{ text_back }}</span>{% if tooltip_back %}<i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ tooltip_back|e('html_attr') }}"></i>{% endif %}</label>

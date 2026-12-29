@@ -172,6 +172,28 @@ legend.sub {
     border-bottom: 1px solid #e5e5e5;
 }
 
+/* Panel tabs use h2/h3 instead of legend (legend is only valid inside fieldset). */
+.xd-oxyo-tabs-card h2 {
+    padding: 30px 20px 8px 15px;
+    margin-bottom: 0;
+
+    font-size: 22px;
+
+    color: #333333;
+
+    border-bottom: 2px solid #e5e5e5;
+}
+
+.xd-oxyo-tabs-card h3.sub {
+    padding: 15px 20px 8px 18px;
+
+    font-size: 16px;
+
+    color: #333333;
+
+    border-bottom: 1px solid #e5e5e5;
+}
+
 legend .remove_second_banner {
     float: right;
 
@@ -225,6 +247,7 @@ label {
     text-shadow: 1px 1px 0 #ffffff;
 
     cursor: pointer;
+
     background: #fafafa;
     -webkit-box-shadow: inset 0 1px 4px rgba(41, 41, 41, 0.15);
     -moz-box-shadow: inset 0 1px 4px 0 rgba(41, 41, 41, 0.15);

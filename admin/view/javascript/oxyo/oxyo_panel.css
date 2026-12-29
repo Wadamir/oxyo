@@ -82,39 +82,6 @@ label {
     display: none;
 }
 
-legend {
-    padding-bottom: 6px;
-    margin-bottom: 6px;
-
-    font-family: 'Open Sans', sans-serif;
-    font-size: 22px;
-
-    color: #000000;
-}
-
-legend:not(.sub) {
-    font-family: 'Open Sans', sans-serif;
-    font-size: 26px;
-    font-weight: 600;
-}
-
-legend.sub {
-    margin-top: 12px;
-    margin-bottom: 6px;
-
-    font-size: 22px;
-    font-weight: 500;
-
-    line-height: 1;
-}
-
-legend.third {
-    margin-bottom: 10px;
-
-    font-size: 15px;
-
-    color: #666666;
-}
 
 .input-group {
     margin: 0;

@@ -218,6 +218,54 @@ html {
     --xd-badge-success-color: #ffffff;
 }
 
+/* Section headings: the panel tabs use h2/h3 instead of legend, because <legend>
+   is only valid inside <fieldset>. Keep both selector sets so the styling stays
+   identical while the markup stays valid. */
+.xd-oxyo-tabs-card h2 {
+    padding-bottom: 6px;
+    margin-bottom: 6px;
+
+    font-family: 'Open Sans', sans-serif;
+    font-size: 26px;
+    font-weight: 600;
+
+    line-height: 1.2;
+
+    color: #000000;
+}
+
+.xd-oxyo-tabs-card h3 {
+    padding-bottom: 6px;
+    margin-bottom: 6px;
+
+    font-family: 'Open Sans', sans-serif;
+    font-size: 22px;
+
+    color: #000000;
+}
+
+.xd-oxyo-tabs-card h3.sub {
+    margin-top: 12px;
+    margin-bottom: 6px;
+
+    font-size: 22px;
+    font-weight: 500;
+
+    line-height: 1;
+}
+
+.xd-oxyo-tabs-card h2.third,
+.xd-oxyo-tabs-card h3.third {
+    margin-top: 12px;
+    margin-bottom: 10px;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    color: #666666;
+}
+
+
 .tooltip {
     font-size: var(--xd-tooltip-font-size);
 

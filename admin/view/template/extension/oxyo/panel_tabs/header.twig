@@ -1,4 +1,4 @@
-<legend>{{ text_header_styling }}</legend>
+<h2>{{ text_header_styling }}</h2>
 
 <div class="row mb-3 d-none hidden">
 	<label class="col-sm-4 col-form-label"><span>{{ entry_header_alternative }}</span></label>
@@ -18,7 +18,7 @@
 </div>
 
 {# Top line settings #}
-<legend class="sub d-none hidden">{{ text_top_line }}</legend>
+<h3 class="sub d-none hidden">{{ text_top_line }}</h3>
 <div class="row mb-3 d-none hidden">
 	<label class="col-sm-4 col-form-label"><span>{{ entry_top_line_status }}</span></label>
 	<div class="col-sm-8">
@@ -53,7 +53,7 @@
 </div>
 
 {# Main header area settings #}
-<legend class="sub">{{ text_main_header_area }}</legend>
+<h3 class="sub">{{ text_main_header_area }}</h3>
 
 <div class="row mb-3">
 	<label class="col-sm-4 col-form-label"><span>{{ entry_main_area_width }}</span></label>
@@ -132,7 +132,7 @@
 
 
 
-<legend class="sub">{{ text_header_contacts }}</legend>
+<h3 class="sub">{{ text_header_contacts }}</h3>
 
 {# Rows #}
 {% set matrix_rows = [
@@ -187,7 +187,7 @@
 
 
 
-<legend class="sub">{{ text_logo }}</legend>
+<h3 class="sub">{{ text_logo }}</h3>
 <div class="row mb-3">
 	<label class="col-sm-4 col-form-label">
         <span class="title">{{ entry_logo_max_width }}</span>{% if help_logo_max_width %}<i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_logo_max_width|e('html_attr') }}"></i>{% endif %}
@@ -200,7 +200,7 @@
     </div>
 </div>
 
-<legend class="sub">{{ text_menu_area }}</legend>
+<h3 class="sub">{{ text_menu_area }}</h3>
 <div class="row mb-3">
 	<label class="col-sm-4 col-form-label"><span class="title">{{ entry_menu_alignment }}</span>{% if help_menu_alignment %}<i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_menu_alignment|e('html_attr') }}"></i>{% endif %}</label>
 	<div class="col-sm-8">
@@ -234,7 +234,7 @@
 	</div>
 </div>
 
-<legend class="sub">{{ text_header_general }}</legend>
+<h3 class="sub">{{ text_header_general }}</h3>
 <div class="row mb-3">
 	<label class="col-sm-4 col-form-label"><span>{{ entry_login_register_status }}</span></label>
 	<div class="col-sm-8">
@@ -271,7 +271,7 @@
 	</div>
 </div>
 
-<legend>{{ text_menu_management }}</legend>
+<h2>{{ text_menu_management }}</h2>
 
 <div class="col-12">
 	<div class="bs-callout bs-callout-info bs-callout-sm">
@@ -283,7 +283,7 @@
 	</div>
 </div>
 
-<legend class="sub">{{ text_main_menus }}</legend>
+<h3 class="sub">{{ text_main_menus }}</h3>
 
 <div class="row mb-3">
 	<label class="col-sm-4 col-form-label"><span class="title">{{ entry_primary_menu }}</span>{% if help_primary_menu %}<i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_primary_menu|e('html_attr') }}"></i>{% endif %}</label>
@@ -313,7 +313,7 @@
 
 <!-- Static Links -->
 <div class="d-none hidden">
-    <legend class="sub">{{ text_header_static_links }}</legend>
+    <h3 class="sub">{{ text_header_static_links }}</h3>
     <div class="row mb-3">
         <label class="col-sm-4 col-form-label"><span class="title">{{ entry_override_static_links }}</span>{% if help_override_static_links %}<i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_override_static_links|e('html_attr') }}"></i>{% endif %}</label>
         <div class="col-sm-8">
