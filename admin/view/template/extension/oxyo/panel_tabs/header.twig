@@ -1,271 +1,499 @@
 <h2>{{ text_header_styling }}</h2>
 
-<div class="row mb-3 d-none hidden">
-	<label class="col-sm-4 col-form-label"><span>{{ entry_header_alternative }}</span></label>
-	<div class="col-sm-8">
-		<select id="header-select" name="settings[oxyo][oxyo_header]" class="form-control">
-			<option value="header1" {% if oxyo_header == 'header1' %} selected="selected" {% endif %}>{{ text_header_1 }}</option>
-			<option value="header2" {% if oxyo_header == 'header2' %} selected="selected" {% endif %}>{{ text_header_2 }}</option>
-			<option value="header3" {% if oxyo_header == 'header3' %} selected="selected" {% endif %}>{{ text_header_3 }}</option>
-			<option value="header4" {% if oxyo_header == 'header4' %} selected="selected" {% endif %}>{{ text_header_4 }}</option>
-			<option value="header5" {% if oxyo_header == 'header5' %} selected="selected" {% endif %}>{{ text_header_5 }}</option>
-			<option value="header6" {% if oxyo_header == 'header6' %} selected="selected" {% endif %}>{{ text_header_6 }}</option>
+<div class='row mb-3 d-none hidden'>
+	<label class='col-sm-4 col-form-label'>
+		<span>{{ entry_header_alternative }}</span>
+	</label>
+	<div class='col-sm-8'>
+		<select id='header-select' name='settings[oxyo][oxyo_header]' class='form-control'>
+			<option
+				value='header1'
+				{% if oxyo_header == 'header1' %}
+					selected='selected'
+				{% endif %}
+			>
+				{{ text_header_1 }}
+			</option>
+			<option
+				value='header2'
+				{% if oxyo_header == 'header2' %}
+					selected='selected'
+				{% endif %}
+			>
+				{{ text_header_2 }}
+			</option>
+			<option
+				value='header3'
+				{% if oxyo_header == 'header3' %}
+					selected='selected'
+				{% endif %}
+			>
+				{{ text_header_3 }}
+			</option>
+			<option
+				value='header4'
+				{% if oxyo_header == 'header4' %}
+					selected='selected'
+				{% endif %}
+			>
+				{{ text_header_4 }}
+			</option>
+			<option
+				value='header5'
+				{% if oxyo_header == 'header5' %}
+					selected='selected'
+				{% endif %}
+			>
+				{{ text_header_5 }}
+			</option>
+			<option
+				value='header6'
+				{% if oxyo_header == 'header6' %}
+					selected='selected'
+				{% endif %}
+			>
+				{{ text_header_6 }}
+			</option>
 		</select>
-		<div id="header-preview" class="preview-holder">
-			<img src="view/javascript/oxyo/img/theme-panel/headers/{{ oxyo_header }}.png" />
+		<div id='header-preview' class='preview-holder'>
+			<img src='view/javascript/oxyo/img/theme-panel/headers/{{ oxyo_header }}.png'>
 		</div>
 	</div>
 </div>
 
 {# Top line settings #}
-<h3 class="sub d-none hidden">{{ text_top_line }}</h3>
-<div class="row mb-3 d-none hidden">
-	<label class="col-sm-4 col-form-label"><span>{{ entry_top_line_status }}</span></label>
-	<div class="col-sm-8">
-		<input type="hidden" name="settings[oxyo][top_line_style]" value="0">
-		<div class="form-check form-switch d-flex align-items-center gap-2 ps-0">
-			<input type="checkbox"
-			       name="settings[oxyo][top_line_style]"
-			       value="1"
-			       id="header_top_line_style_1"
-			       class="form-check-input"
-			       {% if top_line_style == '1' %}checked{% endif %}>
-			<label class="form-check-label" for="header_top_line_style_1">
-				<span class="xd-switch-on">{{ text_enabled }}</span><span class="xd-switch-off">{{ text_disabled }}</span>
+<h3 class='sub d-none hidden'>{{ text_top_line }}</h3>
+<div class='row mb-3 d-none hidden'>
+	<label class='col-sm-4 col-form-label'>
+		<span>{{ entry_top_line_status }}</span>
+	</label>
+	<div class='col-sm-8'>
+		<input type='hidden' name='settings[oxyo][top_line_style]' value='0'>
+		<div class='form-check form-switch d-flex align-items-center gap-2 ps-0'>
+			<input
+				type='checkbox'
+				name='settings[oxyo][top_line_style]'
+				value='1'
+				id='header_top_line_style_1'
+				class='form-check-input'
+				{% if top_line_style == '1' %}
+					checked
+				{% endif %}
+			>
+			<label class='form-check-label' for='header_top_line_style_1'>
+				<span class='xd-switch-on'>{{ text_enabled }}</span>
+				<span class='xd-switch-off'>{{ text_disabled }}</span>
 			</label>
 		</div>
 	</div>
 </div>
 
-<div class="row mb-3 d-none hidden">
-	<label class="col-sm-4 col-form-label"><span>{{ entry_top_line_width }}</span></label>
-	<div class="col-sm-8">
-		<select name="settings[oxyo][top_line_width]" class="form-control">
-			<option value="full-width" {% if top_line_width == 'full-width' %} selected="selected" {% endif %}>{{ text_full_width }}</option>
-			<option value="boxed" {% if top_line_width == 'boxed' %} selected="selected" {% endif %}>{{ text_boxed }}</option>
+<div class='row mb-3 d-none hidden'>
+	<label class='col-sm-4 col-form-label'>
+		<span>{{ entry_top_line_width }}</span>
+	</label>
+	<div class='col-sm-8'>
+		<select name='settings[oxyo][top_line_width]' class='form-control'>
+			<option
+				value='full-width'
+				{% if top_line_width == 'full-width' %}
+					selected='selected'
+				{% endif %}
+			>
+				{{ text_full_width }}
+			</option>
+			<option
+				value='boxed'
+				{% if top_line_width == 'boxed' %}
+					selected='selected'
+				{% endif %}
+			>
+				{{ text_boxed }}
+			</option>
 		</select>
 	</div>
 </div>
 
-<div class="row mb-3 d-none hidden">
-	<label class="col-sm-4 col-form-label"><span class="title">{{ entry_top_line_height }}</span>{% if help_top_line_height %}<i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_top_line_height|e('html_attr') }}"></i>{% endif %}</label>
-	<div class="col-sm-8"><input class="form-control" name="settings[oxyo][top_line_height]" value="{{ top_line_height ? top_line_height : '41' }}" /></div>
+<div class='row mb-3 d-none hidden'>
+	<label class='col-sm-4 col-form-label'>
+		<span class='title'>{{ entry_top_line_height }}</span>
+		{% if help_top_line_height %}
+			<i
+				class='bi bi-question-circle-fill'
+				data-toggle='tooltip'
+				title="{{ help_top_line_height|e('html_attr') }}"
+			></i>
+		{% endif %}
+	</label>
+	<div class='col-sm-8'>
+		<input
+			class='form-control'
+			name='settings[oxyo][top_line_height]'
+			value="{{ top_line_height ? top_line_height : '41' }}"
+		>
+	</div>
 </div>
 
 {# Main header area settings #}
-<h3 class="sub">{{ text_main_header_area }}</h3>
+<h3 class='sub'>{{ text_main_header_area }}</h3>
 
-<div class="row mb-3">
-	<label class="col-sm-4 col-form-label"><span>{{ entry_main_area_width }}</span></label>
-	<div class="col-sm-8">
-		<select name="settings[oxyo][main_header_width]" class="form-control">
-			<option value="full-width" {% if main_header_width == 'full-width' %} selected="selected" {% endif %}>{{ text_full_width }}</option>
-			<option value="boxed" {% if main_header_width == 'boxed' %} selected="selected" {% endif %}>{{ text_boxed }}</option>
+<div class='row mb-3'>
+	<label class='col-sm-4 col-form-label'>
+		<span>{{ entry_main_area_width }}</span>
+	</label>
+	<div class='col-sm-8'>
+		<select name='settings[oxyo][main_header_width]' class='form-control'>
+			<option
+				value='full-width'
+				{% if main_header_width == 'full-width' %}
+					selected='selected'
+				{% endif %}
+			>
+				{{ text_full_width }}
+			</option>
+			<option
+				value='boxed'
+				{% if main_header_width == 'boxed' %}
+					selected='selected'
+				{% endif %}
+			>
+				{{ text_boxed }}
+			</option>
 		</select>
 	</div>
 </div>
 
-<div class="row mb-3">
-	<label class="col-sm-4 col-form-label"><br/><span class="title">{{ entry_main_header_height }}</span>{% if help_main_header_height %}<i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_main_header_height|e('html_attr') }}"></i>{% endif %}</label>
-	<div class="col-sm-8">
-		<div class="row">
-			<div class="col-sm-4">
-                <div class="input-group">
-                    <span class="input-group-text">{{ text_desktop_view }}</span>
-                    <input class="form-control" name="settings[oxyo][main_header_height]" value="{{ main_header_height ? main_header_height : '104' }}" />
-                    <span class="input-group-text">px</span>
-                </div>
+<div class='row mb-3'>
+	<label class='col-sm-4 col-form-label'>
+		<br>
+		<span class='title'>{{ entry_main_header_height }}</span>
+		{% if help_main_header_height %}
+			<i
+				class='bi bi-question-circle-fill'
+				data-toggle='tooltip'
+				title="{{ help_main_header_height|e('html_attr') }}"
+			></i>
+		{% endif %}
+	</label>
+	<div class='col-sm-8'>
+		<div class='row'>
+			<div class='col-sm-4'>
+				<div class='input-group'>
+					<span class='input-group-text'>{{ text_desktop_view }}</span>
+					<input
+						class='form-control'
+						name='settings[oxyo][main_header_height]'
+						value="{{ main_header_height ? main_header_height : '104' }}"
+					>
+					<span class='input-group-text'>px</span>
+				</div>
 			</div>
-			<div class="col-sm-4">
-                <div class="input-group">
-                    <span class="input-group-text">{{ text_mobile_view }}</span>
-                    <input class="form-control" name="settings[oxyo][main_header_height_mobile]" value="{{ main_header_height_mobile ? main_header_height_mobile : '70' }}" />
-                    <span class="input-group-text">px</span>
-                </div>
+			<div class='col-sm-4'>
+				<div class='input-group'>
+					<span class='input-group-text'>{{ text_mobile_view }}</span>
+					<input
+						class='form-control'
+						name='settings[oxyo][main_header_height_mobile]'
+						value="{{ main_header_height_mobile ? main_header_height_mobile : '70' }}"
+					>
+					<span class='input-group-text'>px</span>
+				</div>
 			</div>
-			<div class="col-sm-4">
-                <div class="input-group">
-                    <span class="input-group-text">{{ text_sticky_header }}</span>
-                    <input class="form-control" name="settings[oxyo][main_header_height_sticky]" value="{{ main_header_height_sticky ? main_header_height_sticky : '70' }}" />
-                    <span class="input-group-text">px</span>
-                </div>
-			</div>          
+			<div class='col-sm-4'>
+				<div class='input-group'>
+					<span class='input-group-text'>{{ text_sticky_header }}</span>
+					<input
+						class='form-control'
+						name='settings[oxyo][main_header_height_sticky]'
+						value="{{ main_header_height_sticky ? main_header_height_sticky : '70' }}"
+					>
+					<span class='input-group-text'>px</span>
+				</div>
+			</div>
 		</div>
 	</div>
 </div>
 
-<div class="row mb-3">
-	<label class="col-sm-4 col-form-label"><span class="title">{{ text_sticky_header }}</span>{% if help_sticky_header %}<i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_sticky_header|e('html_attr') }}"></i>{% endif %}</label>
-	<div class="col-sm-8">
-		<input type="hidden" name="settings[oxyo][oxyo_sticky_header]" value="0">
-		<div class="form-check form-switch d-flex align-items-center gap-2 ps-0">
-			<input type="checkbox"
-			       name="settings[oxyo][oxyo_sticky_header]"
-			       value="1"
-			       id="header_oxyo_sticky_header_1"
-			       class="form-check-input"
-			       {% if oxyo_sticky_header == '1' %}checked{% endif %}>
-			<label class="form-check-label" for="header_oxyo_sticky_header_1">
-				<span class="xd-switch-on">{{ text_enabled }}</span><span class="xd-switch-off">{{ text_disabled }}</span>
+<div class='row mb-3'>
+	<label class='col-sm-4 col-form-label'>
+		<span class='title'>{{ text_sticky_header }}</span>
+		{% if help_sticky_header %}
+			<i
+				class='bi bi-question-circle-fill'
+				data-toggle='tooltip'
+				title="{{ help_sticky_header|e('html_attr') }}"
+			></i>
+		{% endif %}
+	</label>
+	<div class='col-sm-8'>
+		<input type='hidden' name='settings[oxyo][oxyo_sticky_header]' value='0'>
+		<div class='form-check form-switch d-flex align-items-center gap-2 ps-0'>
+			<input
+				type='checkbox'
+				name='settings[oxyo][oxyo_sticky_header]'
+				value='1'
+				id='header_oxyo_sticky_header_1'
+				class='form-check-input'
+				{% if oxyo_sticky_header == '1' %}
+					checked
+				{% endif %}
+			>
+			<label class='form-check-label' for='header_oxyo_sticky_header_1'>
+				<span class='xd-switch-on'>{{ text_enabled }}</span>
+				<span class='xd-switch-off'>{{ text_disabled }}</span>
 			</label>
 		</div>
 	</div>
 </div>
 
-<div class="row mb-3">
-	<label class="col-sm-4 col-form-label"><span class="title">{{ entry_homepage_overlay_header }}</span>{% if help_homepage_overlay_header %}<i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_homepage_overlay_header|e('html_attr') }}"></i>{% endif %}</label>
-	<div class="col-sm-8">
-		<input type="hidden" name="settings[oxyo][oxyo_home_overlay_header]" value="0">
-		<div class="form-check form-switch d-flex align-items-center gap-2 ps-0">
-			<input type="checkbox"
-			       name="settings[oxyo][oxyo_home_overlay_header]"
-			       value="1"
-			       id="header_oxyo_home_overlay_header_1"
-			       class="form-check-input"
-			       {% if oxyo_home_overlay_header == '1' %}checked{% endif %}>
-			<label class="form-check-label" for="header_oxyo_home_overlay_header_1">
-				<span class="xd-switch-on">{{ text_enabled }}</span><span class="xd-switch-off">{{ text_disabled }}</span>
+<div class='row mb-3'>
+	<label class='col-sm-4 col-form-label'>
+		<span class='title'>{{ entry_homepage_overlay_header }}</span>
+		{% if help_homepage_overlay_header %}
+			<i
+				class='bi bi-question-circle-fill'
+				data-toggle='tooltip'
+				title="{{ help_homepage_overlay_header|e('html_attr') }}"
+			></i>
+		{% endif %}
+	</label>
+	<div class='col-sm-8'>
+		<input type='hidden' name='settings[oxyo][oxyo_home_overlay_header]' value='0'>
+		<div class='form-check form-switch d-flex align-items-center gap-2 ps-0'>
+			<input
+				type='checkbox'
+				name='settings[oxyo][oxyo_home_overlay_header]'
+				value='1'
+				id='header_oxyo_home_overlay_header_1'
+				class='form-check-input'
+				{% if oxyo_home_overlay_header == '1' %}
+					checked
+				{% endif %}
+			>
+			<label class='form-check-label' for='header_oxyo_home_overlay_header_1'>
+				<span class='xd-switch-on'>{{ text_enabled }}</span>
+				<span class='xd-switch-off'>{{ text_disabled }}</span>
 			</label>
 		</div>
 	</div>
 </div>
 
-
-
-<h3 class="sub">{{ text_header_contacts }}</h3>
+<h3 class='sub'>{{ text_header_contacts }}</h3>
 
 {# Rows #}
-{% set matrix_rows = [
-    {'key': 'main_phone',    'label': entry_main_phone},
-    {'key': 'max',           'label': entry_max},
-    {'key': 'whatsapp',      'label': entry_whatsapp},  
-    {'key': 'telegram',      'label': entry_telegram},
-    {'key': 'vkontakte',     'label': entry_vkontakte},
-    {'key': 'callback',      'label': entry_callback},
-    {'key': 'main_email',    'label': entry_main_email},
-    {'key': 'instagram',     'label': entry_instagram},
-    {'key': 'tiktok',        'label': entry_tiktok},
-    {'key': 'avito',         'label': entry_avito}
-] %}
+{%
+	set matrix_rows = [
+	    {'key': 'main_phone',    'label': entry_main_phone},
+	    {'key': 'max',           'label': entry_max},
+	    {'key': 'whatsapp',      'label': entry_whatsapp},
+	    {'key': 'telegram',      'label': entry_telegram},
+	    {'key': 'vkontakte',     'label': entry_vkontakte},
+	    {'key': 'callback',      'label': entry_callback},
+	    {'key': 'main_email',    'label': entry_main_email},
+	    {'key': 'instagram',     'label': entry_instagram},
+	    {'key': 'tiktok',        'label': entry_tiktok},
+	    {'key': 'avito',         'label': entry_avito}
+	]
+%}
 
 {# Columns: where to show #}
-{% set matrix_columns = [
-    {'key': 'header_xs',  'label': text_show_xs},
-    {'key': 'header_md',  'label': text_show_md},
-    {'key': 'header_lg',  'label': text_show_lg},
-    {'key': 'header_xl',  'label': text_show_xl}
-] %}
+{%
+	set matrix_columns = [
+	    {'key': 'header_xs',  'label': text_show_xs},
+	    {'key': 'header_md',  'label': text_show_md},
+	    {'key': 'header_lg',  'label': text_show_lg},
+	    {'key': 'header_xl',  'label': text_show_xl}
+	]
+%}
 
-<table class="table table-bordered__ matrix-table">
-    <thead>
-        <tr>
-            <th></th>
-            {% for col in matrix_columns %}
-                <th class="text-center">{{ col.label }}</th>
-            {% endfor %}
-        </tr>
-    </thead>
+<table class='table table-bordered__ matrix-table'>
+	<thead>
+		<tr>
+			<th></th>
+			{% for col in matrix_columns %}
+				<th class='text-center'>{{ col.label }}</th>
+			{% endfor %}
+		</tr>
+	</thead>
 
-    <tbody>
-        {% for row in matrix_rows %}
-            <tr>
-                <th scope="row">{{ row.label }}</th>
+	<tbody>
+		{% for row in matrix_rows %}
+			<tr>
+				<th scope='row'>{{ row.label }}</th>
 
-                {% for col in matrix_columns %}
-                    {% set setting_key = row.key ~ '_' ~ col.key %}
-                    {% set setting_value = attribute(_context, setting_key)|default(0) %}
+				{% for col in matrix_columns %}
+					{% set setting_key = row.key ~ '_' ~ col.key %}
+					{% set setting_value = attribute(_context, setting_key)|default(0) %}
 
-                    <td class="text-center">
-                        <input type="hidden" name="settings[oxyo][{{ setting_key }}]" value="0" />
-                        <input type="checkbox" name="settings[oxyo][{{ setting_key }}]" value="1" {% if setting_value %}checked="checked"{% endif %} />
-                    </td>
-                {% endfor %}
-            </tr>
-        {% endfor %}
-    </tbody>
+					<td class='text-center'>
+						<input type='hidden' name='settings[oxyo][{{ setting_key }}]' value='0'>
+						<input
+							type='checkbox'
+							name='settings[oxyo][{{ setting_key }}]'
+							value='1'
+							{% if setting_value %}
+								checked='checked'
+							{% endif %}
+						>
+					</td>
+				{% endfor %}
+			</tr>
+		{% endfor %}
+	</tbody>
 </table>
 
-
-
-<h3 class="sub">{{ text_logo }}</h3>
-<div class="row mb-3">
-	<label class="col-sm-4 col-form-label">
-        <span class="title">{{ entry_logo_max_width }}</span>{% if help_logo_max_width %}<i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_logo_max_width|e('html_attr') }}"></i>{% endif %}
-    </label>
-	<div class="col-sm-8">
-        <div class="input-group">
-            <input class="form-control" name="settings[oxyo][logo_max_width]" value="{{ logo_max_width ? logo_max_width : '250' }}" />
-            <span class="input-group-text">px</span>
-        </div>
-    </div>
+<h3 class='sub'>{{ text_logo }}</h3>
+<div class='row mb-3'>
+	<label class='col-sm-4 col-form-label'>
+		<span class='title'>{{ entry_logo_max_width }}</span>
+		{% if help_logo_max_width %}
+			<i
+				class='bi bi-question-circle-fill'
+				data-toggle='tooltip'
+				title="{{ help_logo_max_width|e('html_attr') }}"
+			></i>
+		{% endif %}
+	</label>
+	<div class='col-sm-8'>
+		<div class='input-group'>
+			<input
+				class='form-control'
+				name='settings[oxyo][logo_max_width]'
+				value="{{ logo_max_width ? logo_max_width : '250' }}"
+			>
+			<span class='input-group-text'>px</span>
+		</div>
+	</div>
 </div>
 
-<h3 class="sub">{{ text_menu_area }}</h3>
-<div class="row mb-3">
-	<label class="col-sm-4 col-form-label"><span class="title">{{ entry_menu_alignment }}</span>{% if help_menu_alignment %}<i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_menu_alignment|e('html_attr') }}"></i>{% endif %}</label>
-	<div class="col-sm-8">
-		<select name="settings[oxyo][main_menu_align]" class="form-control">
-			<option value="menu-aligned-left" {% if main_menu_align == 'menu-aligned-left' %} selected="selected" {% endif %}>{{ text_align_left }}</option>
-			<option value="menu-aligned-center" {% if main_menu_align == 'menu-aligned-center' %} selected="selected" {% endif %}>{{ text_align_center }}</option>
-			<option value="menu-aligned-right" {% if main_menu_align == 'menu-aligned-right' %} selected="selected" {% endif %}>{{ text_align_right }}</option>
+<h3 class='sub'>{{ text_menu_area }}</h3>
+<div class='row mb-3'>
+	<label class='col-sm-4 col-form-label'>
+		<span class='title'>{{ entry_menu_alignment }}</span>
+		{% if help_menu_alignment %}
+			<i
+				class='bi bi-question-circle-fill'
+				data-toggle='tooltip'
+				title="{{ help_menu_alignment|e('html_attr') }}"
+			></i>
+		{% endif %}
+	</label>
+	<div class='col-sm-8'>
+		<select name='settings[oxyo][main_menu_align]' class='form-control'>
+			<option
+				value='menu-aligned-left'
+				{% if main_menu_align == 'menu-aligned-left' %}
+					selected='selected'
+				{% endif %}
+			>
+				{{ text_align_left }}
+			</option>
+			<option
+				value='menu-aligned-center'
+				{% if main_menu_align == 'menu-aligned-center' %}
+					selected='selected'
+				{% endif %}
+			>
+				{{ text_align_center }}
+			</option>
+			<option
+				value='menu-aligned-right'
+				{% if main_menu_align == 'menu-aligned-right' %}
+					selected='selected'
+				{% endif %}
+			>
+				{{ text_align_right }}
+			</option>
 		</select>
 	</div>
 </div>
 
-<div class="row mb-3">
-	<label class="col-sm-4 col-form-label"><br/><span class="title">{{ entry_menu_area_height }}</span>{% if help_menu_area_height %}<i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_menu_area_height|e('html_attr') }}"></i>{% endif %}</label>
-	<div class="col-sm-8">
-		<div class="row">
-			<div class="col-sm-6">
-                <div class="input-group">
-				<span class="input-group-text">{{ text_default }}</span>
-				<input class="form-control" name="settings[oxyo][menu_height_normal]" value="{{ menu_height_normal ? menu_height_normal : '50' }}" />
-                <span class="input-group-text">px</span>
-            </div>
+<div class='row mb-3'>
+	<label class='col-sm-4 col-form-label'>
+		<br>
+		<span class='title'>{{ entry_menu_area_height }}</span>
+		{% if help_menu_area_height %}
+			<i
+				class='bi bi-question-circle-fill'
+				data-toggle='tooltip'
+				title="{{ help_menu_area_height|e('html_attr') }}"
+			></i>
+		{% endif %}
+	</label>
+	<div class='col-sm-8'>
+		<div class='row'>
+			<div class='col-sm-6'>
+				<div class='input-group'>
+					<span class='input-group-text'>{{ text_default }}</span>
+					<input
+						class='form-control'
+						name='settings[oxyo][menu_height_normal]'
+						value="{{ menu_height_normal ? menu_height_normal : '50' }}"
+					>
+					<span class='input-group-text'>px</span>
+				</div>
 			</div>
-			<div class="col-sm-6">
-                <div class="input-group">
-				<span class="input-group-text">{{ text_sticky_header }}</span>
-				<input class="form-control" name="settings[oxyo][menu_height_sticky]" value="{{ menu_height_sticky ? menu_height_sticky : '70' }}" />
-                <span class="input-group-text">px</span>
-            </div>
+			<div class='col-sm-6'>
+				<div class='input-group'>
+					<span class='input-group-text'>{{ text_sticky_header }}</span>
+					<input
+						class='form-control'
+						name='settings[oxyo][menu_height_sticky]'
+						value="{{ menu_height_sticky ? menu_height_sticky : '70' }}"
+					>
+					<span class='input-group-text'>px</span>
+				</div>
 			</div>
 		</div>
 	</div>
 </div>
 
-<h3 class="sub">{{ text_header_general }}</h3>
-<div class="row mb-3">
-	<label class="col-sm-4 col-form-label"><span>{{ entry_login_register_status }}</span></label>
-	<div class="col-sm-8">
-		<input type="hidden" name="settings[oxyo][header_login]" value="0">
-		<div class="form-check form-switch d-flex align-items-center gap-2 ps-0">
-			<input type="checkbox"
-			       name="settings[oxyo][header_login]"
-			       value="1"
-			       id="header_header_login_1"
-			       class="form-check-input"
-			       {% if header_login == '1' %}checked{% endif %}>
-			<label class="form-check-label" for="header_header_login_1">
-				<span class="xd-switch-on">{{ text_enabled }}</span><span class="xd-switch-off">{{ text_disabled }}</span>
+<h3 class='sub'>{{ text_header_general }}</h3>
+<div class='row mb-3'>
+	<label class='col-sm-4 col-form-label'>
+		<span>{{ entry_login_register_status }}</span>
+	</label>
+	<div class='col-sm-8'>
+		<input type='hidden' name='settings[oxyo][header_login]' value='0'>
+		<div class='form-check form-switch d-flex align-items-center gap-2 ps-0'>
+			<input
+				type='checkbox'
+				name='settings[oxyo][header_login]'
+				value='1'
+				id='header_header_login_1'
+				class='form-check-input'
+				{% if header_login == '1' %}
+					checked
+				{% endif %}
+			>
+			<label class='form-check-label' for='header_header_login_1'>
+				<span class='xd-switch-on'>{{ text_enabled }}</span>
+				<span class='xd-switch-off'>{{ text_disabled }}</span>
 			</label>
 		</div>
 	</div>
 </div>
 
-<div class="row mb-3">
-	<label class="col-sm-4 col-form-label"><span>{{ entry_header_search_status }}</span></label>
-	<div class="col-sm-8">
-		<input type="hidden" name="settings[oxyo][header_search]" value="0">
-		<div class="form-check form-switch d-flex align-items-center gap-2 ps-0">
-			<input type="checkbox"
-			       name="settings[oxyo][header_search]"
-			       value="1"
-			       id="header_header_search_1"
-			       class="form-check-input"
-			       {% if header_search == '1' %}checked{% endif %}>
-			<label class="form-check-label" for="header_header_search_1">
-				<span class="xd-switch-on">{{ text_enabled }}</span><span class="xd-switch-off">{{ text_disabled }}</span>
+<div class='row mb-3'>
+	<label class='col-sm-4 col-form-label'>
+		<span>{{ entry_header_search_status }}</span>
+	</label>
+	<div class='col-sm-8'>
+		<input type='hidden' name='settings[oxyo][header_search]' value='0'>
+		<div class='form-check form-switch d-flex align-items-center gap-2 ps-0'>
+			<input
+				type='checkbox'
+				name='settings[oxyo][header_search]'
+				value='1'
+				id='header_header_search_1'
+				class='form-check-input'
+				{% if header_search == '1' %}
+					checked
+				{% endif %}
+			>
+			<label class='form-check-label' for='header_header_search_1'>
+				<span class='xd-switch-on'>{{ text_enabled }}</span>
+				<span class='xd-switch-off'>{{ text_disabled }}</span>
 			</label>
 		</div>
 	</div>
@@ -273,8 +501,8 @@
 
 <h2>{{ text_menu_management }}</h2>
 
-<div class="col-12">
-	<div class="bs-callout bs-callout-info bs-callout-sm">
+<div class='col-12'>
+	<div class='bs-callout bs-callout-info bs-callout-sm'>
 		<h4>{{ text_how_manage_menus }}</h4>
 		<p>{{ text_menu_management_intro }}</p>
 		<p>{{ text_menu_management_primary_sec }}</p>
@@ -283,144 +511,278 @@
 	</div>
 </div>
 
-<h3 class="sub">{{ text_main_menus }}</h3>
+<h3 class='sub'>{{ text_main_menus }}</h3>
 
-<div class="row mb-3">
-	<label class="col-sm-4 col-form-label"><span class="title">{{ entry_primary_menu }}</span>{% if help_primary_menu %}<i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_primary_menu|e('html_attr') }}"></i>{% endif %}</label>
-	<div class="col-sm-8">
-		<select name="settings[oxyo][primary_menu]" class="form-control">
-			<option value="0" {% if primary_menu == '0' %} selected="selected" {% endif %}>{{ text_none }}</option>
-			<option value="oc" {% if primary_menu == 'oc' %} selected="selected" {% endif %}>{{ text_default_oc_category_menu }}</option>
+<div class='row mb-3'>
+	<label class='col-sm-4 col-form-label'>
+		<span class='title'>{{ entry_primary_menu }}</span>
+		{% if help_primary_menu %}
+			<i
+				class='bi bi-question-circle-fill'
+				data-toggle='tooltip'
+				title="{{ help_primary_menu|e('html_attr') }}"
+			></i>
+		{% endif %}
+	</label>
+	<div class='col-sm-8'>
+		<select name='settings[oxyo][primary_menu]' class='form-control'>
+			<option
+				value='0'
+				{% if primary_menu == '0' %}
+					selected='selected'
+				{% endif %}
+			>
+				{{ text_none }}
+			</option>
+			<option
+				value='oc'
+				{% if primary_menu == 'oc' %}
+					selected='selected'
+				{% endif %}
+			>
+				{{ text_default_oc_category_menu }}
+			</option>
 			{% for menu_module in menu_modules %}
-				<option value="{{ menu_module.module_id }}" {% if primary_menu == menu_module.module_id %} selected="selected" {% endif %}>{{ text_oxyo_megamenu_prefix }} {{ menu_module.name }}</option>
+				<option
+					value='{{ menu_module.module_id }}'
+					{% if primary_menu == menu_module.module_id %}
+						selected='selected'
+					{% endif %}
+				>
+					{{ text_oxyo_megamenu_prefix }}
+					{{ menu_module.name }}
+				</option>
 			{% endfor %}
 		</select>
 	</div>
 </div>
 
-<div class="row mb-3">
-	<label class="col-sm-4 col-form-label"><span class="title">{{ entry_secondary_menu }}</span>{% if help_secondary_menu %}<i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_secondary_menu|e('html_attr') }}"></i>{% endif %}</label>
-	<div class="col-sm-8">
-		<select name="settings[oxyo][secondary_menu]" class="form-control">
-			<option value="0" {% if secondary_menu == '0' %} selected="selected" {% endif %}>{{ text_none }}</option>
-			<option value="oc" {% if secondary_menu == 'oc' %} selected="selected" {% endif %}>{{ text_default_oc_category_menu }}</option>
+<div class='row mb-3'>
+	<label class='col-sm-4 col-form-label'>
+		<span class='title'>{{ entry_secondary_menu }}</span>
+		{% if help_secondary_menu %}
+			<i
+				class='bi bi-question-circle-fill'
+				data-toggle='tooltip'
+				title="{{ help_secondary_menu|e('html_attr') }}"
+			></i>
+		{% endif %}
+	</label>
+	<div class='col-sm-8'>
+		<select name='settings[oxyo][secondary_menu]' class='form-control'>
+			<option
+				value='0'
+				{% if secondary_menu == '0' %}
+					selected='selected'
+				{% endif %}
+			>
+				{{ text_none }}
+			</option>
+			<option
+				value='oc'
+				{% if secondary_menu == 'oc' %}
+					selected='selected'
+				{% endif %}
+			>
+				{{ text_default_oc_category_menu }}
+			</option>
 			{% for menu_module in menu_modules %}
-				<option value="{{ menu_module.module_id }}" {% if secondary_menu == menu_module.module_id %} selected="selected" {% endif %}>{{ text_oxyo_megamenu_prefix }} {{ menu_module.name }}</option>
+				<option
+					value='{{ menu_module.module_id }}'
+					{% if secondary_menu == menu_module.module_id %}
+						selected='selected'
+					{% endif %}
+				>
+					{{ text_oxyo_megamenu_prefix }}
+					{{ menu_module.name }}
+				</option>
 			{% endfor %}
 		</select>
 	</div>
 </div>
 
 <!-- Static Links -->
-<div class="d-none hidden">
-    <h3 class="sub">{{ text_header_static_links }}</h3>
-    <div class="row mb-3">
-        <label class="col-sm-4 col-form-label"><span class="title">{{ entry_override_static_links }}</span>{% if help_override_static_links %}<i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_override_static_links|e('html_attr') }}"></i>{% endif %}</label>
-        <div class="col-sm-8">
-            <input type="hidden" name="settings[oxyo][use_custom_links]" value="0">
-            <div class="form-check form-switch d-flex align-items-center gap-2 ps-0">
-                <input type="checkbox"
-                    name="settings[oxyo][use_custom_links]"
-                    value="1"
-                    id="header_use_custom_links_1"
-                    class="form-check-input links-select"
-                    {% if use_custom_links == '1' %}checked{% endif %}>
-                <label class="form-check-label" for="header_use_custom_links_1">
-                    <span class="xd-switch-on">{{ text_enabled }}</span><span class="xd-switch-off">{{ text_disabled }}</span>
-                </label>
-            </div>
-        </div>
-    </div>
+<div class='d-none hidden'>
+	<h3 class='sub'>{{ text_header_static_links }}</h3>
+	<div class='row mb-3'>
+		<label class='col-sm-4 col-form-label'>
+			<span class='title'>{{ entry_override_static_links }}</span>
+			{% if help_override_static_links %}
+				<i
+					class='bi bi-question-circle-fill'
+					data-toggle='tooltip'
+					title="{{ help_override_static_links|e('html_attr') }}"
+				></i>
+			{% endif %}
+		</label>
+		<div class='col-sm-8'>
+			<input type='hidden' name='settings[oxyo][use_custom_links]' value='0'>
+			<div class='form-check form-switch d-flex align-items-center gap-2 ps-0'>
+				<input
+					type='checkbox'
+					name='settings[oxyo][use_custom_links]'
+					value='1'
+					id='header_use_custom_links_1'
+					class='form-check-input links-select'
+					{% if use_custom_links == '1' %}
+						checked
+					{% endif %}
+				>
+				<label class='form-check-label' for='header_use_custom_links_1'>
+					<span class='xd-switch-on'>{{ text_enabled }}</span>
+					<span class='xd-switch-off'>{{ text_disabled }}</span>
+				</label>
+			</div>
+		</div>
+	</div>
 
-    <div class="row" id="custom_links_holder" {% if use_custom_links %} style="display:block" {% else %} style="display:none" {% endif %}>
-        <div class="col-sm-8 offset-sm-4">
-            <table id="links" class="table table-clean">
-                <thead>
-                    <tr>
-                        <td width="48%">{{ column_link_text }}</td>
-                        <td width="48%"><span class="title">{{ column_link_target }}</span>{% if help_link_target %}<i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_link_target|e('html_attr') }}"></i>{% endif %}</td>
-                        <td width="4%">{{ column_link_sort_order }}</td>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% set link_row = 1 %}
-                    {% for oxyo_link in oxyo_links %}
-                        <tr id="link-row{{ link_row }}">
-                            <td class="first">
-                                {% for language in languages %}
-                                <div class="input-group">
-                                    <span class="input-group-text"><img src="language/{{ language.code }}/{{ language.code }}.png" title="{{ language.language_id }}"/></span>
-                                    <input type="text" class="form-control" name="settings[oxyo][oxyo_links][{{ link_row }}][text][{{ language.language_id }}]" value="{{ oxyo_link.text[language.language_id] ? oxyo_link.text[language.language_id] }}" size="40"/>
-                                </div>
-                                {% endfor %}
-                            </td>
-                            <td class="first"><input type="text" class="form-control" name="settings[oxyo][oxyo_links][{{ link_row }}][target]" value="{{ oxyo_link.target ? oxyo_link.target }}"/></td>
-                            <td class="first"><input type="text" class="form-control" style="width:60px" name="settings[oxyo][oxyo_links][{{ link_row }}][sort]" value="{{ oxyo_link.sort ? oxyo_link.sort : '0' }}"/></td>
-                            <td class="text-end">
-                                <button type="button" onclick="$('#link-row{{ link_row }}').remove();" data-toggle="tooltip" title="{{ button_remove }}" class="btn btn-danger"><i class="fa fa-minus-circle"></i></button>
-                            </td>
-                        </tr>
-                        {% set link_row = link_row + 1 %}
-                    {% endfor %}
-                </tbody>
-                <tfoot>
-                    <tr>
-                        <td colspan="3"></td>
-                        <td class="text-end">
-                            <button type="button" onclick="addLinkRow();" data-toggle="tooltip" title="{{ button_add }}" class="btn btn-primary"><i class="fa fa-plus-circle"></i></button>
-                        </td>
-                    </tr>
-                </tfoot>
-            </table>
-        </div>
-    </div>
+	<div
+		class='row'
+		id='custom_links_holder'
+		{% if use_custom_links %}
+			style='display:block'
+		{% else %}
+			style='display:none'
+		{% endif %}
+	>
+		<div class='col-sm-8 offset-sm-4'>
+			<table id='links' class='table table-clean'>
+				<thead>
+					<tr>
+						<td width='48%'>{{ column_link_text }}</td>
+						<td width='48%'>
+							<span class='title'>{{ column_link_target }}</span>
+							{% if help_link_target %}
+								<i
+									class='bi bi-question-circle-fill'
+									data-toggle='tooltip'
+									title="{{ help_link_target|e('html_attr') }}"
+								></i>
+							{% endif %}
+						</td>
+						<td width='4%'>{{ column_link_sort_order }}</td>
+					</tr>
+				</thead>
+				<tbody>
+					{% set link_row = 1 %}
+					{% for oxyo_link in oxyo_links %}
+						<tr id='link-row{{ link_row }}'>
+							<td class='first'>
+								{% for language in languages %}
+									<div class='input-group'>
+										<span class='input-group-text'>
+											<img
+												src='language/{{ language.code }}/{{ language.code }}.png'
+												title='{{ language.language_id }}'
+											>
+										</span>
+										<input
+											type='text'
+											class='form-control'
+											name='settings[oxyo][oxyo_links][{{ link_row }}][text][{{ language.language_id }}]'
+											value='{{ oxyo_link.text[language.language_id] ? oxyo_link.text[language.language_id] }}'
+											size='40'
+										>
+									</div>
+								{% endfor %}
+							</td>
+							<td class='first'>
+								<input
+									type='text'
+									class='form-control'
+									name='settings[oxyo][oxyo_links][{{ link_row }}][target]'
+									value='{{ oxyo_link.target ? oxyo_link.target }}'
+								>
+							</td>
+							<td class='first'>
+								<input
+									type='text'
+									class='form-control'
+									style='width:60px'
+									name='settings[oxyo][oxyo_links][{{ link_row }}][sort]'
+									value="{{ oxyo_link.sort ? oxyo_link.sort : '0' }}"
+								>
+							</td>
+							<td class='text-end'>
+								<button
+									type='button'
+									onclick="$('#link-row{{ link_row }}').remove();"
+									data-toggle='tooltip'
+									title='{{ button_remove }}'
+									class='btn btn-danger'
+								>
+									<i class='fa fa-minus-circle'></i>
+								</button>
+							</td>
+						</tr>
+						{% set link_row = link_row + 1 %}
+					{% endfor %}
+				</tbody>
+				<tfoot>
+					<tr>
+						<td colspan='3'></td>
+						<td class='text-end'>
+							<button
+								type='button'
+								onclick='addLinkRow();'
+								data-toggle='tooltip'
+								title='{{ button_add }}'
+								class='btn btn-primary'
+							>
+								<i class='fa fa-plus-circle'></i>
+							</button>
+						</td>
+					</tr>
+				</tfoot>
+			</table>
+		</div>
+	</div>
 </div>
 <!-- Custom Links end -->
 
 <script>
-let link_row = {{ link_row }};
+	let link_row = {{ link_row }};
 
-function addLinkRow() {
-    const tbody = document.querySelector('#links tbody');
-    if (!tbody) return;
+	function addLinkRow() {
+	    const tbody = document.querySelector('#links tbody');
+	    if (!tbody) return;
 
-    let html = '<tr id="link-row' + link_row + '">';
-    html += '<td class="first">';
-    {% for language in languages %}
-        html += '<div class="input-group">';
-        html += '<span class="input-group-text">';
-        html += '<img src="language/{{ language.code }}/{{ language.code }}.png" title="{{ language.name }}" />';
-        html += '</span>';
-        html += '<input type="text" class="form-control" name="settings[oxyo][oxyo_links][' + link_row + '][text][{{ language.language_id }}]" />';
-        html += '</div>';
-    {% endfor %}
-    html += '</td>';
+	    let html = '<tr id="link-row' + link_row + '">';
+	    html += '<td class="first">';
+	    {% for language in languages %}
+	        html += '<div class="input-group">';
+	        html += '<span class="input-group-text">';
+	        html += '<img src="language/{{ language.code }}/{{ language.code }}.png" title="{{ language.name }}" />';
+	        html += '</span>';
+	        html += '<input type="text" class="form-control" name="settings[oxyo][oxyo_links][' + link_row + '][text][{{ language.language_id }}]" />';
+	        html += '</div>';
+	    {% endfor %}
+	    html += '</td>';
 
-    html += '<td class="first">';
-    html += '<input type="text" class="form-control" name="settings[oxyo][oxyo_links][' + link_row + '][target]" />';
-    html += '</td>';
+	    html += '<td class="first">';
+	    html += '<input type="text" class="form-control" name="settings[oxyo][oxyo_links][' + link_row + '][target]" />';
+	    html += '</td>';
 
-    html += '<td class="first">';
-    html += '<input type="text" class="form-control" style="width:60px" value="0" name="settings[oxyo][oxyo_links][' + link_row + '][sort]" />';
-    html += '</td>';
+	    html += '<td class="first">';
+	    html += '<input type="text" class="form-control" style="width:60px" value="0" name="settings[oxyo][oxyo_links][' + link_row + '][sort]" />';
+	    html += '</td>';
 
-    html += '<td class="text-end">';
-    html += '<button type="button" class="btn btn-danger" data-toggle="tooltip" title="{{ button_remove }}" onclick="removeLinkRow(' + link_row + ')">';
-    html += '<i class="fa fa-minus-circle"></i>';
-    html += '</button>';
-    html += '</td>';
+	    html += '<td class="text-end">';
+	    html += '<button type="button" class="btn btn-danger" data-toggle="tooltip" title="{{ button_remove }}" onclick="removeLinkRow(' + link_row + ')">';
+	    html += '<i class="fa fa-minus-circle"></i>';
+	    html += '</button>';
+	    html += '</td>';
 
-    html += '</tr>';
+	    html += '</tr>';
 
-    tbody.insertAdjacentHTML('beforeend', html);
-    link_row++;
-}
+	    tbody.insertAdjacentHTML('beforeend', html);
+	    link_row++;
+	}
 
-function removeLinkRow(id) {
-    const row = document.getElementById('link-row' + id);
-    if (row) {
-        row.remove();
-    }
-}
+	function removeLinkRow(id) {
+	    const row = document.getElementById('link-row' + id);
+	    if (row) {
+	        row.remove();
+	    }
+	}
 </script>
-

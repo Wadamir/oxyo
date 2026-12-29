@@ -1,158 +1,484 @@
-{{ header }}{{ column_left }}
-<div id="content" class="xd-admin xd-oxyo-panel">
-	<div class="page-header xd-page-header">
-		<div class="container-fluid">
-			<div class="float-end xd-page-actions">
-				<button type="submit" form="form-oxyo" name="save_continue" value="1" data-toggle="tooltip" data-bs-toggle="tooltip" data-placement="top" title="{{ button_save_continue }}" class="btn btn-icon btn-success"><i class="bi bi-floppy"></i></button>
-				<button type="submit" form="form-oxyo" name="save" value="1" data-toggle="tooltip" data-bs-toggle="tooltip" data-placement="top" title="{{ button_save_and_exit }}" class="btn btn-icon btn-primary"><i class="bi bi-floppy"></i>&nbsp;<i class="bi bi-arrow-return-left"></i></button>
-				<a href="{{ cancel }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-placement="top" title="{{ button_cancel }}" class="btn btn-icon btn-secondary"><i class="bi bi-arrow-return-left"></i></a>
-				<a href="http://oxyo.openthemer.com/help" target="_blank" data-toggle="tooltip" data-bs-toggle="tooltip" data-placement="top" title="{{ text_documentation }}" class="btn btn-icon btn-light"><i class="bi bi-card-checklist"></i></a>
+{{ header -}}
+{{- column_left }}
+<div id='content' class='xd-admin xd-oxyo-panel'>
+	<div class='page-header xd-page-header'>
+		<div class='container-fluid'>
+			<div class='float-end xd-page-actions'>
+				<button
+					type='submit'
+					form='form-oxyo'
+					name='save_continue'
+					value='1'
+					data-toggle='tooltip'
+					data-bs-toggle='tooltip'
+					data-placement='top'
+					title='{{ button_save_continue }}'
+					class='btn btn-icon btn-success'
+				>
+					<i class='bi bi-floppy'></i>
+				</button>
+				<button
+					type='submit'
+					form='form-oxyo'
+					name='save'
+					value='1'
+					data-toggle='tooltip'
+					data-bs-toggle='tooltip'
+					data-placement='top'
+					title='{{ button_save_and_exit }}'
+					class='btn btn-icon btn-primary'
+				>
+					<i class='bi bi-floppy'></i>
+					&nbsp;
+					<i class='bi bi-arrow-return-left'></i>
+				</button>
+				<a
+					href='{{ cancel }}'
+					data-toggle='tooltip'
+					data-bs-toggle='tooltip'
+					data-placement='top'
+					title='{{ button_cancel }}'
+					class='btn btn-icon btn-secondary'
+				>
+					<i class='bi bi-arrow-return-left'></i>
+				</a>
+				<a
+					href='http://oxyo.openthemer.com/help'
+					target='_blank'
+					data-toggle='tooltip'
+					data-bs-toggle='tooltip'
+					data-placement='top'
+					title='{{ text_documentation }}'
+					class='btn btn-icon btn-light'
+				>
+					<i class='bi bi-card-checklist'></i>
+				</a>
 			</div>
 			<h1>{{ heading_title }}</h1>
-			<ol class="breadcrumb xd-breadcrumb">
+			<ol class='breadcrumb xd-breadcrumb'>
 				{% for breadcrumb in breadcrumbs %}
-					<li><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+					<li>
+						<a href='{{ breadcrumb.href }}'>{{ breadcrumb.text }}</a>
+					</li>
 				{% endfor %}
 			</ol>
 		</div>
 	</div>
 
-	<div class="container-fluid">
+	<div class='container-fluid'>
 		{% if error_warning %}
-			<div class="alert alert-danger alert-dismissible" role="alert"><i class="ti ti-alert-circle me-2"></i>{{ error_warning }}<button type="button" class="btn-close" data-dismiss="alert" data-bs-dismiss="alert" aria-label="Close"></button></div>
+			<div class='alert alert-danger alert-dismissible' role='alert'>
+				<i class='ti ti-alert-circle me-2'></i>
+				{{ error_warning }}
+				<button
+					type='button'
+					class='btn-close'
+					data-dismiss='alert'
+					data-bs-dismiss='alert'
+					aria-label='Close'
+				></button>
+			</div>
 		{% endif %}
 
 		{% if success %}
-			<div class="alert alert-success alert-dismissible" role="alert"><i class="ti ti-circle-check me-2"></i>{{ success }}<button type="button" class="btn-close" data-dismiss="alert" data-bs-dismiss="alert" aria-label="Close"></button></div>
+			<div class='alert alert-success alert-dismissible' role='alert'>
+				<i class='ti ti-circle-check me-2'></i>
+				{{ success }}
+				<button
+					type='button'
+					class='btn-close'
+					data-dismiss='alert'
+					data-bs-dismiss='alert'
+					aria-label='Close'
+				></button>
+			</div>
 		{% endif %}
 
-		<div class="card">
-			<div class="card-header">
-				<div class="d-flex align-items-center justify-content-between flex-wrap gap-3 w-100">
-					<h3 class="card-title mb-0">
-						<i class="bi bi-gear"></i>
-                        {{ heading_title }}
-                        <span class="xd-oxyo-theme-version text-secondary d-none d-md-inline">{{ oxyo_theme_version }}</span>
+		<div class='card'>
+			<div class='card-header'>
+				<div class='d-flex align-items-center justify-content-between flex-wrap gap-3 w-100'>
+					<h3 class='card-title mb-0'>
+						<i class='bi bi-gear'></i>
+						{{ heading_title }}
+						<span class='xd-oxyo-theme-version text-secondary d-none d-md-inline'>
+							{{ oxyo_theme_version }}
+						</span>
 					</h3>
-					<div class="d-flex align-items-center gap-2">
-						<label class="col-form-label not-dotted mb-0" for="input-store-id">{{ text_store }}</label>
-						<select name="store_id" id="input-store-id" form="form-oxyo" class="form-select">
+					<div class='d-flex align-items-center gap-2'>
+						<label class='col-form-label not-dotted mb-0' for='input-store-id'>{{ text_store }}</label>
+						<select name='store_id' id='input-store-id' form='form-oxyo' class='form-select'>
 							{% for result in stores %}
 								{% if result.store_id == store_id %}
-									<option value="{{ result.store_id }}" selected="selected">{{ result.name }}</option>
+									<option value='{{ result.store_id }}' selected='selected'>{{ result.name }}</option>
 								{% else %}
-									<option value="{{ result.store_id }}">{{ result.name }}</option>
+									<option value='{{ result.store_id }}'>{{ result.name }}</option>
 								{% endif %}
 							{% endfor %}
 						</select>
 					</div>
 				</div>
 			</div>
-			<div class="card-body">
-				<div class="row g-4">
-					<div class="col-12 col-sm-2 col-lg-3 xd-vertical-tabs-nav">
-						<ul class="nav nav-tabs flex-wrap flex-sm-column" role="tablist">
-                            <li class="nav-item" role="presentation">
-                                <a href="#tab-shop" id="tab-shop-btn" class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab-shop" role="tab" aria-controls="tab-shop" aria-selected="true" title="{{ text_tab_shop }}"><i class="bi bi-shop"></i><span class="d-none d-lg-inline ms-2">{{ text_tab_shop }}</span></a>
-                            </li>
-                            <li class="nav-item" role="presentation">
-                                <a href="#tab-header" id="tab-header-btn" class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-header" role="tab" aria-controls="tab-header" aria-selected="false" tabindex="-1" title="{{ text_tab_header }}"><i class="bi bi-layout-text-window-reverse"></i><span class="d-none d-lg-inline ms-2">{{ text_tab_header }}</span></a>
-                            </li>
-                            <li class="nav-item" role="presentation">
-                                <a href="#tab-page-titles" id="tab-page-titles-btn" class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-page-titles" role="tab" aria-controls="tab-page-titles" aria-selected="false" tabindex="-1" title="{{ text_tab_breadcrumbs }}"><i class="bi bi-signpost-split"></i><span class="d-none d-lg-inline ms-2">{{ text_tab_breadcrumbs }}</span></a>
-                            </li>
-                            <li class="nav-item" role="presentation">
-                                <a href="#tab-product-pages" id="tab-product-pages-btn" class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-product-pages" role="tab" aria-controls="tab-product-pages" aria-selected="false" tabindex="-1" title="{{ text_tab_product_pages }}"><i class="bi bi-box-seam"></i><span class="d-none d-lg-inline ms-2">{{ text_tab_product_pages }}</span></a>
-                            </li>
-                            <li class="nav-item" role="presentation">
-                                <a href="#tab-category-pages" id="tab-category-pages-btn" class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-category-pages" role="tab" aria-controls="tab-category-pages" aria-selected="false" tabindex="-1" title="{{ text_tab_category_pages }}"><i class="bi bi-grid-3x3-gap"></i><span class="d-none d-lg-inline ms-2">{{ text_tab_category_pages }}</span></a>
-                            </li>
-                            <li class="nav-item" role="presentation">
-                                <a href="#tab-contact-page" id="tab-contact-page-btn" class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-contact-page" role="tab" aria-controls="tab-contact-page" aria-selected="false" tabindex="-1" title="{{ text_tab_contact_page }}"><i class="bi bi-envelope"></i><span class="d-none d-lg-inline ms-2">{{ text_tab_contact_page }}</span></a>
-                            </li>
-                            <li class="nav-item" role="presentation">
-                                <a href="#tab-footer" id="tab-footer-btn" class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-footer" role="tab" aria-controls="tab-footer" aria-selected="false" tabindex="-1" title="{{ text_tab_footer }}"><i class="bi bi-window-dock"></i><span class="d-none d-lg-inline ms-2">{{ text_tab_footer }}</span></a>
-                            </li>
-                            <li class="nav-item" role="presentation">
-                                <a href="#tab-notifications" id="tab-notifications-btn" class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-notifications" role="tab" aria-controls="tab-notifications" aria-selected="false" tabindex="-1" title="{{ text_tab_notifications }}"><i class="bi bi-chat-dots"></i><span class="d-none d-lg-inline ms-2">{{ text_tab_notifications }}</span></a>
-                            </li>
-                            <li class="nav-item" role="presentation">
-                                <a href="#tab-styles" id="tab-styles-btn" class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-styles" role="tab" aria-controls="tab-styles" aria-selected="false" tabindex="-1" title="{{ text_tab_design_colors }}"><i class="bi bi-palette"></i><span class="d-none d-lg-inline ms-2">{{ text_tab_design_colors }}</span></a>
-                            </li>
-                            <li class="nav-item" role="presentation">
-                                <a href="#tab-typography" id="tab-typography-btn" class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-typography" role="tab" aria-controls="tab-typography" aria-selected="false" tabindex="-1" title="{{ text_tab_typography }}"><i class="bi bi-fonts"></i><span class="d-none d-lg-inline ms-2">{{ text_tab_typography }}</span></a>
-                            </li>
-                            <li class="nav-item" role="presentation">
-                                <a href="#tab-image-sizes" id="tab-image-sizes-btn" class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-image-sizes" role="tab" aria-controls="tab-image-sizes" aria-selected="false" tabindex="-1" title="{{ text_tab_image_sizes }}"><i class="bi bi-image"></i><span class="d-none d-lg-inline ms-2">{{ text_tab_image_sizes }}</span></a>
-                            </li>
-                            <li class="nav-item d-none" role="presentation">
-                                <a href="#tab-custom-css" id="tab-custom-css-btn" class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-custom-css" role="tab" aria-controls="tab-custom-css" aria-selected="false" tabindex="-1" title="{{ text_tab_custom_css }}"><i class="bi bi-brush"></i><span class="d-none d-lg-inline ms-2">{{ text_tab_custom_css }}</span></a>
-                            </li>
-                            <li class="nav-item d-none" role="presentation">
-                                <a href="#tab-custom-javascript" id="tab-custom-javascript-btn" class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-custom-javascript" role="tab" aria-controls="tab-custom-javascript" aria-selected="false" tabindex="-1" title="{{ text_tab_custom_js }}"><i class="bi bi-code-slash"></i><span class="d-none d-lg-inline ms-2">{{ text_tab_custom_js }}</span></a>
-                            </li>
-                            <li class="nav-item d-none" role="presentation">
-                                <a href="#tab-one-click-installer" id="tab-one-click-installer-btn" class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-one-click-installer" role="tab" aria-controls="tab-one-click-installer" aria-selected="false" tabindex="-1" title="{{ text_tab_one_click }}"><i class="bi bi-magic"></i><span class="d-none d-lg-inline ms-2">{{ text_tab_one_click }}</span></a>
-                            </li>
+			<div class='card-body'>
+				<div class='row g-4'>
+					<div class='col-12 col-sm-2 col-lg-3 xd-vertical-tabs-nav'>
+						<ul class='nav nav-tabs flex-wrap flex-sm-column' role='tablist'>
+							<li class='nav-item' role='presentation'>
+								<a
+									href='#tab-shop'
+									id='tab-shop-btn'
+									class='nav-link active'
+									data-bs-toggle='tab'
+									data-bs-target='#tab-shop'
+									role='tab'
+									aria-controls='tab-shop'
+									aria-selected='true'
+									title='{{ text_tab_shop }}'
+								>
+									<i class='bi bi-shop'></i>
+									<span class='d-none d-lg-inline ms-2'>{{ text_tab_shop }}</span>
+								</a>
+							</li>
+							<li class='nav-item' role='presentation'>
+								<a
+									href='#tab-header'
+									id='tab-header-btn'
+									class='nav-link'
+									data-bs-toggle='tab'
+									data-bs-target='#tab-header'
+									role='tab'
+									aria-controls='tab-header'
+									aria-selected='false'
+									tabindex='-1'
+									title='{{ text_tab_header }}'
+								>
+									<i class='bi bi-layout-text-window-reverse'></i>
+									<span class='d-none d-lg-inline ms-2'>{{ text_tab_header }}</span>
+								</a>
+							</li>
+							<li class='nav-item' role='presentation'>
+								<a
+									href='#tab-page-titles'
+									id='tab-page-titles-btn'
+									class='nav-link'
+									data-bs-toggle='tab'
+									data-bs-target='#tab-page-titles'
+									role='tab'
+									aria-controls='tab-page-titles'
+									aria-selected='false'
+									tabindex='-1'
+									title='{{ text_tab_breadcrumbs }}'
+								>
+									<i class='bi bi-signpost-split'></i>
+									<span class='d-none d-lg-inline ms-2'>{{ text_tab_breadcrumbs }}</span>
+								</a>
+							</li>
+							<li class='nav-item' role='presentation'>
+								<a
+									href='#tab-product-pages'
+									id='tab-product-pages-btn'
+									class='nav-link'
+									data-bs-toggle='tab'
+									data-bs-target='#tab-product-pages'
+									role='tab'
+									aria-controls='tab-product-pages'
+									aria-selected='false'
+									tabindex='-1'
+									title='{{ text_tab_product_pages }}'
+								>
+									<i class='bi bi-box-seam'></i>
+									<span class='d-none d-lg-inline ms-2'>{{ text_tab_product_pages }}</span>
+								</a>
+							</li>
+							<li class='nav-item' role='presentation'>
+								<a
+									href='#tab-category-pages'
+									id='tab-category-pages-btn'
+									class='nav-link'
+									data-bs-toggle='tab'
+									data-bs-target='#tab-category-pages'
+									role='tab'
+									aria-controls='tab-category-pages'
+									aria-selected='false'
+									tabindex='-1'
+									title='{{ text_tab_category_pages }}'
+								>
+									<i class='bi bi-grid-3x3-gap'></i>
+									<span class='d-none d-lg-inline ms-2'>{{ text_tab_category_pages }}</span>
+								</a>
+							</li>
+							<li class='nav-item' role='presentation'>
+								<a
+									href='#tab-contact-page'
+									id='tab-contact-page-btn'
+									class='nav-link'
+									data-bs-toggle='tab'
+									data-bs-target='#tab-contact-page'
+									role='tab'
+									aria-controls='tab-contact-page'
+									aria-selected='false'
+									tabindex='-1'
+									title='{{ text_tab_contact_page }}'
+								>
+									<i class='bi bi-envelope'></i>
+									<span class='d-none d-lg-inline ms-2'>{{ text_tab_contact_page }}</span>
+								</a>
+							</li>
+							<li class='nav-item' role='presentation'>
+								<a
+									href='#tab-footer'
+									id='tab-footer-btn'
+									class='nav-link'
+									data-bs-toggle='tab'
+									data-bs-target='#tab-footer'
+									role='tab'
+									aria-controls='tab-footer'
+									aria-selected='false'
+									tabindex='-1'
+									title='{{ text_tab_footer }}'
+								>
+									<i class='bi bi-window-dock'></i>
+									<span class='d-none d-lg-inline ms-2'>{{ text_tab_footer }}</span>
+								</a>
+							</li>
+							<li class='nav-item' role='presentation'>
+								<a
+									href='#tab-notifications'
+									id='tab-notifications-btn'
+									class='nav-link'
+									data-bs-toggle='tab'
+									data-bs-target='#tab-notifications'
+									role='tab'
+									aria-controls='tab-notifications'
+									aria-selected='false'
+									tabindex='-1'
+									title='{{ text_tab_notifications }}'
+								>
+									<i class='bi bi-chat-dots'></i>
+									<span class='d-none d-lg-inline ms-2'>{{ text_tab_notifications }}</span>
+								</a>
+							</li>
+							<li class='nav-item' role='presentation'>
+								<a
+									href='#tab-styles'
+									id='tab-styles-btn'
+									class='nav-link'
+									data-bs-toggle='tab'
+									data-bs-target='#tab-styles'
+									role='tab'
+									aria-controls='tab-styles'
+									aria-selected='false'
+									tabindex='-1'
+									title='{{ text_tab_design_colors }}'
+								>
+									<i class='bi bi-palette'></i>
+									<span class='d-none d-lg-inline ms-2'>{{ text_tab_design_colors }}</span>
+								</a>
+							</li>
+							<li class='nav-item' role='presentation'>
+								<a
+									href='#tab-typography'
+									id='tab-typography-btn'
+									class='nav-link'
+									data-bs-toggle='tab'
+									data-bs-target='#tab-typography'
+									role='tab'
+									aria-controls='tab-typography'
+									aria-selected='false'
+									tabindex='-1'
+									title='{{ text_tab_typography }}'
+								>
+									<i class='bi bi-fonts'></i>
+									<span class='d-none d-lg-inline ms-2'>{{ text_tab_typography }}</span>
+								</a>
+							</li>
+							<li class='nav-item' role='presentation'>
+								<a
+									href='#tab-image-sizes'
+									id='tab-image-sizes-btn'
+									class='nav-link'
+									data-bs-toggle='tab'
+									data-bs-target='#tab-image-sizes'
+									role='tab'
+									aria-controls='tab-image-sizes'
+									aria-selected='false'
+									tabindex='-1'
+									title='{{ text_tab_image_sizes }}'
+								>
+									<i class='bi bi-image'></i>
+									<span class='d-none d-lg-inline ms-2'>{{ text_tab_image_sizes }}</span>
+								</a>
+							</li>
+							<li class='nav-item d-none' role='presentation'>
+								<a
+									href='#tab-custom-css'
+									id='tab-custom-css-btn'
+									class='nav-link'
+									data-bs-toggle='tab'
+									data-bs-target='#tab-custom-css'
+									role='tab'
+									aria-controls='tab-custom-css'
+									aria-selected='false'
+									tabindex='-1'
+									title='{{ text_tab_custom_css }}'
+								>
+									<i class='bi bi-brush'></i>
+									<span class='d-none d-lg-inline ms-2'>{{ text_tab_custom_css }}</span>
+								</a>
+							</li>
+							<li class='nav-item d-none' role='presentation'>
+								<a
+									href='#tab-custom-javascript'
+									id='tab-custom-javascript-btn'
+									class='nav-link'
+									data-bs-toggle='tab'
+									data-bs-target='#tab-custom-javascript'
+									role='tab'
+									aria-controls='tab-custom-javascript'
+									aria-selected='false'
+									tabindex='-1'
+									title='{{ text_tab_custom_js }}'
+								>
+									<i class='bi bi-code-slash'></i>
+									<span class='d-none d-lg-inline ms-2'>{{ text_tab_custom_js }}</span>
+								</a>
+							</li>
+							<li class='nav-item d-none' role='presentation'>
+								<a
+									href='#tab-one-click-installer'
+									id='tab-one-click-installer-btn'
+									class='nav-link'
+									data-bs-toggle='tab'
+									data-bs-target='#tab-one-click-installer'
+									role='tab'
+									aria-controls='tab-one-click-installer'
+									aria-selected='false'
+									tabindex='-1'
+									title='{{ text_tab_one_click }}'
+								>
+									<i class='bi bi-magic'></i>
+									<span class='d-none d-lg-inline ms-2'>{{ text_tab_one_click }}</span>
+								</a>
+							</li>
 						</ul>
 					</div>
 
-					<div class="col-12 col-sm-10 col-lg-9 xd-vertical-tabs-content">
-						<form action="{{ action }}" method="post" enctype="multipart/form-data" id="form-oxyo" class="form-horizontal">
-							<div class="tab-content">
-								<div class="tab-pane active show" id="tab-shop" role="tabpanel" aria-labelledby="tab-shop-btn">
+					<div class='col-12 col-sm-10 col-lg-9 xd-vertical-tabs-content'>
+						<form
+							action='{{ action }}'
+							method='post'
+							enctype='multipart/form-data'
+							id='form-oxyo'
+							class='form-horizontal'
+						>
+							<div class='tab-content'>
+								<div
+									class='tab-pane active show'
+									id='tab-shop'
+									role='tabpanel'
+									aria-labelledby='tab-shop-btn'
+								>
 									{% include 'extension/oxyo/panel_tabs/shop.twig' %}
 								</div>
 
-								<div class="tab-pane" id="tab-header" role="tabpanel" aria-labelledby="tab-header-btn">
+								<div class='tab-pane' id='tab-header' role='tabpanel' aria-labelledby='tab-header-btn'>
 									{% include 'extension/oxyo/panel_tabs/header.twig' %}
 								</div>
 
-								<div class="tab-pane" id="tab-page-titles" role="tabpanel" aria-labelledby="tab-page-titles-btn">
+								<div
+									class='tab-pane'
+									id='tab-page-titles'
+									role='tabpanel'
+									aria-labelledby='tab-page-titles-btn'
+								>
 									{% include 'extension/oxyo/panel_tabs/page-titles.twig' %}
 								</div>
 
-								<div class="tab-pane" id="tab-product-pages" role="tabpanel" aria-labelledby="tab-product-pages-btn">
+								<div
+									class='tab-pane'
+									id='tab-product-pages'
+									role='tabpanel'
+									aria-labelledby='tab-product-pages-btn'
+								>
 									{% include 'extension/oxyo/panel_tabs/product-pages.twig' %}
 								</div>
 
-								<div class="tab-pane" id="tab-category-pages" role="tabpanel" aria-labelledby="tab-category-pages-btn">
+								<div
+									class='tab-pane'
+									id='tab-category-pages'
+									role='tabpanel'
+									aria-labelledby='tab-category-pages-btn'
+								>
 									{% include 'extension/oxyo/panel_tabs/category-pages.twig' %}
 								</div>
 
-								<div class="tab-pane" id="tab-contact-page" role="tabpanel" aria-labelledby="tab-contact-page-btn">
+								<div
+									class='tab-pane'
+									id='tab-contact-page'
+									role='tabpanel'
+									aria-labelledby='tab-contact-page-btn'
+								>
 									{% include 'extension/oxyo/panel_tabs/contact-page.twig' %}
 								</div>
 
-								<div class="tab-pane" id="tab-footer" role="tabpanel" aria-labelledby="tab-footer-btn">
+								<div class='tab-pane' id='tab-footer' role='tabpanel' aria-labelledby='tab-footer-btn'>
 									{% include 'extension/oxyo/panel_tabs/footer.twig' %}
 								</div>
 
-								<div class="tab-pane" id="tab-notifications" role="tabpanel" aria-labelledby="tab-notifications-btn">
+								<div
+									class='tab-pane'
+									id='tab-notifications'
+									role='tabpanel'
+									aria-labelledby='tab-notifications-btn'
+								>
 									{% include 'extension/oxyo/panel_tabs/notifications.twig' %}
 								</div>
 
-								<div class="tab-pane" id="tab-styles" role="tabpanel" aria-labelledby="tab-styles-btn">
+								<div class='tab-pane' id='tab-styles' role='tabpanel' aria-labelledby='tab-styles-btn'>
 									{% include 'extension/oxyo/panel_tabs/styles.twig' %}
 								</div>
 
-								<div class="tab-pane" id="tab-typography" role="tabpanel" aria-labelledby="tab-typography-btn">
+								<div
+									class='tab-pane'
+									id='tab-typography'
+									role='tabpanel'
+									aria-labelledby='tab-typography-btn'
+								>
 									{% include 'extension/oxyo/panel_tabs/typography.twig' %}
 								</div>
 
-								<div class="tab-pane" id="tab-image-sizes" role="tabpanel" aria-labelledby="tab-image-sizes-btn">
+								<div
+									class='tab-pane'
+									id='tab-image-sizes'
+									role='tabpanel'
+									aria-labelledby='tab-image-sizes-btn'
+								>
 									{% include 'extension/oxyo/panel_tabs/image-sizes.twig' %}
 								</div>
 
-								<div class="tab-pane d-none" id="tab-custom-css" role="tabpanel" aria-labelledby="tab-custom-css-btn">
+								<div
+									class='tab-pane d-none'
+									id='tab-custom-css'
+									role='tabpanel'
+									aria-labelledby='tab-custom-css-btn'
+								>
 									{% include 'extension/oxyo/panel_tabs/custom-css.twig' %}
 								</div>
 
-								<div class="tab-pane d-none" id="tab-custom-javascript" role="tabpanel" aria-labelledby="tab-custom-javascript-btn">
+								<div
+									class='tab-pane d-none'
+									id='tab-custom-javascript'
+									role='tabpanel'
+									aria-labelledby='tab-custom-javascript-btn'
+								>
 									{% include 'extension/oxyo/panel_tabs/custom-javascript.twig' %}
 								</div>
 
-								<div class="tab-pane d-none" id="tab-one-click-installer" role="tabpanel" aria-labelledby="tab-one-click-installer-btn">
+								<div
+									class='tab-pane d-none'
+									id='tab-one-click-installer'
+									role='tabpanel'
+									aria-labelledby='tab-one-click-installer-btn'
+								>
 									{% include 'extension/oxyo/panel_tabs/one-click-installer.twig' %}
 								</div>
 							</div>
@@ -164,20 +490,25 @@
 	</div>
 </div>
 
-<script type="text/javascript">
+<script type='text/javascript'>
 	// Store selector
 	$('select[name="store_id"]').on('change', function () {
-		location = 'index.php?route=extension/oxyo/oxyo&user_token={{ token|e('js') }}&store_id=' + encodeURIComponent($(this).val());
+		location =
+			'index.php?route=extension/oxyo/oxyo&user_token={{ token|e('js') }}&store_id=' +
+			encodeURIComponent($(this).val());
 	});
 </script>
 
-<script type="text/javascript" src="view/javascript/summernote/summernote.js"></script>
-<link href="view/javascript/summernote/summernote.css" rel="stylesheet" />
-<script type="text/javascript" src="view/javascript/summernote/opencart.js"></script>
+<script type='text/javascript' src='view/javascript/summernote/summernote.js'></script>
+<link href='view/javascript/summernote/summernote.css' rel='stylesheet'>
+<script type='text/javascript' src='view/javascript/summernote/opencart.js'></script>
 
-<script type="text/javascript">
+<script type='text/javascript'>
 	function activateXdTab(element) {
-		var target = typeof element === 'string' ? element : element.getAttribute('data-bs-target') || element.getAttribute('href');
+		var target =
+			typeof element === 'string'
+				? element
+				: element.getAttribute('data-bs-target') || element.getAttribute('href');
 
 		if (!target) {
 			return;
@@ -188,7 +519,15 @@
 		// inside a panel carry the same markup, so a plain find() would reset them as well and
 		// leave every nested pane hidden.
 		var $mainNav = $card.find('.xd-oxyo-tabs-nav');
-		var $link = $mainNav.find('[data-bs-toggle="tab"][data-bs-target="' + target + '"], [data-bs-toggle="tab"][href="' + target + '"]').first();
+		var $link = $mainNav
+			.find(
+				'[data-bs-toggle="tab"][data-bs-target="' +
+					target +
+					'"], [data-bs-toggle="tab"][href="' +
+					target +
+					'"]',
+			)
+			.first();
 		var $links = $mainNav.find('[data-bs-toggle="tab"]');
 		var $panes = $('.xd-oxyo-tabs-content > .tab-content > .tab-pane');
 
@@ -221,7 +560,7 @@
 		{ selector: '.typo-select', target: '#oxyo_typo_holder' },
 		{ selector: '.footer-custom-links-select', target: '#custom_footer_links_holder' },
 		{ selector: '.custom-css-select', target: '#custom_css_holder' },
-		{ selector: '.custom-js-select', target: '#custom_js_holder' }
+		{ selector: '.custom-js-select', target: '#custom_js_holder' },
 	];
 
 	toggles.forEach(function (toggle) {
@@ -231,15 +570,17 @@
 	});
 
 	// Colorpicker
-	$('.colorfield input').colorpicker({
-		sliders: {
-			saturation: { maxLeft: 150, maxTop: 150 },
-			hue: { maxTop: 150 },
-			alpha: { maxTop: 150 }
-		}
-	}).on('changeColor.colorpicker', function () {
-		$(this).parent().find('.input-group-addon i').css('background-color', $(this).val());
-	});
+	$('.colorfield input')
+		.colorpicker({
+			sliders: {
+				saturation: { maxLeft: 150, maxTop: 150 },
+				hue: { maxTop: 150 },
+				alpha: { maxTop: 150 },
+			},
+		})
+		.on('changeColor.colorpicker', function () {
+			$(this).parent().find('.input-group-addon i').css('background-color', $(this).val());
+		});
 
 	// Summernote enable/disable editor
 	var enable_editor = function (area, lang_id) {
@@ -267,7 +608,7 @@
 					mode: 'text/html',
 					htmlMode: true,
 					lineNumbers: true,
-					theme: 'monokai'
+					theme: 'monokai',
 				},
 				fontsize: ['8', '9', '10', '11', '12', '14', '16', '18', '20', '24', '30', '36', '48', '64'],
 				toolbar: [
@@ -277,22 +618,22 @@
 					['color', ['color']],
 					['para', ['paragraph']],
 					['insert', ['link', 'image']],
-					['view', ['fullscreen', 'codeview']]
+					['view', ['fullscreen', 'codeview']],
 				],
 				callbacks: {
 					onPaste: function (e) {
 						var bufferText = ((e.originalEvent || e).clipboardData || window.clipboardData).getData('Text');
 						e.preventDefault();
 						document.execCommand('insertText', false, bufferText);
-					}
+					},
 				},
 				popover: {
 					image: [
 						['custom', ['imageAttributes']],
 						['imagesize', ['imageSize100', 'imageSize50', 'imageSize25']],
 						['float', ['floatLeft', 'floatRight', 'floatNone']],
-						['remove', ['removeMedia']]
-					]
+						['remove', ['removeMedia']],
+					],
 				},
 				buttons: {
 					image: function () {
@@ -321,13 +662,13 @@
 											textarea.summernote('insertImage', $(this).attr('href'));
 											$('#modal-image').modal('hide');
 										});
-									}
+									},
 								});
-							}
+							},
 						});
 						return button.render();
-					}
-				}
+					},
+				},
 			});
 		}
 	};

@@ -4,7 +4,13 @@
 <div class='row mb-3'>
 	<label class='col-sm-4 col-form-label'>
 		<span class='title'>{{ entry_oxyo_category_thumb_status }}</span>
-		{% if help_oxyo_category_thumb_status %}<i class='bi bi-question-circle-fill' data-toggle='tooltip' title="{{ help_oxyo_category_thumb_status|e('html_attr') }}"></i>{% endif %}
+		{% if help_oxyo_category_thumb_status %}
+			<i
+				class='bi bi-question-circle-fill'
+				data-toggle='tooltip'
+				title="{{ help_oxyo_category_thumb_status|e('html_attr') }}"
+			></i>
+		{% endif %}
 	</label>
 	<div class='col-sm-8'>
 		<input type='hidden' name='settings[oxyo][category_thumb_status]' value='0'>
@@ -106,7 +112,13 @@
 <div class='row mb-3'>
 	<label class='col-sm-4 col-form-label'>
 		<span class='title'>{{ entry_oxyo_category_prod_grid }}</span>
-		{% if help_oxyo_category_prod_grid %}<i class='bi bi-question-circle-fill' data-toggle='tooltip' title="{{ help_oxyo_category_prod_grid|e('html_attr') }}"></i>{% endif %}
+		{% if help_oxyo_category_prod_grid %}
+			<i
+				class='bi bi-question-circle-fill'
+				data-toggle='tooltip'
+				title="{{ help_oxyo_category_prod_grid|e('html_attr') }}"
+			></i>
+		{% endif %}
 	</label>
 	<div class='col-sm-8'>
 		<select name='settings[oxyo][oxyo_prod_grid]' class='form-select'>
@@ -150,15 +162,29 @@
 		<span>{{ entry_theme_default_product_limit }}</span>
 	</label>
 	<div class='col-sm-8'>
-		<input class='form-control' name='settings[theme_default][theme_default_product_limit]' value="{{ theme_default_product_limit ? theme_default_product_limit : '12' }}">
+		<input
+			class='form-control'
+			name='settings[theme_default][theme_default_product_limit]'
+			value="{{ theme_default_product_limit ? theme_default_product_limit : '12' }}"
+		>
 	</div>
 </div>
 <div class='row mb-3'>
 	<label class='col-sm-4 col-form-label'>
 		<span class='title'>{{ entry_theme_default_product_description_length }}</span>
-		{% if help_theme_default_product_description_length %}<i class='bi bi-question-circle-fill' data-toggle='tooltip' title="{{ help_theme_default_product_description_length|e('html_attr') }}"></i>{% endif %}
+		{% if help_theme_default_product_description_length %}
+			<i
+				class='bi bi-question-circle-fill'
+				data-toggle='tooltip'
+				title="{{ help_theme_default_product_description_length|e('html_attr') }}"
+			></i>
+		{% endif %}
 	</label>
 	<div class='col-sm-8'>
-		<input class='form-control' name='settings[theme_default][theme_default_product_description_length]' value="{{ theme_default_product_description_length ? theme_default_product_description_length : '190' }}">
+		<input
+			class='form-control'
+			name='settings[theme_default][theme_default_product_description_length]'
+			value="{{ theme_default_product_description_length ? theme_default_product_description_length : '190' }}"
+		>
 	</div>
 </div>

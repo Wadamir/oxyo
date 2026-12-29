@@ -1,24 +1,36 @@
 <h2>{{ heading_breadcrumbs }}</h2>
 
 {# Show full path in breadcrumbs #}
-<div class="row mb-3">
-    <label class="col-form-label col-sm-4">
-        <span class="title">{{ bc_full_path }}</span>{% if bc_tooltip_full_path %}<i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ bc_tooltip_full_path|e('html_attr') }}"></i>{% endif %}
-    </label>
-    <div class="col-sm-8">
-        <input type="hidden" name="settings[oxyo][oxyo_breadcrumbs_full_path]" value="0">
-        <div class="form-check form-switch d-flex align-items-center gap-3 ps-0">
-            <input type="checkbox"
-                   name="settings[oxyo][oxyo_breadcrumbs_full_path]"
-                   value="1"
-                   id="oxyo_breadcrumbs_full_path_1"
-                   class="form-check-input"
-                   {% if oxyo_breadcrumbs_full_path is defined and oxyo_breadcrumbs_full_path == '1' %}checked{% endif %}>
-            <label class="form-check-label" for="oxyo_breadcrumbs_full_path_1">
-                <span class="xd-switch-on">{{ text_enabled }}</span><span class="xd-switch-off">{{ text_disabled }}</span>
-            </label>
-        </div>
-    </div>
+<div class='row mb-3'>
+	<label class='col-form-label col-sm-4'>
+		<span class='title'>{{ bc_full_path }}</span>
+		{% if bc_tooltip_full_path %}
+			<i
+				class='bi bi-question-circle-fill'
+				data-toggle='tooltip'
+				title="{{ bc_tooltip_full_path|e('html_attr') }}"
+			></i>
+		{% endif %}
+	</label>
+	<div class='col-sm-8'>
+		<input type='hidden' name='settings[oxyo][oxyo_breadcrumbs_full_path]' value='0'>
+		<div class='form-check form-switch d-flex align-items-center gap-3 ps-0'>
+			<input
+				type='checkbox'
+				name='settings[oxyo][oxyo_breadcrumbs_full_path]'
+				value='1'
+				id='oxyo_breadcrumbs_full_path_1'
+				class='form-check-input'
+				{% if oxyo_breadcrumbs_full_path is defined and oxyo_breadcrumbs_full_path == '1' %}
+					checked
+				{% endif %}
+			>
+			<label class='form-check-label' for='oxyo_breadcrumbs_full_path_1'>
+				<span class='xd-switch-on'>{{ text_enabled }}</span>
+				<span class='xd-switch-off'>{{ text_disabled }}</span>
+			</label>
+		</div>
+	</div>
 </div>
 
 {# Product listing pages #}
@@ -43,19 +55,27 @@
 {% include 'extension/oxyo/panel_tabs/page-titles_template.twig' with { page: 'default', value: oxyo_titles_default, texts: texts } %}
 
 {# Back button #}
-<div class="row mb-3">
-	<label class="col-sm-4 col-form-label"><span class="title">{{ text_back_button }}</span> <i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ help_back_button|e('html_attr') }}"></i></label>
-	<div class="col-sm-8">
-		<input type="hidden" name="settings[oxyo][oxyo_back_btn]" value="0">
-		<div class="form-check form-switch d-flex align-items-center gap-2 ps-0">
-			<input type="checkbox"
-			       name="settings[oxyo][oxyo_back_btn]"
-			       value="1"
-			       id="page_titles_oxyo_back_btn_1"
-			       class="form-check-input"
-			       {% if oxyo_back_btn == '1' %}checked{% endif %}>
-			<label class="form-check-label" for="page_titles_oxyo_back_btn_1">
-				<span class="xd-switch-on">{{ text_enabled }}</span><span class="xd-switch-off">{{ text_disabled }}</span>
+<div class='row mb-3'>
+	<label class='col-sm-4 col-form-label'>
+		<span class='title'>{{ text_back_button }}</span>
+		<i class='bi bi-question-circle-fill' data-toggle='tooltip' title="{{ help_back_button|e('html_attr') }}"></i>
+	</label>
+	<div class='col-sm-8'>
+		<input type='hidden' name='settings[oxyo][oxyo_back_btn]' value='0'>
+		<div class='form-check form-switch d-flex align-items-center gap-2 ps-0'>
+			<input
+				type='checkbox'
+				name='settings[oxyo][oxyo_back_btn]'
+				value='1'
+				id='page_titles_oxyo_back_btn_1'
+				class='form-check-input'
+				{% if oxyo_back_btn == '1' %}
+					checked
+				{% endif %}
+			>
+			<label class='form-check-label' for='page_titles_oxyo_back_btn_1'>
+				<span class='xd-switch-on'>{{ text_enabled }}</span>
+				<span class='xd-switch-off'>{{ text_disabled }}</span>
 			</label>
 		</div>
 	</div>

@@ -4,7 +4,14 @@
 	<div class='page-header'>
 		<div class='container-fluid'>
 			<div class='pull-right'>
-				<a class='btn btn-primary' onclick="$('#save').val('stay');$('#form-showintabs').submit();" data-toggle='tooltip' title='{{ button_save }}'><i class='fa fa-save'></i></a>
+				<a
+					class='btn btn-primary'
+					onclick="$('#save').val('stay');$('#form-showintabs').submit();"
+					data-toggle='tooltip'
+					title='{{ button_save }}'
+				>
+					<i class='fa fa-save'></i>
+				</a>
 			</div>
 			<h1>{{ heading_title }}</h1>
 			<ul class='breadcrumb'>
@@ -45,7 +52,13 @@
 						</div>
 					</div>
 
-					<form action='{{ action }}' method='post' enctype='multipart/form-data' id='form-showintabs' class='form-vertical'>
+					<form
+						action='{{ action }}'
+						method='post'
+						enctype='multipart/form-data'
+						id='form-showintabs'
+						class='form-vertical'
+					>
 						<div class='col-sm-2'>
 							<ul class='nav nav-pills nav-stacked' id='tab' data-tabs='tabs'>
 								{% set tab_row = 1 %}
@@ -53,7 +66,10 @@
 									{% set tab_row = tab_row + 1 %}
 									<li>
 										<a href='#tab-tab-{{ keyTab }}' data-toggle='tab'>
-											<i class='fa fa-minus-circle' onclick="$('a[href=\'#tab-tab-{{ keyTab }}\']').parent().remove(); $('#tab-tab-{{ keyTab }}').remove(); $('#tab a:first').tab('show');"></i>
+											<i
+												class='fa fa-minus-circle'
+												onclick="$('a[href=\'#tab-tab-{{ keyTab }}\']').parent().remove(); $('#tab-tab-{{ keyTab }}').remove(); $('#tab a:first').tab('show');"
+											></i>
 											{{ tab.tab_title }}
 										</a>
 									</li>
@@ -77,9 +93,17 @@
 											{% for language in languages %}
 												<div class='input-group'>
 													<span class='input-group-addon'>
-														<img src='language/{{ language.code }}/{{ language.code }}.png' title='{{ language.language_id }}'>
+														<img
+															src='language/{{ language.code }}/{{ language.code }}.png'
+															title='{{ language.language_id }}'
+														>
 													</span>
-													<input class='form-control' type='text' name='showintabs_tab[{{ keyTab }}][title][{{ language.language_id }}]' value='{{ tab.title[language.language_id] }}' class='{% if language.language_id == language_admin_id %}language-title{% endif %}'>
+													<input
+														class='form-control{% if language.language_id == language_admin_id %} language-title{% endif %}'
+														type='text'
+														name='showintabs_tab[{{ keyTab }}][title][{{ language.language_id }}]'
+														value='{{ tab.title[language.language_id] }}'
+													>
 												</div>
 											{% endfor %}
 										</div>
@@ -96,7 +120,9 @@
 														checked='checked'
 													{% endif %}
 												>
-												<label for='select_product{{ keyTab }}'>{{ header_products_select }}</label>
+												<label for='select_product{{ keyTab }}'>
+													{{ header_products_select }}
+												</label>
 											</legend>
 											<div
 												class='field_cont'
@@ -105,14 +131,28 @@
 												{% endif %}
 											>
 												<label>{{ entry_products }}</label>
-												<input type='text' class='form-control' name='products' value='' id='{{ keyTab }}'>
-												<div id='products-tabs-{{ keyTab }}' class='well well-sm' style='height: 150px; overflow: auto;'>
+												<input
+													type='text'
+													class='form-control'
+													name='products'
+													value=''
+													id='{{ keyTab }}'
+												>
+												<div
+													id='products-tabs-{{ keyTab }}'
+													class='well well-sm'
+													style='height: 150px; overflow: auto;'
+												>
 													{% if tab.products %}
 														{% for product_tab in tab.products %}
 															<div id='product-tabs-{{ keyTab }}-{{ product_tab.product_id }}'>
 																<i class='fa fa-minus-circle'></i>
 																{{ product_tab.name }}
-																<input type='hidden' name='showintabs_tab[{{ keyTab }}][products][{{ product_tab.product_id }}][product_id]' value='{{ product_tab.product_id }}'>
+																<input
+																	type='hidden'
+																	name='showintabs_tab[{{ keyTab }}][products][{{ product_tab.product_id }}][product_id]'
+																	value='{{ product_tab.product_id }}'
+																>
 															</div>
 														{% endfor %}
 													{% endif %}
@@ -130,7 +170,9 @@
 														checked='checked'
 													{% endif %}
 												>
-												<label for='predef_groups{{ keyTab }}'>{{ header_predefined_groups }}</label>
+												<label for='predef_groups{{ keyTab }}'>
+													{{ header_predefined_groups }}
+												</label>
 											</legend>
 											<div
 												class='field_cont'
@@ -139,7 +181,10 @@
 												{% endif %}
 											>
 												<label>{{ entry_group }}</label>
-												<select name='showintabs_tab[{{ keyTab }}][product_group]' class='form-control'>
+												<select
+													name='showintabs_tab[{{ keyTab }}][product_group]'
+													class='form-control'
+												>
 													<option
 														value='BS'
 														{% if tab.data_source is defined and tab.product_group == 'BS' %}
@@ -196,7 +241,10 @@
 												{% endif %}
 											>
 												<label>{{ text_category }}</label>
-												<select name='showintabs_tab[{{ keyTab }}][filter_category]' class='form-control'>
+												<select
+													name='showintabs_tab[{{ keyTab }}][filter_category]'
+													class='form-control'
+												>
 													<option value='ALL'>{{ text_all_categories }}</option>
 													{% for category in categories %}
 														<option
@@ -211,7 +259,10 @@
 												</select>
 
 												<label>{{ text_manufacturer }}</label>
-												<select name='showintabs_tab[{{ keyTab }}][filter_manufacturer]' class='form-control'>
+												<select
+													name='showintabs_tab[{{ keyTab }}][filter_manufacturer]'
+													class='form-control'
+												>
 													<option value='ALL'>{{ text_all_manufacturer }}</option>
 													{% for manufacturer in manufacturers %}
 														<option
@@ -226,7 +277,10 @@
 												</select>
 
 												<label>{{ entry_sort_query }}</label>
-												<select class='margin_top form-control' name='showintabs_tab[{{ keyTab }}][sort]'>
+												<select
+													class='margin_top form-control'
+													name='showintabs_tab[{{ keyTab }}][sort]'
+												>
 													<option
 														value='pd.name'
 														{% if tab.sort is defined and tab.sort == 'pd.name' %}

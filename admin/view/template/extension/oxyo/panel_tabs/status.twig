@@ -1,22 +1,31 @@
 <h2>Status</h2>
 
-<div class="form-field radio-switcher">
-	<p class="radio-switcher-title">
-        <span class="title">Theme Status</span>
-        <i class="bi bi-question-circle-fill" data-toggle="tooltip" title="Main setting to Enable/Disable Oxyo theme."></i>
-    </p>
-	<input type="hidden" name="settings[theme_default][theme_default_directory]" value="default">
-	<div class="form-check form-switch d-flex align-items-center gap-3 ps-0">
-		<input type="checkbox"
-		       name="settings[theme_default][theme_default_directory]"
-		       value="oxyo"
-		       id="theme_default_directory_1"
-		       class="form-check-input"
-		       {% if theme_default_directory == 'oxyo' %}checked{% endif %}>
-		<label class="form-check-label" for="theme_default_directory_1">
-			<span class="xd-switch-on">{{ text_enabled }}</span><span class="xd-switch-off">{{ text_disabled }}</span>
+<div class='form-field radio-switcher'>
+	<p class='radio-switcher-title'>
+		<span class='title'>Theme Status</span>
+		<i
+			class='bi bi-question-circle-fill'
+			data-toggle='tooltip'
+			title='Main setting to Enable/Disable Oxyo theme.'
+		></i>
+	</p>
+	<input type='hidden' name='settings[theme_default][theme_default_directory]' value='default'>
+	<div class='form-check form-switch d-flex align-items-center gap-3 ps-0'>
+		<input
+			type='checkbox'
+			name='settings[theme_default][theme_default_directory]'
+			value='oxyo'
+			id='theme_default_directory_1'
+			class='form-check-input'
+			{% if theme_default_directory == 'oxyo' %}
+				checked
+			{% endif %}
+		>
+		<label class='form-check-label' for='theme_default_directory_1'>
+			<span class='xd-switch-on'>{{ text_enabled }}</span>
+			<span class='xd-switch-off'>{{ text_disabled }}</span>
 		</label>
 	</div>
 </div>
-<input type="hidden" name="settings[config][config_theme]" value="default" />
-<input type="hidden" name="settings[oxyo_version][oxyo_theme_version]" value="1.2.8.0" />
+<input type='hidden' name='settings[config][config_theme]' value='default'>
+<input type='hidden' name='settings[oxyo_version][oxyo_theme_version]' value='1.2.8.0'>
