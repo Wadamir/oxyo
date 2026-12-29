@@ -646,10 +646,10 @@
 		html += '<td class="first">';
 
 		{% for language in languages %}
-	           html += '<div class="input-group">';
-	           html += '<span class="input-group-text"><img src="language/{{ language.code }}/{{ language.code }}.png" title="{{ language.name }}"/></span>';
-	           html += '<input type="text" class="form-control" name="settings[oxyo][oxyo_footer_columns][' + footer_column_row + '][title][{{ language.language_id }}]"/>';
-	           html += '</div>';
+				html += '<div class="input-group">';
+				html += '<span class="input-group-text"><img src="language/{{ language.code }}/{{ language.code }}.png" title="{{ language.name }}"/></span>';
+				html += '<input type="text" class="form-control" name="settings[oxyo][oxyo_footer_columns][' + footer_column_row + '][title][{{ language.language_id }}]"/>';
+				html += '</div>';
 		{% endfor %}
 
 		html += '</td>';
@@ -693,80 +693,80 @@
 		$('[data-toggle=\'tooltip\']').tooltip({ container: 'body' });
 	}
 
-	   /* Delegated remove handler (executed once for the whole document) */
-	   $(document)
-	       .off('click', '.btn-remove-footer-link')
-	       .on('click', '.btn-remove-footer-link', function (e) {
-	           e.preventDefault();
-	           const rowId = $(this).data('rowId');
-	           $('#' + rowId).remove();
-	       });
+	/* Delegated remove handler (executed once for the whole document) */
+	$(document)
+		.off('click', '.btn-remove-footer-link')
+		.on('click', '.btn-remove-footer-link', function (e) {
+			e.preventDefault();
+			const rowId = $(this).data('rowId');
+			$('#' + rowId).remove();
+		});
 
-	   /* Function to dynamically add a new footer link row */
-	   function addFooterLink(footer_column_row) {
-	       const $tbody = $('#links-holder-' + footer_column_row + ' tbody');
+	/* Function to dynamically add a new footer link row */
+	function addFooterLink(footer_column_row) {
+		const $tbody = $('#links-holder-' + footer_column_row + ' tbody');
 
-	       // Count only real link rows (ignore empty <tr></tr>)
-	       const link_row = $tbody.find('tr[id^="footer-link-row-' + footer_column_row + '-"]').length + 1;
+		// Count only real link rows (ignore empty <tr></tr>)
+		const link_row = $tbody.find('tr[id^="footer-link-row-' + footer_column_row + '-"]').length + 1;
 
-	       const rowId = 'footer-link-row-' + footer_column_row + '-' + link_row;
+		const rowId = 'footer-link-row-' + footer_column_row + '-' + link_row;
 
-	       // Build row HTML dynamically with Twig variables
-	       let html = '<tr id="' + rowId + '">';
-	       html += '<td class="first">';
-	       {% for language in languages %}
-	           html += '<div class="input-group">';
-	           html +=
-	               '<span class="input-group-text"><img src="language/{{ language.code }}/{{ language.code }}.png" title="{{ language.name }}"/></span>';
-	           html +=
-	               '<input type="text" class="form-control" name="settings[oxyo][oxyo_footer_columns][' +
-	               footer_column_row +
-	               '][links][' +
-	               link_row +
-	               '][title][{{ language.language_id }}]"/>';
-	           html += '</div>';
-	       {% endfor %}
-	       html += '</td>';
+		// Build row HTML dynamically with Twig variables
+		let html = '<tr id="' + rowId + '">';
+		html += '<td class="first">';
+		{% for language in languages %}
+			html += '<div class="input-group">';
+			html +=
+				'<span class="input-group-text"><img src="language/{{ language.code }}/{{ language.code }}.png" title="{{ language.name }}"/></span>';
+			html +=
+				'<input type="text" class="form-control" name="settings[oxyo][oxyo_footer_columns][' +
+				footer_column_row +
+				'][links][' +
+				link_row +
+				'][title][{{ language.language_id }}]"/>';
+			html += '</div>';
+		{% endfor %}
+		html += '</td>';
 
-	       html += '<td class="first">';
-	       html +=
-	           '<input type="text" class="form-control" name="settings[oxyo][oxyo_footer_columns][' +
-	           footer_column_row +
-	           '][links][' +
-	           link_row +
-	           '][target]"/>';
-	       html += '</td>';
+		html += '<td class="first">';
+		html +=
+			'<input type="text" class="form-control" name="settings[oxyo][oxyo_footer_columns][' +
+			footer_column_row +
+			'][links][' +
+			link_row +
+			'][target]"/>';
+		html += '</td>';
 
-	       html += '<td class="first">';
-	       html +=
-	           '<input type="text" class="form-control" style="width:60px" name="settings[oxyo][oxyo_footer_columns][' +
-	           footer_column_row +
-	           '][links][' +
-	           link_row +
-	           '][sort]" value="' +
-	           link_row +
-	           '"/>';
-	       html += '</td>';
+		html += '<td class="first">';
+		html +=
+			'<input type="text" class="form-control" style="width:60px" name="settings[oxyo][oxyo_footer_columns][' +
+			footer_column_row +
+			'][links][' +
+			link_row +
+			'][sort]" value="' +
+			link_row +
+			'"/>';
+		html += '</td>';
 
-	       html += '<td class="text-end">';
-	       html +=
-	           '<button type="button" class="btn btn-danger btn-remove-footer-link" data-row-id="' +
-	           rowId +
-	           '">{{ button_remove }}</button>';
-	       html += '</td>';
-	       html += '</tr>';
+		html += '<td class="text-end">';
+		html +=
+			'<button type="button" class="btn btn-danger btn-remove-footer-link" data-row-id="' +
+			rowId +
+			'">{{ button_remove }}</button>';
+		html += '</td>';
+		html += '</tr>';
 
-	       // Append the new row to the table body
-	       $tbody.append(html);
-	   }
+		// Append the new row to the table body
+		$tbody.append(html);
+	}
 
-	   (function(){
-	       var sel = 'input[name="settings[oxyo][overwrite_footer_links]"]';
-	       $(document).on('change', sel, function () {
-	           $('#custom_footer_links_holder').toggle(this.value === '1');
-	       });
-	       // initial toggle on load (in case the server-side render has no inline style)
-	       var checked = $(sel + ':checked').val();
-	       if (checked) $('#custom_footer_links_holder').toggle(checked === '1');
-	   })();
+	(function(){
+	var sel = 'input[name="settings[oxyo][overwrite_footer_links]"]';
+		$(document).on('change', sel, function () {
+			$('#custom_footer_links_holder').toggle(this.value === '1');
+		});
+		// initial toggle on load (in case the server-side render has no inline style)
+		var checked = $(sel + ':checked').val();
+		if (checked) $('#custom_footer_links_holder').toggle(checked === '1');
+	})();
 </script>
