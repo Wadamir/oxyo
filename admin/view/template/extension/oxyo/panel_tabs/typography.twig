@@ -31,12 +31,11 @@
 		style='display:none'
 	{% endif %}
 >
-	<h3 class='sub'>{{ text_google_font_list }}</h3>
+	<h3>{{ text_google_font_list }}</h3>
 
 	<div class='col-sm-offset-2' style='margin-bottom:10px;'>
 		<div class='bs-callout bs-callout-info bs-callout-sm'>
-			When you add new fonts to the list, please save the module before you can start using them in the font
-			settings
+			{{ text_oxyo_font_list_help }}
 		</div>
 	</div>
 	<div class='row'>
@@ -45,19 +44,19 @@
 				<thead>
 					<tr>
 						<td width='49%'>
-							<span class='title'>Font Import</span>
+							<span class='title'>{{ entry_oxyo_font_import }}</span>
 							<i
 								class='bi bi-question-circle-fill'
 								data-toggle='tooltip'
-								title='For example: Roboto:400,600'
+								title='{{ text_oxyo_font_import_help }}'
 							></i>
 						</td>
 						<td width='49%'>
-							<span class='title'>Font Name</span>
+							<span class='title'>{{ entry_oxyo_font_name }}</span>
 							<i
 								class='bi bi-question-circle-fill'
 								data-toggle='tooltip'
-								title="For example: 'Roboto', sans-serif"
+								title='{{ text_oxyo_font_name_help }}'
 							></i>
 						</td>
 						<td width='2%'></td>
@@ -122,14 +121,16 @@
 		</div>
 	</div>
 
-	<h2>Font settings</h2>
-	<h3 class='sub'>General</h3>
+	<h2>{{ text_oxyo_font_settings }}</h2>
+	<h3>{{ text_oxyo_general }}</h3>
 
 	<div class='row mb-3'>
-		<label class='col-sm-4 col-form-label'><span>Body font</span></label>
+		<label class='col-sm-4 col-form-label'>
+			<span>{{ entry_oxyo_body_font }}</span>
+		</label>
 		<div class='col-sm-8'>
 			<select name='settings[oxyo][body_font_fam]' class='form-control'>
-				<option disabled style='font-weight:bold'>System Fonts</option>
+				<option disabled style='font-weight:bold'>{{ text_oxyo_system_fonts }}</option>
 				{% for key, system_font in system_fonts %}
 					<option
 						value='{{ key }}'
@@ -140,7 +141,7 @@
 						{{ system_font }}
 					</option>
 				{% endfor %}
-				<option disabled style='font-weight:bold'>Google Webfonts</option>
+				<option disabled style='font-weight:bold'>{{ text_oxyo_google_webfonts }}</option>
 				{% for oxyo_font in oxyo_fonts %}
 					<option
 						value='{{ oxyo_font.name }}'
@@ -157,11 +158,11 @@
 
 	<div class='row mb-3'>
 		<label class='col-sm-4 col-form-label'>
-			<span class='title'>Keep italics</span>
+			<span class='title'>{{ entry_oxyo_keep_italics }}</span>
 			<i
 				class='bi bi-question-circle-fill'
 				data-toggle='tooltip'
-				title='Disable if your custom font dont support, or looks bad in italic'
+				title='{{ text_oxyo_keep_italics_help }}'
 			></i>
 		</label>
 		<div class='col-sm-8'>
@@ -178,8 +179,8 @@
 					{% endif %}
 				>
 				<label class='form-check-label' for='typography_body_font_italic_status_1'>
-					<span class='xd-switch-on'>Enabled</span>
-					<span class='xd-switch-off'>Disabled</span>
+					<span class='xd-switch-on'>{{ text_enabled }}</span>
+					<span class='xd-switch-off'>{{ text_disabled }}</span>
 				</label>
 			</div>
 		</div>
@@ -187,11 +188,11 @@
 
 	<div class='row mb-3'>
 		<label class='col-sm-4 col-form-label'>
-			<span class='title'>Bold font weight</span>
+			<span class='title'>{{ entry_oxyo_bold_font_weight }}</span>
 			<i
 				class='bi bi-question-circle-fill'
 				data-toggle='tooltip'
-				title='Select default font weight for bold text'
+				title='{{ text_oxyo_bold_font_weight_help }}'
 			></i>
 		</label>
 		<div class='col-sm-8 form-inline'>
@@ -206,16 +207,16 @@
 
 	<div class='row mb-3'>
 		<label class='col-sm-4 col-form-label'>
-			<span class='title'>Contrast font</span>
+			<span class='title'>{{ entry_oxyo_contrast_font }}</span>
 			<i
 				class='bi bi-question-circle-fill'
 				data-toggle='tooltip'
-				title='Contrast font is used on item names, in some widgets etc.'
+				title='{{ text_oxyo_contrast_font_help }}'
 			></i>
 		</label>
 		<div class='col-sm-8'>
 			<select name='settings[oxyo][contrast_font_fam]' class='form-control'>
-				<option disabled style='font-weight:bold'>System Fonts</option>
+				<option disabled style='font-weight:bold'>{{ text_oxyo_system_fonts }}</option>
 				{% for key, system_font in system_fonts %}
 					<option
 						value='{{ key }}'
@@ -226,7 +227,7 @@
 						{{ system_font }}
 					</option>
 				{% endfor %}
-				<option disabled style='font-weight:bold'>Google Webfonts</option>
+				<option disabled style='font-weight:bold'>{{ text_oxyo_google_webfonts }}</option>
 				{% for oxyo_font in oxyo_fonts %}
 					<option
 						value='{{ oxyo_font.name }}'
@@ -241,14 +242,14 @@
 		</div>
 	</div>
 
-	<h3 class='sub'>Font size adjustment</h3>
+	<h3>{{ text_oxyo_font_size_adjustment }}</h3>
 	<div class='row mb-3'>
 		<label class='col-sm-4 col-form-label'>
-			<span class='title'>Larger font size (16px)</span>
+			<span class='title'>{{ entry_oxyo_body_font_size_16 }}</span>
 			<i
 				class='bi bi-question-circle-fill'
 				data-toggle='tooltip'
-				title='Use this to adjust if your font looks bigger or smaller than desirably'
+				title='{{ text_oxyo_font_size_adjust_help }}'
 			></i>
 		</label>
 		<div class='col-sm-8 form-inline'>
@@ -263,11 +264,11 @@
 
 	<div class='row mb-3'>
 		<label class='col-sm-4 col-form-label'>
-			<span class='title'>Large font size (15px)</span>
+			<span class='title'>{{ entry_oxyo_body_font_size_15 }}</span>
 			<i
 				class='bi bi-question-circle-fill'
 				data-toggle='tooltip'
-				title='Use this to adjust if your font looks bigger or smaller than desirably'
+				title='{{ text_oxyo_font_size_adjust_help }}'
 			></i>
 		</label>
 		<div class='col-sm-8 form-inline'>
@@ -282,11 +283,11 @@
 
 	<div class='row mb-3'>
 		<label class='col-sm-4 col-form-label'>
-			<span class='title'>Normal font size (14px)</span>
+			<span class='title'>{{ entry_oxyo_body_font_size_14 }}</span>
 			<i
 				class='bi bi-question-circle-fill'
 				data-toggle='tooltip'
-				title='Use this to adjust if your font looks bigger or smaller than desirably'
+				title='{{ text_oxyo_font_size_adjust_help }}'
 			></i>
 		</label>
 		<div class='col-sm-8 form-inline'>
@@ -301,11 +302,11 @@
 
 	<div class='row mb-3'>
 		<label class='col-sm-4 col-form-label'>
-			<span class='title'>Small font size (13px)</span>
+			<span class='title'>{{ entry_oxyo_body_font_size_13 }}</span>
 			<i
 				class='bi bi-question-circle-fill'
 				data-toggle='tooltip'
-				title='Use this to adjust if your font looks bigger or smaller than desirably'
+				title='{{ text_oxyo_font_size_adjust_help }}'
 			></i>
 		</label>
 		<div class='col-sm-8 form-inline'>
@@ -320,11 +321,11 @@
 
 	<div class='row mb-3'>
 		<label class='col-sm-4 col-form-label'>
-			<span class='title'>Tiny font size (12px)</span>
+			<span class='title'>{{ entry_oxyo_body_font_size_12 }}</span>
 			<i
 				class='bi bi-question-circle-fill'
 				data-toggle='tooltip'
-				title='Use this to adjust if your font looks bigger or smaller than desirably'
+				title='{{ text_oxyo_font_size_adjust_help }}'
 			></i>
 		</label>
 		<div class='col-sm-8 form-inline'>
@@ -337,13 +338,15 @@
 		</div>
 	</div>
 
-	<h3 class='sub'>Headings</h3>
+	<h3>{{ text_oxyo_headings }}</h3>
 
 	<div class='row mb-3'>
-		<label class='col-sm-4 col-form-label'><span>Headings font</span></label>
+		<label class='col-sm-4 col-form-label'>
+			<span>{{ entry_oxyo_headings_font }}</span>
+		</label>
 		<div class='col-sm-8'>
 			<select name='settings[oxyo][headings_fam]' class='form-control'>
-				<option disabled style='font-weight:bold'>System Fonts</option>
+				<option disabled style='font-weight:bold'>{{ text_oxyo_system_fonts }}</option>
 				{% for key, system_font in system_fonts %}
 					<option
 						value='{{ key }}'
@@ -354,7 +357,7 @@
 						{{ system_font }}
 					</option>
 				{% endfor %}
-				<option disabled style='font-weight:bold'>Google Webfonts</option>
+				<option disabled style='font-weight:bold'>{{ text_oxyo_google_webfonts }}</option>
 				{% for oxyo_font in oxyo_fonts %}
 					<option
 						value='{{ oxyo_font.name }}'
@@ -370,7 +373,9 @@
 	</div>
 
 	<div class='row mb-3'>
-		<label class='col-sm-4 col-form-label'><span>Headings font weight</span></label>
+		<label class='col-sm-4 col-form-label'>
+			<span>{{ entry_oxyo_headings_font_weight }}</span>
+		</label>
 		<div class='col-sm-8 form-inline'>
 			<input
 				class='form-control'
@@ -382,7 +387,9 @@
 	</div>
 
 	<div class='row mb-3'>
-		<label class='col-sm-4 col-form-label'><span>Smaller headings size</span></label>
+		<label class='col-sm-4 col-form-label'>
+			<span>{{ entry_oxyo_headings_size_sm }}</span>
+		</label>
 		<div class='col-sm-8 form-inline'>
 			<input
 				class='form-control'
@@ -394,7 +401,9 @@
 	</div>
 
 	<div class='row mb-3'>
-		<label class='col-sm-4 col-form-label'><span>Largeer headings size</span></label>
+		<label class='col-sm-4 col-form-label'>
+			<span>{{ entry_oxyo_headings_size_lg }}</span>
+		</label>
 		<div class='col-sm-8 form-inline'>
 			<input
 				class='form-control'
@@ -405,23 +414,23 @@
 		</div>
 	</div>
 
-	<h3 class='sub'>Page titles / H1</h3>
+	<h3>{{ text_oxyo_page_titles }}</h3>
 	<div class='row mb-3'>
 		<label class='col-sm-4 col-form-label'>
 			<br>
-			<span class='title'>Inline titles</span>
+			<span class='title'>{{ entry_oxyo_inline_titles }}</span>
 			<i
 				class='bi bi-question-circle-fill'
 				data-toggle='tooltip'
-				title='Inline titles are page titles that are not moved to the breadcrumb'
+				title='{{ text_oxyo_inline_titles_help }}'
 			></i>
 		</label>
 		<div class='col-sm-8'>
 			<div class='row'>
 				<div class='col-sm-4'>
-					<label>Font family</label>
+					<label>{{ entry_oxyo_font_family }}</label>
 					<select name='settings[oxyo][h1_inline_fam]' class='form-control'>
-						<option disabled style='font-weight:bold'>System Fonts</option>
+						<option disabled style='font-weight:bold'>{{ text_oxyo_system_fonts }}</option>
 						{% for key, system_font in system_fonts %}
 							<option
 								value='{{ key }}'
@@ -432,7 +441,7 @@
 								{{ system_font }}
 							</option>
 						{% endfor %}
-						<option disabled style='font-weight:bold'>Google Webfonts</option>
+						<option disabled style='font-weight:bold'>{{ text_oxyo_google_webfonts }}</option>
 						{% for oxyo_font in oxyo_fonts %}
 							<option
 								value='{{ oxyo_font.name }}'
@@ -446,7 +455,7 @@
 					</select>
 				</div>
 				<div class='col-sm-2'>
-					<label>Font size</label>
+					<label>{{ entry_oxyo_font_size }}</label>
 					<input
 						class='form-control'
 						name='settings[oxyo][h1_inline_size]'
@@ -454,7 +463,7 @@
 					>
 				</div>
 				<div class='col-sm-2'>
-					<label>Font weight</label>
+					<label>{{ entry_oxyo_font_weight }}</label>
 					<input
 						class='form-control'
 						name='settings[oxyo][h1_inline_weight]'
@@ -462,7 +471,7 @@
 					>
 				</div>
 				<div class='col-sm-2'>
-					<label>Text transform</label>
+					<label>{{ entry_oxyo_text_transform }}</label>
 					<select name='settings[oxyo][h1_inline_trans]' class='form-control'>
 						<option
 							value='none'
@@ -470,7 +479,7 @@
 								selected='selected'
 							{% endif %}
 						>
-							None
+							{{ text_oxyo_none }}
 						</option>
 						<option
 							value='uppercase'
@@ -478,7 +487,7 @@
 								selected='selected'
 							{% endif %}
 						>
-							Uppercase
+							{{ text_oxyo_uppercase }}
 						</option>
 						<option
 							value='lowercase'
@@ -486,7 +495,7 @@
 								selected='selected'
 							{% endif %}
 						>
-							Lowercase
+							{{ text_oxyo_lowercase }}
 						</option>
 						<option
 							value='capitalize'
@@ -494,12 +503,12 @@
 								selected='selected'
 							{% endif %}
 						>
-							Capitalize
+							{{ text_oxyo_capitalize }}
 						</option>
 					</select>
 				</div>
 				<div class='col-sm-2'>
-					<label>Letter spcaing</label>
+					<label>{{ entry_oxyo_letter_spacing }}</label>
 					<input
 						class='form-control'
 						name='settings[oxyo][h1_inline_ls]'
@@ -514,15 +523,15 @@
 		<label class='col-sm-4 col-form-label'>
 			<span>
 				<br>
-				Titles inside breadcrumb
+				{{ entry_oxyo_titles_breadcrumb }}
 			</span>
 		</label>
 		<div class='col-sm-8'>
 			<div class='row'>
 				<div class='col-sm-4'>
-					<label>Font family</label>
+					<label>{{ entry_oxyo_font_family }}</label>
 					<select name='settings[oxyo][h1_breadcrumb_fam]' class='form-control'>
-						<option disabled style='font-weight:bold'>System Fonts</option>
+						<option disabled style='font-weight:bold'>{{ text_oxyo_system_fonts }}</option>
 						{% for key, system_font in system_fonts %}
 							<option
 								value='{{ key }}'
@@ -533,7 +542,7 @@
 								{{ system_font }}
 							</option>
 						{% endfor %}
-						<option disabled style='font-weight:bold'>Google Webfonts</option>
+						<option disabled style='font-weight:bold'>{{ text_oxyo_google_webfonts }}</option>
 						{% for oxyo_font in oxyo_fonts %}
 							<option
 								value='{{ oxyo_font.name }}'
@@ -547,7 +556,7 @@
 					</select>
 				</div>
 				<div class='col-sm-2'>
-					<label>Font size</label>
+					<label>{{ entry_oxyo_font_size }}</label>
 					<input
 						class='form-control'
 						name='settings[oxyo][h1_breadcrumb_size]'
@@ -555,7 +564,7 @@
 					>
 				</div>
 				<div class='col-sm-2'>
-					<label>Font weight</label>
+					<label>{{ entry_oxyo_font_weight }}</label>
 					<input
 						class='form-control'
 						name='settings[oxyo][h1_breadcrumb_weight]'
@@ -563,7 +572,7 @@
 					>
 				</div>
 				<div class='col-sm-2'>
-					<label>Text transform</label>
+					<label>{{ entry_oxyo_text_transform }}</label>
 					<select name='settings[oxyo][h1_breadcrumb_trans]' class='form-control'>
 						<option
 							value='none'
@@ -571,7 +580,7 @@
 								selected='selected'
 							{% endif %}
 						>
-							None
+							{{ text_oxyo_none }}
 						</option>
 						<option
 							value='uppercase'
@@ -579,7 +588,7 @@
 								selected='selected'
 							{% endif %}
 						>
-							Uppercase
+							{{ text_oxyo_uppercase }}
 						</option>
 						<option
 							value='lowercase'
@@ -587,7 +596,7 @@
 								selected='selected'
 							{% endif %}
 						>
-							Lowercase
+							{{ text_oxyo_lowercase }}
 						</option>
 						<option
 							value='capitalize'
@@ -595,12 +604,12 @@
 								selected='selected'
 							{% endif %}
 						>
-							Capitalize
+							{{ text_oxyo_capitalize }}
 						</option>
 					</select>
 				</div>
 				<div class='col-sm-2'>
-					<label>Letter spcaing</label>
+					<label>{{ entry_oxyo_letter_spacing }}</label>
 					<input
 						class='form-control'
 						name='settings[oxyo][h1_breadcrumb_ls]'
@@ -611,23 +620,23 @@
 		</div>
 	</div>
 
-	<h3 class='sub'>Widgets Titles / Module Titles</h3>
+	<h3>{{ text_oxyo_widgets_titles }}</h3>
 	<div class='row mb-3'>
 		<label class='col-sm-4 col-form-label'>
 			<br>
-			<span class='title'>Widgets in content</span>
+			<span class='title'>{{ entry_oxyo_widgets_content }}</span>
 			<i
 				class='bi bi-question-circle-fill'
 				data-toggle='tooltip'
-				title='Widgets not positioned in column areas'
+				title='{{ text_oxyo_widgets_content_help }}'
 			></i>
 		</label>
 		<div class='col-sm-8'>
 			<div class='row'>
 				<div class='col-sm-4'>
-					<label>Font family</label>
+					<label>{{ entry_oxyo_font_family }}</label>
 					<select name='settings[oxyo][widget_lg_fam]' class='form-control'>
-						<option disabled style='font-weight:bold'>System Fonts</option>
+						<option disabled style='font-weight:bold'>{{ text_oxyo_system_fonts }}</option>
 						{% for key, system_font in system_fonts %}
 							<option
 								value='{{ key }}'
@@ -638,7 +647,7 @@
 								{{ system_font }}
 							</option>
 						{% endfor %}
-						<option disabled style='font-weight:bold'>Google Webfonts</option>
+						<option disabled style='font-weight:bold'>{{ text_oxyo_google_webfonts }}</option>
 						{% for oxyo_font in oxyo_fonts %}
 							<option
 								value='{{ oxyo_font.name }}'
@@ -652,7 +661,7 @@
 					</select>
 				</div>
 				<div class='col-sm-2'>
-					<label>Font size</label>
+					<label>{{ entry_oxyo_font_size }}</label>
 					<input
 						class='form-control'
 						name='settings[oxyo][widget_lg_size]'
@@ -660,7 +669,7 @@
 					>
 				</div>
 				<div class='col-sm-2'>
-					<label>Font weight</label>
+					<label>{{ entry_oxyo_font_weight }}</label>
 					<input
 						class='form-control'
 						name='settings[oxyo][widget_lg_weight]'
@@ -668,7 +677,7 @@
 					>
 				</div>
 				<div class='col-sm-2'>
-					<label>Text transform</label>
+					<label>{{ entry_oxyo_text_transform }}</label>
 					<select name='settings[oxyo][widget_lg_trans]' class='form-control'>
 						<option
 							value='none'
@@ -676,7 +685,7 @@
 								selected='selected'
 							{% endif %}
 						>
-							None
+							{{ text_oxyo_none }}
 						</option>
 						<option
 							value='uppercase'
@@ -684,7 +693,7 @@
 								selected='selected'
 							{% endif %}
 						>
-							Uppercase
+							{{ text_oxyo_uppercase }}
 						</option>
 						<option
 							value='lowercase'
@@ -692,7 +701,7 @@
 								selected='selected'
 							{% endif %}
 						>
-							Lowercase
+							{{ text_oxyo_lowercase }}
 						</option>
 						<option
 							value='capitalize'
@@ -700,12 +709,12 @@
 								selected='selected'
 							{% endif %}
 						>
-							Capitalize
+							{{ text_oxyo_capitalize }}
 						</option>
 					</select>
 				</div>
 				<div class='col-sm-2'>
-					<label>Letter spcaing</label>
+					<label>{{ entry_oxyo_letter_spacing }}</label>
 					<input
 						class='form-control'
 						name='settings[oxyo][widget_lg_ls]'
@@ -720,15 +729,15 @@
 		<label class='col-sm-4 col-form-label'>
 			<span>
 				<br>
-				Widgets in column
+				{{ entry_oxyo_widgets_column }}
 			</span>
 		</label>
 		<div class='col-sm-8'>
 			<div class='row'>
 				<div class='col-sm-4'>
-					<label>Font family</label>
+					<label>{{ entry_oxyo_font_family }}</label>
 					<select name='settings[oxyo][widget_sm_fam]' class='form-control'>
-						<option disabled style='font-weight:bold'>System Fonts</option>
+						<option disabled style='font-weight:bold'>{{ text_oxyo_system_fonts }}</option>
 						{% for key, system_font in system_fonts %}
 							<option
 								value='{{ key }}'
@@ -739,7 +748,7 @@
 								{{ system_font }}
 							</option>
 						{% endfor %}
-						<option disabled style='font-weight:bold'>Google Webfonts</option>
+						<option disabled style='font-weight:bold'>{{ text_oxyo_google_webfonts }}</option>
 						{% for oxyo_font in oxyo_fonts %}
 							<option
 								value='{{ oxyo_font.name }}'
@@ -753,7 +762,7 @@
 					</select>
 				</div>
 				<div class='col-sm-2'>
-					<label>Font size</label>
+					<label>{{ entry_oxyo_font_size }}</label>
 					<input
 						class='form-control'
 						name='settings[oxyo][widget_sm_size]'
@@ -761,7 +770,7 @@
 					>
 				</div>
 				<div class='col-sm-2'>
-					<label>Font weight</label>
+					<label>{{ entry_oxyo_font_weight }}</label>
 					<input
 						class='form-control'
 						name='settings[oxyo][widget_sm_weight]'
@@ -769,7 +778,7 @@
 					>
 				</div>
 				<div class='col-sm-2'>
-					<label>Text transform</label>
+					<label>{{ entry_oxyo_text_transform }}</label>
 					<select name='settings[oxyo][widget_sm_trans]' class='form-control'>
 						<option
 							value='none'
@@ -777,7 +786,7 @@
 								selected='selected'
 							{% endif %}
 						>
-							None
+							{{ text_oxyo_none }}
 						</option>
 						<option
 							value='uppercase'
@@ -785,7 +794,7 @@
 								selected='selected'
 							{% endif %}
 						>
-							Uppercase
+							{{ text_oxyo_uppercase }}
 						</option>
 						<option
 							value='lowercase'
@@ -793,7 +802,7 @@
 								selected='selected'
 							{% endif %}
 						>
-							Lowercase
+							{{ text_oxyo_lowercase }}
 						</option>
 						<option
 							value='capitalize'
@@ -801,12 +810,12 @@
 								selected='selected'
 							{% endif %}
 						>
-							Capitalize
+							{{ text_oxyo_capitalize }}
 						</option>
 					</select>
 				</div>
 				<div class='col-sm-2'>
-					<label>Letter spcaing</label>
+					<label>{{ entry_oxyo_letter_spacing }}</label>
 					<input
 						class='form-control'
 						name='settings[oxyo][widget_sm_ls]'
@@ -817,20 +826,20 @@
 		</div>
 	</div>
 
-	<h3 class='sub'>Main Menu In Header</h3>
+	<h3>{{ text_oxyo_menu_in_header }}</h3>
 	<div class='row mb-3'>
 		<label class='col-sm-4 col-form-label'>
 			<span>
 				<br>
-				Main menu
+				{{ entry_oxyo_main_menu }}
 			</span>
 		</label>
 		<div class='col-sm-8'>
 			<div class='row'>
 				<div class='col-sm-4'>
-					<label>Font family</label>
+					<label>{{ entry_oxyo_font_family }}</label>
 					<select name='settings[oxyo][menu_font_fam]' class='form-control'>
-						<option disabled style='font-weight:bold'>System Fonts</option>
+						<option disabled style='font-weight:bold'>{{ text_oxyo_system_fonts }}</option>
 						{% for key, system_font in system_fonts %}
 							<option
 								value='{{ key }}'
@@ -841,7 +850,7 @@
 								{{ system_font }}
 							</option>
 						{% endfor %}
-						<option disabled style='font-weight:bold'>Google Webfonts</option>
+						<option disabled style='font-weight:bold'>{{ text_oxyo_google_webfonts }}</option>
 						{% for oxyo_font in oxyo_fonts %}
 							<option
 								value='{{ oxyo_font.name }}'
@@ -855,7 +864,7 @@
 					</select>
 				</div>
 				<div class='col-sm-2'>
-					<label>Font size</label>
+					<label>{{ entry_oxyo_font_size }}</label>
 					<input
 						class='form-control'
 						name='settings[oxyo][menu_font_size]'
@@ -863,7 +872,7 @@
 					>
 				</div>
 				<div class='col-sm-2'>
-					<label>Font weight</label>
+					<label>{{ entry_oxyo_font_weight }}</label>
 					<input
 						class='form-control'
 						name='settings[oxyo][menu_font_weight]'
@@ -871,7 +880,7 @@
 					>
 				</div>
 				<div class='col-sm-2'>
-					<label>Text transform</label>
+					<label>{{ entry_oxyo_text_transform }}</label>
 					<select name='settings[oxyo][menu_font_trans]' class='form-control'>
 						<option
 							value='none'
@@ -879,7 +888,7 @@
 								selected='selected'
 							{% endif %}
 						>
-							None
+							{{ text_oxyo_none }}
 						</option>
 						<option
 							value='uppercase'
@@ -887,7 +896,7 @@
 								selected='selected'
 							{% endif %}
 						>
-							Uppercase
+							{{ text_oxyo_uppercase }}
 						</option>
 						<option
 							value='lowercase'
@@ -895,7 +904,7 @@
 								selected='selected'
 							{% endif %}
 						>
-							Lowercase
+							{{ text_oxyo_lowercase }}
 						</option>
 						<option
 							value='capitalize'
@@ -903,12 +912,12 @@
 								selected='selected'
 							{% endif %}
 						>
-							Capitalize
+							{{ text_oxyo_capitalize }}
 						</option>
 					</select>
 				</div>
 				<div class='col-sm-2'>
-					<label>Letter spcaing</label>
+					<label>{{ entry_oxyo_letter_spacing }}</label>
 					<input
 						class='form-control'
 						name='settings[oxyo][menu_font_ls]'
@@ -934,9 +943,9 @@
 					<input type="text" class="form-control" name="settings[oxyo][oxyo_fonts][${font_row}][name]" />
 				</td>
 				<td class="text-end">
-					<button 
-						type="button" 
-						class="btn btn-danger" 
+					<button
+						type="button"
+						class="btn btn-danger"
 						title="{{ button_remove }}"
 						onclick="document.getElementById('font-row${font_row}').remove();"
 					>

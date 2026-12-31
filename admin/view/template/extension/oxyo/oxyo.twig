@@ -97,7 +97,7 @@
 		<div class='card'>
 			<div class='card-header'>
 				<div class='d-flex align-items-center justify-content-between flex-wrap gap-3 w-100'>
-					<h3 class='card-title mb-0'>
+					<h3 class='m-0 p-0 border-0'>
 						<i class='bi bi-gear'></i>
 						{{ heading_title }}
 						<span class='xd-oxyo-theme-version text-secondary d-none d-md-inline'>
@@ -259,19 +259,36 @@
 							</li>
 							<li class='nav-item' role='presentation'>
 								<a
-									href='#tab-styles'
-									id='tab-styles-btn'
+									href='#tab-layout'
+									id='tab-layout-btn'
 									class='nav-link'
 									data-bs-toggle='tab'
-									data-bs-target='#tab-styles'
+									data-bs-target='#tab-layout'
 									role='tab'
-									aria-controls='tab-styles'
+									aria-controls='tab-layout'
 									aria-selected='false'
 									tabindex='-1'
-									title='{{ text_tab_design_colors }}'
+									title='{{ text_tab_layout }}'
+								>
+									<i class='bi bi-columns'></i>
+									<span class='d-none d-lg-inline ms-2'>{{ text_tab_layout }}</span>
+								</a>
+							</li>
+							<li class='nav-item' role='presentation'>
+								<a
+									href='#tab-colors'
+									id='tab-colors-btn'
+									class='nav-link'
+									data-bs-toggle='tab'
+									data-bs-target='#tab-colors'
+									role='tab'
+									aria-controls='tab-colors'
+									aria-selected='false'
+									tabindex='-1'
+									title='{{ text_tab_colors }}'
 								>
 									<i class='bi bi-palette'></i>
-									<span class='d-none d-lg-inline ms-2'>{{ text_tab_design_colors }}</span>
+									<span class='d-none d-lg-inline ms-2'>{{ text_tab_colors }}</span>
 								</a>
 							</li>
 							<li class='nav-item' role='presentation'>
@@ -433,8 +450,12 @@
 									{% include 'extension/oxyo/panel_tabs/notifications.twig' %}
 								</div>
 
-								<div class='tab-pane' id='tab-styles' role='tabpanel' aria-labelledby='tab-styles-btn'>
-									{% include 'extension/oxyo/panel_tabs/styles.twig' %}
+								<div class='tab-pane' id='tab-layout' role='tabpanel' aria-labelledby='tab-layout-btn'>
+									{% include 'extension/oxyo/panel_tabs/layout.twig' %}
+								</div>
+
+								<div class='tab-pane' id='tab-colors' role='tabpanel' aria-labelledby='tab-colors-btn'>
+									{% include 'extension/oxyo/panel_tabs/colors.twig' %}
 								</div>
 
 								<div

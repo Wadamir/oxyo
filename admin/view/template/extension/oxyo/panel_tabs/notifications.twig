@@ -1,6 +1,6 @@
 <h2>{{ text_notifications }}</h2>
 
-<h3 class='sub'>{{ text_mail_logo }}</h3>
+<h3>{{ text_mail_logo }}</h3>
 
 <div class='row mb-3'>
 	<label class='col-sm-4 col-form-label'>
@@ -26,15 +26,15 @@
 	</div>
 </div>
 
-<h3 class='sub'>{{ text_top_line_promo }}</h3>
+<h3>{{ text_top_line_promo }}</h3>
 
 <div class='row mb-3'>
 	<label class='col-sm-4 col-form-label'>
-		<span class='title'>Status</span>
+		<span class='title'>{{ text_status }}</span>
 		<i
 			class='bi bi-question-circle-fill'
 			data-toggle='tooltip'
-			title='The top line notification can be used to put a text message to the top of the header'
+			title="{{ text_top_promo_status_tooltip|e('html_attr') }}"
 		></i>
 	</label>
 	<div class='col-sm-8'>
@@ -51,15 +51,17 @@
 				{% endif %}
 			>
 			<label class='form-check-label' for='notifications_oxyo_top_promo_status_1'>
-				<span class='xd-switch-on'>Enabled</span>
-				<span class='xd-switch-off'>Disabled</span>
+				<span class='xd-switch-on'>{{ text_enabled }}</span>
+				<span class='xd-switch-off'>{{ text_disabled }}</span>
 			</label>
 		</div>
 	</div>
 </div>
 
 <div class='row mb-3'>
-	<label class='col-sm-4 col-form-label'><span>Width</span></label>
+	<label class='col-sm-4 col-form-label'>
+		<span>{{ text_top_promo_width }}</span>
+	</label>
 	<div class='col-sm-8 toggle-btn both-blue'>
 		<label>
 			<input
@@ -70,7 +72,7 @@
 					checked='checked'
 				{% endif %}
 			>
-			<span>Boxed</span>
+			<span>{{ text_boxed }}</span>
 		</label>
 		<label>
 			<input
@@ -81,18 +83,18 @@
 					checked='checked'
 				{% endif %}
 			>
-			<span>Full Width</span>
+			<span>{{ text_full_width }}</span>
 		</label>
 	</div>
 </div>
 
 <div class='row mb-3'>
 	<label class='col-sm-4 col-form-label'>
-		<span class='title'>Close button</span>
+		<span class='title'>{{ text_top_promo_close }}</span>
 		<i
 			class='bi bi-question-circle-fill'
 			data-toggle='tooltip'
-			title='If enabled, a close button will be added to the message, and if clicked, a cookie will  block the message for that user the next 30 days'
+			title="{{ text_top_promo_close_tooltip|e('html_attr') }}"
 		></i>
 	</label>
 	<div class='col-sm-8'>
@@ -109,15 +111,17 @@
 				{% endif %}
 			>
 			<label class='form-check-label' for='notifications_oxyo_top_promo_close_1'>
-				<span class='xd-switch-on'>Enabled</span>
-				<span class='xd-switch-off'>Disabled</span>
+				<span class='xd-switch-on'>{{ text_enabled }}</span>
+				<span class='xd-switch-off'>{{ text_disabled }}</span>
 			</label>
 		</div>
 	</div>
 </div>
 
 <div class='row mb-3'>
-	<label class='col-sm-4 col-form-label'><span>Text alignment</span></label>
+	<label class='col-sm-4 col-form-label'>
+		<span>{{ text_top_promo_align }}</span>
+	</label>
 	<div class='col-sm-8 toggle-btn both-blue'>
 		<label>
 			<input
@@ -128,7 +132,7 @@
 					checked='checked'
 				{% endif %}
 			>
-			<span>Left</span>
+			<span>{{ text_alignment_left }}</span>
 		</label>
 		<label>
 			<input
@@ -139,17 +143,19 @@
 					checked='checked'
 				{% endif %}
 			>
-			<span>Center</span>
+			<span>{{ text_alignment_center }}</span>
 		</label>
 	</div>
 </div>
 
 <div class='row mb-3'>
-	<label class='col-sm-4 col-form-label'><span>Promo text</span></label>
+	<label class='col-sm-4 col-form-label'>
+		<span>{{ text_top_promo_text }}</span>
+	</label>
 	<div class='col-sm-8'>
 		{% for language in languages %}
 			<div class='input-group'>
-				<span class='input-group-addon'>
+				<span class='input-group-text'>
 					<img src='language/{{ language.code }}/{{ language.code }}.png' title='{{ language.language_id }}'>
 				</span>
 				<input
@@ -162,9 +168,11 @@
 	</div>
 </div>
 
-<h3 class='sub'>Cookie Information Bar</h3>
+<h3>{{ text_cookie_bar }}</h3>
 <div class='row mb-3'>
-	<label class='col-sm-4 col-form-label'><span>Cookie bar status</span></label>
+	<label class='col-sm-4 col-form-label'>
+		<span>{{ text_cookie_bar_status }}</span>
+	</label>
 	<div class='col-sm-8'>
 		<input type='hidden' name='settings[oxyo][oxyo_cookie_bar_status]' value='0'>
 		<div class='form-check form-switch d-flex align-items-center gap-2 ps-0'>
@@ -179,8 +187,8 @@
 				{% endif %}
 			>
 			<label class='form-check-label' for='notifications_oxyo_cookie_bar_status_1'>
-				<span class='xd-switch-on'>Enabled</span>
-				<span class='xd-switch-off'>Disabled</span>
+				<span class='xd-switch-on'>{{ text_enabled }}</span>
+				<span class='xd-switch-off'>{{ text_disabled }}</span>
 			</label>
 		</div>
 	</div>
@@ -188,11 +196,11 @@
 
 <div class='row mb-3'>
 	<label class='col-sm-4 col-form-label'>
-		<span class='title'>Read more link target</span>
+		<span class='title'>{{ text_cookie_bar_url }}</span>
 		<i
 			class='bi bi-question-circle-fill'
 			data-toggle='tooltip'
-			title='The link target for the Read more link. Leave empty to disable the link'
+			title="{{ text_cookie_bar_url_tooltip|e('html_attr') }}"
 		></i>
 	</label>
 	<div class='col-sm-8'>
@@ -204,10 +212,12 @@
 	</div>
 </div>
 
-<h3 class='sub'>Popup Notification</h3>
+<h3>{{ text_popup_note }}</h3>
 
 <div class='row mb-3'>
-	<label class='col-sm-4 col-form-label'><span>Popup notification status</span></label>
+	<label class='col-sm-4 col-form-label'>
+		<span>{{ text_popup_note_status }}</span>
+	</label>
 	<div class='col-sm-8'>
 		<input type='hidden' name='settings[oxyo][oxyo_popup_note_status]' value='0'>
 		<div class='form-check form-switch d-flex align-items-center gap-2 ps-0'>
@@ -222,8 +232,8 @@
 				{% endif %}
 			>
 			<label class='form-check-label' for='notifications_oxyo_popup_note_status_1'>
-				<span class='xd-switch-on'>Enabled</span>
-				<span class='xd-switch-off'>Disabled</span>
+				<span class='xd-switch-on'>{{ text_enabled }}</span>
+				<span class='xd-switch-off'>{{ text_disabled }}</span>
 			</label>
 		</div>
 	</div>
@@ -231,11 +241,11 @@
 
 <div class='row mb-3'>
 	<label class='col-sm-4 col-form-label'>
-		<span class='title'>Show only once</span>
+		<span class='title'>{{ text_popup_note_once }}</span>
 		<i
 			class='bi bi-question-circle-fill'
 			data-toggle='tooltip'
-			title='If enabled, a cookie will be set for 30 days to prevent the popup for being shown more than one time per visitor'
+			title="{{ text_popup_note_once_tooltip|e('html_attr') }}"
 		></i>
 	</label>
 	<div class='col-sm-8'>
@@ -252,15 +262,17 @@
 				{% endif %}
 			>
 			<label class='form-check-label' for='notifications_oxyo_popup_note_once_1'>
-				<span class='xd-switch-on'>Enabled</span>
-				<span class='xd-switch-off'>Disabled</span>
+				<span class='xd-switch-on'>{{ text_enabled }}</span>
+				<span class='xd-switch-off'>{{ text_disabled }}</span>
 			</label>
 		</div>
 	</div>
 </div>
 
 <div class='row mb-3'>
-	<label class='col-sm-4 col-form-label'><span>Apply to home page only</span></label>
+	<label class='col-sm-4 col-form-label'>
+		<span>{{ text_popup_note_home }}</span>
+	</label>
 	<div class='col-sm-8'>
 		<input type='hidden' name='settings[oxyo][oxyo_popup_note_home]' value='0'>
 		<div class='form-check form-switch d-flex align-items-center gap-2 ps-0'>
@@ -275,8 +287,8 @@
 				{% endif %}
 			>
 			<label class='form-check-label' for='notifications_oxyo_popup_note_home_1'>
-				<span class='xd-switch-on'>Enabled</span>
-				<span class='xd-switch-off'>Disabled</span>
+				<span class='xd-switch-on'>{{ text_enabled }}</span>
+				<span class='xd-switch-off'>{{ text_disabled }}</span>
 			</label>
 		</div>
 	</div>
@@ -284,89 +296,92 @@
 
 <div class='row mb-3'>
 	<label class='col-sm-4 col-form-label'>
-		<span class='title'>Popup delay</span>
+		<span class='title'>{{ text_popup_note_delay }}</span>
 		<i
 			class='bi bi-question-circle-fill'
 			data-toggle='tooltip'
-			title='Delay in milliseconds until the popup opens. For example, 5000 will open the popup after 5 seconds. Enter 0 to show the popup immediately on page load.'
+			title="{{ text_popup_note_delay_tooltip|e('html_attr') }}"
 		></i>
 	</label>
-	<div class='col-sm-8 form-inline'>
-		<input
-			class='form-control'
-			style='width:120px'
-			name='settings[oxyo][oxyo_popup_note_delay]'
-			value="{{ oxyo_popup_note_delay ? oxyo_popup_note_delay : '5000' }}"
-		>
-		ms
+	<div class='col-sm-8'>
+		<div class='input-group'>
+			<input
+				class='form-control'
+				name='settings[oxyo][oxyo_popup_note_delay]'
+				value="{{ oxyo_popup_note_delay ? oxyo_popup_note_delay : '5000' }}"
+			>
+			<span class='input-group-text'>ms</span>
+		</div>
 	</div>
 </div>
 
 <div class='row mb-3'>
 	<label class='col-sm-4 col-form-label'>
-		<span class='title'>Popup size</span>
-		<i class='bi bi-question-circle-fill' data-toggle='tooltip' title='Width * Height'></i>
+		<span class='title'>{{ text_popup_note_size }}</span>
 	</label>
-	<div class='col-sm-8 form-inline'>
-		<input
-			class='form-control'
-			style='width:120px'
-			name='settings[oxyo][oxyo_popup_note_w]'
-			value="{{ oxyo_popup_note_w ? oxyo_popup_note_w : '860' }}"
-		>
-		px &nbsp;
-		<input
-			class='form-control'
-			style='width:120px'
-			name='settings[oxyo][oxyo_popup_note_h]'
-			value="{{ oxyo_popup_note_h ? oxyo_popup_note_h : '500' }}"
-		>
-		px
+	<div class='col-sm-8'>
+		<div class='row'>
+			<div class='col-sm-6'>
+				<div class='input-group'>
+					<input
+						class='form-control'
+						name='settings[oxyo][oxyo_popup_note_w]'
+						value="{{ oxyo_popup_note_w ? oxyo_popup_note_w : '860' }}"
+					>
+					<span class='input-group-text'>{{ text_px }}</span>
+				</div>
+			</div>
+			<div class='col-sm-6'>
+				<div class='input-group'>
+					<input
+						class='form-control'
+						name='settings[oxyo][oxyo_popup_note_h]'
+						value="{{ oxyo_popup_note_h ? oxyo_popup_note_h : '500' }}"
+					>
+					<span class='input-group-text'>{{ text_px }}</span>
+				</div>
+			</div>
+		</div>
 	</div>
 </div>
 
 <div class='row mb-3'>
 	<label class='col-sm-4 col-form-label'>
-		<span class='title'>Mobile status</span>
+		<span class='title'>{{ text_popup_note_m }}</span>
 		<i
 			class='bi bi-question-circle-fill'
 			data-toggle='tooltip'
-			title='Enable or disable the popup to visitors using a mobile device'
+			title="{{ text_popup_note_m_tooltip|e('html_attr') }}"
 		></i>
 	</label>
-	<div class='col-sm-8 toggle-btn'>
-		<label>
+	<div class='col-sm-8'>
+		<input type='hidden' name='settings[oxyo][oxyo_popup_note_m]' value='0'>
+		<div class='form-check form-switch d-flex align-items-center gap-2 ps-0'>
 			<input
-				type='radio'
+				type='checkbox'
 				name='settings[oxyo][oxyo_popup_note_m]'
-				value='767'
-				{% if oxyo_popup_note_m == '767' %}
-					checked='checked'
+				value='1'
+				id='header_oxyo_popup_note_m_1'
+				class='form-check-input'
+				{% if oxyo_popup_note_m == '1' %}
+					checked
 				{% endif %}
 			>
-			<span>Disabled</span>
-		</label>
-		<label>
-			<input
-				type='radio'
-				name='settings[oxyo][oxyo_popup_note_m]'
-				value='10'
-				{% if oxyo_popup_note_m == '10' %}
-					checked='checked'
-				{% endif %}
-			>
-			<span>Enabled</span>
-		</label>
+			<label class='form-check-label' for='header_oxyo_popup_note_m_1'>
+				<span class='xd-switch-on'>{{ text_enabled }}</span>
+				<span class='xd-switch-off'>{{ text_disabled }}</span>
+			</label>
+		</div>
 	</div>
 </div>
 
 <div class='row mb-3'>
 	<label class='col-sm-4 col-form-label'>
-		<span class='title'>Image</span>
+		<span class='title'>{{ text_popup_note_img }}</span>
 		<i
 			class='bi bi-question-circle-fill'
 			data-toggle='tooltip'
-			title='If an image is chosen, it will take place at the left side of the popup window'
+			title="{{ text_popup_note_img_tooltip|e('html_attr') }}"
 		></i>
 	</label>
 	<div class='col-sm-8'>
@@ -381,74 +396,81 @@
 		>
 	</div>
 </div>
-
-<ul class='nav nav-tabs language-tabs'>
-	{% for language in languages %}
-		<li class='nav-item'>
-			<a
-				href='#oxyo_popup_note_block{{ language.language_id }}'
-				class='nav-link{% if loop.first %} active{% endif %}'
-				data-bs-toggle='tab'
-				data-bs-target='#oxyo_popup_note_block{{ language.language_id }}'
-				{% if loop.first %}
-					aria-selected='true'
-				{% endif %}
-			>
-				<img src='language/{{ language.code }}/{{ language.code }}.png' title='{{ language.name }}'>
-				{{ language.name }}
-			</a>
-		</li>
-	{% endfor %}
-</ul>
-<div class='tab-content'>
-	{% for language in languages %}
-		<div
-			class='tab-pane{% if loop.first %} active show{% endif %}'
-			id='oxyo_popup_note_block{{ language.language_id }}'
-		>
-			<div class='row mb-3'>
-				<label class='col-sm-4 col-form-label'><span>Heading</span></label>
-				<div class='col-sm-8'>
-					<input
-						class='form-control'
-						name='settings[oxyo][oxyo_popup_note_title][{{ language.language_id }}]'
-						value='{{ oxyo_popup_note_title[language.language_id] ? oxyo_popup_note_title[language.language_id] }}'
+<div class='card xd-module-tabs-card'>
+	<div class='card-header d-flex align-items-center justify-content-between gap-3'>
+		<ul class='nav nav-tabs card-header-tabs' role='tablist'>
+			{% for language in languages %}
+				<li class='nav-item' role='tab' aria-controls='oxyo_popup_note_block{{ language.language_id }}'>
+					<a
+						href='#oxyo_popup_note_block{{ language.language_id }}'
+						class='nav-link{% if loop.first %} active{% endif %}'
+						data-bs-toggle='tab'
+						data-bs-target='#oxyo_popup_note_block{{ language.language_id }}'
+						{% if loop.first %}
+							aria-selected='true'
+						{% endif %}
 					>
-				</div>
-			</div>
-			<div class='row mb-3'>
-				<label class='col-sm-4 col-form-label'>
-					<span class='title'>Popup content</span>
-					<i
-						class='bi bi-question-circle-fill'
-						data-toggle='tooltip'
-						title='Use shortcode {signup} to add a newsletter signup field'
-					></i>
-				</label>
-				<div class='col-sm-8'>
-					<div class='form-check form-switch editor-toggle-switch d-flex align-items-center gap-2 ps-0 mb-2'>
-						<input
-							type='checkbox'
-							role='switch'
-							class='form-check-input editor-toggle'
-							id='enable-editor-popup-{{ language.language_id }}'
-							data-area='popup'
-							data-lang='{{ language.language_id }}'
-							aria-controls='editor-textarea-popup-{{ language.language_id }}'
-							aria-checked='false'
-						>
-						<label class='form-check-label' for='enable-editor-popup-{{ language.language_id }}'>
-							<span class='xd-switch-on'>{{ text_disable_editor }}</span>
-							<span class='xd-switch-off'>{{ text_enable_editor }}</span>
+						<img src='language/{{ language.code }}/{{ language.code }}.png' title='{{ language.name }}'>
+						{{ language.name }}
+					</a>
+				</li>
+			{% endfor %}
+		</ul>
+	</div>
+	<div class='card-body'>
+		<div class='tab-content'>
+			{% for language in languages %}
+				<div
+					class='tab-pane{% if loop.first %} active show{% endif %}'
+					id='oxyo_popup_note_block{{ language.language_id }}'
+				>
+					<div class='mb-0'>
+						<label class='col-form-label m-0 not-dotted'>
+							<span>{{ text_popup_note_title }}</span>
 						</label>
 					</div>
-					<textarea
-						id='editor-textarea-popup-{{ language.language_id }}'
-						name='settings[oxyo][oxyo_popup_note_block][{{ language.language_id }}]'
-						class='form-control code'
-					>{{ oxyo_popup_note_block[language.language_id] ? oxyo_popup_note_block[language.language_id] }}</textarea>
+					<div class='mb-3'>
+						<input
+							class='form-control'
+							name='settings[oxyo][oxyo_popup_note_title][{{ language.language_id }}]'
+							value='{{ oxyo_popup_note_title[language.language_id] ? oxyo_popup_note_title[language.language_id] }}'
+						>
+					</div>
+					<div class='mb-0'>
+						<label class='col-form-label m-0 not-dotted'>
+							<span class='title'>{{ text_popup_note_block }}</span>
+							<i
+								class='bi bi-question-circle-fill'
+								data-toggle='tooltip'
+								title="{{ text_popup_note_block_tooltip|e('html_attr') }}"
+							></i>
+						</label>
+					</div>
+					<div class='mb-0'>
+						<div class='form-check form-switch editor-toggle-switch d-flex align-items-center gap-2 ps-0 mb-2'>
+							<input
+								type='checkbox'
+								role='switch'
+								class='form-check-input editor-toggle'
+								id='enable-editor-popup-{{ language.language_id }}'
+								data-area='popup'
+								data-lang='{{ language.language_id }}'
+								aria-controls='editor-textarea-popup-{{ language.language_id }}'
+								aria-checked='false'
+							>
+							<label class='form-check-label' for='enable-editor-popup-{{ language.language_id }}'>
+								<span class='xd-switch-on'>{{ text_disable_editor }}</span>
+								<span class='xd-switch-off'>{{ text_enable_editor }}</span>
+							</label>
+						</div>
+						<textarea
+							id='editor-textarea-popup-{{ language.language_id }}'
+							name='settings[oxyo][oxyo_popup_note_block][{{ language.language_id }}]'
+							class='form-control code'
+						>{{ oxyo_popup_note_block[language.language_id] ? oxyo_popup_note_block[language.language_id] }}</textarea>
+					</div>
 				</div>
-			</div>
+			{% endfor %}
 		</div>
-	{% endfor %}
+	</div>
 </div>

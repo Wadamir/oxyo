@@ -425,7 +425,7 @@ class ModelExtensionOxyoDemoStores9Installer extends Model
             array('setting_id' => '1073', 'store_id' => '0', 'code' => 'oxyo', 'key' => 'oxyo_thumb_swap', 'value' => '1', 'serialized' => '0'),
             array('setting_id' => '13417', 'store_id' => '0', 'code' => 'oxyo', 'key' => 'countdown_status', 'value' => '1', 'serialized' => '0'),
             array('setting_id' => '13418', 'store_id' => '0', 'code' => 'oxyo', 'key' => 'oxyo_footer_columns', 'value' => '', 'serialized' => '1'),
-            array('setting_id' => '13419', 'store_id' => '0', 'code' => 'oxyo', 'key' => 'oxyo_popup_note_m', 'value' => '767', 'serialized' => '0')
+            array('setting_id' => '13419', 'store_id' => '0', 'code' => 'oxyo', 'key' => 'oxyo_popup_note_m', 'value' => '0', 'serialized' => '0')
         );
 
 

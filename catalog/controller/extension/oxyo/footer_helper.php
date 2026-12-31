@@ -150,7 +150,7 @@ if (is_file(DIR_IMAGE . $this->config->get('oxyo_payment_img'))) {
 
 // Popup
 $data['popup_delay'] = $this->config->get('oxyo_popup_note_delay');
-$data['popup_width_limit'] = $this->config->get('oxyo_popup_note_m');
+$data['popup_width_limit'] = ($this->config->get('oxyo_popup_note_m') == '1') ? '10' : '768';
 $data['view_popup'] = false;
 if (($this->config->get('oxyo_popup_note_status')) && (!isset($_COOKIE['oxyo_popup']))) {
     if ((!isset($_GET['route']) || (isset($_GET['route']) && $_GET['route'] == 'common/home')) || (!$this->config->get('oxyo_popup_note_home'))) {

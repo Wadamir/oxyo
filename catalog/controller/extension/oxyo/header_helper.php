@@ -676,6 +676,93 @@ if ($this->config->get('oxyo_design_status')) {
         $styles .= '.img-aspect-ratio .image-wrapper, .img-aspect-ratio .video-wrapper {aspect-ratio: var(--gallery-ratio);}';
         $styles .= '.product-thumbnails .thumb {width: var(--thumb-width); height: var(--thumb-height); aspect-ratio: calc(var(--thumb-width) / var(--thumb-height));}';
 
+        // ---------------------------------------------------------------
+        // SOURCE MAP: which admin tab each style block below comes from
+        //   Colors tab    -> top line, promo, header, menu, breadcrumb,
+        //                    vertical menu, menu tags, buttons, price,
+        //                    footer, body background, product tabs, stickers
+        //   Colors tab    -> UI color tokens (--ui-*), see groups below
+        //   Image sizes   -> :root {--main-img-*, --thumb-*}, aspect-ratio
+        // (fonts/typography are generated in the separate block lower down)
+        // ---------------------------------------------------------------
+
+        // UI color tokens (--ui-*), overridable from the "Colors" tab.
+        // Grouped exactly like the sections of the admin form (colors.twig):
+        // every group key is printed into the generated CSS as a comment so
+        // it is obvious which section produced the declaration.
+        // Only the primitive tokens are emitted here: derived tokens
+        // (--ui-color-text, --ui-color-surface, --ui-color-border, ...) are
+        // already expressed through them in new_styles.css.
+        $ui_color_groups = array(
+            // Group: layout / page backgrounds
+            'layout' => array(
+                'background-color-main'  => '#000000',
+                'background-color-boxed' => '#ffffff'
+            ),
+            // Group: brand palette
+            'brand' => array(
+                'color-brand'       => '#f71f80',
+                'color-brand-muted' => '#dd3687',
+                'color-brand-soft'  => '#fde8f2'
+            ),
+            // Group: neutral gray scale
+            'grays' => array(
+                'color-gray-700' => '#444343',
+                'color-gray-500' => '#656565',
+                'color-gray-400' => '#777777',
+                'color-gray-300' => '#b4b4b4',
+                'color-gray-200' => '#d9d9d9',
+                'color-gray-50'  => '#f8f8f8'
+            ),
+            // Group: base / ink
+            'base' => array(
+                'color-white'     => '#ffffff',
+                'color-ink'       => '#000000',
+                'color-ink-hover' => '#333333'
+            ),
+            // Group: states & misc surfaces
+            'states' => array(
+                'color-success'  => '#45c97a',
+                'color-error'    => '#f04444',
+                'color-dropdown' => '#4b4b4b'
+            ),
+            // Group: overlays
+            'overlays' => array(
+                'color-overlay-white-50' => 'rgba(255, 255, 255, 0.51)'
+            )
+        );
+
+        $ui_color_css = '';
+        foreach ($ui_color_groups as $ui_group => $ui_group_tokens) {
+            $ui_group_css = '';
+            foreach ($ui_group_tokens as $ui_token => $ui_default) {
+                $ui_value = trim((string)$this->config->get('oxyo_ui_' . str_replace('-', '_', $ui_token)));
+
+                // Empty value means "keep the base token" from new_styles.css
+                if ($ui_value === '') {
+                    continue;
+                }
+                // Same value as the stylesheet default - nothing to override
+                if (strcasecmp($ui_value, $ui_default) === 0) {
+                    continue;
+                }
+                // Basic validation so the setting can never break or inject CSS
+                if (!preg_match('/^(#[0-9a-fA-F]{3,8}|rgba?\(\s*[\d.,%\s]+\)|hsla?\(\s*[\d.,%\s]+\)|[a-zA-Z]{3,20})$/', $ui_value)) {
+                    continue;
+                }
+
+                $ui_group_css .= '--ui-' . $ui_token . ':' . $ui_value . ';';
+            }
+            // Only groups with real overrides are printed, each with its name
+            if ($ui_group_css !== '') {
+                $ui_color_css .= '/* colors.twig: ' . $ui_group . ' */' . $ui_group_css;
+            }
+        }
+
+        if ($ui_color_css !== '') {
+            $styles .= '/* Colors tab: UI tokens */:root{' . $ui_color_css . '}';
+        }
+
         $this->cache->set($styles_cache_key, $styles);
         $data['oxyo_styles_cache'] = $styles;
     }

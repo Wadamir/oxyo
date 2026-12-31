@@ -1,61 +1,6 @@
 <h2>{{ text_image_sizes_settings }}</h2>
 
-<div class='form-field radio-switcher'>
-	<p class='radio-switcher-title'>
-		<span class='title'>{{ entry_oxyo_optimize_images }}</span>
-		{% if entry_oxyo_optimize_images %}
-			<i
-				class='bi bi-question-circle-fill'
-				data-toggle='tooltip'
-				title="{{ entry_oxyo_optimize_images|e('html_attr') }}"
-			></i>
-		{% endif %}
-	</p>
-	<input type='hidden' name='settings[oxyo][oxyo_optimize_images]' value='0'>
-	<div class='form-check form-switch d-flex align-items-center gap-3 ps-0'>
-		<input
-			type='checkbox'
-			name='settings[oxyo][oxyo_optimize_images]'
-			value='1'
-			id='oxyo_optimize_images_1'
-			class='form-check-input'
-			{% if oxyo_optimize_images == '1' %}
-				checked
-			{% endif %}
-		>
-		<label class='form-check-label' for='oxyo_optimize_images_1'>
-			<span class='xd-switch-on'>{{ text_enabled }}</span>
-			<span class='xd-switch-off'>{{ text_disabled }}</span>
-		</label>
-	</div>
-</div>
-
-<div class='row mb-3'>
-	<label class='col-sm-4 col-form-label'>
-		<span>{{ button_convert_images_force }}</span>
-	</label>
-	<div class='col-sm-8'>
-		<div class='checkbox' style='margin-top:0;'>
-			<label>
-				<input type='checkbox' id='convert-images-dry-run' value='1'>
-				{{ entry_convert_images_dry_run }}
-			</label>
-		</div>
-		<div class='checkbox' style='margin-top:0;'>
-			<label>
-				<input type='checkbox' id='convert-images-enable-log' value='1' checked='checked'>
-				{{ entry_convert_images_log }}
-			</label>
-		</div>
-		<button type='button' id='button-convert-images-force' class='btn btn-danger'>
-			{{ button_convert_images_force }}
-		</button>
-		<p class='help-block'>{{ text_convert_images_processing }}</p>
-		<div id='convert-images-result' class='alert' style='display:none;margin-top:10px;'></div>
-	</div>
-</div>
-
-<h3 class='sub'>{{ text_image_sizes_product_pages }}</h3>
+<h3>{{ text_image_sizes_product_pages }}</h3>
 <div class='row mb-3'>
 	<label class='col-sm-4 col-form-label'>
 		<span>{{ entry_image_main_product }}</span>
@@ -63,20 +8,28 @@
 	<div class='col-sm-8'>
 		<div class='row'>
 			<div class='col-sm-6'>
-				<input
-					type='text'
-					name='settings[theme_default][theme_default_image_thumb_width]'
-					value='{{ theme_default_image_thumb_width }}'
-					class='form-control'
-				>
+				<div class='input-group'>
+					<span class='input-group-text'>{{ text_width }}</span>
+					<input
+						type='text'
+						name='settings[theme_default][theme_default_image_thumb_width]'
+						value='{{ theme_default_image_thumb_width }}'
+						class='form-control'
+					>
+					<span class='input-group-text'>px</span>
+				</div>
 			</div>
 			<div class='col-sm-6'>
-				<input
-					type='text'
-					name='settings[theme_default][theme_default_image_thumb_height]'
-					value='{{ theme_default_image_thumb_height }}'
-					class='form-control'
-				>
+				<div class='input-group'>
+					<span class='input-group-text'>{{ text_height }}</span>
+					<input
+						type='text'
+						name='settings[theme_default][theme_default_image_thumb_height]'
+						value='{{ theme_default_image_thumb_height }}'
+						class='form-control'
+					>
+					<span class='input-group-text'>px</span>
+				</div>
 			</div>
 		</div>
 	</div>
@@ -89,20 +42,28 @@
 	<div class='col-sm-8'>
 		<div class='row'>
 			<div class='col-sm-6'>
-				<input
-					type='text'
-					name='settings[theme_default][theme_default_image_additional_width]'
-					value='{{ theme_default_image_additional_width }}'
-					class='form-control'
-				>
+				<div class='input-group'>
+					<span class='input-group-text'>{{ text_width }}</span>
+					<input
+						type='text'
+						name='settings[theme_default][theme_default_image_additional_width]'
+						value='{{ theme_default_image_additional_width }}'
+						class='form-control'
+					>
+					<span class='input-group-text'>px</span>
+				</div>
 			</div>
 			<div class='col-sm-6'>
-				<input
-					type='text'
-					name='settings[theme_default][theme_default_image_additional_height]'
-					value='{{ theme_default_image_additional_height }}'
-					class='form-control'
-				>
+				<div class='input-group'>
+					<span class='input-group-text'>{{ text_height }}</span>
+					<input
+						type='text'
+						name='settings[theme_default][theme_default_image_additional_height]'
+						value='{{ theme_default_image_additional_height }}'
+						class='form-control'
+					>
+					<span class='input-group-text'>px</span>
+				</div>
 			</div>
 		</div>
 	</div>
@@ -115,20 +76,28 @@
 	<div class='col-sm-8'>
 		<div class='row'>
 			<div class='col-sm-6'>
-				<input
-					type='text'
-					name='settings[theme_default][theme_default_image_popup_width]'
-					value='{{ theme_default_image_popup_width }}'
-					class='form-control'
-				>
+				<div class='input-group'>
+					<span class='input-group-text'>{{ text_width }}</span>
+					<input
+						type='text'
+						name='settings[theme_default][theme_default_image_popup_width]'
+						value='{{ theme_default_image_popup_width }}'
+						class='form-control'
+					>
+					<span class='input-group-text'>px</span>
+				</div>
 			</div>
 			<div class='col-sm-6'>
-				<input
-					type='text'
-					name='settings[theme_default][theme_default_image_popup_height]'
-					value='{{ theme_default_image_popup_height }}'
-					class='form-control'
-				>
+				<div class='input-group'>
+					<span class='input-group-text'>{{ text_height }}</span>
+					<input
+						type='text'
+						name='settings[theme_default][theme_default_image_popup_height]'
+						value='{{ theme_default_image_popup_height }}'
+						class='form-control'
+					>
+					<span class='input-group-text'>px</span>
+				</div>
 			</div>
 		</div>
 	</div>
@@ -141,26 +110,34 @@
 	<div class='col-sm-8'>
 		<div class='row'>
 			<div class='col-sm-6'>
-				<input
-					type='text'
-					name='settings[theme_default][theme_default_image_related_width]'
-					value='{{ theme_default_image_related_width }}'
-					class='form-control'
-				>
+				<div class='input-group'>
+					<span class='input-group-text'>{{ text_width }}</span>
+					<input
+						type='text'
+						name='settings[theme_default][theme_default_image_related_width]'
+						value='{{ theme_default_image_related_width }}'
+						class='form-control'
+					>
+					<span class='input-group-text'>px</span>
+				</div>
 			</div>
 			<div class='col-sm-6'>
-				<input
-					type='text'
-					name='settings[theme_default][theme_default_image_related_height]'
-					value='{{ theme_default_image_related_height }}'
-					class='form-control'
-				>
+				<div class='input-group'>
+					<span class='input-group-text'>{{ text_height }}</span>
+					<input
+						type='text'
+						name='settings[theme_default][theme_default_image_related_height]'
+						value='{{ theme_default_image_related_height }}'
+						class='form-control'
+					>
+					<span class='input-group-text'>px</span>
+				</div>
 			</div>
 		</div>
 	</div>
 </div>
 
-<h3 class='sub'>{{ text_image_sizes_category_pages }}</h3>
+<h3>{{ text_image_sizes_category_pages }}</h3>
 <div class='row mb-3'>
 	<label class='col-sm-4 col-form-label'>
 		<span>{{ entry_image_main_category }}</span>
@@ -168,20 +145,28 @@
 	<div class='col-sm-8'>
 		<div class='row'>
 			<div class='col-sm-6'>
-				<input
-					type='text'
-					name='settings[theme_default][theme_default_image_category_width]'
-					value='{{ theme_default_image_category_width }}'
-					class='form-control'
-				>
+				<div class='input-group'>
+					<span class='input-group-text'>{{ text_width }}</span>
+					<input
+						type='text'
+						name='settings[theme_default][theme_default_image_category_width]'
+						value='{{ theme_default_image_category_width }}'
+						class='form-control'
+					>
+					<span class='input-group-text'>px</span>
+				</div>
 			</div>
 			<div class='col-sm-6'>
-				<input
-					type='text'
-					name='settings[theme_default][theme_default_image_category_height]'
-					value='{{ theme_default_image_category_height }}'
-					class='form-control'
-				>
+				<div class='input-group'>
+					<span class='input-group-text'>{{ text_height }}</span>
+					<input
+						type='text'
+						name='settings[theme_default][theme_default_image_category_height]'
+						value='{{ theme_default_image_category_height }}'
+						class='form-control'
+					>
+					<span class='input-group-text'>px</span>
+				</div>
 			</div>
 		</div>
 	</div>
@@ -194,20 +179,28 @@
 	<div class='col-sm-8'>
 		<div class='row'>
 			<div class='col-sm-6'>
-				<input
-					type='text'
-					name='settings[oxyo][subcat_image_width]'
-					value='{{ subcat_image_width }}'
-					class='form-control'
-				>
+				<div class='input-group'>
+					<span class='input-group-text'>{{ text_width }}</span>
+					<input
+						type='text'
+						name='settings[oxyo][subcat_image_width]'
+						value='{{ subcat_image_width }}'
+						class='form-control'
+					>
+					<span class='input-group-text'>px</span>
+				</div>
 			</div>
 			<div class='col-sm-6'>
-				<input
-					type='text'
-					name='settings[oxyo][subcat_image_height]'
-					value='{{ subcat_image_height }}'
-					class='form-control'
-				>
+				<div class='input-group'>
+					<span class='input-group-text'>{{ text_height }}</span>
+					<input
+						type='text'
+						name='settings[oxyo][subcat_image_height]'
+						value='{{ subcat_image_height }}'
+						class='form-control'
+					>
+					<span class='input-group-text'>px</span>
+				</div>
 			</div>
 		</div>
 	</div>
@@ -220,26 +213,34 @@
 	<div class='col-sm-8'>
 		<div class='row'>
 			<div class='col-sm-6'>
-				<input
-					type='text'
-					name='settings[theme_default][theme_default_image_product_width]'
-					value='{{ theme_default_image_product_width }}'
-					class='form-control'
-				>
+				<div class='input-group'>
+					<span class='input-group-text'>{{ text_width }}</span>
+					<input
+						type='text'
+						name='settings[theme_default][theme_default_image_product_width]'
+						value='{{ theme_default_image_product_width }}'
+						class='form-control'
+					>
+					<span class='input-group-text'>px</span>
+				</div>
 			</div>
 			<div class='col-sm-6'>
-				<input
-					type='text'
-					name='settings[theme_default][theme_default_image_product_height]'
-					value='{{ theme_default_image_product_height }}'
-					class='form-control'
-				>
+				<div class='input-group'>
+					<span class='input-group-text'>{{ text_height }}</span>
+					<input
+						type='text'
+						name='settings[theme_default][theme_default_image_product_height]'
+						value='{{ theme_default_image_product_height }}'
+						class='form-control'
+					>
+					<span class='input-group-text'>px</span>
+				</div>
 			</div>
 		</div>
 	</div>
 </div>
 
-<h3 class='sub'>{{ text_image_sizes_quickview_popup }}</h3>
+<h3>{{ text_image_sizes_quickview_popup }}</h3>
 <div class='row mb-3'>
 	<label class='col-sm-4 col-form-label'>
 		<span>{{ entry_image_quickview }}</span>
@@ -247,26 +248,34 @@
 	<div class='col-sm-8'>
 		<div class='row'>
 			<div class='col-sm-6'>
-				<input
-					type='text'
-					name='settings[oxyo][quickview_popup_image_width]'
-					value='{{ quickview_popup_image_width }}'
-					class='form-control'
-				>
+				<div class='input-group'>
+					<span class='input-group-text'>{{ text_width }}</span>
+					<input
+						type='text'
+						name='settings[oxyo][quickview_popup_image_width]'
+						value='{{ quickview_popup_image_width }}'
+						class='form-control'
+					>
+					<span class='input-group-text'>px</span>
+				</div>
 			</div>
 			<div class='col-sm-6'>
-				<input
-					type='text'
-					name='settings[oxyo][quickview_popup_image_height]'
-					value='{{ quickview_popup_image_height }}'
-					class='form-control'
-				>
+				<div class='input-group'>
+					<span class='input-group-text'>{{ text_height }}</span>
+					<input
+						type='text'
+						name='settings[oxyo][quickview_popup_image_height]'
+						value='{{ quickview_popup_image_height }}'
+						class='form-control'
+					>
+					<span class='input-group-text'>px</span>
+				</div>
 			</div>
 		</div>
 	</div>
 </div>
 
-<h3 class='sub'>{{ text_image_sizes_comparison_pages }}</h3>
+<h3>{{ text_image_sizes_comparison_pages }}</h3>
 <div class='row mb-3'>
 	<label class='col-sm-4 col-form-label'>
 		<span>{{ entry_image_compare }}</span>
@@ -274,26 +283,34 @@
 	<div class='col-sm-8'>
 		<div class='row'>
 			<div class='col-sm-6'>
-				<input
-					type='text'
-					name='settings[theme_default][theme_default_image_compare_width]'
-					value='{{ theme_default_image_compare_width }}'
-					class='form-control'
-				>
+				<div class='input-group'>
+					<span class='input-group-text'>{{ text_width }}</span>
+					<input
+						type='text'
+						name='settings[theme_default][theme_default_image_compare_width]'
+						value='{{ theme_default_image_compare_width }}'
+						class='form-control'
+					>
+					<span class='input-group-text'>px</span>
+				</div>
 			</div>
 			<div class='col-sm-6'>
-				<input
-					type='text'
-					name='settings[theme_default][theme_default_image_compare_height]'
-					value='{{ theme_default_image_compare_height }}'
-					class='form-control'
-				>
+				<div class='input-group'>
+					<span class='input-group-text'>{{ text_height }}</span>
+					<input
+						type='text'
+						name='settings[theme_default][theme_default_image_compare_height]'
+						value='{{ theme_default_image_compare_height }}'
+						class='form-control'
+					>
+					<span class='input-group-text'>px</span>
+				</div>
 			</div>
 		</div>
 	</div>
 </div>
 
-<h3 class='sub'>{{ text_image_sizes_wishlist_pages }}</h3>
+<h3>{{ text_image_sizes_wishlist_pages }}</h3>
 <div class='row mb-3'>
 	<label class='col-sm-4 col-form-label'>
 		<span>{{ entry_image_wishlist }}</span>
@@ -301,26 +318,34 @@
 	<div class='col-sm-8'>
 		<div class='row'>
 			<div class='col-sm-6'>
-				<input
-					type='text'
-					name='settings[theme_default][theme_default_image_wishlist_width]'
-					value='{{ theme_default_image_wishlist_width }}'
-					class='form-control'
-				>
+				<div class='input-group'>
+					<span class='input-group-text'>{{ text_width }}</span>
+					<input
+						type='text'
+						name='settings[theme_default][theme_default_image_wishlist_width]'
+						value='{{ theme_default_image_wishlist_width }}'
+						class='form-control'
+					>
+					<span class='input-group-text'>px</span>
+				</div>
 			</div>
 			<div class='col-sm-6'>
-				<input
-					type='text'
-					name='settings[theme_default][theme_default_image_wishlist_height]'
-					value='{{ theme_default_image_wishlist_height }}'
-					class='form-control'
-				>
+				<div class='input-group'>
+					<span class='input-group-text'>{{ text_height }}</span>
+					<input
+						type='text'
+						name='settings[theme_default][theme_default_image_wishlist_height]'
+						value='{{ theme_default_image_wishlist_height }}'
+						class='form-control'
+					>
+					<span class='input-group-text'>px</span>
+				</div>
 			</div>
 		</div>
 	</div>
 </div>
 
-<h3 class='sub'>{{ text_image_sizes_cart_page }}</h3>
+<h3>{{ text_image_sizes_cart_page }}</h3>
 <div class='row mb-3'>
 	<label class='col-sm-4 col-form-label'>
 		<span>{{ entry_image_cart }}</span>
@@ -328,26 +353,34 @@
 	<div class='col-sm-8'>
 		<div class='row'>
 			<div class='col-sm-6'>
-				<input
-					type='text'
-					name='settings[theme_default][theme_default_image_cart_width]'
-					value='{{ theme_default_image_cart_width }}'
-					class='form-control'
-				>
+				<div class='input-group'>
+					<span class='input-group-text'>{{ text_width }}</span>
+					<input
+						type='text'
+						name='settings[theme_default][theme_default_image_cart_width]'
+						value='{{ theme_default_image_cart_width }}'
+						class='form-control'
+					>
+					<span class='input-group-text'>px</span>
+				</div>
 			</div>
 			<div class='col-sm-6'>
-				<input
-					type='text'
-					name='settings[theme_default][theme_default_image_cart_height]'
-					value='{{ theme_default_image_cart_height }}'
-					class='form-control'
-				>
+				<div class='input-group'>
+					<span class='input-group-text'>{{ text_height }}</span>
+					<input
+						type='text'
+						name='settings[theme_default][theme_default_image_cart_height]'
+						value='{{ theme_default_image_cart_height }}'
+						class='form-control'
+					>
+					<span class='input-group-text'>px</span>
+				</div>
 			</div>
 		</div>
 	</div>
 </div>
 
-<h3 class='sub'>{{ text_image_sizes_contact_page }}</h3>
+<h3>{{ text_image_sizes_contact_page }}</h3>
 <div class='row mb-3'>
 	<label class='col-sm-4 col-form-label'>
 		<span>{{ entry_image_store }}</span>
@@ -355,22 +388,87 @@
 	<div class='col-sm-8'>
 		<div class='row'>
 			<div class='col-sm-6'>
-				<input
-					type='text'
-					name='settings[theme_default][theme_default_image_location_width]'
-					value='{{ theme_default_image_location_width }}'
-					class='form-control'
-				>
+				<div class='input-group'>
+					<span class='input-group-text'>{{ text_width }}</span>
+					<input
+						type='text'
+						name='settings[theme_default][theme_default_image_location_width]'
+						value='{{ theme_default_image_location_width }}'
+						class='form-control'
+					>
+					<span class='input-group-text'>px</span>
+				</div>
 			</div>
 			<div class='col-sm-6'>
-				<input
-					type='text'
-					name='settings[theme_default][theme_default_image_location_height]'
-					value='{{ theme_default_image_location_height }}'
-					class='form-control'
-				>
+				<div class='input-group'>
+					<span class='input-group-text'>{{ text_height }}</span>
+					<input
+						type='text'
+						name='settings[theme_default][theme_default_image_location_height]'
+						value='{{ theme_default_image_location_height }}'
+						class='form-control'
+					>
+					<span class='input-group-text'>px</span>
+				</div>
 			</div>
 		</div>
+	</div>
+</div>
+
+<h3>{{ text_image_sizes_optimization }}</h3>
+<div class='row mb-3'>
+	<label class='col-sm-4 col-form-label'>
+		<span>{{ entry_oxyo_optimize_images }}</span>
+		{% if help_oxyo_optimize_images %}
+			<i
+				class='bi bi-question-circle-fill'
+				data-toggle='tooltip'
+				title="{{ help_oxyo_optimize_images|e('html_attr') }}"
+			></i>
+		{% endif %}
+	</label>
+	<div class='col-sm-8'>
+		<input type='hidden' name='settings[oxyo][oxyo_optimize_images]' value='0'>
+		<div class='form-check form-switch d-flex align-items-center gap-2 ps-0'>
+			<input
+				type='checkbox'
+				name='settings[oxyo][oxyo_optimize_images]'
+				value='1'
+				id='oxyo_optimize_images_1'
+				class='form-check-input'
+				{% if oxyo_optimize_images == '1' %}
+					checked
+				{% endif %}
+			>
+			<label class='form-check-label' for='oxyo_optimize_images_1'>
+				<span class='xd-switch-on'>{{ text_enabled }}</span>
+				<span class='xd-switch-off'>{{ text_disabled }}</span>
+			</label>
+		</div>
+	</div>
+</div>
+
+<h3>{{ text_convert_images_force }}</h3>
+<p class='help-block'>{{ text_convert_images_processing }}</p>
+<div class='row mb-3'>
+	<div class='col-12'>
+		<div class='checkbox'>
+			<label>
+				<input type='checkbox' id='convert-images-dry-run' value='1'>
+				{{ entry_convert_images_dry_run }}
+			</label>
+		</div>
+		<div class='checkbox'>
+			<label>
+				<input type='checkbox' id='convert-images-enable-log' value='1' checked='checked'>
+				{{ entry_convert_images_log }}
+			</label>
+		</div>
+		<br>
+		<button type='button' id='button-convert-images-force' class='btn btn-danger'>
+			{{ button_convert_images_force }}
+		</button>
+		<div id='convert-images-result' class='alert' style='display:none;margin-top:10px;'></div>
 	</div>
 </div>
 

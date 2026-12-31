@@ -41,7 +41,7 @@
 
 		<div class='panel panel-default'>
 			<div class='panel-heading'>
-				<h3 class='panel-title'>{{ heading_title }}</h3>
+				<h3>{{ heading_title }}</h3>
 			</div>
 			<div class='panel-body'>
 				<div class='row'>
@@ -108,7 +108,7 @@
 											{% endfor %}
 										</div>
 
-										<h4 class='source'>{{ entry_source }}</h4>
+										<h4>{{ entry_source }}</h4>
 										<fieldset>
 											<legend>
 												<input
@@ -361,7 +361,7 @@
 	  html += '</div>';
 	  {% endfor %}
 	  html += '</div>';
-	  html += '<h4 class="source">{{ entry_source }}</h4>';
+	  html += '<h4>{{ entry_source }}</h4>';
 	  html += '<fieldset><legend>';
 	  html += '<input type="radio" id="select_product' + tab_row + '" name="showintabs_tab[' + tab_row + '][data_source]" value="SP" checked="checked"/> <label for="select_product' + tab_row + '">{{ header_products_select }}</label> </legend>';
 	  html += '<div class="field_cont">';

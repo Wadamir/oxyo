@@ -1,6 +1,6 @@
 <h2>{{ text_footer_settings }}</h2>
 
-<h3 class='sub'>{{ text_footer_custom_block_top }}</h3>
+<h3>{{ text_footer_custom_block_top }}</h3>
 <p>{{ text_footer_custom_block_top_tooltip }}</p>
 <div class='row mb-3'>
 	<label class='col-sm-4 col-form-label'>
@@ -158,34 +158,34 @@
 	</div>
 </div>
 
-<h3 class='sub'>{{ text_footer_contacts }}</h3>
+<h3>{{ text_footer_contacts }}</h3>
 
 {# Rows #}
 {%
 	set matrix_rows = [
-	    {'key': 'main_address',  'label': entry_main_address},
-	    {'key': 'directions',    'label': entry_directions},
-	    {'key': 'working_hours', 'label': entry_working_hours},
-	    {'key': 'main_phone',    'label': entry_main_phone},
-	    {'key': 'main_email',    'label': entry_main_email},
-	    {'key': 'callback',      'label': entry_callback},
-	    {'key': 'max',           'label': entry_max},
-	    {'key': 'whatsapp',      'label': entry_whatsapp},
-	    {'key': 'telegram',      'label': entry_telegram},
-	    {'key': 'vkontakte',     'label': entry_vkontakte},
-	    {'key': 'instagram',     'label': entry_instagram},
-	    {'key': 'tiktok',        'label': entry_tiktok},
-	    {'key': 'avito',         'label': entry_avito}
+		{'key': 'main_address',  'label': entry_main_address},
+		{'key': 'directions',    'label': entry_directions},
+		{'key': 'working_hours', 'label': entry_working_hours},
+		{'key': 'main_phone',    'label': entry_main_phone},
+		{'key': 'main_email',    'label': entry_main_email},
+		{'key': 'callback',      'label': entry_callback},
+		{'key': 'max',           'label': entry_max},
+		{'key': 'whatsapp',      'label': entry_whatsapp},
+		{'key': 'telegram',      'label': entry_telegram},
+		{'key': 'vkontakte',     'label': entry_vkontakte},
+		{'key': 'instagram',     'label': entry_instagram},
+		{'key': 'tiktok',        'label': entry_tiktok},
+		{'key': 'avito',         'label': entry_avito}
 	]
 %}
 
 {# Columns: where to show #}
 {%
 	set matrix_columns = [
-	    {'key': 'footer_xs',  'label': text_show_xs},
-	    {'key': 'footer_md',  'label': text_show_md},
-	    {'key': 'footer_lg',  'label': text_show_lg},
-	    {'key': 'footer_xl',  'label': text_show_xl}
+		{'key': 'footer_xs',  'label': text_show_xs},
+		{'key': 'footer_md',  'label': text_show_md},
+		{'key': 'footer_lg',  'label': text_show_lg},
+		{'key': 'footer_xl',  'label': text_show_xl}
 	]
 %}
 
@@ -227,7 +227,7 @@
 
 {# Footer links switcher #}
 <!-- Hidden block -->
-<h3 class='sub d-none hidden'>{{ text_footer_links }}</h3>
+<h3 class='d-none hidden'>{{ text_footer_links }}</h3>
 <div class='row mb-3 d-none hidden'>
 	<div class='col-sm-4'>
 		<label class='col-form-label text-right p-0 w-100'>
@@ -372,7 +372,6 @@
 
 									<tbody>
 										<tr></tr>
-
 										{% set footer_link_row = 1 %}
 										{% if oxyo_footer_column.links is defined %}
 											{% for link in oxyo_footer_column.links %}
@@ -456,7 +455,7 @@
 
 <!-- Hidden block for footer custom block right -->
 <div class='d-none hidden'>
-	<h3 class='sub'>{{ text_footer_custom_block_right }}</h3>
+	<h3>{{ text_footer_custom_block_right }}</h3>
 	<br>
 
 	<ul class='nav nav-tabs language-tabs'>
@@ -594,7 +593,7 @@
 </div>
 <!-- End of Payment Icons -->
 
-<h3 class='sub'>{{ text_footer_copyright_legend }}</h3>
+<h3>{{ text_footer_copyright_legend }}</h3>
 <div class='row mb-3'>
 	<label class='col-sm-4 col-form-label'>
 		<span class='title'>

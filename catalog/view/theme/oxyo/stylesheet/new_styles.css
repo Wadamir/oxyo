@@ -1055,7 +1055,7 @@ a.btn-outline:hover {
 
     outline: none;
 
-    background-color: var(--ui-color-brand-light);
+    background-color: var(--ui-color-brand-soft);
     border-color: transparent;
     box-shadow: none;
 }
@@ -2805,7 +2805,7 @@ div.required .control-label:after {
     transition: height 550ms ease, line-height 550ms ease;
 }
 
-/* 
+/*
 #logo img {
     max-height: 100%;
     margin: 0;
@@ -4753,7 +4753,7 @@ div.required .control-label:after {
     color: inherit;
 }
 
-/* 
+/*
 .cm_item h2 {
     font-size: 36px;
 }
@@ -4768,7 +4768,7 @@ div.required .control-label:after {
 
 .cm_item h5 {
     font-size: 18px;
-} 
+}
 */
 
 .cm_item .xl-title {
@@ -6975,7 +6975,7 @@ h4.follow-title,
     fill: var(--ui-color-white);
 }
 
-/* 
+/*
 #footer .payment_img {
     padding-top: 15px;
 } */

@@ -616,6 +616,55 @@ class ControllerExtensionOxyoOxyo extends Controller
             }
         }
 
+        // UI colour tokens (--ui-*), overridable from the Colors tab.
+        // Grouped by the same sections used in colors.twig and in
+        // catalog/controller/extension/oxyo/header_helper.php.
+        // Token name = key without the "--ui-" prefix, dashes -> underscores.
+        $ui_color_groups = array(
+            // layout / page backgrounds
+            'layout' => array(
+                'background_color_main',
+                'background_color_boxed'
+            ),
+            // brand palette
+            'brand' => array(
+                'color_brand',
+                'color_brand_muted',
+                'color_brand_soft'
+            ),
+            // neutral gray scale
+            'grays' => array(
+                'color_gray_700',
+                'color_gray_500',
+                'color_gray_400',
+                'color_gray_300',
+                'color_gray_200',
+                'color_gray_50'
+            ),
+            // base / ink
+            'base' => array(
+                'color_white',
+                'color_ink',
+                'color_ink_hover'
+            ),
+            // states & misc surfaces
+            'states' => array(
+                'color_success',
+                'color_error',
+                'color_dropdown'
+            ),
+            // overlays
+            'overlays' => array(
+                'color_overlay_white_50'
+            )
+        );
+
+        foreach ($ui_color_groups as $ui_color_group) {
+            foreach ($ui_color_group as $ui_color_token) {
+                $codes['oxyo'][] = 'oxyo_ui_' . $ui_color_token;
+            }
+        }
+
         foreach ($codes as $code => $variables) {
             foreach ($variables as $variable) {
                 // oxyo_fonts is normalized separately in the Fonts block above.
@@ -742,6 +791,57 @@ class ControllerExtensionOxyoOxyo extends Controller
         $data['text_documentation'] = $this->language->get('text_documentation');
         $data['text_enable_editor'] = $this->language->get('text_enable_editor');
         $data['text_disable_editor'] = $this->language->get('text_disable_editor');
+
+        // Notifications tab
+        foreach (array(
+            'text_notifications',
+            'text_status',
+            'text_ms',
+            'text_px',
+            'text_alignment_left',
+            'text_alignment_center',
+            'text_mail_logo',
+            'text_mail_logo_tooltip',
+            'text_top_line_promo',
+            'text_top_promo_status_tooltip',
+            'text_top_promo_width',
+            'text_top_promo_close',
+            'text_top_promo_close_tooltip',
+            'text_top_promo_align',
+            'text_top_promo_text',
+            'text_cookie_bar',
+            'text_cookie_bar_status',
+            'text_cookie_bar_url',
+            'text_cookie_bar_url_tooltip',
+            'text_popup_note',
+            'text_popup_note_status',
+            'text_popup_note_once',
+            'text_popup_note_once_tooltip',
+            'text_popup_note_home',
+            'text_popup_note_delay',
+            'text_popup_note_delay_tooltip',
+            'text_popup_note_size',
+            'text_popup_note_size_tooltip',
+            'text_popup_note_m',
+            'text_popup_note_m_tooltip',
+            'text_popup_note_img',
+            'text_popup_note_img_tooltip',
+            'text_popup_note_title',
+            'text_popup_note_block',
+            'text_popup_note_block_tooltip',
+            'text_width',
+            'text_height',
+            'text_boxed',
+            'text_full_width',
+            'text_enabled',
+            'text_disabled'
+        ) as $language_key) {
+            $data[$language_key] = $this->language->get($language_key);
+        }
+
+        // Layout & Colors tabs: forward every remaining language key
+        $data += $this->language->all();
+
         $data['cancel'] = $this->url->link('marketplace/extension', $token_prefix . '=' . $this->session->data[$token_prefix] . '&type=theme', true);
 
         $data['text_disabled'] = $this->language->get('text_disabled');
@@ -852,7 +952,7 @@ class ControllerExtensionOxyoOxyo extends Controller
         if (is_null($this->getConfig('oxyo_popup_note_status'))) $data['oxyo_popup_note_status'] = '0';
         if (is_null($this->getConfig('oxyo_popup_note_once'))) $data['oxyo_popup_note_once'] = '0';
         if (is_null($this->getConfig('oxyo_popup_note_home'))) $data['oxyo_popup_note_home'] = '0';
-        if (is_null($this->getConfig('oxyo_popup_note_m'))) $data['oxyo_popup_note_m'] = '767';
+        if (is_null($this->getConfig('oxyo_popup_note_m'))) $data['oxyo_popup_note_m'] = '0';
         if (is_null($this->getConfig('oxyo_cart_icon'))) $data['oxyo_cart_icon'] = 'global-cart-basket';
         if (is_null($this->getConfig('oxyo_main_layout'))) $data['oxyo_main_layout'] = '0';
         if (is_null($this->getConfig('product_tabs_style'))) $data['product_tabs_style'] = 'nav-tabs-lg text-center';

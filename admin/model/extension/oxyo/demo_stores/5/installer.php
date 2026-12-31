@@ -239,7 +239,7 @@ class ModelExtensionOxyoDemoStores5Installer extends Model
 
         $oc_setting = array(
             array('setting_id' => '4529', 'store_id' => '0', 'code' => 'oxyo', 'key' => 'top_line_height', 'value' => '41', 'serialized' => '0'),
-            array('setting_id' => '2187', 'store_id' => '0', 'code' => 'oxyo', 'key' => 'oxyo_popup_note_m', 'value' => '767', 'serialized' => '0'),
+            array('setting_id' => '2187', 'store_id' => '0', 'code' => 'oxyo', 'key' => 'oxyo_popup_note_m', 'value' => '0', 'serialized' => '0'),
             array('setting_id' => '2186', 'store_id' => '0', 'code' => 'oxyo', 'key' => 'oxyo_footer_columns', 'value' => '', 'serialized' => '1'),
             array('setting_id' => '2185', 'store_id' => '0', 'code' => 'oxyo', 'key' => 'countdown_status', 'value' => '1', 'serialized' => '0'),
             array('setting_id' => '2602', 'store_id' => '0', 'code' => 'oxyo', 'key' => 'header_search', 'value' => '1', 'serialized' => '0'),

@@ -27,30 +27,30 @@
 <input type='hidden' name='settings[config][config_theme]' value='default'>
 <input type='hidden' name='settings[oxyo_version][oxyo_theme_version]' value='1.2.8.0'>
 
-<h3 class='sub'>{{ text_contacts }}</h3>
+<h3>{{ text_contacts }}</h3>
 
 {# List of fields (type is optional and can be used in future) #}
 {%
 	set contact_fields = [
-	    { 'key': 'main_phone' },
-	    { 'key': 'max' },
-	    { 'key': 'whatsapp' },
-	    { 'key': 'telegram' },
-	    { 'key': 'vkontakte' },
-	    {
-	        'key': 'callback',
-	        'type': 'select',
-	        'options': [
-	            { 'value': '0', 'text': text_disabled },
-	            { 'value': '1', 'text': text_callback_popup }
-	        ]
-	    },
-	    { 'key': 'main_email' },
-	    { 'key': 'main_address' },
-	    { 'key': 'working_hours' },
-	    { 'key': 'instagram' },
-	    { 'key': 'tiktok' },
-	    { 'key': 'avito' }
+		{ 'key': 'main_phone' },
+		{ 'key': 'max' },
+		{ 'key': 'whatsapp' },
+		{ 'key': 'telegram' },
+		{ 'key': 'vkontakte' },
+		{
+			'key': 'callback',
+			'type': 'select',
+			'options': [
+				{ 'value': '0', 'text': text_disabled },
+				{ 'value': '1', 'text': text_callback_popup }
+			]
+		},
+		{ 'key': 'main_email' },
+		{ 'key': 'main_address' },
+		{ 'key': 'working_hours' },
+		{ 'key': 'instagram' },
+		{ 'key': 'tiktok' },
+		{ 'key': 'avito' }
 	]
 %}
 
@@ -100,13 +100,13 @@
 	</div>
 {% endfor %}
 
-<h3 class='sub'>{{ text_dadata }}</h3>
+<h3>{{ text_dadata }}</h3>
 
 {# Dadata Integration Settings #}
 {% for account_index in range(0, 1) %}
-	<div class='card'>
+	<div class='card mb-3'>
 		<div class='card-header'>
-			<h3 class='sub'>
+			<h3 class='m-0 p-0 border-0'>
 				{{ text_dadata_account }}
 				{{ account_index + 1 }}
 			</h3>

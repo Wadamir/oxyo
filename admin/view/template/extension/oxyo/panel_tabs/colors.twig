@@ -1,406 +1,5 @@
 <h2>{{ entry_oxyo_styles_title }}</h2>
 
-<h3 class='sub'>{{ entry_oxyo_styles_general }}</h3>
-<div class='row mb-3'>
-	<label class='col-sm-4 col-form-label'>
-		<span>{{ entry_oxyo_styles_cart_icon }}</span>
-	</label>
-	<div class='col-sm-8 image-btn'>
-		<label>
-			<input
-				type='radio'
-				name='settings[oxyo][oxyo_cart_icon]'
-				value='global-cart-bag'
-				{% if oxyo_cart_icon == 'global-cart-bag' %}
-					checked='checked'
-				{% endif %}
-			>
-			<span>
-				<i class='icon-bag'></i>
-			</span>
-		</label>
-
-		<label>
-			<input
-				type='radio'
-				name='settings[oxyo][oxyo_cart_icon]'
-				value='global-cart-basket'
-				{% if oxyo_cart_icon == 'global-cart-basket' %}
-					checked='checked'
-				{% endif %}
-			>
-			<span>
-				<i class='icon-basket'></i>
-			</span>
-		</label>
-
-		<label>
-			<input
-				type='radio'
-				name='settings[oxyo][oxyo_cart_icon]'
-				value='global-cart-handbag'
-				{% if oxyo_cart_icon == 'global-cart-handbag' %}
-					checked='checked'
-				{% endif %}
-			>
-			<span>
-				<i class='icon-handbag'></i>
-			</span>
-		</label>
-
-		<label>
-			<input
-				type='radio'
-				name='settings[oxyo][oxyo_cart_icon]'
-				value='global-cart-briefcase'
-				{% if oxyo_cart_icon == 'global-cart-briefcase' %}
-					checked='checked'
-				{% endif %}
-			>
-			<span>
-				<i class='icon-briefcase'></i>
-			</span>
-		</label>
-
-		<label>
-			<input
-				type='radio'
-				name='settings[oxyo][oxyo_cart_icon]'
-				value='global-cart-shoppingbag'
-				{% if oxyo_cart_icon == 'global-cart-shoppingbag' %}
-					checked='checked'
-				{% endif %}
-			>
-			<span>
-				<i class='icon-shopping-bag'></i>
-			</span>
-		</label>
-
-		<label>
-			<input
-				type='radio'
-				name='settings[oxyo][oxyo_cart_icon]'
-				value='global-cart-shoppingbasket'
-				{% if oxyo_cart_icon == 'global-cart-shoppingbasket' %}
-					checked='checked'
-				{% endif %}
-			>
-			<span>
-				<i class='icon-shopping-basket'></i>
-			</span>
-		</label>
-	</div>
-</div>
-
-<h3 class='sub'>{{ entry_oxyo_styles_layout }}</h3>
-<div class='row mb-3'>
-	<label class='col-sm-4 col-form-label'>
-		<span>{{ entry_oxyo_styles_layout_style }}</span>
-	</label>
-	<div class='col-sm-8'>
-		<input type='hidden' name='settings[oxyo][oxyo_main_layout]' value='0'>
-		<div class='form-check form-switch d-flex align-items-center gap-2 ps-0'>
-			<input
-				type='checkbox'
-				name='settings[oxyo][oxyo_main_layout]'
-				value='1'
-				id='styles_oxyo_main_layout_1'
-				class='form-check-input'
-				{% if oxyo_main_layout == '1' %}
-					checked
-				{% endif %}
-			>
-			<label class='form-check-label' for='styles_oxyo_main_layout_1'>
-				<span class='xd-switch-on'>{{ text_oxyo_styles_layout_boxed }}</span>
-				<span class='xd-switch-off'>{{ text_oxyo_styles_layout_full }}</span>
-			</label>
-		</div>
-	</div>
-</div>
-
-<div class='row mb-3'>
-	<label class='col-sm-4 col-form-label'>
-		<span>{{ entry_oxyo_styles_content_width }}</span>
-	</label>
-	<div class='col-sm-8'>
-		<select name='settings[oxyo][oxyo_content_width]' class='form-control'>
-			<option
-				value='narrow_container'
-				{% if oxyo_content_width == 'narrow_container' %}
-					selected='selected'
-				{% endif %}
-			>
-				{{ text_oxyo_styles_content_narrow }}
-			</option>
-			<option
-				value=''
-				{% if oxyo_content_width == '' %}
-					selected='selected'
-				{% endif %}
-			>
-				{{ text_oxyo_styles_content_normal }}
-			</option>
-			<option
-				value='wide_container'
-				{% if oxyo_content_width == 'wide_container' %}
-					selected='selected'
-				{% endif %}
-			>
-				{{ text_oxyo_styles_content_wide }}
-			</option>
-		</select>
-	</div>
-</div>
-
-<h3 class='sub'>{{ entry_oxyo_styles_sticky_columns }}</h3>
-<div class='row mb-3'>
-	<label class='col-sm-4 col-form-label'>
-		<span class='title'>{{ entry_oxyo_styles_sticky_columns }}</span>
-		{% if text_oxyo_styles_sticky_columns_help %}
-			<i
-				class='bi bi-question-circle-fill'
-				data-toggle='tooltip'
-				title="{{ text_oxyo_styles_sticky_columns_help|e('html_attr') }}"
-			></i>
-		{% endif %}
-	</label>
-	<div class='col-sm-8'>
-		<input type='hidden' name='settings[oxyo][oxyo_sticky_columns]' value='0'>
-		<div class='form-check form-switch d-flex align-items-center gap-2 ps-0'>
-			<input
-				type='checkbox'
-				name='settings[oxyo][oxyo_sticky_columns]'
-				value='1'
-				id='styles_oxyo_sticky_columns_1'
-				class='form-check-input'
-				{% if oxyo_sticky_columns == '1' %}
-					checked
-				{% endif %}
-			>
-			<label class='form-check-label' for='styles_oxyo_sticky_columns_1'>
-				<span class='xd-switch-on'>{{ text_enabled }}</span>
-				<span class='xd-switch-off'>{{ text_disabled }}</span>
-			</label>
-		</div>
-	</div>
-</div>
-
-<div class='row mb-3'>
-	<label class='col-sm-4 col-form-label'>
-		<span>{{ entry_oxyo_styles_sticky_offset }}</span>
-	</label>
-	<div class='col-sm-8 toggle-btn'>
-		<input
-			class='form-control'
-			style='width:120px'
-			name='settings[oxyo][oxyo_sticky_columns_offset]'
-			value="{{ oxyo_sticky_columns_offset ? oxyo_sticky_columns_offset : '100' }}"
-		>
-	</div>
-</div>
-
-<h3 class='sub'>{{ entry_oxyo_styles_widgets }}</h3>
-<div class='row mb-3'>
-	<label class='col-sm-4 col-form-label'>
-		<span>{{ entry_oxyo_styles_widget_heading }}</span>
-	</label>
-	<div class='col-sm-8'>
-		<select name='settings[oxyo][oxyo_widget_title_style]' class='form-control'>
-			<option
-				value='0'
-				{% if oxyo_widget_title_style == '0' %}
-					selected='selected'
-				{% endif %}
-			>
-				{{ text_oxyo_styles_widget_style_1 }}
-			</option>
-			<option
-				value='2'
-				{% if oxyo_widget_title_style == '2' %}
-					selected='selected'
-				{% endif %}
-			>
-				{{ text_oxyo_styles_widget_style_2 }}
-			</option>
-			<option
-				value='3'
-				{% if oxyo_widget_title_style == '3' %}
-					selected='selected'
-				{% endif %}
-			>
-				{{ text_oxyo_styles_widget_style_3 }}
-			</option>
-		</select>
-	</div>
-</div>
-
-<h3 class='sub'>{{ entry_oxyo_styles_product_list }}</h3>
-<div class='row mb-3'>
-	<label class='col-sm-4 col-form-label'>
-		<span class='title'>{{ entry_oxyo_styles_product_list }}</span>
-		{% if text_oxyo_styles_product_style_help %}
-			<i
-				class='bi bi-question-circle-fill'
-				data-toggle='tooltip'
-				title="{{ text_oxyo_styles_product_style_help|e('html_attr') }}"
-			></i>
-		{% endif %}
-	</label>
-	<div class='col-sm-8'>
-		<select name='settings[oxyo][oxyo_list_style]' class='form-control'>
-			<option
-				value='1'
-				{% if oxyo_list_style == '1' %}
-					selected='selected'
-				{% endif %}
-			>
-				{{ text_oxyo_styles_product_style_1 }}
-			</option>
-			<option
-				value='2'
-				{% if oxyo_list_style == '2' %}
-					selected='selected'
-				{% endif %}
-			>
-				{{ text_oxyo_styles_product_style_2 }}
-			</option>
-			<option
-				value='3'
-				{% if oxyo_list_style == '3' %}
-					selected='selected'
-				{% endif %}
-			>
-				{{ text_oxyo_styles_product_style_3 }}
-			</option>
-			<option
-				value='4'
-				{% if oxyo_list_style == '4' %}
-					selected='selected'
-				{% endif %}
-			>
-				{{ text_oxyo_styles_product_style_4 }}
-			</option>
-			<option
-				value='1 names-c'
-				{% if oxyo_list_style == '1 names-c' %}
-					selected='selected'
-				{% endif %}
-			>
-				{{ text_oxyo_styles_product_style_5 }}
-			</option>
-			<option
-				value='6'
-				{% if oxyo_list_style == '6' %}
-					selected='selected'
-				{% endif %}
-			>
-				{{ text_oxyo_styles_product_style_6 }}
-			</option>
-		</select>
-	</div>
-</div>
-
-<div class='row mb-3'>
-	<label class='col-sm-4 col-form-label'>
-		<span class='title'>{{ entry_oxyo_styles_thumb_swap }}</span>
-		{% if text_oxyo_styles_swap_image_help %}
-			<i
-				class='bi bi-question-circle-fill'
-				data-toggle='tooltip'
-				title="{{ text_oxyo_styles_swap_image_help|e('html_attr') }}"
-			></i>
-		{% endif %}
-	</label>
-	<div class='col-sm-8'>
-		<input type='hidden' name='settings[oxyo][oxyo_thumb_swap]' value='0'>
-		<div class='form-check form-switch d-flex align-items-center gap-2 ps-0'>
-			<input
-				type='checkbox'
-				name='settings[oxyo][oxyo_thumb_swap]'
-				value='1'
-				id='styles_oxyo_thumb_swap_1'
-				class='form-check-input'
-				{% if oxyo_thumb_swap == '1' %}
-					checked
-				{% endif %}
-			>
-			<label class='form-check-label' for='styles_oxyo_thumb_swap_1'>
-				<span class='xd-switch-on'>{{ text_enabled }}</span>
-				<span class='xd-switch-off'>{{ text_disabled }}</span>
-			</label>
-		</div>
-	</div>
-</div>
-
-<div class='row mb-3'>
-	<label class='col-sm-4 col-form-label'>
-		<span class='title'>{{ entry_oxyo_styles_cut_names }}</span>
-		{% if text_oxyo_styles_cut_names_help %}
-			<i
-				class='bi bi-question-circle-fill'
-				data-toggle='tooltip'
-				title="{{ text_oxyo_styles_cut_names_help|e('html_attr') }}"
-			></i>
-		{% endif %}
-	</label>
-	<div class='col-sm-8'>
-		<input type='hidden' name='settings[oxyo][oxyo_cut_names]' value='0'>
-		<div class='form-check form-switch d-flex align-items-center gap-2 ps-0'>
-			<input
-				type='checkbox'
-				name='settings[oxyo][oxyo_cut_names]'
-				value='1'
-				id='styles_oxyo_cut_names_1'
-				class='form-check-input'
-				{% if oxyo_cut_names == '1' %}
-					checked
-				{% endif %}
-			>
-			<label class='form-check-label' for='styles_oxyo_cut_names_1'>
-				<span class='xd-switch-on'>{{ text_enabled }}</span>
-				<span class='xd-switch-off'>{{ text_disabled }}</span>
-			</label>
-		</div>
-	</div>
-</div>
-
-<div class='row mb-3'>
-	<label class='col-sm-4 col-form-label'>
-		<span class='title'>{{ entry_oxyo_styles_items_mobile }}</span>
-		{% if text_oxyo_styles_items_mobile_help %}
-			<i
-				class='bi bi-question-circle-fill'
-				data-toggle='tooltip'
-				title="{{ text_oxyo_styles_items_mobile_help|e('html_attr') }}"
-			></i>
-		{% endif %}
-	</label>
-	<div class='col-sm-8 toggle-btn both-blue'>
-		<label>
-			<input
-				type='radio'
-				name='settings[oxyo][items_mobile_fw]'
-				value='1'
-				{% if items_mobile_fw == '1' %}
-					checked='checked'
-				{% endif %}
-			>
-			<span>{{ text_oxyo_styles_one_item }}</span>
-		</label>
-		<label>
-			<input
-				type='radio'
-				name='settings[oxyo][items_mobile_fw]'
-				value='0'
-				{% if items_mobile_fw == '0' %}
-					checked='checked'
-				{% endif %}
-			>
-			<span>{{ text_oxyo_styles_two_items }}</span>
-		</label>
-	</div>
-</div>
-
 <h2>{{ entry_oxyo_styles_custom_colors }}</h2>
 <div class='row mb-3'>
 	<label class='col-sm-4 col-form-label'>
@@ -436,7 +35,7 @@
 	{% endif %}
 >
 	<!-- Body Background -->
-	<h2 class='third'>{{ entry_oxyo_body_bg }}</h2>
+	<h2>{{ entry_oxyo_body_bg }}</h2>
 	<div class='row mb-3'>
 		<label class='col-sm-4 col-form-label'>
 			<span>{{ entry_oxyo_bg_color }}</span>
@@ -669,7 +268,7 @@
 	</div>
 
 	<!-- Top Line -->
-	<h2 class='third'>{{ entry_oxyo_top_line }}</h2>
+	<h2>{{ entry_oxyo_top_line }}</h2>
 	<div class='row mb-3'>
 		<label class='col-sm-4 col-form-label'>
 			<span>{{ entry_oxyo_bg_color }}</span>
@@ -706,7 +305,7 @@
 	</div>
 
 	<!-- Top Line Promo Message -->
-	<h2 class='third'>{{ entry_oxyo_top_line_promo }}</h2>
+	<h2>{{ entry_oxyo_top_line_promo }}</h2>
 	<div class='row mb-3'>
 		<label class='col-sm-4 col-form-label'>
 			<span>{{ entry_oxyo_bg_color }}</span>
@@ -743,7 +342,7 @@
 	</div>
 
 	<!-- Header Area -->
-	<h2 class='third'>{{ entry_oxyo_header_area }}</h2>
+	<h2>{{ entry_oxyo_header_area }}</h2>
 	<div class='row mb-3'>
 		<label class='col-sm-4 col-form-label'>
 			<span>{{ entry_oxyo_bg_color }}</span>
@@ -796,7 +395,7 @@
 		</div>
 	</div>
 
-	<h2 class='third'>{{ entry_oxyo_menu_area }}</h2>
+	<h2>{{ entry_oxyo_menu_area }}</h2>
 	<div class='row mb-3'>
 		<label class='col-sm-4 col-form-label'>
 			<span>{{ entry_oxyo_bg_color }}</span>
@@ -853,8 +452,12 @@
 
 	<div class='row mb-3 hidden d-none'>
 		<label class='col-sm-4 col-form-label'>
-			<span class='title'>Search field color scheme</span>
-			<i class='bi bi-question-circle-fill' data-toggle='tooltip' title='(When using header 6)'></i>
+			<span class='title'>{{ entry_oxyo_search_scheme }}</span>
+			<i
+				class='bi bi-question-circle-fill'
+				data-toggle='tooltip'
+				title="{{ text_oxyo_search_scheme_help|e('html_attr') }}"
+			></i>
 		</label>
 		<div class='col-sm-8'>
 			<select name='settings[oxyo][oxyo_search_scheme]' class='form-control'>
@@ -914,7 +517,7 @@
 		</div>
 	</div>
 
-	<h2 class='third'>{{ entry_oxyo_bc_area }}</h2>
+	<h2>{{ entry_oxyo_bc_area }}</h2>
 
 	<div class='row mb-3'>
 		<label class='col-sm-4 col-form-label'>
@@ -1166,7 +769,7 @@
 		</div>
 	</div>
 
-	<h2 class='third'>{{ entry_oxyo_content_area }}</h2>
+	<h2>{{ entry_oxyo_content_area }}</h2>
 	<div class='row mb-3'>
 		<label class='col-sm-4 col-form-label'>
 			<span class='title'>{{ entry_oxyo_content_primary_accent_color }}</span>
@@ -1196,11 +799,11 @@
 	<div class='hidden d-none'>
 		<div class='row mb-3'>
 			<label class='col-sm-4 col-form-label'>
-				<span class='title'>Sale badge background</span>
+				<span class='title'>{{ entry_oxyo_salebadge_bg }}</span>
 				<i
 					class='bi bi-question-circle-fill'
 					data-toggle='tooltip'
-					title='On produts in product listings and product pages'
+					title="{{ text_oxyo_badge_help|e('html_attr') }}"
 				></i>
 			</label>
 			<div class='col-sm-8'>
@@ -1219,11 +822,11 @@
 
 		<div class='row mb-3'>
 			<label class='col-sm-4 col-form-label'>
-				<span class='title'>Sale badge color</span>
+				<span class='title'>{{ entry_oxyo_salebadge_color }}</span>
 				<i
 					class='bi bi-question-circle-fill'
 					data-toggle='tooltip'
-					title='On produts in product listings and product pages'
+					title="{{ text_oxyo_badge_help|e('html_attr') }}"
 				></i>
 			</label>
 			<div class='col-sm-8'>
@@ -1242,11 +845,11 @@
 
 		<div class='row mb-3'>
 			<label class='col-sm-4 col-form-label'>
-				<span class='title'>New badge background</span>
+				<span class='title'>{{ entry_oxyo_newbadge_bg }}</span>
 				<i
 					class='bi bi-question-circle-fill'
 					data-toggle='tooltip'
-					title='On produts in product listings and product pages'
+					title="{{ text_oxyo_badge_help|e('html_attr') }}"
 				></i>
 			</label>
 			<div class='col-sm-8'>
@@ -1265,11 +868,11 @@
 
 		<div class='row mb-3'>
 			<label class='col-sm-4 col-form-label'>
-				<span class='title'>New badge color</span>
+				<span class='title'>{{ entry_oxyo_newbadge_color }}</span>
 				<i
 					class='bi bi-question-circle-fill'
 					data-toggle='tooltip'
-					title='On produts in product listings and product pages'
+					title="{{ text_oxyo_badge_help|e('html_attr') }}"
 				></i>
 			</label>
 			<div class='col-sm-8'>
@@ -1310,11 +913,11 @@
 	<div class='hidden d-none'>
 		<div class='row mb-3'>
 			<label class='col-sm-4 col-form-label'>
-				<span class='title'>Vertical menu background</span>
+				<span class='title'>{{ entry_oxyo_vertical_menu_bg }}</span>
 				<i
 					class='bi bi-question-circle-fill'
 					data-toggle='tooltip'
-					title='When using vertical mega menu modules, or when using header alternative 5'
+					title="{{ text_oxyo_vertical_menu_help|e('html_attr') }}"
 				></i>
 			</label>
 			<div class='col-sm-8'>
@@ -1333,11 +936,11 @@
 
 		<div class='row mb-3'>
 			<label class='col-sm-4 col-form-label'>
-				<span class='title'>Vertical menu background on hover</span>
+				<span class='title'>{{ entry_oxyo_vertical_menu_bg_hover }}</span>
 				<i
 					class='bi bi-question-circle-fill'
 					data-toggle='tooltip'
-					title='When using vertical mega menu modules, or when using header alternative 5'
+					title="{{ text_oxyo_vertical_menu_help|e('html_attr') }}"
 				></i>
 			</label>
 			<div class='col-sm-8'>
@@ -1358,7 +961,7 @@
 	</div>
 	<!-- End Vertical Menu Colors -->
 
-	<h2 class='third'>{{ entry_oxyo_product }}</h2>
+	<h2>{{ entry_oxyo_product }}</h2>
 	<div class='row mb-3'>
 		<label class='col-sm-4 col-form-label'>
 			<span>{{ entry_oxyo_product_tab_bg_color }}</span>
@@ -1377,7 +980,7 @@
 		</div>
 	</div>
 
-	<h2 class='third'>{{ entry_oxyo_buttons }}</h2>
+	<h2>{{ entry_oxyo_buttons }}</h2>
 	<div class='row mb-3'>
 		<label class='col-sm-4 col-form-label'>
 			<span>{{ entry_oxyo_button_default }}: {{ entry_oxyo_bg_color }}</span>
@@ -1470,7 +1073,7 @@
 		</div>
 	</div>
 
-	<h2 class='third'>{{ entry_oxyo_footer_area }}</h2>
+	<h2>{{ entry_oxyo_footer_area }}</h2>
 	<div class='row mb-3'>
 		<label class='col-sm-4 col-form-label'>
 			<span>{{ entry_oxyo_bg_color }}</span>
@@ -1524,5 +1127,157 @@
 			</div>
 		</div>
 	</div>
+
+	{#
+		---- UI colour tokens (--ui-*) --------------------------------------
+		Groups below MUST stay in sync with:
+		catalog/controller/extension/oxyo/header_helper.php  ($ui_color_groups)
+		admin/controller/extension/oxyo/oxyo.php             ($ui_color_groups)
+		Each group is emitted into the page CSS as
+		/* colors.twig: <group key> */ --ui-…:<value>;
+		so it is always clear which section of this tab produced a style.
+		--------------------------------------------------------------------
+	#}
+	{%
+		set ui_color_groups = {
+			layout: {
+				title: 'Layout & page background',
+				note: 'Page background tokens. “Boxed” only applies to the boxed layout.',
+				tokens: {
+					'background-color-main':  { label: 'Main background',  default: '#000000' },
+					'background-color-boxed': { label: 'Boxed background', default: '#ffffff' }
+				}
+			},
+			brand: {
+				title: 'Brand palette',
+				note: 'Accent colour used by links, primary buttons and highlights.',
+				tokens: {
+					'color-brand':       { label: 'Brand',       default: '#f71f80' },
+					'color-brand-muted': { label: 'Brand muted', default: '#dd3687' },
+					'color-brand-soft':  { label: 'Brand soft',  default: '#fde8f2' }
+				}
+			},
+			grays: {
+				title: 'Neutral grays',
+				note: 'Gray scale. --ui-color-text / -border / -surface are derived from these.',
+				tokens: {
+					'color-gray-700': { label: 'Gray 700', default: '#444343' },
+					'color-gray-500': { label: 'Gray 500', default: '#656565' },
+					'color-gray-400': { label: 'Gray 400', default: '#777777' },
+					'color-gray-300': { label: 'Gray 300', default: '#b4b4b4' },
+					'color-gray-200': { label: 'Gray 200', default: '#d9d9d9' },
+					'color-gray-50':  { label: 'Gray 50',  default: '#f8f8f8' }
+				}
+			},
+			base: {
+				title: 'Base & ink',
+				note: 'White / ink primitives used by contrast text and dark surfaces.',
+				tokens: {
+					'color-white':     { label: 'White',     default: '#ffffff' },
+					'color-ink':       { label: 'Ink',       default: '#000000' },
+					'color-ink-hover': { label: 'Ink hover', default: '#333333' }
+				}
+			},
+			states: {
+				title: 'States & surfaces',
+				note: 'Validation colours and the dropdown surface.',
+				tokens: {
+					'color-success':  { label: 'Success',  default: '#45c97a' },
+					'color-error':    { label: 'Error',    default: '#f04444' },
+					'color-dropdown': { label: 'Dropdown', default: '#4b4b4b' }
+				}
+			},
+			overlays: {
+				title: 'Overlays',
+				note: 'Semi-transparent layers; --ui-color-overlay is derived from this value.',
+				tokens: {
+					'color-overlay-white-50': { label: 'Overlay white 50', default: 'rgba(255, 255, 255, 0.51)' }
+				}
+			}
+		}
+	%}
+
+	<h2>
+		UI colors /
+		<code>--ui-color-*</code>
+	</h2>
+	<p class='text-muted small'>
+		Only the primitive tokens are listed here. Derived tokens (
+		<code>--ui-color-text</code>
+		,
+		<code>-text-muted</code>
+		,
+		<code>-text-subtle</code>
+		,
+		<code>-border</code>
+		,
+		<code>-surface</code>
+		,
+		<code>-contrast</code>
+		,
+		<code>-overlay</code>
+		,
+		<code>-disabled</code>
+		) are calculated from them automatically.
+	</p>
+
+	{% for ui_group_key, ui_group in ui_color_groups %}
+		{# ---- group: {{ ui_group_key }} ---- #}
+		<h3 class='mt-4'>{{ ui_group.title }}</h3>
+		{% if ui_group.note %}
+			<p class='text-muted small mb-2'>{{ ui_group.note }}</p>
+		{% endif %}
+
+		{% for ui_token, ui_meta in ui_group.tokens %}
+			{% set ui_key = 'oxyo_ui_' ~ ui_token|replace({'-': '_'}) %}
+			{% set ui_val = attribute(_context, ui_key) %}
+			<div class='row mb-3'>
+				<label class='col-sm-4 col-form-label'>
+					<span>{{ ui_meta.label }}</span>
+					<br>
+					<small class='text-muted'>--ui-{{ ui_token }}</small>
+				</label>
+				<div class='col-sm-8'>
+					<div class='input-group form-inline colorfield'>
+						<span class='input-group-addon'>
+							<i style="background:{{ ui_val ? ui_val : ui_meta['default'] }}"></i>
+						</span>
+						<input
+							class='form-control'
+							name='settings[oxyo][{{ ui_key }}]'
+							value="{{ ui_val ? ui_val : ui_meta['default'] }}"
+							placeholder="{{ ui_meta['default'] }}"
+						>
+						<button
+							type='button'
+							class='btn btn-outline-secondary js-ui-color-reset'
+							data-target='input[name="settings[oxyo][{{ ui_key }}]"]'
+							data-default="{{ ui_meta['default'] }}"
+							title="{{ text_reset|default('Reset') }}"
+						>
+							&times;
+						</button>
+					</div>
+				</div>
+			</div>
+		{% endfor %}
+		{# ---- /group: {{ ui_group_key }} ---- #}
+	{% endfor %}
+	{# ---- /UI color tokens ---------------------------------------------- #}
 </div>
 <!-- #custom_design_holder -->
+
+<script>
+	document.addEventListener('click', function (e) {
+		var btn = e.target.closest('.js-ui-color-reset');
+		if (!btn) {
+			return;
+		}
+		var input = document.querySelector(btn.dataset.target);
+		if (!input) {
+			return;
+		}
+		input.value = btn.dataset.default;
+		input.dispatchEvent(new Event('change', { bubbles: true }));
+	});
+</script>

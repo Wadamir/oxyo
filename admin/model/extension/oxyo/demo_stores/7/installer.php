@@ -425,7 +425,7 @@ font-family:\'Courgette\', cursive;
             array('setting_id' => '11922', 'store_id' => '0', 'code' => 'oxyo', 'key' => 'header_search', 'value' => '1', 'serialized' => '0'),
             array('setting_id' => '11921', 'store_id' => '0', 'code' => 'oxyo', 'key' => 'countdown_status', 'value' => '1', 'serialized' => '0'),
             array('setting_id' => '11920', 'store_id' => '0', 'code' => 'oxyo', 'key' => 'oxyo_footer_columns', 'value' => '', 'serialized' => '1'),
-            array('setting_id' => '11919', 'store_id' => '0', 'code' => 'oxyo', 'key' => 'oxyo_popup_note_m', 'value' => '767', 'serialized' => '0'),
+            array('setting_id' => '11919', 'store_id' => '0', 'code' => 'oxyo', 'key' => 'oxyo_popup_note_m', 'value' => '0', 'serialized' => '0'),
             array('setting_id' => '1073', 'store_id' => '0', 'code' => 'oxyo', 'key' => 'oxyo_thumb_swap', 'value' => '1', 'serialized' => '0'),
             array('setting_id' => '12099', 'store_id' => '0', 'code' => 'oxyo', 'key' => 'footer_block_2', 'value' => '{"1":"STORE - worldwide fashion store since 1978. We sell over 1000+ branded products on our web-site.","3":"STORE - worldwide fashion store since 1978. We sell over 1000+ branded products on our web-site.","2":"STORE - worldwide fashion store since 1978. We sell over 1000+ branded products on our web-site."}', 'serialized' => '1')
         );

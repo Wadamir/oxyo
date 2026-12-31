@@ -415,7 +415,7 @@ margin-bottom:30px;
             array('setting_id' => '16845', 'store_id' => '0', 'code' => 'oxyo', 'key' => 'product_tabs_style', 'value' => 'nav-tabs-lg text-center', 'serialized' => '0'),
             array('setting_id' => '16844', 'store_id' => '0', 'code' => 'oxyo', 'key' => 'oxyo_links', 'value' => '', 'serialized' => '1'),
             array('setting_id' => '16843', 'store_id' => '0', 'code' => 'oxyo', 'key' => 'countdown_status', 'value' => '1', 'serialized' => '0'),
-            array('setting_id' => '16841', 'store_id' => '0', 'code' => 'oxyo', 'key' => 'oxyo_popup_note_m', 'value' => '767', 'serialized' => '0'),
+            array('setting_id' => '16841', 'store_id' => '0', 'code' => 'oxyo', 'key' => 'oxyo_popup_note_m', 'value' => '0', 'serialized' => '0'),
             array('setting_id' => '16842', 'store_id' => '0', 'code' => 'oxyo', 'key' => 'oxyo_footer_columns', 'value' => '', 'serialized' => '1'),
             array('setting_id' => '17051', 'store_id' => '0', 'code' => 'oxyo', 'key' => 'widget_lg_ls', 'value' => '0px', 'serialized' => '0'),
             array('setting_id' => '1073', 'store_id' => '0', 'code' => 'oxyo', 'key' => 'oxyo_thumb_swap', 'value' => '1', 'serialized' => '0'),
