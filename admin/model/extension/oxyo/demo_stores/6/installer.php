@@ -238,7 +238,7 @@ class ModelExtensionOxyoDemoStores6Installer extends Model
         $oc_setting = array(
             array('setting_id' => '4529', 'store_id' => '0', 'code' => 'oxyo', 'key' => 'top_line_height', 'value' => '41', 'serialized' => '0'),
             array('setting_id' => '9581', 'store_id' => '0', 'code' => 'oxyo', 'key' => 'oxyo_fonts', 'value' => '{"1":{"import":"Karla:400,400i,700,700i","name":"\'Karla\', sans-serif"},"2":{"import":"Lora:400,400i","name":"\'Lora\', serif"},"3":{"import":"Sumana","name":"\'Sumana\', serif"}}', 'serialized' => '1'),
-            array('setting_id' => '9516', 'store_id' => '0', 'code' => 'oxyo', 'key' => 'oxyo_popup_note_m', 'value' => '767', 'serialized' => '0'),
+            array('setting_id' => '9516', 'store_id' => '0', 'code' => 'oxyo', 'key' => 'oxyo_popup_note_m', 'value' => '0', 'serialized' => '0'),
             array('setting_id' => '9515', 'store_id' => '0', 'code' => 'oxyo', 'key' => 'oxyo_footer_columns', 'value' => '', 'serialized' => '1'),
             array('setting_id' => '9514', 'store_id' => '0', 'code' => 'oxyo', 'key' => 'countdown_status', 'value' => '1', 'serialized' => '0'),
             array('setting_id' => '9513', 'store_id' => '0', 'code' => 'oxyo', 'key' => 'product_tabs_style', 'value' => 'nav-tabs-lg text-center', 'serialized' => '0'),

@@ -4,13 +4,13 @@
 		<div class="container-fluid">
 			<div class="float-end xd-page-actions">
 				<button type="submit" form="form-module" name="save_continue" value="1" data-toggle="tooltip" data-bs-toggle="tooltip" data-placement="top" title="{{ button_save_continue }}" class="btn btn-success">
-					<i class="ti ti-device-floppy"></i>
+					<i class="bi bi-floppy"></i>
 				</button>
 				<button type="submit" form="form-module" name="save" value="1" data-toggle="tooltip" data-bs-toggle="tooltip" data-placement="top" title="{{ button_save_and_exit }}" class="btn btn-primary">
-					<i class="ti ti-device-floppy"></i> <i class="ti ti-arrow-back"></i>
+					<i class="bi bi-floppy"></i> <i class="bi bi-arrow-left"></i>
 				</button>
 				<a href="{{ cancel }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-placement="top" title="{{ button_cancel }}" class="btn btn-secondary">
-					<i class="ti ti-arrow-back"></i>
+					<i class="bi bi-arrow-left"></i>
 				</a>
 			</div>
 			<h1>{{ heading_title }}</h1>
@@ -24,14 +24,14 @@
 	<div class="container-fluid">
 		{% if error_warning %}
 			<div class="alert alert-danger alert-dismissible" role="alert">
-				<i class="ti ti-alert-circle me-2"></i>
+				<i class="bi bi-exclamation-circle me-2"></i>
 				{{ error_warning }}
 				<button type="button" class="btn-close" data-dismiss="alert" data-bs-dismiss="alert" aria-label="Close"></button>
 			</div>
 		{% endif %}
 		{% if success %}
 			<div class="alert alert-success alert-dismissible" role="alert">
-				<i class="ti ti-circle-check me-2"></i>
+				<i class="bi bi-check-circle me-2"></i>
 				{{ success }}
 				<button type="button" class="btn-close" data-dismiss="alert" data-bs-dismiss="alert" aria-label="Close"></button>
 			</div>
@@ -39,7 +39,7 @@
 		<form action="{{ action }}" method="post" enctype="multipart/form-data" id="form-module">
 			<div class="card xd-settings-card">
 				<div class="card-header">
-					<h3 class="card-title"><i class="ti ti-pencil me-2"></i>{{ text_edit }}</h3>
+					<h3 class="card-title"><i class="bi bi-pencil me-2"></i>{{ text_edit }}</h3>
 				</div>
 				<div class="card-body">
 					<div class="row mb-4">

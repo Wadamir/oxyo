@@ -5,7 +5,7 @@ if ($this->customer->isLogged()) {
     $this->load->model('account/wishlist');
     $data['wishlist_counter'] = $this->model_account_wishlist->getTotalWishlist();
 } else {
-    $data['wishlist_counter'] = (isset($this->session->data['wishlist']) ? count($this->session->data['wishlist']) : 0);
+    $data['wishlist_counter'] = (isset($this->session->data['wishlist']) && is_array($this->session->data['wishlist'])) ? count($this->session->data['wishlist']) : 0;
 }
 // Cart Items
 $data['cart_items'] = $this->cart->countProducts() + (isset($this->session->data['vouchers']) ? count($this->session->data['vouchers']) : 0);
@@ -24,30 +24,41 @@ $data['oxyo_search'] = $this->load->controller('extension/oxyo/oxyo_features/oxy
 $data['default_menu'] = $this->load->controller('extension/oxyo/default_menu');
 
 // Top Module Position
+$data['position_top'] = false;
 if ($this->config->get('theme_default_directory') == 'oxyo') {
     $data['position_top'] = $this->load->controller('extension/oxyo/position_top');
     if ($this->config->get('config_maintenance')) {
-        $this->user = new Cart\User($this->registry);
-        if (!$this->user->isLogged()) {
+        $user = new Cart\User($this->registry);
+        if (!$user->isLogged()) {
             $data['position_top'] = false;
         }
     }
 }
 
-
 // Stylesheet version for cache busting
-$data['stylesheet_version'] = filemtime(DIR_APPLICATION . 'view/theme/oxyo/stylesheet/stylesheet.css');
+$stylesheet_path = DIR_APPLICATION . 'view/theme/oxyo/stylesheet/stylesheet.css';
+$data['stylesheet_version'] = is_file($stylesheet_path) ? filemtime($stylesheet_path) : '';
+
+// Bootstrap Icons (per OpenCart conventions styles are added in the controller via document->addStyle).
+// Required for fallback icons such as <i class="bi bi-instagram"></i> in contacts, footer and mobile menu.
+// Local copy: the font lives next to the css in catalog/view/javascript/xd_modules/css/fonts/.
+// The catalog cannot reach admin/view/javascript, so the assets are duplicated here.
+$this->document->addStyle('catalog/view/javascript/xd_modules/css/bootstrap-icons.min.css');
 
 // Data for Oxyo Header
 $data['oxyo_header'] = $this->config->get('oxyo_header');
 $promo_message = $this->config->get('oxyo_promo');
 $promo_message2 = $this->config->get('oxyo_promo2');
 $data['promo_message'] = '';
-if (isset($promo_message[$lang_id]))
-    $data['promo_message'] = html_entity_decode($promo_message[$lang_id], ENT_QUOTES, 'UTF-8');
+// Guard the type as well: a non-multilingual setting may hold a plain string,
+// and array offset access on a string is a fatal error in PHP 8.
+if (is_array($promo_message) && isset($promo_message[$lang_id])) {
+    $data['promo_message'] = html_entity_decode((string)$promo_message[$lang_id], ENT_QUOTES, 'UTF-8');
+}
 $data['promo_message2'] = '';
-if (isset($promo_message2[$lang_id]))
-    $data['promo_message2'] = html_entity_decode($promo_message2[$lang_id], ENT_QUOTES, 'UTF-8');
+if (is_array($promo_message2) && isset($promo_message2[$lang_id])) {
+    $data['promo_message2'] = html_entity_decode((string)$promo_message2[$lang_id], ENT_QUOTES, 'UTF-8');
+}
 $data['top_line_style'] = $this->config->get('top_line_style');
 $data['top_line_width'] = $this->config->get('top_line_width');
 $data['main_header_width'] = $this->config->get('main_header_width');
@@ -55,8 +66,6 @@ $data['main_menu_align'] = $this->config->get('main_menu_align');
 $data['header_login'] = $this->config->get('header_login');
 $data['header_search'] = $this->config->get('header_search');
 $data['oxyo_search_scheme'] = 'dark-search';
-
-
 
 // Contacts
 $contact_array = array();
@@ -68,8 +77,8 @@ $contact_array = array();
 $contacts_config = array(
     'main_phone' => array(
         'config_key'    => 'main_phone',
-        'icon'          => '<i class="bi bi-telephone-fill"></i>',
-        'icon_svg'      => '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" class="bi bi-telephone-fill" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.885.511a1.745 1.745 0 0 1 2.61.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.68.68 0 0 0 .178.643l2.457 2.457a.68.68 0 0 0 .644.178l2.189-.547a1.75 1.75 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.6 18.6 0 0 1-7.01-4.42 18.6 18.6 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877z"/></svg>',
+        'icon'          => '<i class="bi bi-telephone"></i>',
+        'icon_svg'      => '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" class="bi bi-telephone" viewBox="0 0 16 16"><path d="M3.654 1.328a.678.678 0 0 0-1.015-.063L1.605 2.3c-.483.484-.661 1.169-.45 1.77a17.6 17.6 0 0 0 4.168 6.608 17.6 17.6 0 0 0 6.608 4.168c.601.211 1.286.033 1.77-.45l1.034-1.034a.678.678 0 0 0-.063-1.015l-2.307-1.794a.68.68 0 0 0-.58-.122l-2.19.547a1.75 1.75 0 0 1-1.657-.459L5.482 8.062a1.75 1.75 0 0 1-.46-1.657l.548-2.19a.68.68 0 0 0-.122-.58zM1.884.511a1.745 1.745 0 0 1 2.612.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.68.68 0 0 0 .178.643l2.457 2.457a.68.68 0 0 0 .644.178l2.189-.547a1.75 1.75 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.6 18.6 0 0 1-7.01-4.42 18.6 18.6 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877z"/></svg>',
         'link_type'     => 'tel',
         'onclick'       => '',
     ),
@@ -125,14 +134,14 @@ $contacts_config = array(
     'instagram' => array(
         'config_key'    => 'instagram',
         'icon'          => '<i class="bi bi-instagram"></i>',
-        'icon_svg'      => '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" class="bi bi-instagram" viewBox="0 0 16 16"><path d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0zm3.5 4.5a.5.5 0 1 1-1 .001A1.5 1.5 0 1 0 10.5 6a.5.5 0 1 1 .001-1A2.5 2.5 0 1 1 11.5 4.5zM8 .5a7.5 7.5 0 1 1-.001 15A7.5 7.5 0 0 1 8 .5z"/><path d="M11.5 7a2.5 2.5 0 1 1-4.999-.001A2.5 2.5 0 0 1 11.5 7z"/></svg>',
+        'icon_svg'      => '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" class="bi bi-instagram" viewBox="0 0 16 16"><path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/></svg>',
         'link_type'     => 'plain',
         'onclick'       => '',
     ),
     'tiktok' => array(
         'config_key'    => 'tiktok',
         'icon'          => '<i class="bi bi-tiktok"></i>',
-        'icon_svg'      => '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" class="bi bi-tiktok" viewBox="0 0 16 16"><path d="M9.5 0a2.5 2.5 0 0 1 2.5 2.5v4a2.5 2.5 0 0 1-2.5-2.5V0z"/><path d="M8 .5a7.5 7.5 0 1 1-.001 15A7.5 7.5 0 0 1 8 .5zm3.5-.001a3.5 3.5 0 1 1-7 .002A3.5 3.5 0 0 1 11.5.499z"/></svg>',
+        'icon_svg'      => '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" class="bi bi-tiktok" viewBox="0 0 16 16"><path d="M9 0h1.98c.144.715.54 1.617 1.235 2.512C12.895 3.389 13.797 4 15 4v2c-1.753 0-3.07-.814-4-1.829V11a5 5 0 1 1-5-5v2a3 3 0 1 0 3 3z"/></svg>',
         'link_type'     => 'plain',
         'onclick'       => '',
     ),
@@ -168,13 +177,13 @@ $header_breakpoints = array('xs', 'md', 'lg', 'xl');
 foreach ($contacts_config as $name => $cfg) {
     $raw = $this->config->get($cfg['config_key']);
 
-    // For boolean-like fields (callback) skip empty/'0'
-    if (!$raw || $raw === '' || $raw === '0') {
+    // Skip disabled/empty values (also guards against array values), e.g. callback flag
+    if (!is_scalar($raw) || $raw === '0' || trim((string)$raw) === '') {
         continue;
     }
 
     // Value from config
-    $value = trim($raw);
+    $value = trim((string)$raw);
 
     // For items using language text instead of config value
     if (!empty($cfg['use_language_text'])) {
@@ -283,8 +292,10 @@ foreach ($contacts_config as $name => $cfg) {
     $header_display_class = $wrapper_base_class . ' ' . implode(' ', $display_classes);
 
     if ($name === 'callback') {
-        // Additional class for callback to identify it in JS
-        $header_display_class .= ' callback_action d-none d-md-flex animate-text animate-splash';
+        // Marker + animation classes only: visibility is fully controlled by the
+        // computed responsive classes above. Hardcoding d-none d-md-flex here would
+        // override them (same specificity, later declaration wins).
+        $header_display_class .= ' callback_action animate-text animate-splash';
     }
 
     // Expose to view
@@ -301,23 +312,25 @@ foreach ($contacts_config as $name => $cfg) {
         'link'           => $link,
         'onclick'        => $onclick,
         'header_class'   => $header_display_class,
-        'header_flags'   => $bp_values, // Use this to access the flags individually in Twig.
+        'header_flags'   => $bp_values, // expose per-breakpoint flags separately if needed in Twig
     );
 }
 
 $data['contact_array'] = $contact_array;
 
-
-
 $data['use_custom_links'] = $this->config->get('use_custom_links');
 if ($this->config->get('use_custom_links')) {
     $oxyo_links = $this->config->get('oxyo_links');
     $data['oxyo_links'] = array();
-    function sortlinks($a, $b)
-    {
-        return strcmp($a['sort'], $b['sort']);
+
+    if (!is_array($oxyo_links)) {
+        $oxyo_links = array();
+    } else {
+        usort($oxyo_links, function ($a, $b) {
+            return strcmp($a['sort'], $b['sort']);
+        });
     }
-    usort($oxyo_links, 'sortlinks');
+
     foreach ($oxyo_links as $oxyo_link) {
         if (isset($oxyo_link['text'][$lang_id])) {
             $data['oxyo_links'][] = array(
@@ -331,11 +344,11 @@ if ($this->config->get('use_custom_links')) {
 
 // Custom CSS
 $data['oxyo_custom_css_status'] = $this->config->get('oxyo_custom_css_status');
-$data['oxyo_custom_css'] = html_entity_decode($this->config->get('oxyo_custom_css'), ENT_QUOTES, 'UTF-8');
+$data['oxyo_custom_css'] = html_entity_decode((string)$this->config->get('oxyo_custom_css'), ENT_QUOTES, 'UTF-8');
 
 // Custom Javascript
 $data['oxyo_custom_js_status'] = $this->config->get('oxyo_custom_js_status');
-$data['oxyo_custom_js'] = html_entity_decode($this->config->get('oxyo_custom_js'), ENT_QUOTES, 'UTF-8');
+$data['oxyo_custom_js'] = html_entity_decode((string)$this->config->get('oxyo_custom_js'), ENT_QUOTES, 'UTF-8');
 
 // Menu Management
 $data['primary_menu'] = $this->config->get('primary_menu');
@@ -439,271 +452,320 @@ $data['top_promo_close'] = $this->config->get('oxyo_top_promo_close');
 $data['top_promo_align'] = $this->config->get('oxyo_top_promo_align');
 $data['top_promo_text'] = '';
 $top_promo_text = $this->config->get('oxyo_top_promo_text');
-if (isset($top_promo_text[$lang_id]))
-    $data['top_promo_text'] = html_entity_decode($top_promo_text[$lang_id], ENT_QUOTES, 'UTF-8');
+if (is_array($top_promo_text) && isset($top_promo_text[$lang_id])) {
+    $data['top_promo_text'] = html_entity_decode((string)$top_promo_text[$lang_id], ENT_QUOTES, 'UTF-8');
+}
 if (($this->config->get('oxyo_top_promo_status')) && (!isset($_COOKIE['oxyo_top_promo']))) {
     $data['notification_status'] = true;
 }
 
+// Assets cache version.
+// It is bumped by the admin controllers every time the theme settings are saved,
+// so every generated asset (mandatory CSS, colors, fonts) is invalidated even if
+// the cache adapter cannot delete keys by prefix (Redis, Memcached, APC) and even
+// if the settings were changed outside of the Oxyo settings form.
+$assets_version = (int)$this->config->get('oxyo_assets_version');
+
 // Mandatory CSS
-$mandatory_css = '';
-$mandatory_cache = false;
-if ($this->cache->get('oxyo_mandatory_css_store_' . $this->config->get('config_store_id')) && $mandatory_cache) {
-    $data['oxyo_mandatory_css'] = $this->cache->get('oxyo_mandatory_css_store_' . $this->config->get('config_store_id'));
+$mandatory_css_key = 'oxyo_mandatory_css_store_' . (int)$this->config->get('config_store_id') . '_v' . $assets_version;
+$mandatory_css_cached = $this->cache->get($mandatory_css_key);
+if ($mandatory_css_cached !== false && $mandatory_css_cached !== null) {
+    $data['oxyo_mandatory_css'] = $mandatory_css_cached;
 } else {
+    $menu_height_normal = $this->config->get('menu_height_normal');
+    $menu_height_sticky = $this->config->get('menu_height_sticky');
 
-    // Header height
-    $header_height = 'header_height';
-    // Header menu height
-    $menu_height = 'menu_height';
-    // Points
-    $header_height_points = array(
-        'xs',
-        'md',
-        'lg',
-        'xl',
-        'sticky'
-    );    
+    // Pixel based sizes are optional: emit a rule only for a positive value,
+    // otherwise the stylesheet would receive invalid declarations like "line-height:px;"
+    // (and "#logo img {max-width:0}" would hide the logo completely).
+    $top_line_height    = (int)$this->config->get('top_line_height');
+    $main_header_height = (int)$this->config->get('main_header_height');
+    $header_h_sticky    = (int)$this->config->get('main_header_height_sticky');
+    $header_h_mobile    = (int)$this->config->get('main_header_height_mobile');
+    $logo_max_width      = (int)$this->config->get('logo_max_width');
 
-    $codes = array();
-    $values = array();
-    foreach ($header_height_points as $point) {
-        $variable = $header_height . '_' . $point;
-        $codes[] = $variable;
-        $values[$variable] = $this->config->get($variable);
-        $variable = $menu_height . '_' . $point;
-        $codes[] = $variable;
-        $values[$variable] = $this->config->get($variable);
+    $mandatory_css = '';
+    if ($top_line_height > 0) {
+        $mandatory_css .= '.top_line {line-height:' . $top_line_height . 'px;}';
     }
-    
-    $mandatory_css_xs = '';
-    $mandatory_css_md = '';
-    $mandatory_css_lg = '';
-    $mandatory_css_xl = '';
-    $mandatory_css_sticky = '';
-
-    $height_full_xs = 0;
-    $height_full_md = 0;
-    $height_full_lg = 0;
-    $height_full_xl = 0;
-    $height_full_sticky = 0;
-
-    foreach ($values as $key => $value) {
-        if ($value === '' || $value === null || !preg_match('/^(header|menu)_height_(xs|md|lg|xl|sticky)$/', $key, $matches)) {
-            continue;
-        }
-
-        // Header/menu heights are pixel values; ignore non-numeric settings.
-        if (!is_numeric($value)) {
-            continue;
-        }
-
-        $type = $matches[1];
-        $point = $matches[2];
-        $height = (float)$value . 'px';
-        if ($type === 'header') {
-            if ($point === 'sticky') {
-                $mandatory_css_sticky .= '.sticky-enabled.sticky-active .sticky-header .header-main, .sticky-enabled.sticky-active .sticky-header #logo > a > img,.sticky-enabled.sticky-active .sticky-header .sign-in {line-height:' . $height . ';height:' . $height . ";}\n";
-                // $mandatory_css_sticky .= '.sticky-enabled.sticky-active .main-menu-wrapper {top: ' . $height . ";}\n";
-                $height_full_sticky = $value;
-            } else {
-                $mandatory_css_var = 'mandatory_css_' . $point;
-                $height_full_var = 'height_full_' . $point;
-                ${$mandatory_css_var} .= '.header-main, .header-main .sign-in, #logo > a > img {line-height:' . $height . ';height:' . $height . ";}\n";
-                // ${$mandatory_css_var} .= '.main-menu-wrapper {top: ' . $height . ";}\n";
-                ${$height_full_var} = $value;
-            }
-        } elseif ($point === 'sticky') {
-            $mandatory_css_sticky .= '.sticky-enabled.sticky-active .main-menu:not(.vertical) > ul > li {line-height:' . $height . '; height:' . $height . ";}\n";
-            // $mandatory_css_sticky .= '.sticky-enabled.sticky-active .main-menu:not(.vertical) > ul > li.has-sub > .sub-holder {top:' . $height . ";}\n";
-            $height_full_sticky += $value;
-        } else {
-            $mandatory_css_var = 'mandatory_css_' . $point;
-            $height_full_var = 'height_full_' . $point;
-            ${$mandatory_css_var} .= '.main-menu:not(.vertical) > ul > li {line-height:' . $height . '; height:' . $height . ";}\n";
-            // ${$mandatory_css_var} .= '.main-menu:not(.vertical) > ul > li.has-sub > .sub-holder {top:' . $height . ";}\n";
-            ${$mandatory_css_var} .= '.main-menu>ul>li.has-full-width .full-width-dropdown {top:' . $height . ";}\n";
-            if ($point != 'xs') {
-                ${$height_full_var} += $value;
-            }
-        }
+    if ($main_header_height > 0) {
+        $mandatory_css .= '.header-main, .header-main .sign-in, #logo, .header-main .font-zero {
+        line-height:' . $main_header_height . 'px;
+        height:' . $main_header_height . 'px;
+    }';
     }
-
-    // Set the main wrapper height to the combined header and menu height.
-    $mandatory_css_xs .= '.main-wrapper{padding-top:' . $height_full_xs . "px;}\n";
-    $mandatory_css_md .= '.main-wrapper{padding-top:' . $height_full_md . "px;}\n";
-    $mandatory_css_lg .= '.main-wrapper{padding-top:' . $height_full_lg . "px;}\n";
-    $mandatory_css_xl .= '.main-wrapper{padding-top:' . $height_full_xl . "px;}\n";
-    $mandatory_css_sticky .= '.sticky-enabled.sticky-active .main-wrapper{padding-top:' . $height_full_sticky . "px;}\n";
-
-    // var_dump($mandatory_css_xs);
-    // var_dump($mandatory_css_md);
-    // var_dump($mandatory_css_lg);
-    // var_dump($mandatory_css_xl);
-
-    // Header Menu Height
-    // $menu_height_normal = $this->config->get('menu_height_normal');
-    // $menu_height_sticky = $this->config->get('menu_height_sticky');
-
-    // // Header Height
-    // // $mandatory_css = '.top_line {line-height:' . $this->config->get('top_line_height') . 'px;}';
-    // $mandatory_css .= '.header-main, .header-main .sign-in, #logo, .header-main .font-zero {
-    //     line-height:' . $this->config->get('main_header_height') . 'px; 
-    //     height:' . $this->config->get('main_header_height') . 'px;
-    // }';
-    // $mandatory_css .= '.sticky-enabled.sticky-active .sticky-header.short:not(.slidedown) .header-main,.sticky-enabled.offset250 .sticky-header.slidedown .header-main,.sticky-enabled.sticky-active .sticky-header.short .header-main .sign-in,.sticky-enabled.sticky-active .sticky-header.short:not(.slidedown) .header-main #logo,.sticky-enabled.sticky-active .header6 .sticky-header.short .header-main #logo {line-height:' . $this->config->get('main_header_height_sticky') . 'px;height:' . $this->config->get('main_header_height_sticky') . 'px;}';
-    // $mandatory_css .= '@media (max-width: 1200px) {
-    //     .header-main,
-    //     .sticky-enabled.offset250 .sticky-header.slidedown .header-main,
-    //     #logo,
-    //     .sticky-enabled.sticky-active .sticky-header.short .header-main #logo, 
-    //     .sticky-holder,
-    //     .header-main .font-zero {
-    //         line-height:' . $this->config->get('main_header_height_mobile') . 'px; 
-    //         height:' . $this->config->get('main_header_height_mobile') . 'px;
-    //     }
-    // }';
-    // if ($menu_height_normal !== '' && $menu_height_normal !== 'auto') {
-    //     $mandatory_css .= '.table-cell.menu-cell,.main-menu:not(.vertical) > ul,.main-menu:not(.vertical) > ul > li,.main-menu:not(.vertical) > ul > li > a,.main-menu:not(.vertical) > ul > li.dropdown-wrapper > a .fa-angle-down,.main-menu.vertical .menu-heading {line-height:' . $this->config->get('menu_height_normal') . 'px;height:' . $this->config->get('menu_height_normal') . 'px;}';
-    // }
-    // if ($menu_height_sticky !== '' && $menu_height_sticky !== 'auto') {
-    //     $mandatory_css .= '.sticky-enabled.sticky-active .table-cell.menu-cell:not(.vertical),.sticky-enabled.sticky-active .main-menu:not(.vertical) > ul,.sticky-enabled.sticky-active .main-menu:not(.vertical) > ul > li,.sticky-enabled.sticky-active .main-menu:not(.vertical) > ul > li > a,.sticky-enabled.sticky-active .main-menu:not(.vertical) > ul > li.dropdown-wrapper > a .fa-angle-down {line-height:' . $this->config->get('menu_height_sticky') . 'px;height:' . $this->config->get('menu_height_sticky') . 'px;}';
-    // }
-    // if ($menu_height_normal !== '' && $menu_height_normal !== 'auto') {
-    //     $search_height = round($this->config->get('menu_height_normal') * 0.7);
-    //     $mandatory_css .= '.full-search-wrapper .search-main input,.full-search-wrapper .search-category select {height:' . $search_height . 'px;min-height:' . $search_height . 'px;}';
-    // }
-    // if ($menu_height_sticky !== '' && $menu_height_sticky !== 'auto') {
-    //     $mandatory_css .= '@media (min-width: 768px) {.sticky-enabled.sticky-active .header3 .sticky-header-placeholder,.sticky-enabled.offset250 .header5 .header-main {padding-bottom:' . $this->config->get('menu_height_sticky') . 'px;}}';
-    // }
-    // $mandatory_css .= '#logo img {max-width:' . $this->config->get('logo_max_width') . 'px;}';
-
-    // xs is the base style; larger breakpoints override it as the viewport grows.
-    $mandatory_css .= $mandatory_css_xs;
-    $breakpoint_min_widths = array('md' => 768, 'lg' => 992, 'xl' => 1200);
-    foreach ($breakpoint_min_widths as $point => $min_width) {
-        $mandatory_css_var = 'mandatory_css_' . $point;
-        if (${$mandatory_css_var} !== '') {
-            $mandatory_css .= '@media (min-width: ' . $min_width . 'px){' . ${$mandatory_css_var} . "}\n";
-        }
+    if ($header_h_sticky > 0) {
+        $mandatory_css .= '.sticky-enabled.sticky-active .sticky-header.short:not(.slidedown) .header-main,.sticky-enabled.offset250 .sticky-header.slidedown .header-main,.sticky-enabled.sticky-active .sticky-header.short .header-main .sign-in,.sticky-enabled.sticky-active .sticky-header.short:not(.slidedown) .header-main #logo,.sticky-enabled.sticky-active .header6 .sticky-header.short .header-main #logo {line-height:' . $header_h_sticky . 'px;height:' . $header_h_sticky . 'px;}';
     }
-    $mandatory_css .= $mandatory_css_sticky;
-    // var_dump($mandatory_css);
-
-    $this->cache->set('oxyo_mandatory_css_store_' . $this->config->get('config_store_id'), $mandatory_css);
-    $data['oxyo_mandatory_css'] = $this->cache->get('oxyo_mandatory_css_store_' . $this->config->get('config_store_id'));
+    if ($header_h_mobile > 0) {
+        $mandatory_css .= '@media (max-width: 1200px) {
+        .header-main,
+        .sticky-enabled.offset250 .sticky-header.slidedown .header-main,
+        #logo,
+        .sticky-enabled.sticky-active .sticky-header.short .header-main #logo,
+        .sticky-holder,
+        .header-main .font-zero {
+            line-height:' . $header_h_mobile . 'px;
+            height:' . $header_h_mobile . 'px;
+        }
+    }';
+    }
+    if ($menu_height_normal !== '' && $menu_height_normal !== 'auto') {
+        $mandatory_css .= '.table-cell.menu-cell,.main-menu:not(.vertical) > ul,.main-menu:not(.vertical) > ul > li,.main-menu:not(.vertical) > ul > li > a,.main-menu:not(.vertical) > ul > li.dropdown-wrapper > a .fa-angle-down,.main-menu.vertical .menu-heading {line-height:' . $this->config->get('menu_height_normal') . 'px;height:' . $this->config->get('menu_height_normal') . 'px;}';
+    }
+    if ($menu_height_sticky !== '' && $menu_height_sticky !== 'auto') {
+        $mandatory_css .= '.sticky-enabled.sticky-active .table-cell.menu-cell:not(.vertical),.sticky-enabled.sticky-active .main-menu:not(.vertical) > ul,.sticky-enabled.sticky-active .main-menu:not(.vertical) > ul > li,.sticky-enabled.sticky-active .main-menu:not(.vertical) > ul > li > a,.sticky-enabled.sticky-active .main-menu:not(.vertical) > ul > li.dropdown-wrapper > a .fa-angle-down {line-height:' . $this->config->get('menu_height_sticky') . 'px;height:' . $this->config->get('menu_height_sticky') . 'px;}';
+    }
+    if ($menu_height_normal !== '' && $menu_height_normal !== 'auto') {
+        $search_height = round($this->config->get('menu_height_normal') * 0.7);
+        $mandatory_css .= '.full-search-wrapper .search-main input,.full-search-wrapper .search-category select {height:' . $search_height . 'px;min-height:' . $search_height . 'px;}';
+    }
+    if ($menu_height_sticky !== '' && $menu_height_sticky !== 'auto') {
+        $mandatory_css .= '@media (min-width: 992px) {.sticky-enabled.sticky-active .header3 .sticky-header-placeholder,.sticky-enabled.offset250 .header5 .header-main {padding-bottom:' . $this->config->get('menu_height_sticky') . 'px;}}';
+    }
+    if ($logo_max_width > 0) {
+        $mandatory_css .= '#logo img {max-width:' . $logo_max_width . 'px;}';
+    }
+    $this->cache->set($mandatory_css_key, $mandatory_css);
+    $data['oxyo_mandatory_css'] = $mandatory_css;
 }
 
 // Custom colors
 $styles = '';
+// Base server URL used to build absolute image paths
+$server = !empty($this->request->server['HTTPS']) ? $this->config->get('config_ssl') : $this->config->get('config_url');
+
+// Image width and height for img in product page.
+// The 16:9 aspect ratio is kept whenever one of the sizes is not configured.
+$thumb_width  = $this->config->get('theme_default_image_thumb_width');
+$thumb_height = $this->config->get('theme_default_image_thumb_height');
+
+$has_thumb_width  = is_numeric($thumb_width) && (int)$thumb_width > 0;
+$has_thumb_height = is_numeric($thumb_height) && (int)$thumb_height > 0;
+
+if ($has_thumb_width && $has_thumb_height) {
+    // Both settings are valid - use them as is
+    $thumb_width  = (int)$thumb_width;
+    $thumb_height = (int)$thumb_height;
+} elseif ($has_thumb_width) {
+    // Height is missing - keep width and derive height from 16:9
+    $thumb_width  = (int)$thumb_width;
+    $thumb_height = (int)round($thumb_width * 9 / 16);
+} elseif ($has_thumb_height) {
+    // Width is missing - keep height and derive width from 16:9
+    $thumb_height = (int)$thumb_height;
+    $thumb_width  = (int)round($thumb_height * 16 / 9);
+} else {
+    // Nothing is set - fallback to 1920x1080 (16:9)
+    $thumb_width  = 1920;
+    $thumb_height = 1080;
+}
+
+// Guard against a zero size even after the derivation
+if ($thumb_height <= 0) {
+    $thumb_height = (int)round($thumb_width * 9 / 16);
+}
+if ($thumb_width <= 0) {
+    $thumb_width = (int)round($thumb_height * 16 / 9);
+}
+
+// Always expose the normalized sizes to the templates (also on a cache hit)
+$data['theme_default_image_thumb_width']  = $thumb_width;
+$data['theme_default_image_thumb_height'] = $thumb_height;
+
+// The cache key contains the assets version and the image size schema, so both a
+// settings save and a size change invalidate the previously generated stylesheet.
+$styles_cache_key = 'oxyo_styles_cache_store_' . (int)$this->config->get('config_store_id') . '_v' . $assets_version . '_' . $thumb_width . 'x' . $thumb_height;
+
 if ($this->config->get('oxyo_design_status')) {
     $data['oxyo_styles_status'] = $this->config->get('oxyo_design_status');
     $data['oxyo_search_scheme'] = $this->config->get('oxyo_search_scheme');
-    // if ($this->cache->get('oxyo_styles_cache_store_' . $this->config->get('config_store_id'))) {
-        // $data['oxyo_styles_cache'] = $this->cache->get('oxyo_styles_cache_store_' . $this->config->get('config_store_id'));
-    // } else {
-        $oxyo_header_bg = $this->config->get('oxyo_header_bg');
+    $styles_cached = $this->cache->get($styles_cache_key);
+    if ($styles_cached !== false && $styles_cached !== null) {
+        $data['oxyo_styles_cache'] = $styles_cached;
+    } else {
+        $oxyo_header_bg = (string)$this->config->get('oxyo_header_bg');
         $oxyo_header_bg_rgba = sscanf($oxyo_header_bg, "#%02x%02x%02x");
+        if (!is_array($oxyo_header_bg_rgba) || count($oxyo_header_bg_rgba) < 3) {
+            $oxyo_header_bg_rgba = array(255, 255, 255);
+        }
         $oxyo_header_bg_rgba_main = 'rgba(' . $oxyo_header_bg_rgba[0] . ',' . $oxyo_header_bg_rgba[1] . ',' . $oxyo_header_bg_rgba[2] . ', 1)';
         $oxyo_header_bg_rgba_opacity = 'rgba(' . $oxyo_header_bg_rgba[0] . ',' . $oxyo_header_bg_rgba[1] . ',' . $oxyo_header_bg_rgba[2] . ', 0.5)';
-        $styles .= 'a:hover, a:focus, .menu-cell .dropdown-inner a:hover, .link-hover-color:hover, .primary-color, .cm_item .primary-color, .nav-tabs.text-center.nav-tabs-sm > li.active {color:' . $this->config->get('oxyo_primary_accent_color') . ";}\n";
-        $styles .= '.primary-bg-color, .widget-title-style2 .widget .widget-title-separator:after, .nav-tabs.text-center.nav-tabs-sm > li.active > a:after,.nav-tabs > li > a:hover,.nav-tabs > li > a:focus,.nav-tabs > li.active > a,.nav-tabs > li.active > a:hover,.nav-tabs > li.active > a:focus {background-color:' . $this->config->get('oxyo_primary_accent_color') . ";}\n";
-        $styles .= "div.ui-slider-range.ui-widget-header, .ui-state-default, .ui-widget-content .ui-state-default {background:" . $this->config->get('oxyo_primary_accent_color') . " !important;}\n";
-        // $styles .= '.primary-color-border, .nav-tabs {border-color:' . $this->config->get('oxyo_primary_accent_color') . '!important;}';
-        $styles .= '.primary-color-border {border-color:' . $this->config->get('oxyo_primary_accent_color') . " !important;}\n";
-        $styles .= '.top_notification {background-color:' . $this->config->get('oxyo_top_note_bg') . ";}\n";
-        $styles .= '.top_notification, .top_notification a {color:' . $this->config->get('oxyo_top_note_color') . ";}\n";
-        $styles .= '.top_line {background-color:' . $this->config->get('oxyo_top_line_bg') . ";}\n";
-        $styles .= '.top_line, .top_line a {color:' . $this->config->get('oxyo_top_line_color') . ";}\n";
-        $styles .= '.top_line .anim-underline:after, .top_line .links ul > li + li:before, .top_line .links .setting-ul > .setting-li:before {background-color:' . $this->config->get('oxyo_top_line_color') . ";}\n";
+        $styles .= 'a:hover, a:focus, .menu-cell .dropdown-inner a:hover, .link-hover-color:hover, .primary-color, .cm_item .primary-color, .nav-tabs.text-center.nav-tabs-sm > li.active {color:' . $this->config->get('oxyo_primary_accent_color') . ';}';
+        $styles .= '.primary-bg-color, .widget-title-style2 .widget .widget-title-separator:after, .nav-tabs.text-center.nav-tabs-sm > li.active > a:after,.nav-tabs > li > a:hover,.nav-tabs > li > a:focus,.nav-tabs > li.active > a,.nav-tabs > li.active > a:hover,.nav-tabs > li.active > a:focus {background-color:' . $this->config->get('oxyo_primary_accent_color') . ';}';
+        $styles .= 'div.ui-slider-range.ui-widget-header, .ui-state-default, .ui-widget-content .ui-state-default {background:' . $this->config->get('oxyo_primary_accent_color') . ' !important;}';
+        $styles .= '.primary-color-border {border-color:' . $this->config->get('oxyo_primary_accent_color') . '!important;}';
+        $styles .= '.top_notification {background-color:' . $this->config->get('oxyo_top_note_bg') . ';}';
+        $styles .= '.top_notification, .top_notification a {color:' . $this->config->get('oxyo_top_note_color') . ';}';
+        $styles .= '.top_line {background-color:' . $this->config->get('oxyo_top_line_bg') . ';}';
+        $styles .= '.top_line, .top_line a {color:' . $this->config->get('oxyo_top_line_color') . ';}';
+        $styles .= '.top_line .anim-underline:after, .top_line .links ul > li + li:before, .top_line .links .setting-ul > .setting-li:before {background-color:' . $this->config->get('oxyo_top_line_color') . ';}';
 
-        $styles .= '.header-wrapper > .sticky-header {background-color:' . $oxyo_header_bg_rgba_main . ";}\n";
+        $styles .= '.header-style, .sticky-holder, .main-menu > ul > li .full-width-dropdown {background-color:' . $oxyo_header_bg_rgba_main . ';}';
 
-        // $styles .= '.header-main, .header-main a:not(.btn), .header-main .main-menu > ul > li > a:hover {color:' . $this->config->get('oxyo_header_color') . ";}\n";
-        $styles .= '.header-main a:not(.btn) {color:' . $this->config->get('oxyo_header_color') . ";}\n";
-        // Added
-        $styles .= '.header-main .menu-element:hover > a, .header-main .menu-element:hover > div > a {color:' . $this->config->get('oxyo_header_accent') . ";}\n";
-        $styles .= '.header-main .sign-in:after, .header-main .anim-underline:after, .header-main .sign-in .anim-underline:after {background-color:' . $this->config->get('oxyo_header_color') . ";}\n";
-        $styles .= ".main-menu:not(.vertical) > ul > li:hover > a > .top, .header-main .shortcut-wrapper:hover .icon-magnifier, .header-main #cart:hover .shortcut-wrapper {opacity:0.8;}\n";
-        $styles .= '.shortcut-wrapper .counter_wrapper {background-color:' . $this->config->get('oxyo_header_accent') . ";}\n";
-        $styles .= '.main-menu-wrapper, .main-menu > ul > li .full-width-dropdown {background-color:' . $this->config->get('oxyo_header_menu_bg') . ";}\n";
-        $styles .= '.main-menu-wrapper .main-menu a > .top,.main-menu-wrapper .main-menu a > .fa-angle-down, .main-menu-wrapper .main-menu .search-trigger, .main-menu .dropdown-inner h2, .main-menu .dropdown-inner h3, .main-menu .dropdown-inner h4, .main-menu .dropdown-inner ul a:not(:hover) {color:' . $this->config->get('oxyo_header_menu_color') . ";}\n";
-        $styles .= '.main-menu-wrapper .main-menu > ul > li:hover > a > .top, .main-menu-wrapper .main-menu > ul > li:hover > a > i, .main-menu-wrapper .main-menu > ul > li:hover > a {color:' . $this->config->get('oxyo_header_menu_accent') . ";}\n";
-        $styles .= '.menu-tag.sale {background-color:' . $this->config->get('oxyo_menutag_sale_bg') . ";}\n";
-        $styles .= '.menu-tag.sale:before {color:' . $this->config->get('oxyo_menutag_sale_bg') . ";}\n";
-        $styles .= '.menu-tag.new {background-color:' . $this->config->get('oxyo_menutag_new_bg') . ";}\n";
-        $styles .= '.menu-tag.new:before {color:' . $this->config->get('oxyo_menutag_new_bg') . ";}\n";
-        $styles .= '.vertical-menu-bg, .vertical-menu-bg.dropdown-content {background-color:' . $this->config->get('oxyo_vertical_menu_bg') . ";}\n";
-        $styles .= '.main-menu.vertical > ul > li:hover > a {background-color:' . $this->config->get('oxyo_vertical_menu_bg_hover') . ";}\n";
-        $styles .= '.title_in_bc .breadcrumb-holder {background-color:' . $this->config->get('oxyo_bc_bg_color') . ";}\n";
-        $styles .= '.title_in_bc .breadcrumb-holder, .title_in_bc .breadcrumb-holder .oxyo-back-btn {color:' . $this->config->get('oxyo_bc_color') . ";}\n";
-        $styles .= '.title_in_bc .oxyo-back-btn>i,.title_in_bc .oxyo-back-btn>i:after {background-color:' . $this->config->get('oxyo_bc_color') . ";}\n";
+        $styles .= '.header-main, .header-main a:not(.btn) {color:' . $this->config->get('oxyo_header_color') . ';}';
+        $styles .= '.header-main .menu-element:hover > a, .header-main .menu-element:hover > div > a {color:' . $this->config->get('oxyo_header_accent') . ';}';
+        $styles .= '.header-main .sign-in:after, .header-main .anim-underline:after, .header-main .sign-in .anim-underline:after {background-color:' . $this->config->get('oxyo_header_color') . ';}';
+        $styles .= '.main-menu:not(.vertical) > ul > li:hover > a > .top, .header-main .shortcut-wrapper:hover .icon-magnifier, .header-main #cart:hover .shortcut-wrapper {opacity:0.8;}';
+        $styles .= '.shortcut-wrapper .counter {background-color:' . $this->config->get('oxyo_header_accent') . ';}';
+        $styles .= '.header-bottom, .menu-style {background-color:' . $this->config->get('oxyo_header_menu_bg') . ';}';
+        $styles .= '.menu-style .main-menu a > .top,.menu-style .main-menu a > .fa-angle-down, .menu-style .main-menu .search-trigger, .main-menu .dropdown-inner h2, .main-menu .dropdown-inner h3, .main-menu .dropdown-inner h4, .main-menu .dropdown-inner ul a:not(:hover) {color:' . $this->config->get('oxyo_header_menu_color') . ';}';
+        $styles .= '.menu-style .main-menu > ul > li:hover > a > .top, .menu-style .main-menu > ul > li:hover > a > i, .menu-style .main-menu > ul > li:hover > a {color:' . $this->config->get('oxyo_header_menu_accent') . ';}';
+        $styles .= '.menu-tag.sale {background-color:' . $this->config->get('oxyo_menutag_sale_bg') . ';}';
+        $styles .= '.menu-tag.sale:before {color:' . $this->config->get('oxyo_menutag_sale_bg') . ';}';
+        $styles .= '.menu-tag.new {background-color:' . $this->config->get('oxyo_menutag_new_bg') . ';}';
+        $styles .= '.menu-tag.new:before {color:' . $this->config->get('oxyo_menutag_new_bg') . ';}';
+        $styles .= '.vertical-menu-bg, .vertical-menu-bg.dropdown-content {background-color:' . $this->config->get('oxyo_vertical_menu_bg') . ';}';
+        $styles .= '.main-menu.vertical > ul > li:hover > a {background-color:' . $this->config->get('oxyo_vertical_menu_bg_hover') . ';}';
+        $styles .= '.title_in_bc .breadcrumb-holder {background-color:' . $this->config->get('oxyo_bc_bg_color') . ';}';
+        $styles .= '.title_in_bc .breadcrumb-holder, .title_in_bc .breadcrumb-holder .oxyo-back-btn {color:' . $this->config->get('oxyo_bc_color') . ';}';
+        $styles .= '.title_in_bc .oxyo-back-btn>i,.title_in_bc .oxyo-back-btn>i:after {background-color:' . $this->config->get('oxyo_bc_color') . ';}';
 
         if ($this->config->get('oxyo_bc_bg_img')) {
-            $styles .= '.title_in_bc .breadcrumb-holder {background-position:' . $this->config->get('oxyo_bc_bg_img_pos') . ';background-repeat:' . $this->config->get('oxyo_bc_bg_img_repeat') . ';background-size:' . $this->config->get('oxyo_bc_bg_img_size') . ';background-attachment:' . $this->config->get('oxyo_bc_bg_img_att') . ';background-image:url(' . $server . 'image/' . $this->config->get('oxyo_bc_bg_img') . ");}\n";
+            $styles .= '.title_in_bc .breadcrumb-holder {background-position:' . $this->config->get('oxyo_bc_bg_img_pos') . ';background-repeat:' . $this->config->get('oxyo_bc_bg_img_repeat') . ';background-size:' . $this->config->get('oxyo_bc_bg_img_size') . ';background-attachment:' . $this->config->get('oxyo_bc_bg_img_att') . ';background-image:url(' . $server . 'image/' . $this->config->get('oxyo_bc_bg_img') . ');}';
         }
 
-        $styles .= '.btn-primary, a.btn-primary,.btn-neutral {background-color:' . $this->config->get('oxyo_default_btn_bg') . ';color:' . $this->config->get('oxyo_default_btn_color') . ";}\n";
-        $styles .= '.btn-primary:hover,.btn-primary.active,.btn-primary:focus,.btn-default:hover,.btn-default.active,.btn-default:focus {background-color:' . $this->config->get('oxyo_default_btn_bg_hover') . '!important;color:' . $this->config->get('oxyo_default_btn_color_hover') . " !important;}\n";
-        $styles .= '.btn-contrast-outline {border-color:' . $this->config->get('oxyo_contrast_btn_bg') . ';color:' . $this->config->get('oxyo_contrast_btn_bg') . ";}\n";
-        $styles .= '.btn-contrast, a.btn-contrast, .btn-contrast-outline:hover {background-color:' . $this->config->get('oxyo_contrast_btn_bg') . ";}\n";
+        $styles .= '.btn-primary, a.btn-primary,.btn-neutral {background-color:' . $this->config->get('oxyo_default_btn_bg') . ';color:' . $this->config->get('oxyo_default_btn_color') . ';}';
+        $styles .= '.btn-primary:hover,.btn-primary.active,.btn-primary:focus,.btn-default:hover,.btn-default.active,.btn-default:focus {background-color:' . $this->config->get('oxyo_default_btn_bg_hover') . '!important;color:' . $this->config->get('oxyo_default_btn_color_hover') . ' !important;}';
+        $styles .= '.btn-contrast-outline {border-color:' . $this->config->get('oxyo_contrast_btn_bg') . ';color:' . $this->config->get('oxyo_contrast_btn_bg') . ';}';
+        $styles .= '.btn-contrast, a.btn-contrast, .btn-contrast-outline:hover {background-color:' . $this->config->get('oxyo_contrast_btn_bg') . ';}';
         $styles .= '.price, #cart-content .totals tbody > tr:last-child > td:last-child {color:' . $this->config->get('oxyo_price_color') . '}';
-        $styles .= '#footer {background-color:' . $this->config->get('oxyo_footer_bg') . ";}\n";
-        $styles .= '#footer, #footer a, #footer a:hover, #footer h5 {color:' . $this->config->get('oxyo_footer_color') . ";}\n";
+        $styles .= '#footer {background-color:' . $this->config->get('oxyo_footer_bg') . ';}';
+        $styles .= '#footer, #footer a, #footer a:hover, #footer h5 {color:' . $this->config->get('oxyo_footer_color') . ';}';
         $styles .= '#footer .footer-copyright:before {background-color:' . $this->config->get('oxyo_footer_color') . ';opacity:0.05;}';
-        $styles .= '#footer h5:after {background-color:' . $this->config->get('oxyo_footer_h5_sep') . ";}\n";
-        $styles .= 'body.boxed-layout {background-color:' . $this->config->get('oxyo_body_bg_color') . ";}\n";
+        $styles .= '#footer h5:after {background-color:' . $this->config->get('oxyo_footer_h5_sep') . ';}';
+        $styles .= 'body.boxed-layout {background-color:' . $this->config->get('oxyo_body_bg_color') . ';}';
 
         // Product tabs color
         if ($this->config->get('oxyo_product_tab_bg')) {
-            $styles .= '.product-tabs-wrapper, .list-specification.dotted > li > span {background-color:' . $this->config->get('oxyo_product_tab_bg') . ";}\n";
+            $styles .= '.product-tabs-wrapper, .list-specification.dotted > li > span {background-color:' . $this->config->get('oxyo_product_tab_bg') . ';}';
         }
-
         if ($this->config->get('oxyo_body_bg_img')) {
-            $styles .= 'body.boxed-layout {background-position:' . $this->config->get('oxyo_body_bg_img_pos') . ';background-repeat:' . $this->config->get('oxyo_body_bg_img_repeat') . ';background-size:' . $this->config->get('oxyo_body_bg_img_size') . ';background-attachment:' . $this->config->get('oxyo_body_bg_img_att') . ';background-image:url(' . $server . 'image/' . $this->config->get('oxyo_body_bg_img') . ");}\n";
+            $styles .= 'body.boxed-layout {background-position:' . $this->config->get('oxyo_body_bg_img_pos') . ';background-repeat:' . $this->config->get('oxyo_body_bg_img_repeat') . ';background-size:' . $this->config->get('oxyo_body_bg_img_size') . ';background-attachment:' . $this->config->get('oxyo_body_bg_img_att') . ';background-image:url(' . $server . 'image/' . $this->config->get('oxyo_body_bg_img') . ');}';
         }
 
         // Stickers
         if ($this->config->get('sticker_sale')) {
             $sticker_sale = $this->config->get('sticker_sale');
             if (isset($sticker_sale['status']) && $sticker_sale['status'] == 1) {
-                $styles .= '.sale_badge {background-color:' . $sticker_sale['bg'] . ';color:' . $sticker_sale['color'] . ";}\n";
+                $styles .= '.sale_badge {background-color:' . $sticker_sale['bg'] . ';color:' . $sticker_sale['color'] . ';}';
             }
         }
         if ($this->config->get('sticker_new')) {
             $sticker_new = $this->config->get('sticker_new');
             if (isset($sticker_new['status']) && $sticker_new['status'] == 1) {
-                $styles .= '.new_badge {background-color:' . $sticker_new['bg'] . ';color:' . $sticker_new['color'] . ";}\n";
+                $styles .= '.new_badge {background-color:' . $sticker_new['bg'] . ';color:' . $sticker_new['color'] . ';}';
             }
         }
-        // $styles .= '.sale_badge {background-color:' . $this->config->get('oxyo_salebadge_bg') . ';color:' . $this->config->get('oxyo_salebadge_color') . '}';
-        // $styles .= '.new_badge {background-color:' . $this->config->get('oxyo_newbadge_bg') . ';color:' . $this->config->get('oxyo_newbadge_color') . '}';
+        $styles .= '@media (min-width: 1201px) {';
+        $styles .= '.common-home.home-fixed-header.sticky-enabled:not(.sticky-active) .fixed-header-possible .header-style, .common-home.home-fixed-header:not(.sticky-enabled) .fixed-header-possible .header-style, .common-home.home-fixed-header.sticky-enabled:not(.sticky-active) .fixed-header-possible .menu-style, .common-home.home-fixed-header:not(.sticky-enabled) .fixed-header-possible .menu-style, .common-home.home-fixed-header.sticky-enabled:not(.sticky-active) .full-width-dropdown {';
+        $styles .= 'background-color:' . $oxyo_header_bg_rgba_opacity . ';';
+        $styles .= '}';
+        $styles .= '}';
 
-        // $styles .= '@media (min-width: 1366px) {';
-        // $styles .= '.common-home.home-fixed-header.sticky-enabled:not(.sticky-active) .fixed-header-possible .header-style, .common-home.home-fixed-header:not(.sticky-enabled) .fixed-header-possible .header-style, .common-home.home-fixed-header.sticky-enabled:not(.sticky-active) .fixed-header-possible .main-menu-wrapper, .common-home.home-fixed-header:not(.sticky-enabled) .fixed-header-possible .main-menu-wrapper, .common-home.home-fixed-header.sticky-enabled:not(.sticky-active) .full-width-dropdown {';
-        // $styles .= 'background-color:' . $oxyo_header_bg_rgba_opacity . ';';
-        // $styles .= "}\n";
-        // $styles .= "}\n";
-
-        // Image width and height for img in product page
-        $data['theme_default_image_thumb_width'] = $this->config->get('theme_default_image_thumb_width');
-        $data['theme_default_image_thumb_height'] = $this->config->get('theme_default_image_thumb_height');
+        // $thumb_width / $thumb_height are already normalized before the cache lookup
         $styles .= ':root {';
         $styles .= '--border-radius-small: 6px;';
         $styles .= '--border-radius-medium: 12px;';
-        $styles .= '--main-img-width:' . $this->config->get('theme_default_image_thumb_width') . 'px;';
-        $styles .= '--main-img-height:' . $this->config->get('theme_default_image_thumb_height') . 'px;';
-        $styles .= '--thumb-width: ' . round($this->config->get('theme_default_image_thumb_width') / 10) . 'px;';
-        $styles .= '--thumb-height: ' . round($this->config->get('theme_default_image_thumb_height') / 10) . 'px;';
-        $styles .= '--gallery-ratio: ' . round($this->config->get('theme_default_image_thumb_width') / $this->config->get('theme_default_image_thumb_height'), 2) . ';';
-        $styles .= "}\n";
-        $styles .= ".img-aspect-ratio .image-wrapper, .img-aspect-ratio .video-wrapper {aspect-ratio: var(--gallery-ratio);}\n";
-        $styles .= ".product-thumbnails .thumb {width: var(--thumb-width); height: var(--thumb-height); aspect-ratio: calc(var(--thumb-width) / var(--thumb-height));}\n";
-        $styles .= ".product-thumbnails .thumb > .thumb-wrapper {color: #fff000;}\n";
+        $styles .= '--main-img-width:' . $thumb_width . 'px;';
+        $styles .= '--main-img-height:' . $thumb_height . 'px;';
+        $styles .= '--thumb-width: ' . (int)round($thumb_width / 10) . 'px;';
+        $styles .= '--thumb-height: ' . (int)round($thumb_height / 10) . 'px;';
+        $styles .= '--gallery-ratio: ' . round($thumb_width / $thumb_height, 2) . ';';
+        $styles .= '}';
+        $styles .= '.img-aspect-ratio .image-wrapper, .img-aspect-ratio .video-wrapper {aspect-ratio: var(--gallery-ratio);}';
+        $styles .= '.product-thumbnails .thumb {width: var(--thumb-width); height: var(--thumb-height); aspect-ratio: calc(var(--thumb-width) / var(--thumb-height));}';
 
-        $this->cache->set('oxyo_styles_cache_store_' . $this->config->get('config_store_id'), $styles);
-        $data['oxyo_styles_cache'] = $this->cache->get('oxyo_styles_cache_store_' . $this->config->get('config_store_id'));
-    // }
+        // ---------------------------------------------------------------
+        // SOURCE MAP: which admin tab each style block below comes from
+        //   Colors tab    -> top line, promo, header, menu, breadcrumb,
+        //                    vertical menu, menu tags, buttons, price,
+        //                    footer, body background, product tabs, stickers
+        //   Colors tab    -> UI color tokens (--ui-*), see groups below
+        //   Image sizes   -> :root {--main-img-*, --thumb-*}, aspect-ratio
+        // (fonts/typography are generated in the separate block lower down)
+        // ---------------------------------------------------------------
+
+        // UI color tokens (--ui-*), overridable from the "Colors" tab.
+        // Grouped exactly like the sections of the admin form (colors.twig):
+        // every group key is printed into the generated CSS as a comment so
+        // it is obvious which section produced the declaration.
+        // Only the primitive tokens are emitted here: derived tokens
+        // (--ui-color-text, --ui-color-surface, --ui-color-border, ...) are
+        // already expressed through them in new_styles.css.
+        $ui_color_groups = array(
+            // Group: layout / page backgrounds
+            'layout' => array(
+                'background-color-main'  => '#000000',
+                'background-color-boxed' => '#ffffff'
+            ),
+            // Group: brand palette
+            'brand' => array(
+                'color-brand'       => '#f71f80',
+                'color-brand-muted' => '#dd3687',
+                'color-brand-soft'  => '#fde8f2'
+            ),
+            // Group: neutral gray scale
+            'grays' => array(
+                'color-gray-700' => '#444343',
+                'color-gray-500' => '#656565',
+                'color-gray-400' => '#777777',
+                'color-gray-300' => '#b4b4b4',
+                'color-gray-200' => '#d9d9d9',
+                'color-gray-50'  => '#f8f8f8'
+            ),
+            // Group: base / ink
+            'base' => array(
+                'color-white'     => '#ffffff',
+                'color-ink'       => '#000000',
+                'color-ink-hover' => '#333333'
+            ),
+            // Group: states & misc surfaces
+            'states' => array(
+                'color-success'  => '#45c97a',
+                'color-error'    => '#f04444',
+                'color-dropdown' => '#4b4b4b'
+            ),
+            // Group: overlays
+            'overlays' => array(
+                'color-overlay-white-50' => 'rgba(255, 255, 255, 0.51)'
+            )
+        );
+
+        $ui_color_css = '';
+        foreach ($ui_color_groups as $ui_group => $ui_group_tokens) {
+            $ui_group_css = '';
+            foreach ($ui_group_tokens as $ui_token => $ui_default) {
+                $ui_value = trim((string)$this->config->get('oxyo_ui_' . str_replace('-', '_', $ui_token)));
+
+                // Empty value means "keep the base token" from new_styles.css
+                if ($ui_value === '') {
+                    continue;
+                }
+                // Same value as the stylesheet default - nothing to override
+                if (strcasecmp($ui_value, $ui_default) === 0) {
+                    continue;
+                }
+                // Basic validation so the setting can never break or inject CSS
+                if (!preg_match('/^(#[0-9a-fA-F]{3,8}|rgba?\(\s*[\d.,%\s]+\)|hsla?\(\s*[\d.,%\s]+\)|[a-zA-Z]{3,20})$/', $ui_value)) {
+                    continue;
+                }
+
+                $ui_group_css .= '--ui-' . $ui_token . ':' . $ui_value . ';';
+            }
+            // Only groups with real overrides are printed, each with its name
+            if ($ui_group_css !== '') {
+                $ui_color_css .= '/* colors.twig: ' . $ui_group . ' */' . $ui_group_css;
+            }
+        }
+
+        if ($ui_color_css !== '') {
+            $styles .= '/* Colors tab: UI tokens */:root{' . $ui_color_css . '}';
+        }
+
+        $this->cache->set($styles_cache_key, $styles);
+        $data['oxyo_styles_cache'] = $styles;
+    }
 }
 
 // Custom Fonts
@@ -713,38 +775,46 @@ if ($this->config->get('oxyo_typo_status')) {
     $oxyo_fonts = $this->config->get('oxyo_fonts');
     $data['oxyo_fonts'] = array();
     $font_list = '';
-    if (isset($oxyo_fonts)) {
+    if (!empty($oxyo_fonts) && is_array($oxyo_fonts)) {
+        $font_imports = array();
         foreach ($oxyo_fonts as $oxyo_font) {
-            $font_list .= $oxyo_font['import'] . '%7C';
+            if (!empty($oxyo_font['import'])) {
+                $font_imports[] = $oxyo_font['import'];
+            }
         }
+        $font_list = implode('%7C', $font_imports);
     }
-    $this->document->addStyle('//fonts.googleapis.com/css?family=' . $font_list);
-    if ($this->cache->get('oxyo_fonts_cache_store_' . $this->config->get('config_store_id'))) {
-        // $data['oxyo_fonts_cache'] = $this->cache->get('oxyo_fonts_cache_store_' . $this->config->get('config_store_id'));
+    if ($font_list !== '') {
+        $this->document->addStyle('//fonts.googleapis.com/css?family=' . $font_list);
+    }
+    $fonts_cache_key = 'oxyo_fonts_cache_store_' . (int)$this->config->get('config_store_id') . '_v' . $assets_version;
+    $fonts_cached = $this->cache->get($fonts_cache_key);
+    if ($fonts_cached !== false && $fonts_cached !== null) {
+        $data['oxyo_fonts_cache'] = $fonts_cached;
     } else {
-        // $font_styles = 'body,.product-name.main-font,.gridlist .single-product .product-name,.gridlist .single-blog .blog-title,#bc-h1-holder #page-title {font-family:' . $this->config->get('body_font_fam') . ";}\n";
-        // if (!$this->config->get('body_font_italic_status')) {
-        //     $font_styles .= ".header-main .sign-in .anim-underline,.special_countdown p,.blog .blog_stats i,label i,.cm_item i {font-style:normal;}\n";
-        // }
-        // $font_styles .= 'b, strong, .nav-tabs > li > a, #cart-content .totals tbody > tr:last-child > td, .main-menu .dropdown-inner .static-menu > ul > li.has-sub > a, .main-menu.vertical > ul > li > a, .table-bordered > thead > tr > td, .table-bordered > tbody > tr > td.total-cell, .table-bordered.totals tbody > tr:last-child > td:last-child, .compare-table table tbody tr td:first-child, .totals-slip .table-holder table tr:last-child td, .panel-group .panel-heading .panel-title, .badge i, .product-style1 .grid .single-product .price-wrapper .btn-outline, .options .name label, .dropdown-inner h4.column-title, .product-style6 .grid .single-product .price, .product-style6 .single-product .btn-contrast {font-weight:' . $this->config->get('body_font_bold_weight') . ";}\n";
-        // $font_styles .= '.product-name, .blog-title, .product-h1 h1, .contrast-heading, .contrast-font {font-family:' . $this->config->get('contrast_font_fam') . ";}\n";
-        // $font_styles .= '.promo-style-2 h3, .promo-style-4 h3,.table-bordered > tbody > tr > td.price-cell,.grid .single-product .price,.menu-product .sale-counter div,.table.specification > tbody > tr > td b, .bordered-list-title {font-size:' . $this->config->get('body_font_size_16') . ";}\n";
-        // $font_styles .= '.table.products .remove,.full-search-wrapper .search-category select,.blog_post .blog_comment,.video-jumbotron p,.compare-table table tbody tr td:first-child,.grid .single-product .product-name,.grid .single-product .product-name:hover,.list .single-product .product-name {font-size:' . $this->config->get('body_font_size_15') . ";}\n";
-        // $font_styles .= 'body,input,textarea,select,.form-control,.icon-element,.main-menu > ul > li,.grid-holder .item,.cm_content .cm_item,.instruction-box .caption a,.btn,a.button,input.button,button.button,a.button-circle,.single-product .price .price-old,.special_countdown p,.list .item.single-product .price-tax, .form-control,label,.icon-element {font-size:' . $this->config->get('body_font_size_14') . ";}\n";
-        // $font_styles .= 'small,.form-control.input-sm,.shortcut-wrapper,.header5 .links > ul > li > a,.header5 .setting-ul > .setting-li > a,.breadcrumb,.sign-up-field .sign-up-respond span,.badge i,.special_countdown div i,.top_line {font-size:' . $this->config->get('body_font_size_13') . ";}\n";
-        // $font_styles .= '.tooltip,.links ul > li > a,.setting-ul > .setting-li > a,.table.products .product-name,#cart-content .totals, .main-menu.vertical > ul > li > a,.single-blog .banner_wrap .tags a,.bordered-list a {font-size:' . $this->config->get('body_font_size_12') . ";}\n";
-        // $font_styles .= 'h1, h2, h3, h4, h5, h6 {font-family:' . $this->config->get('headings_fam') . ';font-weight:' . $this->config->get('headings_weight') . ";}\n";
-        // $font_styles .= '.panel-group .panel-heading .panel-title, legend {font-size:' . $this->config->get('headings_size_sm') . ";}\n";
-        // $font_styles .= '.title_in_bc .login-area h2, .panel-body h2, h3.lined-title.lg, .grid1 .single-blog .blog-title, .grid2 .single-blog .blog-title {font-size:' . $this->config->get('headings_size_lg') . ";}\n";
-        // $font_styles .= 'h1, .product-info .table-cell.right h1#page-title {font-family:' . $this->config->get('h1_inline_fam') . ';font-size:' . $this->config->get('h1_inline_size') . ';font-weight:' . $this->config->get('h1_inline_weight') . ';text-transform:' . $this->config->get('h1_inline_trans') . ';letter-spacing:' . $this->config->get('h1_inline_ls') . ";}\n";
-        // $font_styles .= '.title_in_bc .breadcrumb-holder #title-holder {font-family:' . $this->config->get('h1_breadcrumb_fam') . ";}\n";
+        $font_styles = 'body,.product-name.main-font,.gridlist .single-product .product-name,.gridlist .single-blog .blog-title,#bc-h1-holder #page-title {font-family:' . $this->config->get('body_font_fam') . ';}';
+        if (!$this->config->get('body_font_italic_status')) {
+            $font_styles .= '.header-main .sign-in .anim-underline,.special_countdown p,.blog .blog_stats i,label i,.cm_item i {font-style:normal;}';
+        }
+        $font_styles .= 'b, strong, .nav-tabs > li > a, #cart-content .totals tbody > tr:last-child > td, .main-menu .dropdown-inner .static-menu > ul > li.has-sub > a, .main-menu.vertical > ul > li > a, .table-bordered > thead > tr > td, .table-bordered > tbody > tr > td.total-cell, .table-bordered.totals tbody > tr:last-child > td:last-child, .compare-table table tbody tr td:first-child, .totals-slip .table-holder table tr:last-child td, .panel-group .panel-heading .panel-title, .badge i, .product-style1 .grid .single-product .price-wrapper .btn-outline, .options .name label, .dropdown-inner h4.column-title, .product-style6 .grid .single-product .price, .product-style6 .single-product .btn-contrast {font-weight:' . $this->config->get('body_font_bold_weight') . ';}';
+        $font_styles .= '.product-name, .blog-title, .product-h1 h1, .contrast-heading, .contrast-font {font-family:' . $this->config->get('contrast_font_fam') . ';}';
+        $font_styles .= '.promo-style-2 h3, .promo-style-4 h3,.table-bordered > tbody > tr > td.price-cell,.grid .single-product .price,.menu-product .sale-counter div,.table.specification > tbody > tr > td b, .bordered-list-title {font-size:' . $this->config->get('body_font_size_16') . ';}';
+        $font_styles .= '.table.products .remove,.full-search-wrapper .search-category select,.blog_post .blog_comment,.video-jumbotron p,.compare-table table tbody tr td:first-child,.grid .single-product .product-name,.grid .single-product .product-name:hover,.list .single-product .product-name {font-size:' . $this->config->get('body_font_size_15') . ';}';
+        $font_styles .= 'body,input,textarea,select,.form-control,.icon-element,.main-menu > ul > li,.grid-holder .item,.cm_content .cm_item,.instruction-box .caption a,.btn,a.button,input.button,button.button,a.button-circle,.single-product .price .price-old,.special_countdown p,.list .item.single-product .price-tax, .form-control,label,.icon-element {font-size:' . $this->config->get('body_font_size_14') . ';}';
+        $font_styles .= 'small,.form-control.input-sm,.shortcut-wrapper,.header5 .links > ul > li > a,.header5 .setting-ul > .setting-li > a,.breadcrumb,.sign-up-field .sign-up-respond span,.badge i,.special_countdown div i,.top_line {font-size:' . $this->config->get('body_font_size_13') . ';}';
+        $font_styles .= '.tooltip,.links ul > li > a,.setting-ul > .setting-li > a,.table.products .product-name,#cart-content .totals, .main-menu.vertical > ul > li > a,.single-blog .banner_wrap .tags a,.bordered-list a {font-size:' . $this->config->get('body_font_size_12') . ';}';
+        $font_styles .= 'h1, h2, h3, h4, h5, h6 {font-family:' . $this->config->get('headings_fam') . ';font-weight:' . $this->config->get('headings_weight') . ';}';
+        $font_styles .= '.panel-group .panel-heading .panel-title, legend {font-size:' . $this->config->get('headings_size_sm') . ';}';
+        $font_styles .= '.title_in_bc .login-area h2, .panel-body h2, h3.lined-title.lg, .grid1 .single-blog .blog-title, .grid2 .single-blog .blog-title {font-size:' . $this->config->get('headings_size_lg') . ';}';
+        $font_styles .= 'h1, .product-info .table-cell.right h1#page-title {font-family:' . $this->config->get('h1_inline_fam') . ';font-size:' . $this->config->get('h1_inline_size') . ';font-weight:' . $this->config->get('h1_inline_weight') . ';text-transform:' . $this->config->get('h1_inline_trans') . ';letter-spacing:' . $this->config->get('h1_inline_ls') . ';}';
+        $font_styles .= '.title_in_bc .breadcrumb-holder #title-holder {font-family:' . $this->config->get('h1_breadcrumb_fam') . ';}';
 
-        // $font_styles .= '.title_in_bc .breadcrumb-holder #title-holder #page-title, .title_in_bc.tall_height_bc .breadcrumb-holder #title-holder #page-title, .title_in_bc.extra_tall_height_bc .breadcrumb-holder #title-holder #page-title {font-size:' . $this->config->get('h1_breadcrumb_size') . ';font-weight:' . $this->config->get('h1_breadcrumb_weight') . ';text-transform:' . $this->config->get('h1_breadcrumb_trans') . ';letter-spacing:' . $this->config->get('h1_breadcrumb_ls') . ";}\n";
-        // $font_styles .= '.widget .widget-title .main-title {font-family:' . $this->config->get('widget_lg_fam') . ';font-size:' . $this->config->get('widget_lg_size') . ';font-weight:' . $this->config->get('widget_lg_weight') . ';text-transform:' . $this->config->get('widget_lg_trans') . ';letter-spacing:' . $this->config->get('widget_lg_ls') . ";}\n";
-        // $font_styles .= '.lang-curr-wrapper h4, .column .widget .widget-title .main-title, #footer h5, .dropdown-inner h4.column-title b, .blog_post .section-title {font-family:' . $this->config->get('widget_sm_fam') . ';font-size:' . $this->config->get('widget_sm_size') . ';font-weight:' . $this->config->get('widget_sm_weight') . ';text-transform:' . $this->config->get('widget_sm_trans') . ';letter-spacing:' . $this->config->get('widget_sm_ls') . ";}\n";
-        // $font_styles .= '.main-menu:not(.vertical) > ul > li > a > .top {font-family:' . $this->config->get('menu_font_fam') . ';font-size:' . $this->config->get('menu_font_size') . ';font-weight:' . $this->config->get('menu_font_weight') . ';text-transform:' . $this->config->get('menu_font_trans') . ';letter-spacing:' . $this->config->get('menu_font_ls') . ";}\n";
-        // $this->cache->set('oxyo_fonts_cache_store_' . $this->config->get('config_store_id'), $font_styles);
-        // $data['oxyo_fonts_cache'] = $this->cache->get('oxyo_fonts_cache_store_' . $this->config->get('config_store_id'));
+        $font_styles .= '.title_in_bc .breadcrumb-holder #title-holder #page-title, .title_in_bc.tall_height_bc .breadcrumb-holder #title-holder #page-title, .title_in_bc.extra_tall_height_bc .breadcrumb-holder #title-holder #page-title {font-size:' . $this->config->get('h1_breadcrumb_size') . ';font-weight:' . $this->config->get('h1_breadcrumb_weight') . ';text-transform:' . $this->config->get('h1_breadcrumb_trans') . ';letter-spacing:' . $this->config->get('h1_breadcrumb_ls') . ';}';
+        $font_styles .= '.widget .widget-title .main-title {font-family:' . $this->config->get('widget_lg_fam') . ';font-size:' . $this->config->get('widget_lg_size') . ';font-weight:' . $this->config->get('widget_lg_weight') . ';text-transform:' . $this->config->get('widget_lg_trans') . ';letter-spacing:' . $this->config->get('widget_lg_ls') . ';}';
+        $font_styles .= '.lang-curr-wrapper h4, .column .widget .widget-title .main-title, #footer h5, .dropdown-inner h4.column-title b, .blog_post .section-title {font-family:' . $this->config->get('widget_sm_fam') . ';font-size:' . $this->config->get('widget_sm_size') . ';font-weight:' . $this->config->get('widget_sm_weight') . ';text-transform:' . $this->config->get('widget_sm_trans') . ';letter-spacing:' . $this->config->get('widget_sm_ls') . ';}';
+        $font_styles .= '.main-menu:not(.vertical) > ul > li > a > .top {font-family:' . $this->config->get('menu_font_fam') . ';font-size:' . $this->config->get('menu_font_size') . ';font-weight:' . $this->config->get('menu_font_weight') . ';text-transform:' . $this->config->get('menu_font_trans') . ';letter-spacing:' . $this->config->get('menu_font_ls') . ';}';
+        $this->cache->set($fonts_cache_key, $font_styles);
+        $data['oxyo_fonts_cache'] = $font_styles;
     }
 } else {
     $this->document->addStyle('//fonts.googleapis.com/css?family=Karla:400,400i,700,700i%7CLora:400,400i');

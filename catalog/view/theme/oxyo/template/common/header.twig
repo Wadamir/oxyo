@@ -17,16 +17,16 @@
             <meta name="keywords" content="{{ keywords }}"/>
         {% endif %}
 
-        <!-- Load fonts and critical styles immediately -->
+        <!-- Fonts and critical styles are loaded immediately -->
         <link href="catalog/view/javascript/bootstrap/css/bootstrap.min.css" rel="stylesheet" media="screen"/>
-        <link href="catalog/view/theme/oxyo/stylesheet/new_styles.css?v={{ stylesheet_version }}" rel="stylesheet">
+        <link href="catalog/view/theme/oxyo/stylesheet/stylesheet.css?v={{ stylesheet_version }}" rel="stylesheet">
         <style id="oxyo-mandatory-css">{{oxyo_mandatory_css}}</style>
         
         <!-- Preconnect to third-party CDNs -->
         <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
         <link rel="preconnect" href="https://unpkg.com" crossorigin>
 
-        <!-- Defer scripts to prevent render blocking -->
+        <!-- Switch all scripts to non-blocking mode via defer -->
         <script src="catalog/view/javascript/jquery/jquery-2.1.1.min.js"></script>
         <script src="https://unpkg.com/@popperjs/core@2" defer></script>
         <script src="catalog/view/javascript/bootstrap/js/bootstrap.min.js" defer></script>
@@ -42,12 +42,12 @@
             <link href="{{ style.href }}" rel="{{ style.rel }}" media="{{ style.media }}"/>
         {% endfor %}
 
-        <!-- Defer OpenCart dynamic module scripts as well -->
+        <!-- OpenCart dynamic module scripts are also optimized with defer -->
         {% for script in scripts %}
             <script src="{{ script }}"></script>
         {% endfor %}
 
-        <!-- Page metadata -->
+        <!-- Page meta information -->
         {% for link in links %}
             {% if link.rel == 'image' %}
                 <meta property="og:image" content="{{ link.href }}"/>
@@ -77,7 +77,7 @@
                 {{oxyo_custom_css}}</style>
         {% endif %}
         {% if oxyo_custom_js_status %}
-            <!-- Custom theme script (run after the DOM loads) -->
+            <!-- Custom theme script (executed after DOM is loaded) -->
             <script defer>
                 document.addEventListener('DOMContentLoaded', function() {
                     {{ oxyo_custom_js }}
@@ -88,7 +88,7 @@
 
     <body class="{{ class }}{{ oxyo_body_class }}">
         {% include 'oxyo/template/common/mobile-nav.twig' %}
-        <div class="main-wrapper">
+        <div class="outer-container main-wrapper">
             {% if notification_status %}
                 <div class="top_notification">
                     <div class="container{% if top_promo_close %} has-close{% endif %} {{ top_promo_width }} {{ top_promo_align }}">

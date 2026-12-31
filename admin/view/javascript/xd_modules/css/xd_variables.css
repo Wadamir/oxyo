@@ -218,6 +218,26 @@ html {
     --xd-badge-success-color: #ffffff;
 }
 
+/* Section headings */
+h2,
+h3 {
+    padding-bottom: var(--tblr-spacer);
+    margin-top: calc(var(--tblr-spacer)*2);
+    margin-bottom: calc(var(--tblr-spacer)*2);
+
+    border-bottom: 1px solid var(--tblr-border-color);
+}
+
+h2 {
+    font-size: 26px;
+}
+
+h3 {
+    font-size: 20px;
+}
+
+
+
 .tooltip {
     font-size: var(--xd-tooltip-font-size);
 
@@ -236,9 +256,18 @@ html {
 }
 
 /* Labels and form controls */
-.xd-admin .col-form-label,
-.xd-admin .form-label,
-.xd-admin label {
+.col-form-label,
+.form-label {
+    display: flex;
+
+    flex-direction: row;
+    flex-wrap: nowrap;
+
+    gap: 0.25em;
+    align-content: center;
+    align-items: flex-end;
+    justify-content: flex-start;
+
     margin-bottom: 0;
     /* margin: var(--xd-label-margin); */
 
@@ -248,6 +277,43 @@ html {
     line-height: var(--xd-label-line-height);
 }
 
+.col-form-label>span {
+    display: inline-block;
+
+    flex-shrink: 1;
+
+    /* Keep the label on one line while it fits: size to content, but never
+       wider than the column (34px = margin-left + min-width of the ::after line) */
+    width: max-content;
+    min-width: 0;
+    max-width: calc(100% - 34px);
+
+    text-wrap: pretty;
+    overflow-wrap: break-word;
+    white-space: normal;
+}
+
+.col-form-label:after,
+.form-label:after {
+    display: block;
+
+    flex: 1 1 auto;
+
+    min-width: 24px;
+    height: 12px;
+
+    /* margin-left: 10px; */
+
+    content: '';
+
+    border-bottom: 1px dashed #666;
+}
+
+.col-form-label.not-dotted:after {
+    content: none;
+}
+
+/* Help tooltip */
 .xd-admin .xd-help-tooltip {
     position: relative;
 
@@ -306,6 +372,10 @@ html {
 
     margin-top: calc(var(--tblr-btn-input-padding-y) + var(--tblr-border-width));
     margin-bottom: calc(var(--tblr-btn-input-padding-y) + var(--tblr-border-width));
+}
+
+.form-check-label {
+    margin-bottom: 0;
 }
 
 /* Form check input */
@@ -401,6 +471,12 @@ html {
     --tblr-input-group-addon-font-size: 12px;
 }
 
+.colorfield .input-group-addon {
+    min-width: 34px;
+
+    padding: 6px;
+}
+
 /* Buttons */
 .btn {
     --tblr-btn-padding-x: 6px;
@@ -424,6 +500,14 @@ html {
 
 .btn>.ti {
     font-size: 16px;
+}
+
+.btn.btn-icon {
+    min-height: 30px;
+
+    padding: 0.25em 0.5em;
+
+    font-size: 14px;
 }
 
 /* Cards and panels */
@@ -451,6 +535,62 @@ html {
     line-height: var(--xd-card-title-line-height);
 
     color: var(--xd-card-title-color);
+}
+
+/* Vertical tabs */
+.xd-vertical-tabs-nav>ul>li>.nav-link {
+    border-bottom: none;
+}
+
+.xd-vertical-tabs-nav>ul>li>.nav-link:hover,
+.xd-vertical-tabs-nav>ul>li>.nav-link:focus,
+.xd-vertical-tabs-nav>ul>li>.nav-link.active {
+    font-weight: 600;
+
+    color: var(--tblr-nav-link-hover-color);
+
+    outline: none;
+
+    border-color: var(--tblr-nav-tabs-link-active-border-color);
+}
+
+@media (min-width: 576px) {
+    .xd-vertical-tabs-nav {
+        padding-right: 0;
+    }
+
+    .xd-vertical-tabs-nav>ul {
+        padding: var(--tblr-card-cap-padding-y) 0 calc(var(--tblr-card-cap-padding-x) * 0.5) calc(var(--tblr-card-cap-padding-x) * 0.5);
+
+        border-bottom: none;
+    }
+
+    .xd-vertical-tabs-nav>ul>li>.nav-link {
+        z-index: 1;
+
+        margin-right: -1px;
+
+        border-color: transparent;
+        border-right: none;
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+        border-bottom-left-radius: var(--tblr-nav-tabs-border-radius);
+    }
+
+    .xd-vertical-tabs-nav>ul>li>.nav-link:hover,
+    .xd-vertical-tabs-nav>ul>li>.nav-link:focus,
+    .xd-vertical-tabs-nav>ul>li>.nav-link.active {
+        /* border-color: var(--tblr-nav-tabs-link-active-border-color); */
+        border-bottom: 1px solid #dddddd;
+    }
+
+    .xd-vertical-tabs-content {
+        padding: 12px 24px;
+
+        background-color: #ffffff;
+        border: 1px solid #dddddd;
+        border-radius: 6px;
+    }
 }
 
 /* Badges */

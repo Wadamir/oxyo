@@ -27,7 +27,7 @@
   
   <div class="panel panel-default">
       <div class="panel-heading">
-        <h3 class="panel-title"><?php echo $heading_title; ?></h3>
+        <h3><?php echo $heading_title; ?></h3>
       </div>
       <div class="panel-body">
       <div class="row">
@@ -66,7 +66,7 @@
             <?php } ?>
             </div>
         
-                     <h4 class="source"><?php echo $entry_source; ?></h4>          
+                     <h4><?php echo $entry_source; ?></h4>          
                                 <fieldset>
                                   <legend>
                                     <input type="radio" id="select_product<?php echo $keyTab; ?>" name="showintabs_tab[<?php echo $keyTab; ?>][data_source]" value="SP" <?php if (!isset($tab['data_source']) || (isset($tab['data_source']) && $tab['data_source'] == 'SP')) { echo 'checked="checked"'; } ?> />
@@ -172,7 +172,7 @@ function addTab(){
   html += '</div>';
   <?php } ?>
   html += '</div>';
-  html += '<h4 class="source"><?php echo $entry_source; ?></h4>';
+  html += '<h4><?php echo $entry_source; ?></h4>';
   html += '<fieldset><legend>';
   html += '<input type="radio" id="select_product' + tab_row + '" name="showintabs_tab[' + tab_row + '][data_source]" value="SP" checked="checked"/> <label for="select_product' + tab_row + '"><?php echo $header_products_select; ?></label> </legend>';
   html += '<div class="field_cont">';

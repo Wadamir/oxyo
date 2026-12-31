@@ -7,13 +7,9 @@ class ControllerExtensionModuleXDAttributeValue extends Controller
     {
         $this->load->language('extension/module/xd_attribute_value');
         $this->document->setTitle($this->language->get('heading_name'));
-        $this->document->addStyle('view/javascript/xd_modules/css/bootstrap.min.css');
-        $this->document->addStyle('view/javascript/xd_modules/css/tabler.min.css');
-        $this->document->addStyle('view/javascript/xd_modules/css/tabler-vendors.min.css');
-        $this->document->addStyle('view/javascript/xd_modules/css/tabler-icons.min.css');
-        $this->document->addStyle('view/javascript/xd_modules/css/xd_variables.css');
-        $this->document->addStyle('view/javascript/xd_modules/css/xd_bootstrap5.css');
-        $this->document->addScript('view/javascript/xd_modules/js/xd_bootstrap5.js');
+        // Tabler 1.8 already bundles Bootstrap 5, so bootstrap.min.css is not loaded again.
+        require_once(DIR_APPLICATION . 'controller/extension/module/xd_assets.php');
+        XdAssets::register($this->document);
         $this->load->model('setting/setting');
 
         if (($this->request->server['REQUEST_METHOD'] == 'POST') && $this->validate()) {

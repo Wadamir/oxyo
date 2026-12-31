@@ -113,7 +113,10 @@ class ControllerExtensionModuleOxyoMegamenu extends Controller
                         $this->session->data['error_warning'] = $this->language->get('text_warning');
                     } else {
                         if (isset($this->request->post['content']['subcategory']['category']) && ($this->request->post['content']['subcategory']['category'])) {
-                            $this->request->post['content']['subcategory']['category'] = json_encode($this->request->post['content']['subcategory']['category'], true);
+                            // The 2nd json_encode() argument is a flags bitmask, not an
+                            // "associative" switch: `true` meant JSON_HEX_TAG and stored
+                            // \u003C / \u003E instead of the real characters.
+                            $this->request->post['content']['subcategory']['category'] = json_encode($this->request->post['content']['subcategory']['category']);
                         }
                         $this->model_extension_oxyo_oxyo_megamenu->addMenu($this->request->post);
                         $this->session->data['success'] = $this->language->get('text_success');
@@ -142,7 +145,8 @@ class ControllerExtensionModuleOxyoMegamenu extends Controller
                     } else {
 
                         if (isset($this->request->post['content']['subcategory']['category']) && ($this->request->post['content']['subcategory']['category']))
-                            $this->request->post['content']['subcategory']['category'] = json_encode($this->request->post['content']['subcategory']['category'], true);
+                            // The 2nd json_encode() argument is a flags bitmask (true = JSON_HEX_TAG).
+                            $this->request->post['content']['subcategory']['category'] = json_encode($this->request->post['content']['subcategory']['category']);
                         $this->model_extension_oxyo_oxyo_megamenu->saveMenu($this->request->post);
 
                         $this->session->data['success'] = $this->language->get('text_success');

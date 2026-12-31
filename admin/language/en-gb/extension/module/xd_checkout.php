@@ -31,6 +31,7 @@ $_['text_default_store'] = 'Default Store';
 $_['text_extension'] = 'Extensions';
 $_['text_success'] = 'Success: You have modified module XD Checkout!';
 $_['text_edit'] = 'Edit Module XD Checkout';
+$_['text_tab_about_heading'] = 'About Quick Checkout';
 $_['text_tab_analytics_heading'] = 'Analytics';
 $_['text_tab_cities_heading'] = 'Cities';
 $_['text_tab_countdown_heading'] = 'Countdown settings';

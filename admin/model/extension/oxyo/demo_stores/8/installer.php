@@ -401,7 +401,7 @@ class ModelExtensionOxyoDemoStores8Installer extends Model
             array('setting_id' => '4284', 'store_id' => '0', 'code' => 'oxyo', 'key' => 'secondary_menu', 'value' => '36', 'serialized' => '0'),
             array('setting_id' => '4283', 'store_id' => '0', 'code' => 'oxyo', 'key' => 'primary_menu', 'value' => '32', 'serialized' => '0'),
             array('setting_id' => '4282', 'store_id' => '0', 'code' => 'oxyo', 'key' => 'oxyo_promo2', 'value' => '{"1":"","3":"","2":""}', 'serialized' => '1'),
-            array('setting_id' => '4265', 'store_id' => '0', 'code' => 'oxyo', 'key' => 'oxyo_popup_note_m', 'value' => '767', 'serialized' => '0'),
+            array('setting_id' => '4265', 'store_id' => '0', 'code' => 'oxyo', 'key' => 'oxyo_popup_note_m', 'value' => '0', 'serialized' => '0'),
             array('setting_id' => '4266', 'store_id' => '0', 'code' => 'oxyo', 'key' => 'oxyo_footer_columns', 'value' => '', 'serialized' => '1'),
             array('setting_id' => '4267', 'store_id' => '0', 'code' => 'oxyo', 'key' => 'countdown_status', 'value' => '1', 'serialized' => '0'),
             array('setting_id' => '4268', 'store_id' => '0', 'code' => 'oxyo', 'key' => 'header_search', 'value' => '1', 'serialized' => '0'),

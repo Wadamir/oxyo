@@ -3,9 +3,9 @@
 	<div class="page-header xd-page-header">
 		<div class="container-fluid">
 			<div class="float-end xd-page-actions">
-				<button type="submit" form="form-xd-review-settings" name="save_continue" value="1" data-toggle="tooltip" data-bs-toggle="tooltip" data-placement="top" title="{{ button_save_continue }}" class="btn btn-success"><i class="ti ti-device-floppy"></i></button>
-				<button type="submit" form="form-xd-review-settings" name="save" value="1" data-toggle="tooltip" data-bs-toggle="tooltip" data-placement="top" title="{{ button_save_and_exit }}" class="btn btn-primary"><i class="ti ti-device-floppy"></i> <i class="ti ti-arrow-back"></i></button>
-				<a href="{{ cancel }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-placement="top" title="{{ button_cancel }}" class="btn btn-secondary"><i class="ti ti-arrow-back"></i></a>
+				<button type="submit" form="form-xd-review-settings" name="save_continue" value="1" data-toggle="tooltip" data-bs-toggle="tooltip" data-placement="top" title="{{ button_save_continue }}" class="btn btn-success"><i class="bi bi-floppy"></i></button>
+				<button type="submit" form="form-xd-review-settings" name="save" value="1" data-toggle="tooltip" data-bs-toggle="tooltip" data-placement="top" title="{{ button_save_and_exit }}" class="btn btn-primary"><i class="bi bi-floppy"></i> <i class="bi bi-arrow-left"></i></button>
+				<a href="{{ cancel }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-placement="top" title="{{ button_cancel }}" class="btn btn-secondary"><i class="bi bi-arrow-left"></i></a>
 			</div>
 			<h1>{{ heading_title }}</h1>
 			<ol class="breadcrumb xd-breadcrumb">
@@ -17,10 +17,10 @@
 	</div>
 	<div class="container-fluid">
 		{% if error_warning %}
-			<div class="alert alert-danger alert-dismissible" role="alert"><i class="ti ti-alert-circle me-2"></i>{{ error_warning }}<button type="button" class="btn-close" data-dismiss="alert" data-bs-dismiss="alert" aria-label="Close"></button></div>
+			<div class="alert alert-danger alert-dismissible" role="alert"><i class="bi bi-exclamation-circle me-2"></i>{{ error_warning }}<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>
 		{% endif %}
 		{% if success %}
-			<div class="alert alert-success alert-dismissible" role="alert"><i class="ti ti-circle-check me-2"></i>{{ success }}<button type="button" class="btn-close" data-dismiss="alert" data-bs-dismiss="alert" aria-label="Close"></button></div>
+			<div class="alert alert-success alert-dismissible" role="alert"><i class="bi bi-check-circle me-2"></i>{{ success }}<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>
 		{% endif %}
 
 		<div class="card xd-review-tabs-card">
@@ -35,7 +35,7 @@
 						   role="tab"
 						   aria-controls="tab-settings"
 						   aria-selected="{% if active_tab == 'settings' %}true{% else %}false{% endif %}">
-							<i class="ti ti-adjustments me-2"></i>{{ tab_settings }}
+							<i class="bi bi-sliders me-2"></i>{{ tab_settings }}
 						</a>
 					</li>
 					<li class="nav-item" role="presentation">
@@ -48,7 +48,7 @@
 						   aria-controls="tab-reviews"
 						   aria-selected="{% if active_tab == 'reviews' %}true{% else %}false{% endif %}"
 						   {% if active_tab != 'reviews' %}tabindex="-1"{% endif %}>
-							<i class="ti ti-messages me-2"></i>{{ tab_reviews }}
+							<i class="bi bi-chat-dots me-2"></i>{{ tab_reviews }}
 						</a>
 					</li>
 				</ul>
@@ -58,7 +58,7 @@
                     <div class="tab-pane{% if active_tab == 'settings' %} active{% endif %}" id="tab-settings" role="tabpanel" aria-labelledby="tab-settings-btn">
                         <form action="{{ action }}" method="post" enctype="multipart/form-data" id="form-xd-review-settings">
                             <div class="card xd-settings-card">
-                                <div class="card-header"><h3 class="card-title"><i class="ti ti-adjustments me-2"></i>{{ text_settings }}</h3></div>
+                                <div class="card-header"><h3 class="card-title"><i class="bi bi-sliders me-2"></i>{{ text_settings }}</h3></div>
                                 <div class="card-body">
                                     <p class="text-secondary mb-4">{{ help_widget_layout }}</p>
                                     <div class="row mb-4">
@@ -115,9 +115,9 @@
                                                 <div class="col-sm-6">
                                                     <div class="d-flex align-items-center gap-3">
                                                         <div class="number-input xd-review-number-input">
-                                                            <button type="button" class="btn btn-icon xd-review-number-decrement" data-bs-number-input-action="decrement" aria-label="{{ entry_decrease }}"><i class="ti ti-minus"></i></button>
+                                                            <button type="button" class="btn btn-icon xd-review-number-decrement" data-bs-number-input-action="decrement" aria-label="{{ entry_decrease }}"><i class="bi bi-dash-lg"></i></button>
                                                             <input type="number" class="form-control" name="xd_review[limit]" value="{{ xd_review_limit }}" id="input-limit" min="1" max="12">
-                                                            <button type="button" class="btn btn-icon xd-review-number-increment" data-bs-number-input-action="increment" aria-label="{{ entry_increase }}"><i class="ti ti-plus"></i></button>
+                                                            <button type="button" class="btn btn-icon xd-review-number-increment" data-bs-number-input-action="increment" aria-label="{{ entry_increase }}"><i class="bi bi-plus-lg"></i></button>
                                                         </div>
                                                         <label class="form-check-label mb-0" for="input-limit">{{ entry_limit }}</label>
                                                     </div>
@@ -143,7 +143,7 @@
                                                             <span class="input-group-text xd-color-swatch" role="button" tabindex="0" aria-label="{{ entry_background_color }}"></span>
                                                             <input type="text" name="xd_review[background_color]" value="{{ xd_review_background_color }}" id="input-background-color" class="form-control xd-color-value" spellcheck="false" autocomplete="off">
                                                             <button type="button" class="btn btn-danger xd-reset-color" data-target="#input-background-color" data-toggle="tooltip" data-bs-toggle="tooltip" data-placement="top" title="{{ button_reset_color }}">
-                                                                <i class="ti ti-trash"></i>
+                                                                <i class="bi bi-trash"></i>
                                                             </button>
                                                         </div>
                                                         <label class="form-label mb-0" for="input-background-color">{{ entry_background_color_short }}</label>
@@ -155,7 +155,7 @@
                                                             <span class="input-group-text xd-color-swatch" role="button" tabindex="0" aria-label="{{ entry_text_color }}"></span>
                                                             <input type="text" name="xd_review[text_color]" value="{{ xd_review_text_color }}" id="input-text-color" class="form-control xd-color-value" spellcheck="false" autocomplete="off">
                                                             <button type="button" class="btn btn-danger xd-reset-color" data-target="#input-text-color" data-toggle="tooltip" data-bs-toggle="tooltip" data-placement="top" title="{{ button_reset_color }}">
-                                                                <i class="ti ti-trash"></i>
+                                                                <i class="bi bi-trash"></i>
                                                             </button>
                                                         </div>
                                                         <label class="form-label mb-0" for="input-text-color">{{ entry_text_color }}</label>
@@ -173,7 +173,7 @@
                         <div class="row g-3">
                             <div class="col-lg-9 order-lg-1">
                                 <div class="card xd-settings-card">
-                                    <div class="card-header"><h3 class="card-title"><i class="ti ti-messages me-2"></i>{{ text_list }}</h3></div>
+                                    <div class="card-header"><h3 class="card-title"><i class="bi bi-chat-dots me-2"></i>{{ text_list }}</h3></div>
                                     <div class="card-body">
                                         <form action="{{ action }}" method="post" enctype="multipart/form-data" id="form-review">
                                             <input type="hidden" name="tab" value="reviews">
@@ -201,7 +201,7 @@
                                                                     <td>
                                                                         <details>
                                                                             <summary class="xd-review-summary">
-                                                                                <i class="ti ti-caret-down xd-review-caret"></i>
+                                                                                <i class="bi bi-caret-down-fill xd-review-caret"></i>
                                                                                 <span class="xd-review-summary-text">{{ review.text }}</span>
                                                                             </summary>
                                                                         </details>
@@ -210,9 +210,9 @@
                                                                     <td class="text-center">{% if review.status == 1 %}<span class="badge bg-green text-green-fg">{{ text_approved }}</span>{% else %}<span class="badge bg-yellow text-yellow-fg">{{ text_pending }}</span>{% endif %}</td>
                                                                     <td>{{ review.date_added }}</td>
                                                                     <td class="text-end text-nowrap">
-                                                                        <a href="{{ review.approve }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-placement="top" title="{{ button_approve }}" class="btn btn-success btn-sm"><i class="ti ti-check"></i></a>
-                                                                        <a href="{{ review.reject }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-placement="top" title="{{ button_reject }}" class="btn btn-warning btn-sm"><i class="ti ti-ban"></i></a>
-                                                                        <a href="{{ review.delete }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-placement="top" title="{{ button_delete }}" class="btn btn-danger btn-sm"><i class="ti ti-trash"></i></a>
+                                                                        <a href="{{ review.approve }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-placement="top" title="{{ button_approve }}" class="btn btn-success btn-sm"><i class="bi bi-check-lg"></i></a>
+                                                                        <a href="{{ review.reject }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-placement="top" title="{{ button_reject }}" class="btn btn-warning btn-sm"><i class="bi bi-slash-circle"></i></a>
+                                                                        <a href="{{ review.delete }}" data-toggle="tooltip" data-bs-toggle="tooltip" data-placement="top" title="{{ button_delete }}" class="btn btn-danger btn-sm"><i class="bi bi-trash"></i></a>
                                                                     </td>
                                                                 </tr>
                                                             {% endfor %}
@@ -232,7 +232,7 @@
                                                     </select>
                                                 </div>
                                                 <div class="col-md-auto">
-                                                    <button type="submit" id="button-action" data-toggle="tooltip" data-bs-toggle="tooltip" data-placement="top" title="{{ button_action }}" class="btn btn-primary" disabled><i class="ti ti-checks me-1"></i>{{ button_submit }}</button>
+                                                    <button type="submit" id="button-action" data-toggle="tooltip" data-bs-toggle="tooltip" data-placement="top" title="{{ button_action }}" class="btn btn-primary" disabled><i class="bi bi-check2-all me-1"></i>{{ button_submit }}</button>
                                                 </div>
                                             </div>
                                             <div class="d-flex flex-wrap justify-content-between align-items-center mt-3 gap-2">
@@ -245,7 +245,7 @@
                             </div>
                             <div class="col-lg-3 order-lg-2">
                                 <div class="card xd-settings-card">
-                                    <div class="card-header"><h3 class="card-title"><i class="ti ti-filter me-2"></i>{{ text_filter }}</h3></div>
+                                    <div class="card-header"><h3 class="card-title"><i class="bi bi-funnel me-2"></i>{{ text_filter }}</h3></div>
                                     <div class="card-body">
                                         <form action="{{ action }}" method="get" id="form-xd-review-reviews">
                                             <input type="hidden" name="route" value="extension/module/xd_review">
@@ -272,7 +272,7 @@
                                                 </select>
                                             </div>
                                             <div class="text-end">
-                                                <button type="submit" id="button-filter" data-toggle="tooltip" data-bs-toggle="tooltip" data-placement="top" title="{{ button_filter }}" class="btn btn-primary"><i class="ti ti-filter me-1"></i>{{ button_filter }}</button>
+                                                <button type="submit" id="button-filter" data-toggle="tooltip" data-bs-toggle="tooltip" data-placement="top" title="{{ button_filter }}" class="btn btn-primary"><i class="bi bi-funnel me-1"></i>{{ button_filter }}</button>
                                             </div>
                                         </form>
                                     </div>

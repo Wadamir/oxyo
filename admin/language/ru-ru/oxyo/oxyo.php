@@ -1,10 +1,20 @@
 <?php
 // Heading
-$_['heading_title']       = 'Настройки темы Oxyo';
+$_['heading_title']       	= 'Настройки темы Oxyo';
+
+// Buttons
+$_['button_cancel']         = 'Отмена';
+$_['button_save']           = 'Сохранить';
+$_['button_save_and_exit']  = 'Сохранить и выйти';
+$_['button_save_continue']  = 'Сохранить без выхода';
+$_['button_remove']         = 'Удалить';
 
 // Text
-$_['text_success']        = 'Успешно: Вы изменили настройки темы';
-$_['error_permission']    = 'Внимание: У вас нет прав для изменения настроек темы';
+$_['text_success']        	= 'Успешно: Вы изменили настройки темы';
+$_['text_documentation']  	= 'Документация темы';
+$_['text_store']          	= 'Магазин';
+$_['text_extension']      	= 'Расширения';
+$_['error_permission']    	= 'Внимание: У вас нет прав для изменения настроек темы';
 
 
 // Common texts
@@ -13,8 +23,6 @@ $_['text_disabled']                         = 'Отключено';
 
 $_['text_yes']                              = 'Да';
 $_['text_no']                               = 'Нет';
-$_['text_off']                              = 'Выкл';
-$_['text_on']                               = 'Вкл';
 $_['text_select']                           = 'Выберите';
 $_['text_none']                             = 'Нет';
 
@@ -28,6 +36,16 @@ $_['text_full_width']                       = 'На всю ширину';
 $_['text_boxed']                            = 'В блоке';
 $_['text_default']                          = 'По умолчанию';
 
+$_['text_width']                           	= 'Ширина';
+$_['text_height']                           = 'Высота';
+
+$_['text_status']                          	= 'Статус';
+
+$_['text_ms']                              	= 'мс';
+$_['text_px']                              	= 'px';
+
+$_['entry_heading']                       	= 'Заголовок';
+
 // Resolutions
 $_['text_show_xs']                          = '<768px';
 $_['text_show_md']                          = '≥768px';
@@ -38,19 +56,24 @@ $_['text_show_sticky']                      = 'sticky';
 
 // New vars - tabs
 $_['text_tab_status']                       = 'Статус';
-$_['text_tab_shop']                         = 'Настройки магазина';
-$_['text_tab_header']                       = 'Шапка сайта';
+$_['text_tab_shop']                         = 'Настройки';
+$_['text_tab_header']                       = 'Шапка';
 $_['text_tab_breadcrumbs']                  = 'Хлебные крошки';
 $_['text_tab_product_pages']                = 'Карточка товара';
-$_['text_tab_category_pages']               = 'Страница категории';
+$_['text_tab_category_pages']               = 'Категории';
 $_['text_tab_contact_page']                 = 'Страница контактов';
 $_['text_tab_footer']                       = 'Футер';
 $_['text_tab_notifications']                = 'Уведомления';
-$_['text_tab_design_colors']                = 'Дизайн и цвета';
+$_['text_tab_layout']                       = 'Макет и сетка';
+$_['text_tab_colors']		                = 'Цвета';
 $_['text_tab_typography']                   = 'Шрифты';
-$_['text_tab_image_sizes']                  = 'Размеры изображений';
+$_['text_tab_image_sizes']                  = 'Изображения';
 $_['text_tab_custom_css']                   = 'Пользовательский CSS';
+$_['entry_custom_css_status']               = 'Статус пользовательского CSS';
+$_['entry_custom_css']                      = 'CSS';
 $_['text_tab_custom_js']                    = 'Пользовательский JavaScript';
+$_['entry_custom_js_status']                = 'Статус пользовательского JavaScript';
+$_['entry_custom_js']                       = 'JavaScript';
 $_['text_tab_one_click']                    = 'Установка в один клик';
 
 
@@ -127,9 +150,9 @@ $_['text_main_header_area']                 = 'Основная область �
 $_['entry_main_area_width']                 = 'Ширина основной области';
 $_['entry_main_header_height']              = 'Высота основной области';
 $_['help_main_header_height']               = 'Введите значение в пикселях, например 100';
-$_['text_desktop_view']                     = 'Десктопное отображение';
-$_['text_mobile_view']                      = 'Мобильное отображение';
-$_['text_sticky_header']                    = 'Прилипшая шапка';
+$_['text_desktop_view']                     = 'Десктоп';
+$_['text_mobile_view']                      = 'Мобильный';
+$_['text_sticky_header']                    = 'Прилипшая';
 $_['help_sticky_header']                    = 'Шапка остаётся закреплённой при прокрутке страницы';
 
 // Logo
@@ -174,7 +197,6 @@ $_['entry_primary_menu']                    = 'Основное меню';
 $_['help_primary_menu']                     = 'Выберите меню, используемое как основное';
 $_['entry_secondary_menu']                  = 'Дополнительное меню';
 $_['help_secondary_menu']                   = 'Выберите меню, используемое как дополнительное (доступно не во всех шаблонах)';
-$_['text_none']                             = 'Нет';
 $_['text_default_oc_category_menu']         = 'Стандартное меню категорий OpenCart';
 $_['text_oxyo_megamenu_prefix']             = 'Oxyo Megamenu:';
 
@@ -200,7 +222,7 @@ $_['bc_title_account']              = 'Страницы аккаунта';
 $_['bc_title_checkout']             = 'Страница оформления заказа';
 $_['bc_title_contact']              = 'Страница контактов';
 $_['bc_title_blog']                 = 'Страницы блога';
-$_['bc_title_default']              = 'Страницы по умолчанию (информационные)';
+$_['bc_title_default']              = 'Страницы информационные';
 
 $_['bc_tooltip_listings']           = 'Стиль заголовка страницы для страниц списка товаров, например категории, результаты поиска и т.д.';
 $_['bc_tooltip_product']            = 'Стиль заголовка страницы для страниц товара, например детали товара и т.п.';
@@ -227,6 +249,9 @@ $_['option_title_in_short']         = 'Заголовок внутри хлеб�
 $_['option_title_in_normal']        = 'Заголовок внутри хлебных крошек + нормальная высота';
 $_['option_title_in_tall']          = 'Заголовок внутри хлебных крошек + большая высота';
 $_['option_title_in_extra_tall']    = 'Заголовок внутри хлебных крошек + очень большая высота';
+
+$_['text_back_button']              = 'Кнопка "Назад"';
+$_['help_back_button']              = 'Добавляет кнопку "Назад" в хлебные крошки';
 
 
 
@@ -365,19 +390,69 @@ $_['text_oxyo_questions_published']          = 'Опубликовано';
 $_['entry_oxyo_related_products_per_row']    = 'Товаров в строке';
 
 
+/*** Tab Category Pages settings ***/
+// Category description
+$_['text_oxyo_category_description']                = 'Описание категории';
+$_['entry_oxyo_category_thumb_status']              = 'Изображение категории';
+$_['help_oxyo_category_thumb_status']               = 'Включает/выключает вывод изображения категории в описании категории.';
+
+// Sub categories
+$_['text_oxyo_legend_category_subs']                = 'Подкатегории на страницах категорий';
+$_['entry_oxyo_category_subs_status']               = 'Показывать подкатегории';
+$_['entry_oxyo_category_subs_grid']                 = 'Подкатегорий в строке';
+
+// Product listings
+$_['text_oxyo_legend_category_listings']            = 'Списки товаров';
+$_['entry_oxyo_category_prod_grid']                 = 'Товаров в строке';
+$_['help_oxyo_category_prod_grid']                  = 'Количество товаров в строке также применяется на страницах результатов поиска, акций и производителей';
+$_['entry_theme_default_product_limit']             = 'Товаров на странице';
+$_['entry_theme_default_product_description_length'] = 'Лимит описания в списке';
+$_['help_theme_default_product_description_length'] = 'Ограничение длины краткого описания в режиме списка (категории, акции и т.д.)';
+
+
 /*** Tab Image Sizes Settings ***/
 $_['text_image_sizes_settings']                  = 'Размеры изображений';
-$_['entry_oxyo_optimize_images']                 = 'Оптимизировать изображения';
-$_['entry_convert_images_dry_run']                = 'Dry-run (только проверка, без изменений)';
-$_['entry_convert_images_log']                    = 'Логгировать конвертацию';
-$_['button_convert_images_force']                 = 'Принудительно конвертировать все изображения';
-$_['text_confirm_convert_images']                 = 'Вы уверены? Все названия изображений будут переписаны в латиницу, ссылки в базе обновлены, кеш изображений очищен.';
-$_['text_convert_images_processing']              = 'Действие запускает массовую конвертацию имен файлов, обновление путей в базе и полную очистку кеша изображений.';
-$_['text_convert_images_done']                    = 'Конвертация завершена.';
-$_['text_convert_images_dry_run_done']            = 'Dry-run завершен. Изменения не применялись.';
-$_['text_convert_images_error']                   = 'Ошибка при запуске конвертации изображений.';
-$_['text_convert_images_progress_title']           = 'Прогресс конвертации изображений';
-$_['text_convert_images_progress_started']         = 'Начинаю конвертацию, ожидайте...';
+
+$_['text_image_sizes_product_pages']             = 'Карточка товара';
+$_['entry_image_main_product']                   = 'Основное Фото товара';
+$_['entry_image_additional']                     = 'Дополнительные фото';
+$_['entry_image_popup']                          = 'Фото Zoom/Popup';
+$_['entry_image_related']                        = 'Сопутствующие товары';
+
+$_['text_image_sizes_category_pages']            = 'Страницы категорий';
+$_['entry_image_main_category']                  = 'Основное Фото категории';
+$_['entry_image_subcategory_thumbs']             = 'Миниатюры подкатегорий';
+$_['entry_image_product_listings']               = 'Фото в списках товаров';
+
+$_['text_image_sizes_quickview_popup']           = 'Быстрый просмотр';
+$_['entry_image_quickview']                      = 'Фото в быстром просмотре';
+
+$_['text_image_sizes_comparison_pages']          = 'Страницы сравнения товаров';
+$_['entry_image_compare']                        = 'Фото сравнения';
+
+$_['text_image_sizes_wishlist_pages']            = 'Страницы избранного';
+$_['entry_image_wishlist']                       = 'Фото в избранном';
+
+$_['text_image_sizes_cart_page']                 = 'Страница корзины';
+$_['entry_image_cart']                           = 'Фото корзины';
+
+$_['text_image_sizes_contact_page']              = 'Страница контактов';
+$_['entry_image_store']                          = 'Фото магазина';
+
+// Image optimization and conversion
+$_['text_image_sizes_optimization']               	= 'Оптимизация изображений';
+$_['entry_oxyo_optimize_images']                 	= 'Оптимизировать загружаемые изображения';
+$_['entry_convert_images_dry_run']                	= 'Dry-run (только проверка, без изменений)';
+$_['entry_convert_images_log']                    	= 'Логгировать конвертацию';
+$_['text_convert_images_force']                 	= 'Принудительная конвертация изображений';
+$_['button_convert_images_force']                 	= 'Конвертировать все изображения';
+$_['text_confirm_convert_images']                 	= 'Вы уверены? Все названия изображений будут переписаны в латиницу, ссылки в базе обновлены, кеш изображений очищен.';
+$_['text_convert_images_processing']              	= 'Действие запускает массовую конвертацию имен файлов, обновление путей в базе и полную очистку кеша изображений.';
+$_['text_convert_images_done']                    	= 'Конвертация завершена.';
+$_['text_convert_images_dry_run_done']            	= 'Dry-run завершен. Изменения не применялись.';
+$_['text_convert_images_error']                   	= 'Ошибка при запуске конвертации изображений.';
+$_['text_convert_images_progress_title']           	= 'Прогресс конвертации изображений';
+$_['text_convert_images_progress_started']         	= 'Начинаю конвертацию, ожидайте...';
 $_['text_convert_images_progress_done_prefix']      = 'ГОТОВО:';
 $_['text_convert_images_progress_error_prefix']     = 'ОШИБКА:';
 $_['text_convert_images_progress_warn_prefix']      = 'ПРЕДУПРЕЖДЕНИЕ:';
@@ -386,42 +461,19 @@ $_['text_convert_images_result_db_updates']         = 'Обновлений в �
 $_['text_convert_images_result_cache_removed']      = 'Очищено кеша';
 $_['text_convert_images_result_errors']             = 'Ошибки';
 
-$_['text_image_sizes_product_pages']             = 'Карточка товара';
-$_['entry_image_main_product']                   = 'Основное изображение товара (Ш x В)';
-$_['entry_image_additional']                     = 'Дополнительные изображения (Ш x В)';
-$_['entry_image_popup']                          = 'Изображение Zoom/Popup (Ш x В)';
-$_['entry_image_related']                        = 'Сопутствующие товары (Ш x В)';
-
-$_['text_image_sizes_category_pages']            = 'Страницы категорий';
-$_['entry_image_main_category']                  = 'Основное изображение категории (Ш x В)';
-$_['entry_image_subcategory_thumbs']             = 'Миниатюры подкатегорий (Ш x В)';
-$_['entry_image_product_listings']               = 'Изображения в списках товаров (Ш x В)';
-
-$_['text_image_sizes_quickview_popup']           = 'Быстрый просмотр';
-$_['entry_image_quickview']                      = 'Изображение в быстром просмотре (Ш x В)';
-
-$_['text_image_sizes_comparison_pages']          = 'Страницы сравнения товаров';
-$_['entry_image_compare']                        = 'Изображение сравнения (Ш x В)';
-
-$_['text_image_sizes_wishlist_pages']            = 'Страницы избранного';
-$_['entry_image_wishlist']                       = 'Изображение в избранном (Ш x В)';
-
-$_['text_image_sizes_cart_page']                 = 'Страница корзины';
-$_['entry_image_cart']                           = 'Изображение корзины (Ш x В)';
-
-$_['text_image_sizes_contact_page']              = 'Страница контактов';
-$_['entry_image_store']                          = 'Изображение магазина (Ш x В)';
-
-
 
 /*** Tab Contact page settings ***/
 $_['text_contact_page']                 = 'Страница контактов';
 
+// Contact details
+$_['text_contact_contacts']             = 'Показывать на странице контактов';
+
+// Custom block
+$_['text_contact_custom_block']         = 'Пользовательский блок';
+$_['text_contact_custom_block_tooltip'] = 'Этот блок отображается на странице контактов.';
+
 // Contact form
 $_['text_contact_form']                 = 'Форма обратной связи';
-
-// Contact details
-$_['text_contact_contacts']             = 'Контакты на странице контактов';
 
 // Form
 $_['entry_form_status']                 = 'Статус формы обратной связи';
@@ -471,8 +523,6 @@ $_['text_footer_contacts']                    = 'Контакты в футер�
 // Footer settings
 $_['button_add_column']                   = 'Добавить колонку';
 $_['button_add_link']                     = 'Добавить ссылку';
-$_['button_remove']                       = 'Удалить';
-$_['entry_heading']                       = 'Заголовок';
 
 // Footer links section
 $_['text_footer_links']                   = 'Ссылки в футере';
@@ -498,61 +548,100 @@ $_['entry_footer_copyright']              = 'Текст копирайта';
 $_['help_footer_copyright']               = 'Используйте {year} для подстановки текущего года.';
 
 
+/*** Tab Notifications ***/
+// Common
+$_['text_notifications']                   = 'Уведомления';
+$_['text_alignment_left']                  = 'Слева';
+$_['text_alignment_center']                = 'По центру';
 
-/*** Tab Styles & Colors ***/
-// Main
-$_['entry_oxyo_styles_title']                   = 'Стили и цвета';
-$_['entry_oxyo_styles_general']                 = 'Общие';
-$_['entry_oxyo_styles_layout']                  = 'Макет';
-$_['entry_oxyo_styles_sticky_columns']          = 'Липкие колонки';
-$_['entry_oxyo_styles_widgets']                 = 'Заголовки виджетов';
-$_['entry_oxyo_styles_product_list']            = 'Стиль списка товаров';
-$_['entry_oxyo_styles_custom_colors']           = 'Пользовательская цветовая схема';
+// Mail logo
+$_['text_mail_logo']                       = 'Логотип в письмах';
+$_['text_mail_logo_tooltip']               = 'Этот логотип будет использоваться во всех письмах, отправляемых магазином. Если не задан — используется логотип магазина.';
 
-// General
-$_['entry_oxyo_styles_cart_icon']               = 'Иконка корзины';
+// Top line promotion
+$_['text_top_line_promo']                  = 'Промо-сообщение верхней линии';
+$_['text_top_promo_status_tooltip']        = 'Уведомление верхней линии выводит текстовое сообщение в верхней части хедера';
+$_['text_top_promo_width']                 = 'Ширина';
+$_['text_top_promo_close']                 = 'Кнопка закрытия';
+$_['text_top_promo_close_tooltip']         = 'Если включено, к сообщению добавляется кнопка закрытия; при клике cookie скрывает сообщение для этого пользователя на 30 дней';
+$_['text_top_promo_align']                 = 'Выравнивание текста';
+$_['text_top_promo_text']                  = 'Текст промо';
 
-// Layout
-$_['entry_oxyo_styles_layout_style']            = 'Тип макета';
-$_['text_oxyo_styles_layout_full']              = 'На всю ширину';
-$_['text_oxyo_styles_layout_boxed']             = 'Фиксированная ширина';
+// Cookie information bar
+$_['text_cookie_bar']                      = 'Панель cookie';
+$_['text_cookie_bar_status']               = 'Статус панели cookie';
+$_['text_cookie_bar_url']                  = 'Ссылка «Подробнее»';
+$_['text_cookie_bar_url_tooltip']          = 'Адрес ссылки «Подробнее». Оставьте пустым, чтобы отключить ссылку';
 
-$_['entry_oxyo_styles_content_width']           = 'Ширина контента';
-$_['text_oxyo_styles_content_narrow']           = 'Узкая (1060px)';
-$_['text_oxyo_styles_content_normal']           = 'Обычная (1170px)';
-$_['text_oxyo_styles_content_wide']             = 'Широкая (1280px)';
+// Popup notification
+$_['text_popup_note']                      = 'Всплывающее уведомление';
+$_['text_popup_note_status']               = 'Статус всплывающего уведомления';
+$_['text_popup_note_once']                 = 'Показывать один раз';
+$_['text_popup_note_once_tooltip']         = 'Если включено, cookie на 30 дней предотвращает повторный показ уведомления посетителю';
+$_['text_popup_note_home']                 = 'Только на главной странице';
+$_['text_popup_note_delay']                = 'Задержка появления';
+$_['text_popup_note_delay_tooltip']        = 'Задержка в миллисекундах до открытия попапа. Например, 5000 — попап откроется через 5 секунд. 0 — показывать сразу после загрузки страницы.';
+$_['text_popup_note_size']                 = 'Размер попапа';
+$_['text_popup_note_m']                    = 'Мобильные устройства';
+$_['text_popup_note_m_tooltip']            = 'Включить или отключить показ попапа посетителям с мобильных устройств';
+$_['text_popup_note_img']                  = 'Изображение';
+$_['text_popup_note_img_tooltip']          = 'Если изображение задано, оно выводится слева в окне попапа';
+$_['text_popup_note_title']                = 'Заголовок';
+$_['text_popup_note_block']                = 'Содержимое попапа';
+$_['text_popup_note_block_tooltip']        = 'Используйте шорткод {signup}, чтобы добавить поле подписки на рассылку';
 
-// Sticky columns
-$_['text_oxyo_styles_sticky_columns_help']      = 'Липкие колонки остаются в области видимости при прокрутке страницы';
 
-$_['entry_oxyo_styles_sticky_offset']           = 'Верхний отступ липких колонок';
-$_['text_oxyo_styles_sticky_offset_help']       = 'Используйте отступ, если включён липкий хедер, чтобы избежать наложения. Значение указывается в пикселях';
+/*** Tab Layout ***/
+$_['entry_oxyo_layout_title']                  	= 'Макет и сетка';
 
-// Widget titles
-$_['entry_oxyo_styles_widget_heading']          = 'Стиль заголовков виджетов';
-$_['text_oxyo_styles_widget_style_1']           = 'Стиль 1 — Крестовой разделитель';
-$_['text_oxyo_styles_widget_style_2']           = 'Стиль 2 — Линейный разделитель';
-$_['text_oxyo_styles_widget_style_3']           = 'Стиль 3 — Заголовок с рамкой';
+// General layout settings
+$_['entry_oxyo_layout_general']                	= 'Общие';
+$_['entry_oxyo_layout_cart_icon']              	= 'Иконка корзины';
+
+// Layout settings
+$_['entry_oxyo_layout_layout']                 	= 'Макет';
+$_['entry_oxyo_layout_layout_style']           	= 'Тип макета';
+
+// Columns settings
+$_['entry_oxyo_layout_sticky_columns']         	= 'Липкие колонки';
+$_['text_oxyo_layout_sticky_columns_help']      = 'Липкие колонки остаются в области видимости при прокрутке страницы';
+$_['entry_oxyo_layout_sticky_offset']           = 'Верхний отступ липких колонок';
+
+// Widget settings
+$_['entry_oxyo_layout_widget_heading']          = 'Стиль заголовков виджетов';
+$_['text_oxyo_layout_widget_style_1']           = 'Стиль 1 — Крестовой разделитель';
+$_['text_oxyo_layout_widget_style_2']           = 'Стиль 2 — Линейный разделитель';
+$_['text_oxyo_layout_widget_style_3']           = 'Стиль 3 — Заголовок с рамкой';
 
 // Product listing
-$_['entry_oxyo_styles_product_style']           = 'Стиль отображения товаров';
-$_['text_oxyo_styles_product_style_help']       = 'Выберите стиль отображения товаров во всём магазине (категории, акции, похожие товары и т.д.)';
-$_['text_oxyo_styles_product_style_1']          = 'Стиль 1 — По умолчанию';
-$_['text_oxyo_styles_product_style_2']          = 'Стиль 2 — Кнопки появляются при наведении';
-$_['text_oxyo_styles_product_style_3']          = 'Стиль 3 — Тёмный оверлей изображения';
-$_['text_oxyo_styles_product_style_4']          = 'Стиль 4 — Тёмный оверлей (вариант 2)';
-$_['text_oxyo_styles_product_style_5']          = 'Стиль 5 — Выравнивание по центру';
-$_['text_oxyo_styles_product_style_6']          = 'Стиль 6 — По центру с кнопкой';
+$_['entry_oxyo_layout_product_list']           = 'Стиль отображения товаров';
+$_['text_oxyo_layout_product_style_help']       = 'Выберите стиль отображения товаров во всём магазине (категории, акции, похожие товары и т.д.)';
+$_['text_oxyo_layout_product_style_1']          = 'Стиль 1 — По умолчанию';
+$_['text_oxyo_layout_product_style_2']          = 'Стиль 2 — Кнопки появляются при наведении';
+$_['text_oxyo_layout_product_style_3']          = 'Стиль 3 — Тёмный оверлей изображения';
+$_['text_oxyo_layout_product_style_4']          = 'Стиль 4 — Тёмный оверлей (вариант 2)';
+$_['text_oxyo_layout_product_style_5']          = 'Стиль 5 — Выравнивание по центру';
+$_['text_oxyo_layout_product_style_6']          = 'Стиль 6 — По центру с кнопкой';
 
-// Toggles
-$_['entry_oxyo_styles_swap_image']              = 'Смена изображения при наведении';
-$_['text_oxyo_styles_swap_image_help']          = 'Показывать первое дополнительное изображение при наведении на товар';
-$_['entry_oxyo_styles_cut_names']               = 'Обрезать названия товаров';
-$_['text_oxyo_styles_cut_names_help']           = 'Ограничивать название товара одной строкой (только с помощью CSS)';
-$_['entry_oxyo_styles_items_mobile']            = 'Минимум товаров в ряду';
-$_['text_oxyo_styles_items_mobile_help']        = 'Минимальное количество товаров в одном ряду на мобильных устройствах (<768px)';
-$_['text_oxyo_styles_one_item']                 = '1 товар';
-$_['text_oxyo_styles_two_items']                = '2 товара';
+$_['entry_oxyo_layout_content_width']          	= 'Ширина контента';
+$_['text_oxyo_layout_layout_full']      		= 'На всю ширину';
+$_['text_oxyo_layout_layout_boxed']     		= 'Фиксированная ширина';
+$_['text_oxyo_layout_content_narrow']			= 'Узкая (1060px)';
+$_['text_oxyo_layout_content_normal']			= 'Обычная (1170px)';
+$_['text_oxyo_layout_content_wide']				= 'Широкая (1280px)';
+$_['entry_oxyo_layout_widgets']                	= 'Виджеты';
+
+$_['entry_oxyo_layout_thumb_swap']              = 'Переключение миниатюр';
+$_['text_oxyo_layout_swap_image_help']      	= 'Включите, чтобы при наведении на миниатюру товара менялось главное изображение';
+$_['entry_oxyo_layout_cut_names']              	= 'Обрезка названий';
+$_['text_oxyo_layout_cut_names_help']          	= 'Включите, чтобы длинные названия товаров обрезались';
+$_['entry_oxyo_layout_items_mobile']           	= 'Элементы на мобильных устройствах';
+$_['text_oxyo_layout_items_mobile_help']      	= 'Выберите количество элементов, отображаемых на мобильных устройствах';
+$_['text_oxyo_layout_one_item']               	= 'Один элемент';
+$_['text_oxyo_layout_two_items']              	= 'Два элемента';
+
+
+/*** Tab Styles & Colors ***/
 
 // Custom colors
 $_['entry_oxyo_bg_color']                       = 'Цвет фона';
@@ -596,6 +685,8 @@ $_['text_oxyo_img_att_scroll']                  = 'Прокрутка';
 $_['text_oxyo_img_att_local']                   = 'Локально';
 $_['text_oxyo_img_att_fixed']                   = 'Фиксировано';
 
+$_['entry_oxyo_styles_title']                   = 'Стили и цвета';
+$_['entry_oxyo_styles_custom_colors']           = 'Пользовательская цветовая схема';
 $_['entry_oxyo_styles_override_colors']         = 'Переопределить стандартные цвета';
 
 // Subtitles
@@ -622,6 +713,22 @@ $_['entry_oxyo_content_price_color']                 = 'Цвет цены';
 // Product colors
 $_['entry_oxyo_product_tab_bg_color']               = 'Цвет фона табов';
 
+// Search field
+$_['entry_oxyo_search_scheme']                      = 'Цветовая схема поля поиска';
+$_['text_oxyo_search_scheme_help']                  = 'Используется при использовании хедера 6';
+
+// Product badges
+$_['entry_oxyo_salebadge_bg']                       = 'Фон метки «Акция»';
+$_['entry_oxyo_salebadge_color']                    = 'Цвет текста метки «Акция»';
+$_['entry_oxyo_newbadge_bg']                        = 'Фон метки «Новинка»';
+$_['entry_oxyo_newbadge_color']                     = 'Цвет текста метки «Новинка»';
+$_['text_oxyo_badge_help']                          = 'На товарах в списках товаров и на страницах товаров';
+
+// Vertical menu
+$_['entry_oxyo_vertical_menu_bg']                   = 'Фон вертикального меню';
+$_['entry_oxyo_vertical_menu_bg_hover']             = 'Фон вертикального меню при наведении';
+$_['text_oxyo_vertical_menu_help']                  = 'Используется в модулях вертикального мега-меню и при использовании альтернативного хедера 5';
+
 // Buttons colors
 $_['entry_oxyo_button_default']                 = 'Кнопка по умолчанию';
 $_['entry_oxyo_button_action']                  = 'Кнопка действия';
@@ -636,6 +743,71 @@ $_['text_typography']                   = 'Шрифты';
 $_['text_override_default_font']        = 'Переопределить стандартные шрифты';
 $_['text_google_font_list']             = 'Список шрифтов Google';
 
+// Google Font List
+$_['entry_oxyo_font_import']            = 'Импорт шрифта';
+$_['text_oxyo_font_import_help']        = 'Например: Roboto:400,600';
+$_['entry_oxyo_font_name']              = 'Название шрифта';
+$_['text_oxyo_font_name_help']          = "Например: 'Roboto', sans-serif";
+$_['text_oxyo_font_list_help']          = 'После добавления новых шрифтов сохраните настройки, прежде чем использовать их в настройках шрифтов';
+
+// Sections
+$_['text_oxyo_font_settings']           = 'Настройки шрифтов';
+$_['text_oxyo_general']                 = 'Основные';
+$_['text_oxyo_headings']                = 'Заголовки';
+$_['text_oxyo_page_titles']             = 'Заголовки страниц / H1';
+$_['text_oxyo_widgets_titles']          = 'Заголовки виджетов / модулей';
+$_['text_oxyo_menu_in_header']          = 'Главное меню в шапке';
+$_['text_oxyo_font_size_adjustment']    = 'Корректировка размера шрифта';
+
+// Common labels
+$_['entry_oxyo_font_family']            = 'Семейство шрифтов';
+$_['entry_oxyo_font_size']              = 'Размер шрифта';
+$_['entry_oxyo_font_weight']            = 'Насыщенность шрифта';
+$_['entry_oxyo_text_transform']         = 'Преобразование текста';
+$_['entry_oxyo_letter_spacing']         = 'Межбуквенный интервал';
+$_['text_oxyo_system_fonts']            = 'Системные шрифты';
+$_['text_oxyo_google_webfonts']         = 'Веб-шрифты Google';
+$_['text_oxyo_none']                    = 'Нет';
+$_['text_oxyo_uppercase']               = 'Прописные';
+$_['text_oxyo_lowercase']               = 'Строчные';
+$_['text_oxyo_capitalize']              = 'С заглавной буквы';
+
+// General
+$_['entry_oxyo_body_font']                  = 'Основной шрифт';
+$_['entry_oxyo_keep_italics']               = 'Сохранять курсив';
+$_['text_oxyo_keep_italics_help']           = 'Отключите, если ваш шрифт не поддерживает курсив или выглядит в нём плохо';
+$_['entry_oxyo_bold_font_weight']           = 'Насыщенность полужирного';
+$_['text_oxyo_bold_font_weight_help']       = 'Выберите насыщенность шрифта по умолчанию для полужирного текста';
+$_['entry_oxyo_contrast_font']              = 'Контрастный шрифт';
+$_['text_oxyo_contrast_font_help']          = 'Контрастный шрифт используется в названиях товаров, некоторых виджетах и т.д.';
+
+// Font size adjustment
+$_['entry_oxyo_body_font_size_16']          = 'Увеличенный размер шрифта (16px)';
+$_['entry_oxyo_body_font_size_15']          = 'Большой размер шрифта (15px)';
+$_['entry_oxyo_body_font_size_14']          = 'Обычный размер шрифта (14px)';
+$_['entry_oxyo_body_font_size_13']          = 'Малый размер шрифта (13px)';
+$_['entry_oxyo_body_font_size_12']          = 'Крошечный размер шрифта (12px)';
+$_['text_oxyo_font_size_adjust_help']       = 'Используйте для корректировки, если шрифт выглядит крупнее или мельче, чем нужно';
+
+// Headings
+$_['entry_oxyo_headings_font']              = 'Шрифт заголовков';
+$_['entry_oxyo_headings_font_weight']       = 'Насыщенность шрифта заголовков';
+$_['entry_oxyo_headings_size_sm']           = 'Размер малых заголовков';
+$_['entry_oxyo_headings_size_lg']           = 'Размер крупных заголовков';
+
+// Page titles / H1
+$_['entry_oxyo_inline_titles']              = 'Встроенные заголовки';
+$_['text_oxyo_inline_titles_help']          = 'Встроенные заголовки — это заголовки страниц, которые не перенесены в хлебные крошки';
+$_['entry_oxyo_titles_breadcrumb']          = 'Заголовки внутри хлебных крошек';
+
+// Widgets titles
+$_['entry_oxyo_widgets_content']            = 'Виджеты в контенте';
+$_['text_oxyo_widgets_content_help']        = 'Виджеты, размещённые вне областей колонок';
+$_['entry_oxyo_widgets_column']             = 'Виджеты в колонках';
+
+// Main menu
+$_['entry_oxyo_main_menu']                  = 'Главное меню';
+
 
 /*** Dadata Integration ***/
 $_['text_dadata']                       = 'Интеграция Dadata';
@@ -643,4 +815,3 @@ $_['text_dadata_account']               = 'Аккаунт';
 $_['text_dadata_email']                 = 'Email';
 $_['text_dadata_api_key']               = 'API ключ';
 $_['text_dadata_secret_key']            = 'Секретный ключ';
-$_['text_callback_popup']               = 'Всплывающее окно обратного звонка';

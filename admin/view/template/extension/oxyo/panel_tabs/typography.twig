@@ -1,58 +1,99 @@
-<legend>{{ text_typography }}</legend>
+<h2>{{ text_typography }}</h2>
 
-<div class="form-field new-form-group radio-switcher">
-	<p class="radio-switcher-title">
-        <span class="title">{{text_override_default_font}}</span>
-    </p>
-	<div class="form-radio-switcher-wrapper">
-		<label class="label-switcher label-switcher-pre" for="oxyo_typo_status_0">{{ text_off }}</label>
-		<div class="form-radio form-radio-inline form-radio-switcher">
-            <input type="radio" name="settings[oxyo][oxyo_typo_status]" value="0" {% if oxyo_typo_status == '0' %} checked="checked" {% endif %} id="oxyo_typo_status_0" />
-            <input type="radio" name="settings[oxyo][oxyo_typo_status]" value="1" {% if oxyo_typo_status == '1' %} checked="checked" {% endif %} id="oxyo_typo_status_1" />
-		</div>
-		<label class="label-switcher label-switcher-post" for="oxyo_typo_status_1">{{ text_on }}</label>
+<div class='form-field new-form-group radio-switcher'>
+	<p class='radio-switcher-title'>
+		<span class='title'>{{ text_override_default_font }}</span>
+	</p>
+	<input type='hidden' name='settings[oxyo][oxyo_typo_status]' value='0'>
+	<div class='form-check form-switch d-flex align-items-center gap-3 ps-0'>
+		<input
+			type='checkbox'
+			name='settings[oxyo][oxyo_typo_status]'
+			value='1'
+			id='oxyo_typo_status_1'
+			class='form-check-input'
+			{% if oxyo_typo_status == '1' %}
+				checked
+			{% endif %}
+		>
+		<label class='form-check-label' for='oxyo_typo_status_1'>
+			<span class='xd-switch-on'>{{ text_enabled }}</span>
+			<span class='xd-switch-off'>{{ text_disabled }}</span>
+		</label>
 	</div>
 </div>
 
-<div id="oxyo_typo_holder" {% if oxyo_typo_status %} style="display:block" {% else %} style="display:none" {% endif %}>
-	<legend class="sub">{{ text_google_font_list }}</legend>
+<div
+	id='oxyo_typo_holder'
+	{% if oxyo_typo_status %}
+		style='display:block'
+	{% else %}
+		style='display:none'
+	{% endif %}
+>
+	<h3>{{ text_google_font_list }}</h3>
 
-	<div class="col-sm-offset-2" style="margin-bottom:10px;">
-		<div class="bs-callout bs-callout-info bs-callout-sm">
-			When you add new fonts to the list, please save the module before you can start using them in the font settings
+	<div class='col-sm-offset-2' style='margin-bottom:10px;'>
+		<div class='bs-callout bs-callout-info bs-callout-sm'>
+			{{ text_oxyo_font_list_help }}
 		</div>
 	</div>
-	<div class="row">
-		<div class="col-sm-2"></div>
-		<div class="col-sm-10">
-			<table id="fonts" class="table table-clean">
+	<div class='row'>
+		<div class='col-sm-8 offset-sm-2'>
+			<table id='fonts' class='table table-clean'>
 				<thead>
 					<tr>
-						<td width="49%">
-							<span data-toggle="tooltip" title="For example: Roboto:400,600">Font Import</span>
+						<td width='49%'>
+							<span class='title'>{{ entry_oxyo_font_import }}</span>
+							<i
+								class='bi bi-question-circle-fill'
+								data-toggle='tooltip'
+								title='{{ text_oxyo_font_import_help }}'
+							></i>
 						</td>
-						<td width="49%">
-							<span data-toggle="tooltip" title="For example: 'Roboto', sans-serif">Font Name</span>
+						<td width='49%'>
+							<span class='title'>{{ entry_oxyo_font_name }}</span>
+							<i
+								class='bi bi-question-circle-fill'
+								data-toggle='tooltip'
+								title='{{ text_oxyo_font_name_help }}'
+							></i>
 						</td>
-						<td width="2%"></td>
+						<td width='2%'></td>
 					</tr>
 				</thead>
 				<tbody>
 					{% set font_row = 1 %}
 					{% if oxyo_fonts is defined %}
 						{% for oxyo_font in oxyo_fonts %}
-							<tr id="font-row{{ font_row }}">
-								<td class="first">
-									<div style="margin-bottom:5px;">
-										<input type="text" class="form-control" name="settings[oxyo][oxyo_fonts][{{ font_row }}][import]" value="{{ oxyo_font.import ? oxyo_font.import }}"/>
+							<tr id='font-row{{ font_row }}'>
+								<td class='first'>
+									<div style='margin-bottom:5px;'>
+										<input
+											type='text'
+											class='form-control'
+											name='settings[oxyo][oxyo_fonts][{{ font_row }}][import]'
+											value='{{ oxyo_font.import ? oxyo_font.import }}'
+										>
 									</div>
 								</td>
-								<td class="first">
-									<input type="text" class="form-control" name="settings[oxyo][oxyo_fonts][{{ font_row }}][name]" value="{{ oxyo_font.name ? oxyo_font.name }}"/>
+								<td class='first'>
+									<input
+										type='text'
+										class='form-control'
+										name='settings[oxyo][oxyo_fonts][{{ font_row }}][name]'
+										value='{{ oxyo_font.name ? oxyo_font.name }}'
+									>
 								</td>
-								<td class="text-end">
-									<button type="button" onclick="$('#font-row{{ font_row }}').remove();" data-toggle="tooltip" title="{{ button_remove }}" class="btn btn-danger">
-										<i class="fa fa-minus-circle"></i>
+								<td class='text-end'>
+									<button
+										type='button'
+										onclick="$('#font-row{{ font_row }}').remove();"
+										data-toggle='tooltip'
+										title='{{ button_remove }}'
+										class='btn btn-danger'
+									>
+										<i class='fa fa-minus-circle'></i>
 									</button>
 								</td>
 							</tr>
@@ -62,10 +103,16 @@
 				</tbody>
 				<tfoot>
 					<tr>
-						<td colspan="2"></td>
-						<td class="text-end">
-							<button type="button" onclick="addFontRow();" data-toggle="tooltip" title="{{ button_add }}" class="btn btn-primary">
-								<i class="fa fa-plus-circle"></i>
+						<td colspan='2'></td>
+						<td class='text-end'>
+							<button
+								type='button'
+								onclick='addFontRow();'
+								data-toggle='tooltip'
+								title='{{ button_add }}'
+								class='btn btn-primary'
+							>
+								<i class='fa fa-plus-circle'></i>
 							</button>
 						</td>
 					</tr>
@@ -74,375 +121,814 @@
 		</div>
 	</div>
 
-	<legend>Font settings</legend>
-	<legend class="sub">General</legend>
+	<h2>{{ text_oxyo_font_settings }}</h2>
+	<h3>{{ text_oxyo_general }}</h3>
 
-	<div class="form-group">
-		<label class="col-sm-2 control-label">Body font</label>
-		<div class="col-sm-10">
-			<select name="settings[oxyo][body_font_fam]" class="form-control">
-				<option disabled style="font-weight:bold">System Fonts</option>
+	<div class='row mb-3'>
+		<label class='col-sm-4 col-form-label'>
+			<span>{{ entry_oxyo_body_font }}</span>
+		</label>
+		<div class='col-sm-8'>
+			<select name='settings[oxyo][body_font_fam]' class='form-control'>
+				<option disabled style='font-weight:bold'>{{ text_oxyo_system_fonts }}</option>
 				{% for key, system_font in system_fonts %}
-					<option value="{{ key }}" {% if body_font_fam == key %} selected="selected" {% endif %}>
-						{{ system_font }}</option>
+					<option
+						value='{{ key }}'
+						{% if body_font_fam == key %}
+							selected='selected'
+						{% endif %}
+					>
+						{{ system_font }}
+					</option>
 				{% endfor %}
-				<option disabled style="font-weight:bold">Google Webfonts</option>
+				<option disabled style='font-weight:bold'>{{ text_oxyo_google_webfonts }}</option>
 				{% for oxyo_font in oxyo_fonts %}
-					<option value="{{ oxyo_font.name }}" {% if body_font_fam == oxyo_font.name %} selected="selected" {% endif %}>{{ oxyo_font.name }}</option>
+					<option
+						value='{{ oxyo_font.name }}'
+						{% if body_font_fam == oxyo_font.name %}
+							selected='selected'
+						{% endif %}
+					>
+						{{ oxyo_font.name }}
+					</option>
 				{% endfor %}
 			</select>
 		</div>
 	</div>
 
-	<div class="form-group">
-		<label class="col-sm-2 control-label">
-			<span data-toggle="tooltip" title="Disable if your custom font dont support, or looks bad in italic">Keep italics</span>
+	<div class='row mb-3'>
+		<label class='col-sm-4 col-form-label'>
+			<span class='title'>{{ entry_oxyo_keep_italics }}</span>
+			<i
+				class='bi bi-question-circle-fill'
+				data-toggle='tooltip'
+				title='{{ text_oxyo_keep_italics_help }}'
+			></i>
 		</label>
-		<div class="col-sm-10 toggle-btn">
-			<label><input type="radio" name="settings[oxyo][body_font_italic_status]" value="0" {% if body_font_italic_status == '0' %} checked="checked" {% endif %}/><span>Disabled</span>
-			</label>
-			<label><input type="radio" name="settings[oxyo][body_font_italic_status]" value="1" {% if body_font_italic_status == '1' %} checked="checked" {% endif %}/><span>Enabled</span>
-			</label>
+		<div class='col-sm-8'>
+			<input type='hidden' name='settings[oxyo][body_font_italic_status]' value='0'>
+			<div class='form-check form-switch d-flex align-items-center gap-2 ps-0'>
+				<input
+					type='checkbox'
+					name='settings[oxyo][body_font_italic_status]'
+					value='1'
+					id='typography_body_font_italic_status_1'
+					class='form-check-input'
+					{% if body_font_italic_status == '1' %}
+						checked
+					{% endif %}
+				>
+				<label class='form-check-label' for='typography_body_font_italic_status_1'>
+					<span class='xd-switch-on'>{{ text_enabled }}</span>
+					<span class='xd-switch-off'>{{ text_disabled }}</span>
+				</label>
+			</div>
 		</div>
 	</div>
 
-	<div class="form-group">
-		<label class="col-sm-2 control-label">
-			<span data-toggle="tooltip" title="Select default font weight for bold text">Bold font weight</span>
+	<div class='row mb-3'>
+		<label class='col-sm-4 col-form-label'>
+			<span class='title'>{{ entry_oxyo_bold_font_weight }}</span>
+			<i
+				class='bi bi-question-circle-fill'
+				data-toggle='tooltip'
+				title='{{ text_oxyo_bold_font_weight_help }}'
+			></i>
 		</label>
-		<div class="col-sm-10 form-inline">
-			<input class="form-control" style="width:160px" name="settings[oxyo][body_font_bold_weight]" value="{{ body_font_bold_weight ? body_font_bold_weight : '600' }}"/>
+		<div class='col-sm-8 form-inline'>
+			<input
+				class='form-control'
+				style='width:160px'
+				name='settings[oxyo][body_font_bold_weight]'
+				value="{{ body_font_bold_weight ? body_font_bold_weight : '600' }}"
+			>
 		</div>
 	</div>
 
-	<div class="form-group">
-		<label class="col-sm-2 control-label">
-			<span data-toggle="tooltip" title="Contrast font is used on item names, in some widgets etc.">Contrast font</span>
+	<div class='row mb-3'>
+		<label class='col-sm-4 col-form-label'>
+			<span class='title'>{{ entry_oxyo_contrast_font }}</span>
+			<i
+				class='bi bi-question-circle-fill'
+				data-toggle='tooltip'
+				title='{{ text_oxyo_contrast_font_help }}'
+			></i>
 		</label>
-		<div class="col-sm-10">
-			<select name="settings[oxyo][contrast_font_fam]" class="form-control">
-				<option disabled style="font-weight:bold">System Fonts</option>
+		<div class='col-sm-8'>
+			<select name='settings[oxyo][contrast_font_fam]' class='form-control'>
+				<option disabled style='font-weight:bold'>{{ text_oxyo_system_fonts }}</option>
 				{% for key, system_font in system_fonts %}
-					<option value="{{ key }}" {% if contrast_font_fam == key %} selected="selected" {% endif %}>
-						{{ system_font }}</option>
+					<option
+						value='{{ key }}'
+						{% if contrast_font_fam == key %}
+							selected='selected'
+						{% endif %}
+					>
+						{{ system_font }}
+					</option>
 				{% endfor %}
-				<option disabled style="font-weight:bold">Google Webfonts</option>
+				<option disabled style='font-weight:bold'>{{ text_oxyo_google_webfonts }}</option>
 				{% for oxyo_font in oxyo_fonts %}
-					<option value="{{ oxyo_font.name }}" {% if contrast_font_fam == oxyo_font.name %} selected="selected" {% endif %}>{{ oxyo_font.name }}</option>
+					<option
+						value='{{ oxyo_font.name }}'
+						{% if contrast_font_fam == oxyo_font.name %}
+							selected='selected'
+						{% endif %}
+					>
+						{{ oxyo_font.name }}
+					</option>
 				{% endfor %}
 			</select>
 		</div>
 	</div>
 
-	<legend class="sub">Font size adjustment</legend>
-	<div class="form-group">
-		<label class="col-sm-2 control-label">
-			<span data-toggle="tooltip" title="Use this to adjust if your font looks bigger or smaller than desirably">Larger font size (16px)</span>
+	<h3>{{ text_oxyo_font_size_adjustment }}</h3>
+	<div class='row mb-3'>
+		<label class='col-sm-4 col-form-label'>
+			<span class='title'>{{ entry_oxyo_body_font_size_16 }}</span>
+			<i
+				class='bi bi-question-circle-fill'
+				data-toggle='tooltip'
+				title='{{ text_oxyo_font_size_adjust_help }}'
+			></i>
 		</label>
-		<div class="col-sm-10 form-inline">
-			<input class="form-control" style="width:160px" name="settings[oxyo][body_font_size_16]" value="{{ body_font_size_16 ? body_font_size_16 : '16px' }}"/>
+		<div class='col-sm-8 form-inline'>
+			<input
+				class='form-control'
+				style='width:160px'
+				name='settings[oxyo][body_font_size_16]'
+				value="{{ body_font_size_16 ? body_font_size_16 : '16px' }}"
+			>
 		</div>
 	</div>
 
-	<div class="form-group">
-		<label class="col-sm-2 control-label">
-			<span data-toggle="tooltip" title="Use this to adjust if your font looks bigger or smaller than desirably">Large font size (15px)</span>
+	<div class='row mb-3'>
+		<label class='col-sm-4 col-form-label'>
+			<span class='title'>{{ entry_oxyo_body_font_size_15 }}</span>
+			<i
+				class='bi bi-question-circle-fill'
+				data-toggle='tooltip'
+				title='{{ text_oxyo_font_size_adjust_help }}'
+			></i>
 		</label>
-		<div class="col-sm-10 form-inline">
-			<input class="form-control" style="width:160px" name="settings[oxyo][body_font_size_15]" value="{{ body_font_size_15 ? body_font_size_15 : '15px' }}"/>
+		<div class='col-sm-8 form-inline'>
+			<input
+				class='form-control'
+				style='width:160px'
+				name='settings[oxyo][body_font_size_15]'
+				value="{{ body_font_size_15 ? body_font_size_15 : '15px' }}"
+			>
 		</div>
 	</div>
 
-	<div class="form-group">
-		<label class="col-sm-2 control-label">
-			<span data-toggle="tooltip" title="Use this to adjust if your font looks bigger or smaller than desirably">Normal font size (14px)</span>
+	<div class='row mb-3'>
+		<label class='col-sm-4 col-form-label'>
+			<span class='title'>{{ entry_oxyo_body_font_size_14 }}</span>
+			<i
+				class='bi bi-question-circle-fill'
+				data-toggle='tooltip'
+				title='{{ text_oxyo_font_size_adjust_help }}'
+			></i>
 		</label>
-		<div class="col-sm-10 form-inline">
-			<input class="form-control" style="width:160px" name="settings[oxyo][body_font_size_14]" value="{{ body_font_size_14 ? body_font_size_14 : '14px' }}"/>
+		<div class='col-sm-8 form-inline'>
+			<input
+				class='form-control'
+				style='width:160px'
+				name='settings[oxyo][body_font_size_14]'
+				value="{{ body_font_size_14 ? body_font_size_14 : '14px' }}"
+			>
 		</div>
 	</div>
 
-	<div class="form-group">
-		<label class="col-sm-2 control-label">
-			<span data-toggle="tooltip" title="Use this to adjust if your font looks bigger or smaller than desirably">Small font size (13px)</span>
+	<div class='row mb-3'>
+		<label class='col-sm-4 col-form-label'>
+			<span class='title'>{{ entry_oxyo_body_font_size_13 }}</span>
+			<i
+				class='bi bi-question-circle-fill'
+				data-toggle='tooltip'
+				title='{{ text_oxyo_font_size_adjust_help }}'
+			></i>
 		</label>
-		<div class="col-sm-10 form-inline">
-			<input class="form-control" style="width:160px" name="settings[oxyo][body_font_size_13]" value="{{ body_font_size_13 ? body_font_size_13 : '13px' }}"/>
+		<div class='col-sm-8 form-inline'>
+			<input
+				class='form-control'
+				style='width:160px'
+				name='settings[oxyo][body_font_size_13]'
+				value="{{ body_font_size_13 ? body_font_size_13 : '13px' }}"
+			>
 		</div>
 	</div>
 
-	<div class="form-group">
-		<label class="col-sm-2 control-label">
-			<span data-toggle="tooltip" title="Use this to adjust if your font looks bigger or smaller than desirably">Tiny font size (12px)</span>
+	<div class='row mb-3'>
+		<label class='col-sm-4 col-form-label'>
+			<span class='title'>{{ entry_oxyo_body_font_size_12 }}</span>
+			<i
+				class='bi bi-question-circle-fill'
+				data-toggle='tooltip'
+				title='{{ text_oxyo_font_size_adjust_help }}'
+			></i>
 		</label>
-		<div class="col-sm-10 form-inline">
-			<input class="form-control" style="width:160px" name="settings[oxyo][body_font_size_12]" value="{{ body_font_size_12 ? body_font_size_12 : '12px' }}"/>
+		<div class='col-sm-8 form-inline'>
+			<input
+				class='form-control'
+				style='width:160px'
+				name='settings[oxyo][body_font_size_12]'
+				value="{{ body_font_size_12 ? body_font_size_12 : '12px' }}"
+			>
 		</div>
 	</div>
 
-	<legend class="sub">Headings</legend>
+	<h3>{{ text_oxyo_headings }}</h3>
 
-	<div class="form-group">
-		<label class="col-sm-2 control-label">Headings font</label>
-		<div class="col-sm-10">
-			<select name="settings[oxyo][headings_fam]" class="form-control">
-				<option disabled style="font-weight:bold">System Fonts</option>
+	<div class='row mb-3'>
+		<label class='col-sm-4 col-form-label'>
+			<span>{{ entry_oxyo_headings_font }}</span>
+		</label>
+		<div class='col-sm-8'>
+			<select name='settings[oxyo][headings_fam]' class='form-control'>
+				<option disabled style='font-weight:bold'>{{ text_oxyo_system_fonts }}</option>
 				{% for key, system_font in system_fonts %}
-					<option value="{{ key }}" {% if headings_fam == key %} selected="selected" {% endif %}>
-						{{ system_font }}</option>
+					<option
+						value='{{ key }}'
+						{% if headings_fam == key %}
+							selected='selected'
+						{% endif %}
+					>
+						{{ system_font }}
+					</option>
 				{% endfor %}
-				<option disabled style="font-weight:bold">Google Webfonts</option>
+				<option disabled style='font-weight:bold'>{{ text_oxyo_google_webfonts }}</option>
 				{% for oxyo_font in oxyo_fonts %}
-					<option value="{{ oxyo_font.name }}" {% if headings_fam == oxyo_font.name %} selected="selected" {% endif %}>{{ oxyo_font.name }}</option>
+					<option
+						value='{{ oxyo_font.name }}'
+						{% if headings_fam == oxyo_font.name %}
+							selected='selected'
+						{% endif %}
+					>
+						{{ oxyo_font.name }}
+					</option>
 				{% endfor %}
 			</select>
 		</div>
 	</div>
 
-	<div class="form-group">
-		<label class="col-sm-2 control-label">Headings font weight</label>
-		<div class="col-sm-10 form-inline">
-			<input class="form-control" style="width:160px" name="settings[oxyo][headings_weight]" value="{{ headings_weight ? headings_weight : '600' }}"/>
-		</div>
-	</div>
-
-	<div class="form-group">
-		<label class="col-sm-2 control-label">Smaller headings size</label>
-		<div class="col-sm-10 form-inline">
-			<input class="form-control" style="width:160px" name="settings[oxyo][headings_size_sm]" value="{{ headings_size_sm ? headings_size_sm : '20px' }}"/>
-		</div>
-	</div>
-
-	<div class="form-group">
-		<label class="col-sm-2 control-label">Largeer headings size</label>
-		<div class="col-sm-10 form-inline">
-			<input class="form-control" style="width:160px" name="settings[oxyo][headings_size_lg]" value="{{ headings_size_lg ? headings_size_lg : '28px' }}"/>
-		</div>
-	</div>
-
-	<legend class="sub">Page titles / H1</legend>
-	<div class="form-group">
-		<label class="col-sm-2 control-label"><br/><span data-toggle="tooltip" title="Inline titles are page titles that are not moved to the breadcrumb">Inline titles</span>
+	<div class='row mb-3'>
+		<label class='col-sm-4 col-form-label'>
+			<span>{{ entry_oxyo_headings_font_weight }}</span>
 		</label>
-		<div class="col-sm-10">
-			<div class="row">
-				<div class="col-sm-4">
-					<label>Font family</label>
-					<select name="settings[oxyo][h1_inline_fam]" class="form-control">
-						<option disabled style="font-weight:bold">System Fonts</option>
-						{% for key, system_font in system_fonts %}
-							<option value="{{ key }}" {% if h1_inline_fam == key %} selected="selected" {% endif %}>
-								{{ system_font }}</option>
-						{% endfor %}
-						<option disabled style="font-weight:bold">Google Webfonts</option>
-						{% for oxyo_font in oxyo_fonts %}
-							<option value="{{ oxyo_font.name }}" {% if h1_inline_fam == oxyo_font.name %} selected="selected" {% endif %}>{{ oxyo_font.name }}</option>
-						{% endfor %}
-					</select>
-				</div>
-				<div class="col-sm-2">
-					<label>Font size</label>
-					<input class="form-control" name="settings[oxyo][h1_inline_size]" value="{{ h1_inline_size ? h1_inline_size : '34px' }}"/>
-				</div>
-				<div class="col-sm-2">
-					<label>Font weight</label>
-					<input class="form-control" name="settings[oxyo][h1_inline_weight]" value="{{ h1_inline_weight ? h1_inline_weight : '600' }}"/>
-				</div>
-				<div class="col-sm-2">
-					<label>Text transform</label>
-					<select name="settings[oxyo][h1_inline_trans]" class="form-control">
-						<option value="none" {% if h1_inline_trans == 'none' %} selected="selected" {% endif %}>None</option>
-						<option value="uppercase" {% if h1_inline_trans == 'uppercase' %} selected="selected" {% endif %}>Uppercase</option>
-						<option value="lowercase" {% if h1_inline_trans == 'lowercase' %} selected="selected" {% endif %}>Lowercase</option>
-						<option value="capitalize" {% if h1_inline_trans == 'capitalize' %} selected="selected" {% endif %}>Capitalize</option>
-					</select>
-				</div>
-				<div class="col-sm-2">
-					<label>Letter spcaing</label>
-					<input class="form-control" name="settings[oxyo][h1_inline_ls]" value="{{ h1_inline_ls ? h1_inline_ls : '0px' }}"/>
-				</div>
-			</div>
+		<div class='col-sm-8 form-inline'>
+			<input
+				class='form-control'
+				style='width:160px'
+				name='settings[oxyo][headings_weight]'
+				value="{{ headings_weight ? headings_weight : '600' }}"
+			>
 		</div>
 	</div>
 
-	<div class="form-group">
-		<label class="col-sm-2 control-label"><br/>Titles inside breadcrumb</label>
-		<div class="col-sm-10">
-			<div class="row">
-				<div class="col-sm-4">
-					<label>Font family</label>
-					<select name="settings[oxyo][h1_breadcrumb_fam]" class="form-control">
-						<option disabled style="font-weight:bold">System Fonts</option>
-						{% for key, system_font in system_fonts %}
-							<option value="{{ key }}" {% if h1_breadcrumb_fam == key %} selected="selected" {% endif %}>
-								{{ system_font }}</option>
-						{% endfor %}
-						<option disabled style="font-weight:bold">Google Webfonts</option>
-						{% for oxyo_font in oxyo_fonts %}
-							<option value="{{ oxyo_font.name }}" {% if h1_breadcrumb_fam == oxyo_font.name %} selected="selected" {% endif %}>{{ oxyo_font.name }}</option>
-						{% endfor %}
-					</select>
-				</div>
-				<div class="col-sm-2">
-					<label>Font size</label>
-					<input class="form-control" name="settings[oxyo][h1_breadcrumb_size]" value="{{ h1_breadcrumb_size ? h1_breadcrumb_size : '34px' }}"/>
-				</div>
-				<div class="col-sm-2">
-					<label>Font weight</label>
-					<input class="form-control" name="settings[oxyo][h1_breadcrumb_weight]" value="{{ h1_breadcrumb_weight ? h1_breadcrumb_weight : '600' }}"/>
-				</div>
-				<div class="col-sm-2">
-					<label>Text transform</label>
-					<select name="settings[oxyo][h1_breadcrumb_trans]" class="form-control">
-						<option value="none" {% if h1_breadcrumb_trans == 'none' %} selected="selected" {% endif %}>None</option>
-						<option value="uppercase" {% if h1_breadcrumb_trans == 'uppercase' %} selected="selected" {% endif %}>Uppercase</option>
-						<option value="lowercase" {% if h1_breadcrumb_trans == 'lowercase' %} selected="selected" {% endif %}>Lowercase</option>
-						<option value="capitalize" {% if h1_breadcrumb_trans == 'capitalize' %} selected="selected" {% endif %}>Capitalize</option>
-					</select>
-				</div>
-				<div class="col-sm-2">
-					<label>Letter spcaing</label>
-					<input class="form-control" name="settings[oxyo][h1_breadcrumb_ls]" value="{{ h1_breadcrumb_ls ? h1_breadcrumb_ls : '0px' }}"/>
-				</div>
-			</div>
-		</div>
-	</div>
-
-	<legend class="sub">Widgets Titles / Module Titles</legend>
-	<div class="form-group">
-		<label class="col-sm-2 control-label"><br/><span data-toggle="tooltip" title="Widgets not positioned in column areas">Widgets in content</span>
+	<div class='row mb-3'>
+		<label class='col-sm-4 col-form-label'>
+			<span>{{ entry_oxyo_headings_size_sm }}</span>
 		</label>
-		<div class="col-sm-10">
-			<div class="row">
-				<div class="col-sm-4">
-					<label>Font family</label>
-					<select name="settings[oxyo][widget_lg_fam]" class="form-control">
-						<option disabled style="font-weight:bold">System Fonts</option>
+		<div class='col-sm-8 form-inline'>
+			<input
+				class='form-control'
+				style='width:160px'
+				name='settings[oxyo][headings_size_sm]'
+				value="{{ headings_size_sm ? headings_size_sm : '20px' }}"
+			>
+		</div>
+	</div>
+
+	<div class='row mb-3'>
+		<label class='col-sm-4 col-form-label'>
+			<span>{{ entry_oxyo_headings_size_lg }}</span>
+		</label>
+		<div class='col-sm-8 form-inline'>
+			<input
+				class='form-control'
+				style='width:160px'
+				name='settings[oxyo][headings_size_lg]'
+				value="{{ headings_size_lg ? headings_size_lg : '28px' }}"
+			>
+		</div>
+	</div>
+
+	<h3>{{ text_oxyo_page_titles }}</h3>
+	<div class='row mb-3'>
+		<label class='col-sm-4 col-form-label'>
+			<br>
+			<span class='title'>{{ entry_oxyo_inline_titles }}</span>
+			<i
+				class='bi bi-question-circle-fill'
+				data-toggle='tooltip'
+				title='{{ text_oxyo_inline_titles_help }}'
+			></i>
+		</label>
+		<div class='col-sm-8'>
+			<div class='row'>
+				<div class='col-sm-4'>
+					<label>{{ entry_oxyo_font_family }}</label>
+					<select name='settings[oxyo][h1_inline_fam]' class='form-control'>
+						<option disabled style='font-weight:bold'>{{ text_oxyo_system_fonts }}</option>
 						{% for key, system_font in system_fonts %}
-							<option value="{{ key }}" {% if widget_lg_fam == key %} selected="selected" {% endif %}>
-								{{ system_font }}</option>
+							<option
+								value='{{ key }}'
+								{% if h1_inline_fam == key %}
+									selected='selected'
+								{% endif %}
+							>
+								{{ system_font }}
+							</option>
 						{% endfor %}
-						<option disabled style="font-weight:bold">Google Webfonts</option>
+						<option disabled style='font-weight:bold'>{{ text_oxyo_google_webfonts }}</option>
 						{% for oxyo_font in oxyo_fonts %}
-							<option value="{{ oxyo_font.name }}" {% if widget_lg_fam == oxyo_font.name %} selected="selected" {% endif %}>{{ oxyo_font.name }}</option>
+							<option
+								value='{{ oxyo_font.name }}'
+								{% if h1_inline_fam == oxyo_font.name %}
+									selected='selected'
+								{% endif %}
+							>
+								{{ oxyo_font.name }}
+							</option>
 						{% endfor %}
 					</select>
 				</div>
-				<div class="col-sm-2">
-					<label>Font size</label>
-					<input class="form-control" name="settings[oxyo][widget_lg_size]" value="{{ widget_lg_size ? widget_lg_size : '26px' }}"/>
+				<div class='col-sm-2'>
+					<label>{{ entry_oxyo_font_size }}</label>
+					<input
+						class='form-control'
+						name='settings[oxyo][h1_inline_size]'
+						value="{{ h1_inline_size ? h1_inline_size : '34px' }}"
+					>
 				</div>
-				<div class="col-sm-2">
-					<label>Font weight</label>
-					<input class="form-control" name="settings[oxyo][widget_lg_weight]" value="{{ widget_lg_weight ? widget_lg_weight : '600' }}"/>
+				<div class='col-sm-2'>
+					<label>{{ entry_oxyo_font_weight }}</label>
+					<input
+						class='form-control'
+						name='settings[oxyo][h1_inline_weight]'
+						value="{{ h1_inline_weight ? h1_inline_weight : '600' }}"
+					>
 				</div>
-				<div class="col-sm-2">
-					<label>Text transform</label>
-					<select name="settings[oxyo][widget_lg_trans]" class="form-control">
-						<option value="none" {% if widget_lg_trans == 'none' %} selected="selected" {% endif %}>None</option>
-						<option value="uppercase" {% if widget_lg_trans == 'uppercase' %} selected="selected" {% endif %}>Uppercase</option>
-						<option value="lowercase" {% if widget_lg_trans == 'lowercase' %} selected="selected" {% endif %}>Lowercase</option>
-						<option value="capitalize" {% if widget_lg_trans == 'capitalize' %} selected="selected" {% endif %}>Capitalize</option>
+				<div class='col-sm-2'>
+					<label>{{ entry_oxyo_text_transform }}</label>
+					<select name='settings[oxyo][h1_inline_trans]' class='form-control'>
+						<option
+							value='none'
+							{% if h1_inline_trans == 'none' %}
+								selected='selected'
+							{% endif %}
+						>
+							{{ text_oxyo_none }}
+						</option>
+						<option
+							value='uppercase'
+							{% if h1_inline_trans == 'uppercase' %}
+								selected='selected'
+							{% endif %}
+						>
+							{{ text_oxyo_uppercase }}
+						</option>
+						<option
+							value='lowercase'
+							{% if h1_inline_trans == 'lowercase' %}
+								selected='selected'
+							{% endif %}
+						>
+							{{ text_oxyo_lowercase }}
+						</option>
+						<option
+							value='capitalize'
+							{% if h1_inline_trans == 'capitalize' %}
+								selected='selected'
+							{% endif %}
+						>
+							{{ text_oxyo_capitalize }}
+						</option>
 					</select>
 				</div>
-				<div class="col-sm-2">
-					<label>Letter spcaing</label>
-					<input class="form-control" name="settings[oxyo][widget_lg_ls]" value="{{ widget_lg_ls ? widget_lg_ls : '0px' }}"/>
+				<div class='col-sm-2'>
+					<label>{{ entry_oxyo_letter_spacing }}</label>
+					<input
+						class='form-control'
+						name='settings[oxyo][h1_inline_ls]'
+						value="{{ h1_inline_ls ? h1_inline_ls : '0px' }}"
+					>
 				</div>
 			</div>
 		</div>
 	</div>
 
-	<div class="form-group">
-		<label class="col-sm-2 control-label"><br/>Widgets in column</label>
-		<div class="col-sm-10">
-			<div class="row">
-				<div class="col-sm-4">
-					<label>Font family</label>
-					<select name="settings[oxyo][widget_sm_fam]" class="form-control">
-						<option disabled style="font-weight:bold">System Fonts</option>
+	<div class='row mb-3'>
+		<label class='col-sm-4 col-form-label'>
+			<span>
+				<br>
+				{{ entry_oxyo_titles_breadcrumb }}
+			</span>
+		</label>
+		<div class='col-sm-8'>
+			<div class='row'>
+				<div class='col-sm-4'>
+					<label>{{ entry_oxyo_font_family }}</label>
+					<select name='settings[oxyo][h1_breadcrumb_fam]' class='form-control'>
+						<option disabled style='font-weight:bold'>{{ text_oxyo_system_fonts }}</option>
 						{% for key, system_font in system_fonts %}
-							<option value="{{ key }}" {% if widget_sm_fam == key %} selected="selected" {% endif %}>
-								{{ system_font }}</option>
+							<option
+								value='{{ key }}'
+								{% if h1_breadcrumb_fam == key %}
+									selected='selected'
+								{% endif %}
+							>
+								{{ system_font }}
+							</option>
 						{% endfor %}
-						<option disabled style="font-weight:bold">Google Webfonts</option>
+						<option disabled style='font-weight:bold'>{{ text_oxyo_google_webfonts }}</option>
 						{% for oxyo_font in oxyo_fonts %}
-							<option value="{{ oxyo_font.name }}" {% if widget_sm_fam == oxyo_font.name %} selected="selected" {% endif %}>{{ oxyo_font.name }}</option>
+							<option
+								value='{{ oxyo_font.name }}'
+								{% if h1_breadcrumb_fam == oxyo_font.name %}
+									selected='selected'
+								{% endif %}
+							>
+								{{ oxyo_font.name }}
+							</option>
 						{% endfor %}
 					</select>
 				</div>
-				<div class="col-sm-2">
-					<label>Font size</label>
-					<input class="form-control" name="settings[oxyo][widget_sm_size]" value="{{ widget_sm_size ? widget_sm_size : '16px' }}"/>
+				<div class='col-sm-2'>
+					<label>{{ entry_oxyo_font_size }}</label>
+					<input
+						class='form-control'
+						name='settings[oxyo][h1_breadcrumb_size]'
+						value="{{ h1_breadcrumb_size ? h1_breadcrumb_size : '34px' }}"
+					>
 				</div>
-				<div class="col-sm-2">
-					<label>Font weight</label>
-					<input class="form-control" name="settings[oxyo][widget_sm_weight]" value="{{ widget_sm_weight ? widget_sm_weight : '600' }}"/>
+				<div class='col-sm-2'>
+					<label>{{ entry_oxyo_font_weight }}</label>
+					<input
+						class='form-control'
+						name='settings[oxyo][h1_breadcrumb_weight]'
+						value="{{ h1_breadcrumb_weight ? h1_breadcrumb_weight : '600' }}"
+					>
 				</div>
-				<div class="col-sm-2">
-					<label>Text transform</label>
-					<select name="settings[oxyo][widget_sm_trans]" class="form-control">
-						<option value="none" {% if widget_sm_trans == 'none' %} selected="selected" {% endif %}>None</option>
-						<option value="uppercase" {% if widget_sm_trans == 'uppercase' %} selected="selected" {% endif %}>Uppercase</option>
-						<option value="lowercase" {% if widget_sm_trans == 'lowercase' %} selected="selected" {% endif %}>Lowercase</option>
-						<option value="capitalize" {% if widget_sm_trans == 'capitalize' %} selected="selected" {% endif %}>Capitalize</option>
+				<div class='col-sm-2'>
+					<label>{{ entry_oxyo_text_transform }}</label>
+					<select name='settings[oxyo][h1_breadcrumb_trans]' class='form-control'>
+						<option
+							value='none'
+							{% if h1_breadcrumb_trans == 'none' %}
+								selected='selected'
+							{% endif %}
+						>
+							{{ text_oxyo_none }}
+						</option>
+						<option
+							value='uppercase'
+							{% if h1_breadcrumb_trans == 'uppercase' %}
+								selected='selected'
+							{% endif %}
+						>
+							{{ text_oxyo_uppercase }}
+						</option>
+						<option
+							value='lowercase'
+							{% if h1_breadcrumb_trans == 'lowercase' %}
+								selected='selected'
+							{% endif %}
+						>
+							{{ text_oxyo_lowercase }}
+						</option>
+						<option
+							value='capitalize'
+							{% if h1_breadcrumb_trans == 'capitalize' %}
+								selected='selected'
+							{% endif %}
+						>
+							{{ text_oxyo_capitalize }}
+						</option>
 					</select>
 				</div>
-				<div class="col-sm-2">
-					<label>Letter spcaing</label>
-					<input class="form-control" name="settings[oxyo][widget_sm_ls]" value="{{ widget_sm_ls ? widget_sm_ls : '0.75px' }}"/>
+				<div class='col-sm-2'>
+					<label>{{ entry_oxyo_letter_spacing }}</label>
+					<input
+						class='form-control'
+						name='settings[oxyo][h1_breadcrumb_ls]'
+						value="{{ h1_breadcrumb_ls ? h1_breadcrumb_ls : '0px' }}"
+					>
 				</div>
 			</div>
 		</div>
 	</div>
 
-	<legend class="sub">Main Menu In Header</legend>
-	<div class="form-group">
-		<label class="col-sm-2 control-label"><br/>Main menu</label>
-		<div class="col-sm-10">
-			<div class="row">
-				<div class="col-sm-4">
-					<label>Font family</label>
-					<select name="settings[oxyo][menu_font_fam]" class="form-control">
-						<option disabled style="font-weight:bold">System Fonts</option>
+	<h3>{{ text_oxyo_widgets_titles }}</h3>
+	<div class='row mb-3'>
+		<label class='col-sm-4 col-form-label'>
+			<br>
+			<span class='title'>{{ entry_oxyo_widgets_content }}</span>
+			<i
+				class='bi bi-question-circle-fill'
+				data-toggle='tooltip'
+				title='{{ text_oxyo_widgets_content_help }}'
+			></i>
+		</label>
+		<div class='col-sm-8'>
+			<div class='row'>
+				<div class='col-sm-4'>
+					<label>{{ entry_oxyo_font_family }}</label>
+					<select name='settings[oxyo][widget_lg_fam]' class='form-control'>
+						<option disabled style='font-weight:bold'>{{ text_oxyo_system_fonts }}</option>
 						{% for key, system_font in system_fonts %}
-							<option value="{{ key }}" {% if menu_font_fam == key %} selected="selected" {% endif %}>
-								{{ system_font }}</option>
+							<option
+								value='{{ key }}'
+								{% if widget_lg_fam == key %}
+									selected='selected'
+								{% endif %}
+							>
+								{{ system_font }}
+							</option>
 						{% endfor %}
-						<option disabled style="font-weight:bold">Google Webfonts</option>
+						<option disabled style='font-weight:bold'>{{ text_oxyo_google_webfonts }}</option>
 						{% for oxyo_font in oxyo_fonts %}
-							<option value="{{ oxyo_font.name }}" {% if menu_font_fam == oxyo_font.name %} selected="selected" {% endif %}>{{ oxyo_font.name }}</option>
+							<option
+								value='{{ oxyo_font.name }}'
+								{% if widget_lg_fam == oxyo_font.name %}
+									selected='selected'
+								{% endif %}
+							>
+								{{ oxyo_font.name }}
+							</option>
 						{% endfor %}
 					</select>
 				</div>
-				<div class="col-sm-2">
-					<label>Font size</label>
-					<input class="form-control" name="settings[oxyo][menu_font_size]" value="{{ menu_font_size ? menu_font_size : '14px' }}"/>
+				<div class='col-sm-2'>
+					<label>{{ entry_oxyo_font_size }}</label>
+					<input
+						class='form-control'
+						name='settings[oxyo][widget_lg_size]'
+						value="{{ widget_lg_size ? widget_lg_size : '26px' }}"
+					>
 				</div>
-				<div class="col-sm-2">
-					<label>Font weight</label>
-					<input class="form-control" name="settings[oxyo][menu_font_weight]" value="{{ menu_font_weight ? menu_font_weight : '400' }}"/>
+				<div class='col-sm-2'>
+					<label>{{ entry_oxyo_font_weight }}</label>
+					<input
+						class='form-control'
+						name='settings[oxyo][widget_lg_weight]'
+						value="{{ widget_lg_weight ? widget_lg_weight : '600' }}"
+					>
 				</div>
-				<div class="col-sm-2">
-					<label>Text transform</label>
-					<select name="settings[oxyo][menu_font_trans]" class="form-control">
-						<option value="none" {% if menu_font_trans == 'none' %} selected="selected" {% endif %}>None</option>
-						<option value="uppercase" {% if menu_font_trans == 'uppercase' %} selected="selected" {% endif %}>Uppercase</option>
-						<option value="lowercase" {% if menu_font_trans == 'lowercase' %} selected="selected" {% endif %}>Lowercase</option>
-						<option value="capitalize" {% if menu_font_trans == 'capitalize' %} selected="selected" {% endif %}>Capitalize</option>
+				<div class='col-sm-2'>
+					<label>{{ entry_oxyo_text_transform }}</label>
+					<select name='settings[oxyo][widget_lg_trans]' class='form-control'>
+						<option
+							value='none'
+							{% if widget_lg_trans == 'none' %}
+								selected='selected'
+							{% endif %}
+						>
+							{{ text_oxyo_none }}
+						</option>
+						<option
+							value='uppercase'
+							{% if widget_lg_trans == 'uppercase' %}
+								selected='selected'
+							{% endif %}
+						>
+							{{ text_oxyo_uppercase }}
+						</option>
+						<option
+							value='lowercase'
+							{% if widget_lg_trans == 'lowercase' %}
+								selected='selected'
+							{% endif %}
+						>
+							{{ text_oxyo_lowercase }}
+						</option>
+						<option
+							value='capitalize'
+							{% if widget_lg_trans == 'capitalize' %}
+								selected='selected'
+							{% endif %}
+						>
+							{{ text_oxyo_capitalize }}
+						</option>
 					</select>
 				</div>
-				<div class="col-sm-2">
-					<label>Letter spcaing</label>
-					<input class="form-control" name="settings[oxyo][menu_font_ls]" value="{{ menu_font_ls ? menu_font_ls : '0.5px' }}"/>
+				<div class='col-sm-2'>
+					<label>{{ entry_oxyo_letter_spacing }}</label>
+					<input
+						class='form-control'
+						name='settings[oxyo][widget_lg_ls]'
+						value="{{ widget_lg_ls ? widget_lg_ls : '0px' }}"
+					>
 				</div>
 			</div>
 		</div>
 	</div>
 
+	<div class='row mb-3'>
+		<label class='col-sm-4 col-form-label'>
+			<span>
+				<br>
+				{{ entry_oxyo_widgets_column }}
+			</span>
+		</label>
+		<div class='col-sm-8'>
+			<div class='row'>
+				<div class='col-sm-4'>
+					<label>{{ entry_oxyo_font_family }}</label>
+					<select name='settings[oxyo][widget_sm_fam]' class='form-control'>
+						<option disabled style='font-weight:bold'>{{ text_oxyo_system_fonts }}</option>
+						{% for key, system_font in system_fonts %}
+							<option
+								value='{{ key }}'
+								{% if widget_sm_fam == key %}
+									selected='selected'
+								{% endif %}
+							>
+								{{ system_font }}
+							</option>
+						{% endfor %}
+						<option disabled style='font-weight:bold'>{{ text_oxyo_google_webfonts }}</option>
+						{% for oxyo_font in oxyo_fonts %}
+							<option
+								value='{{ oxyo_font.name }}'
+								{% if widget_sm_fam == oxyo_font.name %}
+									selected='selected'
+								{% endif %}
+							>
+								{{ oxyo_font.name }}
+							</option>
+						{% endfor %}
+					</select>
+				</div>
+				<div class='col-sm-2'>
+					<label>{{ entry_oxyo_font_size }}</label>
+					<input
+						class='form-control'
+						name='settings[oxyo][widget_sm_size]'
+						value="{{ widget_sm_size ? widget_sm_size : '16px' }}"
+					>
+				</div>
+				<div class='col-sm-2'>
+					<label>{{ entry_oxyo_font_weight }}</label>
+					<input
+						class='form-control'
+						name='settings[oxyo][widget_sm_weight]'
+						value="{{ widget_sm_weight ? widget_sm_weight : '600' }}"
+					>
+				</div>
+				<div class='col-sm-2'>
+					<label>{{ entry_oxyo_text_transform }}</label>
+					<select name='settings[oxyo][widget_sm_trans]' class='form-control'>
+						<option
+							value='none'
+							{% if widget_sm_trans == 'none' %}
+								selected='selected'
+							{% endif %}
+						>
+							{{ text_oxyo_none }}
+						</option>
+						<option
+							value='uppercase'
+							{% if widget_sm_trans == 'uppercase' %}
+								selected='selected'
+							{% endif %}
+						>
+							{{ text_oxyo_uppercase }}
+						</option>
+						<option
+							value='lowercase'
+							{% if widget_sm_trans == 'lowercase' %}
+								selected='selected'
+							{% endif %}
+						>
+							{{ text_oxyo_lowercase }}
+						</option>
+						<option
+							value='capitalize'
+							{% if widget_sm_trans == 'capitalize' %}
+								selected='selected'
+							{% endif %}
+						>
+							{{ text_oxyo_capitalize }}
+						</option>
+					</select>
+				</div>
+				<div class='col-sm-2'>
+					<label>{{ entry_oxyo_letter_spacing }}</label>
+					<input
+						class='form-control'
+						name='settings[oxyo][widget_sm_ls]'
+						value="{{ widget_sm_ls ? widget_sm_ls : '0.75px' }}"
+					>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<h3>{{ text_oxyo_menu_in_header }}</h3>
+	<div class='row mb-3'>
+		<label class='col-sm-4 col-form-label'>
+			<span>
+				<br>
+				{{ entry_oxyo_main_menu }}
+			</span>
+		</label>
+		<div class='col-sm-8'>
+			<div class='row'>
+				<div class='col-sm-4'>
+					<label>{{ entry_oxyo_font_family }}</label>
+					<select name='settings[oxyo][menu_font_fam]' class='form-control'>
+						<option disabled style='font-weight:bold'>{{ text_oxyo_system_fonts }}</option>
+						{% for key, system_font in system_fonts %}
+							<option
+								value='{{ key }}'
+								{% if menu_font_fam == key %}
+									selected='selected'
+								{% endif %}
+							>
+								{{ system_font }}
+							</option>
+						{% endfor %}
+						<option disabled style='font-weight:bold'>{{ text_oxyo_google_webfonts }}</option>
+						{% for oxyo_font in oxyo_fonts %}
+							<option
+								value='{{ oxyo_font.name }}'
+								{% if menu_font_fam == oxyo_font.name %}
+									selected='selected'
+								{% endif %}
+							>
+								{{ oxyo_font.name }}
+							</option>
+						{% endfor %}
+					</select>
+				</div>
+				<div class='col-sm-2'>
+					<label>{{ entry_oxyo_font_size }}</label>
+					<input
+						class='form-control'
+						name='settings[oxyo][menu_font_size]'
+						value="{{ menu_font_size ? menu_font_size : '14px' }}"
+					>
+				</div>
+				<div class='col-sm-2'>
+					<label>{{ entry_oxyo_font_weight }}</label>
+					<input
+						class='form-control'
+						name='settings[oxyo][menu_font_weight]'
+						value="{{ menu_font_weight ? menu_font_weight : '400' }}"
+					>
+				</div>
+				<div class='col-sm-2'>
+					<label>{{ entry_oxyo_text_transform }}</label>
+					<select name='settings[oxyo][menu_font_trans]' class='form-control'>
+						<option
+							value='none'
+							{% if menu_font_trans == 'none' %}
+								selected='selected'
+							{% endif %}
+						>
+							{{ text_oxyo_none }}
+						</option>
+						<option
+							value='uppercase'
+							{% if menu_font_trans == 'uppercase' %}
+								selected='selected'
+							{% endif %}
+						>
+							{{ text_oxyo_uppercase }}
+						</option>
+						<option
+							value='lowercase'
+							{% if menu_font_trans == 'lowercase' %}
+								selected='selected'
+							{% endif %}
+						>
+							{{ text_oxyo_lowercase }}
+						</option>
+						<option
+							value='capitalize'
+							{% if menu_font_trans == 'capitalize' %}
+								selected='selected'
+							{% endif %}
+						>
+							{{ text_oxyo_capitalize }}
+						</option>
+					</select>
+				</div>
+				<div class='col-sm-2'>
+					<label>{{ entry_oxyo_letter_spacing }}</label>
+					<input
+						class='form-control'
+						name='settings[oxyo][menu_font_ls]'
+						value="{{ menu_font_ls ? menu_font_ls : '0.5px' }}"
+					>
+				</div>
+			</div>
+		</div>
+	</div>
 </div>
 <!-- #oxyo_typo_holder ends -->
-
 
 <script>
 	let font_row = {{ font_row }};
@@ -457,9 +943,9 @@
 					<input type="text" class="form-control" name="settings[oxyo][oxyo_fonts][${font_row}][name]" />
 				</td>
 				<td class="text-end">
-					<button 
-						type="button" 
-						class="btn btn-danger" 
+					<button
+						type="button"
+						class="btn btn-danger"
 						title="{{ button_remove }}"
 						onclick="document.getElementById('font-row${font_row}').remove();"
 					>

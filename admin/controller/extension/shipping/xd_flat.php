@@ -9,6 +9,9 @@ class ControllerExtensionShippingXdFlat extends Controller
 
         $this->document->setTitle($this->language->get('heading_title'));
 
+        // Шаблон использует Bootstrap Icons; на этой странице общий XdAssets не подключается.
+        $this->document->addStyle('https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css');
+
         $this->load->model('setting/setting');
         $this->load->model('extension/shipping/xd_flat');
         $this->load->model('tool/image');

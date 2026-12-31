@@ -1,101 +1,160 @@
-<legend>{{ text_tab_shop }}</legend>
+<h2>{{ text_tab_shop }}</h2>
 
-<div class="form-field new-form-group radio-switcher">
-	<p class="radio-switcher-title">
-        <span class="title">{{text_theme_status}}</span>
-    </p>
-	<div class="form-radio-switcher-wrapper">
-		<label class="label-switcher label-switcher-pre" for="theme_default_directory_0">{{ text_off }}</label>
-		<div class="form-radio form-radio-inline form-radio-switcher">
-            <input type="radio" name="settings[theme_default][theme_default_directory]" value="default" {% if theme_default_directory == 'default' %} checked="checked" {% endif %} id="theme_default_directory_0" />
-            <input type="radio" name="settings[theme_default][theme_default_directory]" value="oxyo" {% if theme_default_directory == 'oxyo' %} checked="checked" {% endif %} id="theme_default_directory_1" />
+<div class='row mb-3'>
+	<label class='col-sm-4 col-form-label'>
+		<span>{{ text_theme_status }}</span>
+	</label>
+	<div class='col-sm-8'>
+		<input type='hidden' name='settings[theme_default][theme_default_directory]' value='default'>
+		<div class='form-check form-switch d-flex align-items-center gap-2 ps-0'>
+			<input
+				type='checkbox'
+				name='settings[theme_default][theme_default_directory]'
+				value='oxyo'
+				id='theme_default_directory_1'
+				class='form-check-input'
+				{% if theme_default_directory == 'oxyo' %}
+					checked
+				{% endif %}
+			>
+			<label class='form-check-label' for='theme_default_directory_1'>
+				<span class='xd-switch-on'>{{ text_enabled }}</span>
+				<span class='xd-switch-off'>{{ text_disabled }}</span>
+			</label>
 		</div>
-		<label class="label-switcher label-switcher-post" for="theme_default_directory_1">{{ text_on }}</label>
 	</div>
 </div>
-<input type="hidden" name="settings[config][config_theme]" value="default" />
-<input type="hidden" name="settings[oxyo_version][oxyo_theme_version]" value="1.2.8.0" />
+<input type='hidden' name='settings[config][config_theme]' value='default'>
+<input type='hidden' name='settings[oxyo_version][oxyo_theme_version]' value='1.2.8.0'>
 
-<legend class="sub">{{ text_contacts }}</legend>
+<h3>{{ text_contacts }}</h3>
 
 {# List of fields (type is optional and can be used in future) #}
-{% set contact_fields = [
-    { 'key': 'main_phone' },
-    { 'key': 'max' },
-    { 'key': 'whatsapp' },
-    { 'key': 'telegram' },
-    { 'key': 'vkontakte' },
-    {
-        'key': 'callback',
-        'type': 'select',
-        'options': [
-            { 'value': '0', 'text': text_disabled },
-            { 'value': '1', 'text': text_callback_popup }
-        ]
-    },
-    { 'key': 'main_email' },
-    { 'key': 'main_address' },
-    { 'key': 'working_hours' },
-    { 'key': 'instagram' },
-    { 'key': 'tiktok' },
-    { 'key': 'avito' }
-] %}
+{%
+	set contact_fields = [
+		{ 'key': 'main_phone' },
+		{ 'key': 'max' },
+		{ 'key': 'whatsapp' },
+		{ 'key': 'telegram' },
+		{ 'key': 'vkontakte' },
+		{
+			'key': 'callback',
+			'type': 'select',
+			'options': [
+				{ 'value': '0', 'text': text_disabled },
+				{ 'value': '1', 'text': text_callback_popup }
+			]
+		},
+		{ 'key': 'main_email' },
+		{ 'key': 'main_address' },
+		{ 'key': 'working_hours' },
+		{ 'key': 'instagram' },
+		{ 'key': 'tiktok' },
+		{ 'key': 'avito' }
+	]
+%}
 
 {% for field in contact_fields %}
-    {% set key = field.key %}
-    {% set type = field.type|default('text') %}
+	{% set key = field.key %}
+	{% set type = field.type|default('text') %}
 
-    {# Auto-detected language vars #}
-    {% set label = attribute(_context, 'entry_' ~ key)|default(key) %}
-    {% set tooltip = attribute(_context, 'entry_' ~ key ~ '_tooltip')|default('') %}
-    {% set value = attribute(_context, key)|default('') %}
+	{# Auto-detected language vars #}
+	{% set label = attribute(_context, 'entry_' ~ key)|default(key) %}
+	{% set tooltip = attribute(_context, 'entry_' ~ key ~ '_tooltip')|default('') %}
+	{% set value = attribute(_context, key)|default('') %}
 
-    <div class="form-group new-form-group">
-        <label class="new-title">
-            <span class="title">{{ label }}</span>
-            {% if tooltip %}
-                <i class="bi bi-question-circle-fill" data-toggle="tooltip" title="{{ tooltip }}"></i>
-            {% endif %}
-        </label>
+	<div class='row mb-3'>
+		<label class='col-sm-4 col-form-label'>
+			<span class='title'>{{ label }}</span>
+			{% if tooltip %}
+				<i
+					class='bi bi-question-circle-fill'
+					data-toggle='tooltip'
+					data-placement='top'
+					title="{{ tooltip|e('html_attr') }}"
+					aria-label="{{ tooltip|e('html_attr') }}"
+				></i>
+			{% endif %}
+		</label>
 
-        {% if type == 'select' %}
-            <select class="form-control" name="settings[oxyo][{{ key }}]">
-                {% for opt in field.options %}
-                    <option value="{{ opt.value }}" {% if value == opt.value %}selected="selected"{% endif %}>{{ opt.text }}</option>
-                {% endfor %}
-            </select>
-        {% else %}
-            <input class="form-control" name="settings[oxyo][{{ key }}]" value="{{ value }}"/>
-        {% endif %}
-    </div>
+		{% if type == 'select' %}
+			<div class='col-sm-8'>
+				<select class='form-control' name='settings[oxyo][{{ key }}]'>
+					{% for opt in field.options %}
+						<option
+							value='{{ opt.value }}'
+							{% if value == opt.value %}
+								selected='selected'
+							{% endif %}
+						>
+							{{ opt.text }}
+						</option>
+					{% endfor %}
+				</select>
+			</div>
+		{% else %}
+			<div class='col-sm-8'>
+				<input class='form-control' name='settings[oxyo][{{ key }}]' value='{{ value }}'>
+			</div>
+		{% endif %}
+	</div>
 {% endfor %}
 
-<legend class="sub">{{ text_dadata }}</legend>
+<h3>{{ text_dadata }}</h3>
 
 {# Dadata Integration Settings #}
 {% for account_index in range(0, 1) %}
-    <fieldset style="border: 1px solid #ddd; padding: 15px; margin-bottom: 15px; border-radius: 4px;">
-        <legend class="sub" style="padding: 12px;">{{ text_dadata_account }} {{ account_index + 1 }}</legend>
-        
-        <div class="form-group new-form-group">
-            <label class="new-title">
-                <span class="title">{{ text_dadata_email }}</span>
-            </label>
-            <input class="form-control" type="email" name="settings[oxyo][oxyo_dadata_accounts][{{ account_index }}][email]" value="{{ (oxyo_dadata_accounts[account_index].email|default(''))|e }}"/>
-        </div>
-        
-        <div class="form-group new-form-group">
-            <label class="new-title">
-                <span class="title">{{ text_dadata_api_key }}</span>
-            </label>
-            <input class="form-control" type="text" name="settings[oxyo][oxyo_dadata_accounts][{{ account_index }}][api_key]" value="{{ (oxyo_dadata_accounts[account_index].api_key|default(''))|e }}" placeholder="Replace with Dadata API key"/>
-        </div>
-        
-        <div class="form-group new-form-group">
-            <label class="new-title">
-                <span class="title">{{ text_dadata_secret_key }}</span>
-            </label>
-            <input class="form-control" type="text" name="settings[oxyo][oxyo_dadata_accounts][{{ account_index }}][secret_key]" value="{{ (oxyo_dadata_accounts[account_index].secret_key|default(''))|e }}" placeholder="Replace with Dadata secret key"/>
-        </div>
-    </fieldset>
+	<div class='card mb-3'>
+		<div class='card-header'>
+			<h3 class='m-0 p-0 border-0'>
+				{{ text_dadata_account }}
+				{{ account_index + 1 }}
+			</h3>
+		</div>
+		<div class='card-body'>
+			<div class='row mb-3'>
+				<label class='col-sm-4 col-form-label'>
+					<span class='title'>{{ text_dadata_email }}</span>
+				</label>
+				<div class='col-sm-8'>
+					<input
+						class='form-control'
+						type='email'
+						name='settings[oxyo][oxyo_dadata_accounts][{{ account_index }}][email]'
+						value="{{ (oxyo_dadata_accounts[account_index].email|default(''))|e }}"
+					>
+				</div>
+			</div>
+
+			<div class='row mb-3'>
+				<label class='col-sm-4 col-form-label'>
+					<span class='title'>{{ text_dadata_api_key }}</span>
+				</label>
+				<div class='col-sm-8'>
+					<input
+						class='form-control'
+						type='text'
+						name='settings[oxyo][oxyo_dadata_accounts][{{ account_index }}][api_key]'
+						value="{{ (oxyo_dadata_accounts[account_index].api_key|default(''))|e }}"
+						placeholder='Replace with Dadata API key'
+					>
+				</div>
+			</div>
+
+			<div class='row mb-3'>
+				<label class='col-sm-4 col-form-label'>
+					<span class='title'>{{ text_dadata_secret_key }}</span>
+				</label>
+				<div class='col-sm-8'>
+					<input
+						class='form-control'
+						type='text'
+						name='settings[oxyo][oxyo_dadata_accounts][{{ account_index }}][secret_key]'
+						value="{{ (oxyo_dadata_accounts[account_index].secret_key|default(''))|e }}"
+						placeholder='Replace with Dadata secret key'
+					>
+				</div>
+			</div>
+		</div>
+	</div>
 {% endfor %}

@@ -2,8 +2,17 @@
 // Heading
 $_['heading_title']       = 'Oxyo Theme Settings';
 
+// Buttons
+$_['button_cancel']         = 'Cancel';
+$_['button_save']           = 'Save';
+$_['button_save_and_exit']  = 'Save and exit';
+$_['button_save_continue']  = 'Save and continue';
+
 // Text
 $_['text_success']        = 'Success: You have modified the theme settings';
+$_['text_documentation']  = 'Theme documentation';
+$_['text_store']          = 'Store';
+$_['text_extension']      = 'Extensions';
 $_['error_permission']    = 'Warning: You do not have permission to modify the theme settings';
 
 
@@ -13,8 +22,6 @@ $_['text_disabled']                         = 'Disabled';
 
 $_['text_yes']                              = 'Yes';
 $_['text_no']                               = 'No';
-$_['text_off']                              = 'Off';
-$_['text_on']                               = 'On';
 $_['text_select']                           = 'Select';
 $_['text_none']                             = 'None';
 
@@ -27,6 +34,9 @@ $_['text_show_in_footer']                   = 'Show in Footer';
 $_['text_full_width']                       = 'Full Width';
 $_['text_boxed']                            = 'Boxed';
 $_['text_default']                          = 'Default';
+
+$_['text_width']                             = 'Width';
+$_['text_height']                            = 'Height';
 
 // Resolutions
 $_['text_show_xs']                          = '<768px';
@@ -46,11 +56,16 @@ $_['text_tab_category_pages']               = 'Category Pages';
 $_['text_tab_contact_page']                 = 'Contact Page';
 $_['text_tab_footer']                       = 'Footer';
 $_['text_tab_notifications']                = 'Notifications';
-$_['text_tab_design_colors']                = 'Design & Colors';
+$_['text_tab_layout']                       = 'Layout & Grid';
+$_['text_tab_colors']                       = 'Colors';
 $_['text_tab_typography']                   = 'Typography';
 $_['text_tab_image_sizes']                  = 'Image Sizes';
 $_['text_tab_custom_css']                   = 'Custom CSS';
+$_['entry_custom_css_status']               = 'Custom CSS Status';
+$_['entry_custom_css']                      = 'CSS';
 $_['text_tab_custom_js']                    = 'Custom Javascript';
+$_['entry_custom_js_status']                = 'Custom Javascript Status';
+$_['entry_custom_js']                       = 'Javascript';
 $_['text_tab_one_click']                    = 'One Click Installer';
 
 
@@ -174,7 +189,6 @@ $_['entry_primary_menu']                    = 'Primary Menu';
 $_['help_primary_menu']                     = 'Select which menu to be used as the primary menu';
 $_['entry_secondary_menu']                  = 'Secondary Menu';
 $_['help_secondary_menu']                   = 'Select which menu to be used as the secondary menu. (Only available on some header alternatives)';
-$_['text_none']                             = 'None';
 $_['text_default_oc_category_menu']         = 'Default Opencart Category Menu';
 $_['text_oxyo_megamenu_prefix']             = 'Oxyo Megamenu:';
 
@@ -227,6 +241,9 @@ $_['option_title_in_short']         = 'Page Title Inside Breadcrumb + Short Heig
 $_['option_title_in_normal']        = 'Page Title Inside Breadcrumb + Normal Height';
 $_['option_title_in_tall']          = 'Page Title Inside Breadcrumb + Tall Height';
 $_['option_title_in_extra_tall']    = 'Page Title Inside Breadcrumb + Extra Tall Height';
+
+$_['text_back_button']              = 'Back Button';
+$_['help_back_button']              = 'Adds a back button in the breadcrumbs';
 
 
 
@@ -365,19 +382,69 @@ $_['text_oxyo_questions_published']          = 'Published';
 $_['entry_oxyo_related_products_per_row']    = 'Products per row';
 
 
+/*** Tab Category Pages settings ***/
+// Category description
+$_['text_oxyo_category_description']                = 'Category Description';
+$_['entry_oxyo_category_thumb_status']              = 'Category thumb';
+$_['help_oxyo_category_thumb_status']               = 'Enable/Disable to include the category thumb in the category description.';
+
+// Sub categories
+$_['text_oxyo_legend_category_subs']                = 'Sub Categories On Category Pages';
+$_['entry_oxyo_category_subs_status']               = 'Show sub categories';
+$_['entry_oxyo_category_subs_grid']                 = 'Sub categories per row';
+
+// Product listings
+$_['text_oxyo_legend_category_listings']            = 'Product Listings';
+$_['entry_oxyo_category_prod_grid']                 = 'Products per row';
+$_['help_oxyo_category_prod_grid']                  = 'Number of products per row will also apply on search result pages, specials page and manufacturer pages';
+$_['entry_theme_default_product_limit']             = 'Products per page';
+$_['entry_theme_default_product_description_length'] = 'List Description Limit';
+$_['help_theme_default_product_description_length'] = 'In the list view, short description character limit (categories, special etc)';
+
+
 /*** Tab Image Sizes Settings ***/
 $_['text_image_sizes_settings']                  = 'Image Sizes';
-$_['entry_oxyo_optimize_images']                 = 'Optimize images';
-$_['entry_convert_images_dry_run']                = 'Dry-run (preview only, no changes)';
-$_['entry_convert_images_log']                    = 'Log conversion steps';
-$_['button_convert_images_force']                 = 'Force convert all images';
-$_['text_confirm_convert_images']                 = 'Are you sure? All image filenames will be converted to latin, database references will be updated and image cache will be cleared.';
-$_['text_convert_images_processing']              = 'This action runs a bulk filename conversion, updates database image paths and clears all image cache.';
-$_['text_convert_images_done']                    = 'Conversion completed.';
-$_['text_convert_images_dry_run_done']            = 'Dry-run completed. No changes were applied.';
-$_['text_convert_images_error']                   = 'Failed to run image conversion.';
-$_['text_convert_images_progress_title']           = 'Image conversion progress';
-$_['text_convert_images_progress_started']         = 'Starting conversion, please wait...';
+
+$_['text_image_sizes_product_pages']             = 'Product Pages';
+$_['entry_image_main_product']                   = 'Main Product Image';
+$_['entry_image_additional']                     = 'Additional Images';
+$_['entry_image_popup']                          = 'Zoom/Popup image';
+$_['entry_image_related']                        = 'Related Products';
+
+$_['text_image_sizes_category_pages']            = 'Category Pages';
+$_['entry_image_main_category']                  = 'Main Category Image';
+$_['entry_image_subcategory_thumbs']             = 'Sub-category Thumbs';
+$_['entry_image_product_listings']               = 'Product Listings Images';
+
+$_['text_image_sizes_quickview_popup']           = 'Quickview Popup';
+$_['entry_image_quickview']                      = 'Quickview Image';
+
+$_['text_image_sizes_comparison_pages']          = 'Product Comparison Pages';
+$_['entry_image_compare']                        = 'Compare Image';
+
+$_['text_image_sizes_wishlist_pages']            = 'Wishlist Pages';
+$_['entry_image_wishlist']                       = 'Wish List Image';
+
+$_['text_image_sizes_cart_page']                 = 'Shopping Cart Page';
+$_['entry_image_cart']                           = 'Cart Image';
+
+$_['text_image_sizes_contact_page']              = 'Contact Page';
+$_['entry_image_store']                          = 'Store Image';
+
+// Image optimization and conversion
+$_['text_image_sizes_optimization']               	= 'Image Optimization';
+$_['entry_oxyo_optimize_images']                 	= 'Optimize images';
+$_['entry_convert_images_dry_run']                	= 'Dry-run (preview only, no changes)';
+$_['entry_convert_images_log']                    	= 'Log conversion steps';
+$_['text_convert_images_force']                 	= 'Force convert images';
+$_['button_convert_images_force']                 	= 'Convert all images';
+$_['text_confirm_convert_images']                 	= 'Are you sure? All image filenames will be converted to latin, database references will be updated and image cache will be cleared.';
+$_['text_convert_images_processing']              	= 'This action runs a bulk filename conversion, updates database image paths and clears all image cache.';
+$_['text_convert_images_done']                    	= 'Conversion completed.';
+$_['text_convert_images_dry_run_done']            	= 'Dry-run completed. No changes were applied.';
+$_['text_convert_images_error']                   	= 'Failed to run image conversion.';
+$_['text_convert_images_progress_title']           	= 'Image conversion progress';
+$_['text_convert_images_progress_started']         	= 'Starting conversion, please wait...';
 $_['text_convert_images_progress_done_prefix']      = 'DONE:';
 $_['text_convert_images_progress_error_prefix']     = 'ERROR:';
 $_['text_convert_images_progress_warn_prefix']      = 'WARNING:';
@@ -386,42 +453,19 @@ $_['text_convert_images_result_db_updates']         = 'DB updates';
 $_['text_convert_images_result_cache_removed']      = 'Cache removed';
 $_['text_convert_images_result_errors']             = 'Errors';
 
-$_['text_image_sizes_product_pages']             = 'Product Pages';
-$_['entry_image_main_product']                   = 'Main Product Image (W x H)';
-$_['entry_image_additional']                     = 'Additional Images (W x H)';
-$_['entry_image_popup']                          = 'Zoom/Popup image (W x H)';
-$_['entry_image_related']                        = 'Related Products (W x H)';
-
-$_['text_image_sizes_category_pages']            = 'Category Pages';
-$_['entry_image_main_category']                  = 'Main Category Image (W x H)';
-$_['entry_image_subcategory_thumbs']             = 'Sub-category Thumbs (W x H)';
-$_['entry_image_product_listings']               = 'Product Listings Images (W x H)';
-
-$_['text_image_sizes_quickview_popup']           = 'Quickview Popup';
-$_['entry_image_quickview']                      = 'Quickview Image (W x H)';
-
-$_['text_image_sizes_comparison_pages']          = 'Product Comparison Pages';
-$_['entry_image_compare']                        = 'Compare Image (W x H)';
-
-$_['text_image_sizes_wishlist_pages']            = 'Wishlist Pages';
-$_['entry_image_wishlist']                       = 'Wish List Image (W x H)';
-
-$_['text_image_sizes_cart_page']                 = 'Shopping Cart Page';
-$_['entry_image_cart']                           = 'Cart Image (W x H)';
-
-$_['text_image_sizes_contact_page']              = 'Contact Page';
-$_['entry_image_store']                          = 'Store Image (W x H)';
-
-
 
 /*** Tab Contact page settings ***/
 $_['text_contact_page']                 = 'Contact Page';
 
+// Contact details
+$_['text_contact_contacts']             = 'Show on contact page';
+
+// Custom block
+$_['text_contact_custom_block']         = 'Custom Block';
+$_['text_contact_custom_block_tooltip'] = 'This block is displayed on the contact page.';
+
 // Contact form
 $_['text_contact_form']                 = 'Contact Form';
-
-// Contact details
-$_['text_contact_contacts']             = 'Contacts on contact page';
 
 // Form
 $_['entry_form_status']                 = 'Contact Form Status';
@@ -499,67 +543,106 @@ $_['help_footer_copyright']               = 'Use {year} to insert the current ye
 
 
 /*** Tab Notifications ***/
+// Common
 $_['text_notifications']                   = 'Notifications';
+$_['text_status']                          = 'Status';
+$_['text_ms']                              = 'ms';
+$_['text_px']                              = 'px';
+$_['text_alignment_left']                  = 'Left';
+$_['text_alignment_center']                = 'Center';
+
+// Mail logo
 $_['text_mail_logo']                       = 'Mail Logo';
 $_['text_mail_logo_tooltip']               = 'This logo will be used in all emails sent from the store. If left empty, the store logo will be used instead.';
+
+// Top line promotion
 $_['text_top_line_promo']                  = 'Top Line Promotion Message';
+$_['text_top_promo_status_tooltip']        = 'The top line notification can be used to put a text message to the top of the header';
+$_['text_top_promo_width']                 = 'Width';
+$_['text_top_promo_close']                 = 'Close button';
+$_['text_top_promo_close_tooltip']         = 'If enabled, a close button will be added to the message, and if clicked, a cookie will block the message for that user the next 30 days';
+$_['text_top_promo_align']                 = 'Text alignment';
+$_['text_top_promo_text']                  = 'Promo text';
+
+// Cookie information bar
+$_['text_cookie_bar']                      = 'Cookie Information Bar';
+$_['text_cookie_bar_status']               = 'Cookie bar status';
+$_['text_cookie_bar_url']                  = 'Read more link target';
+$_['text_cookie_bar_url_tooltip']          = 'The link target for the Read more link. Leave empty to disable the link';
+
+// Popup notification
+$_['text_popup_note']                      = 'Popup Notification';
+$_['text_popup_note_status']               = 'Popup notification status';
+$_['text_popup_note_once']                 = 'Show only once';
+$_['text_popup_note_once_tooltip']         = 'If enabled, a cookie will be set for 30 days to prevent the popup for being shown more than one time per visitor';
+$_['text_popup_note_home']                 = 'Apply to home page only';
+$_['text_popup_note_delay']                = 'Popup delay';
+$_['text_popup_note_delay_tooltip']        = 'Delay in milliseconds until the popup opens. For example, 5000 will open the popup after 5 seconds. Enter 0 to show the popup immediately on page load.';
+$_['text_popup_note_size']                 = 'Popup Size';
+$_['text_popup_note_m']                    = 'Mobile status';
+$_['text_popup_note_m_tooltip']            = 'Enable or disable the popup to visitors using a mobile device';
+$_['text_popup_note_img']                  = 'Image';
+$_['text_popup_note_img_tooltip']          = 'If an image is chosen, it will take place at the left side of the popup window';
+$_['text_popup_note_title']                = 'Heading';
+$_['text_popup_note_block']                = 'Popup content';
+$_['text_popup_note_block_tooltip']        = 'Use shortcode {signup} to add a newsletter signup field';
 
 
 
 /*** Tab Styles & Colors ***/
 // Main
 $_['entry_oxyo_styles_title']                   = 'Styles & Colors';
-$_['entry_oxyo_styles_general']                 = 'General';
-$_['entry_oxyo_styles_layout']                  = 'Layout';
-$_['entry_oxyo_styles_sticky_columns']          = 'Sticky Columns';
-$_['entry_oxyo_styles_widgets']                 = 'Widget Titles';
-$_['entry_oxyo_styles_product_list']            = 'Product Listing Style';
 $_['entry_oxyo_styles_custom_colors']           = 'Custom Color Scheme';
 
+/*** Tab Layout ***/
+$_['entry_oxyo_layout_title']                   = 'Layout & Grid';
+
 // General
-$_['entry_oxyo_styles_cart_icon']               = 'Shopping cart icon';
+$_['entry_oxyo_layout_general']                 = 'General';
+$_['entry_oxyo_layout_cart_icon']               = 'Shopping cart icon';
 
 // Layout
-$_['entry_oxyo_styles_layout_style']            = 'Layout Style';
-$_['text_oxyo_styles_layout_full']              = 'Full width';
-$_['text_oxyo_styles_layout_boxed']             = 'Boxed width';
+$_['entry_oxyo_layout_layout']                  = 'Layout';
+$_['entry_oxyo_layout_layout_style']            = 'Layout Style';
+$_['text_oxyo_layout_layout_full']              = 'Full width';
+$_['text_oxyo_layout_layout_boxed']             = 'Boxed width';
 
-$_['entry_oxyo_styles_content_width']           = 'Content width';
-$_['text_oxyo_styles_content_narrow']           = 'Narrow (1060px)';
-$_['text_oxyo_styles_content_normal']           = 'Normal (1170px)';
-$_['text_oxyo_styles_content_wide']             = 'Wide (1280px)';
+$_['entry_oxyo_layout_content_width']           = 'Content width';
+$_['text_oxyo_layout_content_narrow']           = 'Narrow (1060px)';
+$_['text_oxyo_layout_content_normal']           = 'Normal (1170px)';
+$_['text_oxyo_layout_content_wide']             = 'Wide (1280px)';
 
 // Sticky columns
-$_['text_oxyo_styles_sticky_columns_help']      = 'Sticky columns stays within the viewport when scrolling down';
-
-$_['entry_oxyo_styles_sticky_offset']           = 'Sticky Offset Top';
-$_['text_oxyo_styles_sticky_offset_help']       = 'Use offset if sticky header is enabled to avoid overlapping columns/header. Enter value in pixels';
+$_['entry_oxyo_layout_sticky_columns']          = 'Sticky Columns';
+$_['text_oxyo_layout_sticky_columns_help']      = 'Sticky columns stays within the viewport when scrolling down';
+$_['entry_oxyo_layout_sticky_offset']           = 'Sticky Offset Top';
 
 // Widget titles
-$_['entry_oxyo_styles_widget_heading']          = 'Widget heading style';
-$_['text_oxyo_styles_widget_style_1']           = 'Style 1 - Cross Separator';
-$_['text_oxyo_styles_widget_style_2']           = 'Style 2 - Line Separator';
-$_['text_oxyo_styles_widget_style_3']           = 'Style 3 - Bordered Title';
+$_['entry_oxyo_layout_widgets']                 = 'Widget Titles';
+$_['entry_oxyo_layout_widget_heading']          = 'Widget heading style';
+$_['text_oxyo_layout_widget_style_1']           = 'Style 1 - Cross Separator';
+$_['text_oxyo_layout_widget_style_2']           = 'Style 2 - Line Separator';
+$_['text_oxyo_layout_widget_style_3']           = 'Style 3 - Bordered Title';
 
 // Product listing
-$_['entry_oxyo_styles_product_style']           = 'Product listing style';
-$_['text_oxyo_styles_product_style_help']       = 'Select the style for product listings throughout the store (category pages, special offers, related products, etc.)';
-$_['text_oxyo_styles_product_style_1']          = 'Style 1 - Default style';
-$_['text_oxyo_styles_product_style_2']          = 'Style 2 - Action buttons slide up on hover';
-$_['text_oxyo_styles_product_style_3']          = 'Style 3 - Dark image overlay on hover';
-$_['text_oxyo_styles_product_style_4']          = 'Style 4 - Dark image overlay alt 2';
-$_['text_oxyo_styles_product_style_5']          = 'Style 5 - Center aligned';
-$_['text_oxyo_styles_product_style_6']          = 'Style 6 - Center aligned with button';
+$_['entry_oxyo_layout_product_list']            = 'Product Listing Style';
+$_['text_oxyo_layout_product_style_help']       = 'Select the style for product listings throughout the store (category pages, special offers, related products, etc.)';
+$_['text_oxyo_layout_product_style_1']          = 'Style 1 - Default style';
+$_['text_oxyo_layout_product_style_2']          = 'Style 2 - Action buttons slide up on hover';
+$_['text_oxyo_layout_product_style_3']          = 'Style 3 - Dark image overlay on hover';
+$_['text_oxyo_layout_product_style_4']          = 'Style 4 - Dark image overlay alt 2';
+$_['text_oxyo_layout_product_style_5']          = 'Style 5 - Center aligned';
+$_['text_oxyo_layout_product_style_6']          = 'Style 6 - Center aligned with button';
 
 // Toggles
-$_['entry_oxyo_styles_swap_image']              = 'Swap image on hover';
-$_['text_oxyo_styles_swap_image_help']          = 'Show the first additional image when hovering a product';
-$_['entry_oxyo_styles_cut_names']               = 'Cut product names';
-$_['text_oxyo_styles_cut_names_help']           = 'Keep the product names in listings within one line (using only CSS)';
-$_['entry_oxyo_styles_items_mobile']            = 'Minimum items per row';
-$_['text_oxyo_styles_items_mobile_help']        = 'Minimum number of items per row on mobile devices (<768px)';
-$_['text_oxyo_styles_one_item']                 = '1 item';
-$_['text_oxyo_styles_two_items']                = '2 items';
+$_['entry_oxyo_layout_thumb_swap']              = 'Swap image on hover';
+$_['text_oxyo_layout_swap_image_help']          = 'Show the first additional image when hovering a product';
+$_['entry_oxyo_layout_cut_names']               = 'Cut product names';
+$_['text_oxyo_layout_cut_names_help']           = 'Keep the product names in listings within one line (using only CSS)';
+$_['entry_oxyo_layout_items_mobile']            = 'Minimum items per row';
+$_['text_oxyo_layout_items_mobile_help']        = 'Minimum number of items per row on mobile devices (<768px)';
+$_['text_oxyo_layout_one_item']                 = '1 item';
+$_['text_oxyo_layout_two_items']                = '2 items';
 
 // Custom colors
 $_['entry_oxyo_bg_color']                       = 'Background Color';
@@ -611,22 +694,38 @@ $_['entry_oxyo_top_line_promo']                 = 'Header Top Line Promo Message
 $_['entry_oxyo_header_area']                    = 'Header Area';
 $_['entry_oxyo_menu_area']                      = 'Menu Area';
 $_['entry_oxyo_bc_area']                        = 'Breadcrumbs (When Holding Titles)';
-$_['entry_oxyo_content_area']                  	= 'Content Area';
+$_['entry_oxyo_content_area']                      = 'Content Area';
 $_['entry_oxyo_product']                        = 'Product Tab';
-$_['entry_oxyo_buttons']						= 'Buttons';
-$_['entry_oxyo_footer_area']                  	= 'Footer Area';
+$_['entry_oxyo_buttons']                        = 'Buttons';
+$_['entry_oxyo_footer_area']                      = 'Footer Area';
 
 // Menu colors
 $_['entry_oxyo_menu_sale_label_color']          = 'Sale Label Color';
 $_['entry_oxyo_menu_new_label_color']           = 'New Label Color';
 
 // Content area colors
-$_['entry_oxyo_content_primary_accent_color']   		= 'Primary Accent Color';
-$_['entry_oxyo_content_primary_accent_color_help']   	= 'Color when hovering links etc.';
-$_['entry_oxyo_content_price_color']               		= 'Price Color';
+$_['entry_oxyo_content_primary_accent_color']           = 'Primary Accent Color';
+$_['entry_oxyo_content_primary_accent_color_help']       = 'Color when hovering links etc.';
+$_['entry_oxyo_content_price_color']                       = 'Price Color';
 
 // Product colors
-$_['entry_oxyo_product_tab_bg_color']               	= 'Product Tab Background Color';
+$_['entry_oxyo_product_tab_bg_color']                   = 'Product Tab Background Color';
+
+// Search field
+$_['entry_oxyo_search_scheme']                      = 'Search field color scheme';
+$_['text_oxyo_search_scheme_help']                  = 'When using header 6';
+
+// Product badges
+$_['entry_oxyo_salebadge_bg']                       = 'Sale badge background';
+$_['entry_oxyo_salebadge_color']                    = 'Sale badge color';
+$_['entry_oxyo_newbadge_bg']                        = 'New badge background';
+$_['entry_oxyo_newbadge_color']                     = 'New badge color';
+$_['text_oxyo_badge_help']                          = 'On products in product listings and product pages';
+
+// Vertical menu
+$_['entry_oxyo_vertical_menu_bg']                   = 'Vertical menu background';
+$_['entry_oxyo_vertical_menu_bg_hover']             = 'Vertical menu background on hover';
+$_['text_oxyo_vertical_menu_help']                  = 'When using vertical mega menu modules, or when using header alternative 5';
 
 // Buttons colors
 $_['entry_oxyo_button_default']                    = 'Default Button';
@@ -641,6 +740,71 @@ $_['text_typography']                   = 'Typography';
 $_['text_override_default_font']        = 'Override Default Font Styles';
 $_['text_google_font_list']             = 'Google Font List';
 
+// Google Font List
+$_['entry_oxyo_font_import']            = 'Font Import';
+$_['text_oxyo_font_import_help']        = 'For example: Roboto:400,600';
+$_['entry_oxyo_font_name']              = 'Font Name';
+$_['text_oxyo_font_name_help']          = "For example: 'Roboto', sans-serif";
+$_['text_oxyo_font_list_help']          = 'When you add new fonts to the list, please save the module before you can start using them in the font settings';
+
+// Sections
+$_['text_oxyo_font_settings']           = 'Font settings';
+$_['text_oxyo_general']                 = 'General';
+$_['text_oxyo_headings']                = 'Headings';
+$_['text_oxyo_page_titles']             = 'Page titles / H1';
+$_['text_oxyo_widgets_titles']          = 'Widgets Titles / Module Titles';
+$_['text_oxyo_menu_in_header']          = 'Main Menu In Header';
+$_['text_oxyo_font_size_adjustment']    = 'Font size adjustment';
+
+// Common labels
+$_['entry_oxyo_font_family']            = 'Font family';
+$_['entry_oxyo_font_size']              = 'Font size';
+$_['entry_oxyo_font_weight']            = 'Font weight';
+$_['entry_oxyo_text_transform']         = 'Text transform';
+$_['entry_oxyo_letter_spacing']         = 'Letter spacing';
+$_['text_oxyo_system_fonts']            = 'System Fonts';
+$_['text_oxyo_google_webfonts']         = 'Google Webfonts';
+$_['text_oxyo_none']                    = 'None';
+$_['text_oxyo_uppercase']               = 'Uppercase';
+$_['text_oxyo_lowercase']               = 'Lowercase';
+$_['text_oxyo_capitalize']              = 'Capitalize';
+
+// General
+$_['entry_oxyo_body_font']                  = 'Body font';
+$_['entry_oxyo_keep_italics']               = 'Keep italics';
+$_['text_oxyo_keep_italics_help']           = 'Disable if your custom font does not support italics or looks bad in italic';
+$_['entry_oxyo_bold_font_weight']           = 'Bold font weight';
+$_['text_oxyo_bold_font_weight_help']       = 'Select default font weight for bold text';
+$_['entry_oxyo_contrast_font']              = 'Contrast font';
+$_['text_oxyo_contrast_font_help']          = 'Contrast font is used on item names, in some widgets etc.';
+
+// Font size adjustment
+$_['entry_oxyo_body_font_size_16']          = 'Larger font size (16px)';
+$_['entry_oxyo_body_font_size_15']          = 'Large font size (15px)';
+$_['entry_oxyo_body_font_size_14']          = 'Normal font size (14px)';
+$_['entry_oxyo_body_font_size_13']          = 'Small font size (13px)';
+$_['entry_oxyo_body_font_size_12']          = 'Tiny font size (12px)';
+$_['text_oxyo_font_size_adjust_help']       = 'Use this to adjust if your font looks bigger or smaller than desirably';
+
+// Headings
+$_['entry_oxyo_headings_font']              = 'Headings font';
+$_['entry_oxyo_headings_font_weight']       = 'Headings font weight';
+$_['entry_oxyo_headings_size_sm']           = 'Smaller headings size';
+$_['entry_oxyo_headings_size_lg']           = 'Larger headings size';
+
+// Page titles / H1
+$_['entry_oxyo_inline_titles']              = 'Inline titles';
+$_['text_oxyo_inline_titles_help']          = 'Inline titles are page titles that are not moved to the breadcrumb';
+$_['entry_oxyo_titles_breadcrumb']          = 'Titles inside breadcrumb';
+
+// Widgets titles
+$_['entry_oxyo_widgets_content']            = 'Widgets in content';
+$_['text_oxyo_widgets_content_help']        = 'Widgets not positioned in column areas';
+$_['entry_oxyo_widgets_column']             = 'Widgets in column';
+
+// Main menu
+$_['entry_oxyo_main_menu']                  = 'Main menu';
+
 
 /*** Dadata Integration ***/
 $_['text_dadata']                       = 'Dadata Integration';
@@ -648,4 +812,3 @@ $_['text_dadata_account']               = 'Account';
 $_['text_dadata_email']                 = 'Email';
 $_['text_dadata_api_key']               = 'API Key';
 $_['text_dadata_secret_key']            = 'Secret Key';
-$_['text_callback_popup']               = 'Callback Popup';

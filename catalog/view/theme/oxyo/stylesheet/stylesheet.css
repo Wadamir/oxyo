@@ -1,4 +1,9 @@
-@import url('https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css');
+/* Bootstrap Icons НЕ импортируется здесь (чтобы не блокировать разбор stylesheet.css
+   вложенным @import). На витрине он подключается через document->addStyle() в
+   catalog/controller/extension/oxyo/header_helper.php (строка ~44) и попадает в <head>
+   из common/header.php -> getStyles() -> common/header.twig.
+   В админке - через @import в admin/view/javascript/oxyo/oxyo_panel.css.
+   Источник обоих - CDN jsdelivr (bootstrap-icons@1.11.3); локальной копии шрифта в теме нет. */
 
 @import url('https://fonts.googleapis.com/css2?family=Golos+Text:wght@400..900&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap');
 /* @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap'); */
@@ -1619,6 +1624,7 @@ div.required .control-label:after {
     z-index: 90;
 
     visibility: hidden;
+
     background: rgba(0, 0, 0, 0.8);
 
     opacity: 0;
@@ -2602,6 +2608,7 @@ div.required .control-label:after {
     margin: 0;
 
     font-size: 22px;
+
     line-height: 1;
 }
 
@@ -2964,6 +2971,7 @@ div.required .control-label:after {
     display: table;
 
     width: 100%;
+
     border: 2px solid rgba(0, 0, 0, 0.1);
 }
 
@@ -3043,6 +3051,7 @@ div.required .control-label:after {
     margin-top: -12px;
 
     content: ' ';
+
     background: rgba(0, 0, 0, 0.08);
 }
 
@@ -3071,6 +3080,7 @@ div.required .control-label:after {
     font-size: 22px;
 
     vertical-align: middle;
+
     color: rgba(0, 0, 0, 0.6);
 
     text-align: center;
@@ -3919,6 +3929,7 @@ div.required .control-label:after {
 
     background: var(--primary-black-100, #070709);
     box-shadow: 0 1px 5px rgba(0, 0, 0, 0.13);
+
     transition: left 500ms;
 }
 
@@ -3991,6 +4002,7 @@ div.required .control-label:after {
     padding: 11px 14px;
 
     line-height: 1;
+
     color: #f0f0f1;
 }
 
@@ -4151,13 +4163,6 @@ div.required .control-label:after {
     margin-left: 4%;
 }
 
-/* Mobile menu categories */
-.main-menu-mobile ul.categories {
-    /* display: flex; */
-}
-
-.main-menu-mobile ul.categories>li {}
-
 .main-menu-mobile ul.categories>li>a {
     color: var(--primary-white-100, #fcfcfc);
 }
@@ -4296,11 +4301,6 @@ div.required .control-label:after {
         z-index: 100;
     }
 
-    #column-left .inner>*,
-    #column-right .inner>* {
-        /* display: none; */
-    }
-
     #column-left .inner .filter-container,
     #column-right .inner .filter-container,
     .pos_category_top .inner .filter-container {
@@ -4320,6 +4320,7 @@ div.required .control-label:after {
 
         background: var(--primary-white-100, #fcfcfc);
         box-shadow: 0 1px 5px rgba(0, 0, 0, 0.13);
+
         transition: left 500ms;
     }
 
@@ -4380,12 +4381,6 @@ div.required .control-label:after {
 .default_bc .breadcrumb-holder {
     background: #f9f9f9;
     box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.03);
-}
-
-.default_bc.normal_height_bc .breadcrumb-holder,
-.minimal_bc.normal_height_bc .breadcrumb-holder,
-.minimal_inline_bc.normal_height_bc .breadcrumb-holder {
-    /* padding: 4px 0; */
 }
 
 /* Minimal breadcrumb */
@@ -4470,6 +4465,7 @@ div.required .control-label:after {
     display: block;
 
     font-size: 36px;
+
     line-height: 1;
 
     text-transform: uppercase;
@@ -4946,15 +4942,6 @@ div.required .control-label:after {
     }
 }
 
-.grid2 .single-blog .tags-wrapper,
-.grid2 .single-blog .summary,
-.grid3 .single-blog .tags-wrapper,
-.grid3 .single-blog .summary,
-.grid4 .single-blog .tags-wrapper,
-.grid4 .single-blog .summary {
-    /* text-align: center; */
-}
-
 .blog .date_added {
     position: absolute;
     top: 10px;
@@ -5332,8 +5319,6 @@ div.required .control-label:after {
 /* Oxyo Content Builder */
 /* --------------------- */
 /* Grid Structure */
-.cm_module {}
-
 .cm_block_wrapper {
     overflow: hidden;
 }
@@ -5350,10 +5335,6 @@ div.required .control-label:after {
     display: block;
 
     margin: auto;
-}
-
-.cm_content .cm_column {
-    /* margin-bottom: 30px; */
 }
 
 .cm_content .cm_column.type-tm {
@@ -5404,11 +5385,6 @@ div.required .control-label:after {
 
     overflow: hidden;
     /* margin-bottom: 30px; */
-}
-
-.cm_content .type-img .banner_wrap:last-child,
-.cm_content .type-img .row.marginless .banner_wrap {
-    /* margin-bottom: 0px; */
 }
 
 .cm_content .type-img .banner_overlay {
@@ -5544,6 +5520,7 @@ div.required .control-label:after {
     height: 1px;
 
     content: ' ';
+
     background: rgba(255, 255, 255, 0.5);
 }
 
@@ -5691,6 +5668,7 @@ div.required .control-label:after {
     font-weight: 700;
 
     line-height: 1.1;
+
     color: var(--text-accent-color, #e61f80);
 
     text-align: center;
@@ -6638,6 +6616,7 @@ h4.follow-title {
 .bordered-item-block .bordered-content {
     padding: 55px 20px 20px 20px;
     margin: -45px 0 -22px;
+
     color: rgba(0, 0, 0, 0.7);
 
     border: 4px solid #f1f1f1;
@@ -7470,6 +7449,7 @@ a.btn-outline-light:hover {
 .btn-primary[disabled]:focus,
 .btn-primary[disabled]:hover {
     color: #737b80;
+
     background-color: #ced3d6;
     border-color: transparent;
 }
@@ -7537,6 +7517,7 @@ a.product-remove {
 
     width: 20px;
     height: 20px;
+
     padding-right: 0;
 
     font-size: 0;
@@ -7886,9 +7867,6 @@ a.button-circle {
     text-transform: uppercase;
 }
 
-/* Panel Group */
-.panel-default {}
-
 .panel-group .panel {
     border: none;
     box-shadow: none;
@@ -7941,10 +7919,6 @@ a.button-circle {
 
 .cart-container>* {
     width: 100%;
-}
-
-.cart-container>form {
-    /* margin-bottom: 24px; */
 }
 
 /* Layout for desktop >= 992px */
@@ -11687,6 +11661,7 @@ a.label-link:not(:hover) {
     bottom: 0;
     left: 0;
     z-index: 99999;
+
     display: none;
 
     flex-direction: column;
@@ -11793,6 +11768,7 @@ a.label-link:not(:hover) {
     position: absolute;
     top: 7px;
     right: 2px;
+
     display: none;
 
     font-family: FontAwesome;
@@ -12088,6 +12064,7 @@ a.label-link:not(:hover) {
     right: 0;
     left: 0;
     z-index: 99999;
+
     display: none;
 
     flex-direction: column;
@@ -12098,6 +12075,7 @@ a.label-link:not(:hover) {
 
     width: 100%;
     min-height: 100vh;
+
     padding: 12px 14px;
     margin: 0;
 
@@ -13227,36 +13205,6 @@ div.ui-slider-range.ui-widget-header,
     }
 }
 
-@media (max-width: 550px) {
-    .master-slider .btn {
-        /* margin-top: -10% !important; */
-    }
-}
-
-@media (max-width: 500px) {
-    .master-slider .btn {
-        /* margin-top: -12% !important; */
-    }
-}
-
-@media (max-width: 450px) {
-    .master-slider .btn {
-        /* margin-top: -16% !important; */
-    }
-}
-
-@media (max-width: 400px) {
-    .master-slider .btn {
-        /* margin-top: -20% !important; */
-    }
-}
-
-@media (max-width: 340px) {
-    .master-slider .btn {
-        /* margin-top: -30% !important; */
-    }
-}
-
 .kenburns .slide-bg {
     transition: transform 1500ms ease-in-out;
     transition-delay: 2000ms;
@@ -13326,6 +13274,7 @@ div.ui-slider-range.ui-widget-header,
     white-space: nowrap;
 
     cursor: pointer;
+
     background: rgba(0, 0, 0, 0);
 }
 
@@ -13400,6 +13349,7 @@ html.fl-anim .featherlight .featherlight-content {
     text-align: center;
 
     cursor: pointer;
+
     background: rgba(255, 255, 255, 0.3);
 }
 
@@ -13602,45 +13552,45 @@ html.fl-anim .featherlight .featherlight-content {
 }
 
 /* Top promo message */
-.top_notificaiton {
+.top_notification {
     background: var(--primary-black-100, #070709);
 }
 
-.top_notificaiton,
-.top_notificaiton a {
+.top_notification,
+.top_notification a {
     color: var(--primary-white-100, #fcfcfc);
 }
 
-.top_notificaiton a {
+.top_notification a {
     text-decoration: underline;
 }
 
-.top_notificaiton a:hover {
+.top_notification a:hover {
     opacity: 0.8;
 }
 
-.top_notificaiton .table {
+.top_notification .table {
     height: 40px;
 
     padding: 7px 0;
 }
 
-.top_notificaiton .has-close.text-center .table {
+.top_notification .has-close.text-center .table {
     padding-left: 25px;
 }
 
-.top_notificaiton .table-cell.text-right {
+.top_notification .table-cell.text-right {
     min-width: 25px;
 }
 
-.top_notificaiton .table .top_promo_close {
+.top_notification .table .top_promo_close {
     font-family: Verdana, Geneva, sans-serif;
     font-size: 15px;
 
     text-decoration: none;
 }
 
-.top_notificaiton .table .top_promo_close:hover {
+.top_notification .table .top_promo_close:hover {
     opacity: 0.75;
 }
 
