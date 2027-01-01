@@ -13,6 +13,8 @@ ADMIN_USER="${ADMIN_USER:-admin}"
 ADMIN_PASS="${ADMIN_PASS:-admin}"
 ADMIN_EMAIL="${ADMIN_EMAIL:-admin@example.com}"
 HTTP_SERVER="${HTTP_SERVER:-https://oxyo.ru}"
+AUTO_INSTALL="${AUTO_INSTALL:-1}"
+DEMO_STORE="${DEMO_STORE:-1}"
 
 cmd_core() {
     mkdir -p "$TMP_DIR"
@@ -28,26 +30,46 @@ cmd_core() {
 }
 
 cmd_start() {
-    cmd_core
-    cp -n config-dist.php config.php
-    cp -n admin/config-dist.php admin/config.php
-    chmod 666 config.php admin/config.php
-    echo "Ядро OpenCart 3.0.5.1 (rs.1) развернуто. Откройте сайт в браузере или выполните './deploy.sh install'."
+	cmd_core
+	cp -n config-dist.php config.php
+	cp -n admin/config-dist.php admin/config.php
+	chmod 666 config.php admin/config.php
+	if [ "$AUTO_INSTALL" = "1" ]; then
+		if [ -f install/cli_install.php ]; then
+			cmd_install
+		fi
+	fi
+	if [ "$AUTO_INSTALL" = "1" ] && [ "$DEMO_STORE" != "0" ] && [ -f config.php ] && [ -f admin/config.php ] && [ -f oxyo_cli_setup.php ]; then
+		php oxyo_cli_setup.php "$DEMO_STORE"
+	fi
+	echo ""
+	echo "OpenCart 3.0.5.1 (rs.1) успешно развернут."
+	echo "Витрина: $HTTP_SERVER"
+	echo "Админка: $HTTP_SERVER/admin"
+	echo "Логин: $ADMIN_USER"
+	echo "Пароль: $ADMIN_PASS"
+	if [ "$AUTO_INSTALL" = "1" ] && [ "$DEMO_STORE" != "0" ]; then
+		echo "Импортирован демо-магазин №$DEMO_STORE."
+	fi
 }
 
 cmd_install() {
-    php install/cli_install.php install \
-        --db_hostname "$DB_HOST" \
-        --db_username "$DB_USER" \
-        --db_password "$DB_PASS" \
-        --db_database "$DB_NAME" \
-        --db_driver mysqli \
-        --db_prefix "$DB_PREFIX" \
-        --username "$ADMIN_USER" \
-        --password "$ADMIN_PASS" \
-        --email "$ADMIN_EMAIL" \
-        --http_server "$HTTP_SERVER"
-    rm -rf install
+	php install/cli_install.php install \
+		--db_hostname "$DB_HOST" \
+		--db_username "$DB_USER" \
+		--db_password "$DB_PASS" \
+		--db_database "$DB_NAME" \
+		--db_driver mysqli \
+		--db_prefix "$DB_PREFIX" \
+		--username "$ADMIN_USER" \
+		--password "$ADMIN_PASS" \
+		--email "$ADMIN_EMAIL" \
+		--http_server "$HTTP_SERVER"
+	rm -rf install
+}
+
+cmd_setup() {
+	php oxyo_cli_setup.php "${DEMO_STORE}"
 }
 
 cmd_clean() {
@@ -55,9 +77,10 @@ cmd_clean() {
 }
 
 case "${1:-start}" in
-    start)   cmd_start ;;
-    core)    cmd_core ;;
-    install) cmd_install ;;
-    clean)   cmd_clean ;;
-    *)       echo "Использование: $0 {start|core|install|clean}"; exit 1 ;;
+	start)   cmd_start ;;
+	core)    cmd_core ;;
+	install) cmd_install ;;
+	setup)   cmd_setup ;;
+	clean)   cmd_clean ;;
+	*)       echo "Использование: $0 {start|core|install|setup|clean}" ;;
 esac

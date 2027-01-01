@@ -1,0 +1,112 @@
+<?php
+
+define('VERSION', '3.0.3.9');
+
+require_once 'config.php';
+require_once 'admin/config.php';
+require_once DIR_SYSTEM . 'startup.php';
+
+$demo_store = isset($argv[1]) ? (int)$argv[1] : 1;
+if ($demo_store < 1) {
+	$demo_store = 1;
+}
+
+$registry = new Registry();
+
+$config = new Config();
+$config->load('default');
+$config->load('admin');
+$registry->set('config', $config);
+
+$log = new Log($config->get('error_filename'));
+$registry->set('log', $log);
+
+$event = new Event($registry);
+$registry->set('event', $event);
+
+$loader = new Loader($registry);
+$registry->set('load', $loader);
+
+$request = new Request();
+$registry->set('request', $request);
+
+$response = new Response();
+$response->addHeader('Content-Type: text/html; charset=utf-8');
+$registry->set('response', $response);
+
+$db = new DB(
+	$config->get('db_engine'),
+	$config->get('db_hostname'),
+	$config->get('db_username'),
+	$config->get('db_password'),
+	$config->get('db_database'),
+	$config->get('db_port')
+);
+$registry->set('db', $db);
+
+$cache = new Cache($config->get('cache_engine'), $config->get('cache_expire'));
+$registry->set('cache', $cache);
+
+$url = new Url($config->get('site_url'), $config->get('site_ssl'));
+$registry->set('url', $url);
+
+$language = new Language($config->get('language_directory'));
+$registry->set('language', $language);
+
+$registry->set('document', new Document());
+
+$session = new Session($config->get('session_engine'), $registry);
+$registry->set('session', $session);
+$session->start(bin2hex(random_bytes(16)));
+$session->data['user_token'] = bin2hex(random_bytes(16));
+
+$loader->model('setting/setting');
+$setting = $registry->get('model_setting_setting');
+
+$theme_settings = array(
+	'theme_oxyo_directory' => 'oxyo',
+	'theme_oxyo_status' => 1,
+	'theme_oxyo_product_limit' => 24,
+	'theme_oxyo_product_limits_1' => '12,24,48,60',
+	'theme_oxyo_product_limits_2' => '20,40,60,80',
+	'theme_oxyo_product_description_length' => 120,
+	'theme_oxyo_image_category_width' => 100,
+	'theme_oxyo_image_category_height' => 100,
+	'theme_oxyo_image_manufacturer_width' => 140,
+	'theme_oxyo_image_manufacturer_height' => 100,
+	'theme_oxyo_image_thumb_width' => 500,
+	'theme_oxyo_image_thumb_height' => 450,
+	'theme_oxyo_image_popup_width' => 1200,
+	'theme_oxyo_image_popup_height' => 800,
+	'theme_oxyo_image_product_width' => 220,
+	'theme_oxyo_image_product_height' => 230,
+	'theme_oxyo_image_additional_width' => 80,
+	'theme_oxyo_image_additional_height' => 80,
+	'theme_oxyo_image_related_width' => 220,
+	'theme_oxyo_image_related_height' => 230,
+	'theme_oxyo_image_compare_width' => 180,
+	'theme_oxyo_image_compare_height' => 160,
+	'theme_oxyo_image_wishlist_width' => 180,
+	'theme_oxyo_image_wishlist_height' => 160,
+	'theme_oxyo_image_cart_width' => 80,
+	'theme_oxyo_image_cart_height' => 80,
+	'theme_oxyo_image_location_width' => 220,
+	'theme_oxyo_image_location_height' => 200
+);
+
+$setting->editSetting('theme_oxyo', $theme_settings, 0);
+$setting->editSettingValue('config', 'config_theme', 'oxyo');
+
+$model_name = 'extension/oxyo/demo_stores/' . $demo_store . '/installer';
+$model_path = 'model_extension_oxyo_demo_stores_' . $demo_store . '_installer';
+if (!is_file(DIR_APPLICATION . 'model/extension/oxyo/demo_stores/' . $demo_store . '/installer.php')) {
+	echo 'Error: Demo store #' . $demo_store . ' is not available.' . PHP_EOL;
+	exit(1);
+}
+
+$loader->model($model_name);
+$installer = $registry->get($model_path);
+$installer->demoSetup();
+
+$session->close();
+echo 'Oxyo demo store #' . $demo_store . ' has been installed.' . PHP_EOL;

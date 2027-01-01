@@ -15,6 +15,9 @@
 !Makefile
 !deploy.sh
 
+# Allow Oxyo CLI setup helper
+!/oxyo_cli_setup.php
+
 # Allow utility scripts
 !/tools/
 !/tools/*.php
