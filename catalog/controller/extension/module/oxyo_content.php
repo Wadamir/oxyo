@@ -136,11 +136,19 @@ class ControllerExtensionModuleOxyoContent extends Controller
 
             foreach ($setting['columns'] as $column) {
                 $this->load->model('tool/image');
+                $language_id = (int)$this->config->get('config_language_id');
+                $column_type = isset($column['type']) ? (string)$column['type'] : '';
+                $column_width = isset($column['w']) ? (string)$column['w'] : '';
+                $column_width_sm = isset($column['w_sm']) ? (string)$column['w_sm'] : '';
+                $column_width_md = isset($column['w_md']) ? (string)$column['w_md'] : '';
+                $column_width_lg = isset($column['w_lg']) ? (string)$column['w_lg'] : '';
+                $column_width_xl = isset($column['w_xl']) ? (string)$column['w_xl'] : '';
+                $column_width_xxl = isset($column['w_xxl']) ? (string)$column['w_xxl'] : '';
 
-                if ($column['type'] == "tm") {
+                if ($column_type == "tm") {
 
                     $this->load->model('extension/oxyo/testimonial');
-                    $results = $this->model_extension_oxyo_testimonial->getTestimonials($column['data1']);
+                    $results = $this->model_extension_oxyo_testimonial->getTestimonials(isset($column['data1']) ? $column['data1'] : array());
                     foreach ($results as $result) {
 
                         if ($result['image']) {
@@ -158,49 +166,54 @@ class ControllerExtensionModuleOxyoContent extends Controller
                     }
                 }
 
-                if ($column['w'] == "custom") {
+                if ($column_width == "custom") {
                     // $column_class = $column['w_sm'] . ' ' . $column['w_md'] . ' ' . $column['w_lg'] . ' ' . $column['w_xl'] . ' ' . $column['w_xxl'];
                     $column_class = '';
-                    if (isset($column['w_sm']) && $column['w_sm'] != '') {
-                        $column_class .= $column['w_sm'] . ' ';
+                    if ($column_width_sm != '') {
+                        $column_class .= $column_width_sm . ' ';
                     }
-                    if (isset($column['w_md']) && $column['w_md'] != '') {
-                        if ($column['w_sm'] == 'd-sm-none' && $column['w_md'] !== 'd-md-none') {
-                            $column_class .= 'd-md-block ' . $column['w_md'] . ' ';
+                    if ($column_width_md != '') {
+                        if ($column_width_sm == 'd-sm-none' && $column_width_md !== 'd-md-none') {
+                            $column_class .= 'd-md-block ' . $column_width_md . ' ';
                         } else {
-                            $column_class .= $column['w_md'] . ' ';
+                            $column_class .= $column_width_md . ' ';
                         }
                     }
-                    if (isset($column['w_lg']) && $column['w_lg'] != '') {
-                        if ($column['w_md'] == 'd-md-none' && $column['w_lg'] !== 'd-lg-none') {
-                            $column_class .= 'd-lg-block ' . $column['w_lg'] . ' ';
+                    if ($column_width_lg != '') {
+                        if ($column_width_md == 'd-md-none' && $column_width_lg !== 'd-lg-none') {
+                            $column_class .= 'd-lg-block ' . $column_width_lg . ' ';
                         } else {
-                            $column_class .= $column['w_lg'] . ' ';
+                            $column_class .= $column_width_lg . ' ';
                         }
                     }
-                    if (isset($column['w_xl']) && $column['w_xl'] != '') {
-                        if ($column['w_lg'] == 'd-lg-none' && $column['w_xl'] !== 'd-xl-none') {
-                            $column_class .= 'd-xl-block ' . $column['w_xl'] . ' ';
+                    if ($column_width_xl != '') {
+                        if ($column_width_lg == 'd-lg-none' && $column_width_xl !== 'd-xl-none') {
+                            $column_class .= 'd-xl-block ' . $column_width_xl . ' ';
                         } else {
-                            $column_class .= $column['w_xl'] . ' ';
+                            $column_class .= $column_width_xl . ' ';
                         }
                     }
-                    if (isset($column['w_xxl']) && $column['w_xxl'] != '') {
-                        if ($column['w_xl'] == 'd-xl-none' && $column['w_xxl'] !== 'd-xxl-none') {
-                            $column_class .= 'd-xxl-block ' . $column['w_xxl'] . ' ';
+                    if ($column_width_xxl != '') {
+                        if ($column_width_xl == 'd-xl-none' && $column_width_xxl !== 'd-xxl-none') {
+                            $column_class .= 'd-xxl-block ' . $column_width_xxl . ' ';
                         } else {
-                            $column_class .= $column['w_xxl'] . ' ';
+                            $column_class .= $column_width_xxl . ' ';
                         }
                     }
                     $column_class = trim($column_class);
                 } else {
-                    $column_class = $column['w'];
+                    $column_class = $column_width;
                 }
 
-                if (isset($column['data1'][$this->config->get('config_language_id')])) {
-                    if ($column['type'] == 'accordion') {
+                $column_data = isset($column['data1']) ? $column['data1'] : '';
+                if (is_array($column_data)) {
+                    $column_data = isset($column_data[$language_id]) ? $column_data[$language_id] : (isset($column_data[1]) ? $column_data[1] : '');
+                }
+
+                if ($column_data !== '') {
+                    if ($column_type == 'accordion') {
                         $accordion_items = array();
-                        foreach ((array)$column['data1'][$this->config->get('config_language_id')] as $accordion_item) {
+                        foreach ((array)$column_data as $accordion_item) {
                             $accordion_items[] = array(
                                 'title' => isset($accordion_item['title']) ? html_entity_decode($accordion_item['title'], ENT_QUOTES, 'UTF-8') : '',
                                 'content' => isset($accordion_item['content']) ? html_entity_decode($accordion_item['content'], ENT_QUOTES, 'UTF-8') : ''
@@ -209,7 +222,7 @@ class ControllerExtensionModuleOxyoContent extends Controller
                         $data1 = $accordion_items;
                     } else {
 
-                        if (strpos($column['data1'][$this->config->get('config_language_id')], '[map]') !== false) {
+                        if (strpos((string)$column_data, '[map]') !== false) {
                             $this->document->addScript('https://maps.google.com/maps/api/js?sensor=false&libraries=geometry&v=3.24&key=' . $this->config->get('oxyo_map_api') . '');
                             $this->document->addScript('catalog/view/theme/oxyo/js/maplace.min.js');
                         }
@@ -228,7 +241,7 @@ class ControllerExtensionModuleOxyoContent extends Controller
                             $this->load->view('extension/module/content_widgets/map', $data)
                         );
 
-                        $data1 = html_entity_decode(str_replace($find, $replace, $column['data1'][$this->config->get('config_language_id')]), ENT_QUOTES, 'UTF-8');
+                        $data1 = html_entity_decode(str_replace($find, $replace, (string)$column_data), ENT_QUOTES, 'UTF-8');
                     }
                 } else {
                     $data1 = false;
@@ -278,7 +291,7 @@ class ControllerExtensionModuleOxyoContent extends Controller
 
                 $data['columns'][] = array(
                     'column_class' => $column_class,
-                    'type' => $column['type'],
+                    'type' => $column_type,
                     'data1' => $data1,
                     'data2' => $data2,
                     'data3' => $data3,

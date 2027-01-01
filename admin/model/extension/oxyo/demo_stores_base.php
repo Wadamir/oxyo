@@ -11,12 +11,29 @@ class ModelExtensionOxyoDemoStoresBase extends Model
         $this->load->model('catalog/product');
 
         //Remove existing
-        $query = $this->db->query("SELECT product_id FROM " . DB_PREFIX . "product WHERE LOWER(model) LIKE 'oxyo-sample%'");
+        $query = $this->db->query("SELECT product_id FROM " . DB_PREFIX . "product");
 
         foreach ($query->rows as $result) {
             if (!empty($result['product_id'])) {
                 $this->model_catalog_product->deleteProduct($result['product_id']);
             }
+        }
+
+        $this->load->model('catalog/manufacturer');
+        $query = $this->db->query("SELECT manufacturer_id FROM " . DB_PREFIX . "manufacturer");
+        foreach ($query->rows as $result) {
+            if (!empty($result['manufacturer_id'])) {
+                $this->model_catalog_manufacturer->deleteManufacturer($result['manufacturer_id']);
+            }
+        }
+
+        $review = $this->db->query("SHOW TABLES LIKE '" . $this->db->escape(DB_PREFIX . 'review') . "'");
+        if ($review->num_rows) {
+            $this->db->query("TRUNCATE TABLE `" . DB_PREFIX . "review`");
+        }
+        $review_description = $this->db->query("SHOW TABLES LIKE '" . $this->db->escape(DB_PREFIX . 'review_description') . "'");
+        if ($review_description->num_rows) {
+            $this->db->query("TRUNCATE TABLE `" . DB_PREFIX . "review_description`");
         }
 
         // Add new
@@ -416,7 +433,7 @@ class ModelExtensionOxyoDemoStoresBase extends Model
         $this->load->model('catalog/category');
 
         //Remove existing
-        $query = $this->db->query("SELECT category_id FROM " . DB_PREFIX . "category  WHERE LOWER(sort_order) LIKE '900%' ");
+        $query = $this->db->query("SELECT category_id FROM " . DB_PREFIX . "category");
         foreach ($query->rows as $result) {
             if (!empty($result['category_id'])) {
                 $this->model_catalog_category->deleteCategory($result['category_id']);

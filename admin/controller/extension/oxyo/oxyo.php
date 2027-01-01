@@ -266,8 +266,7 @@ class ControllerExtensionOxyoOxyo extends Controller
         $image_thumbs = array(
             'popup_thumb' => 'oxyo_popup_note_img',
             'bc_thumb' => 'oxyo_bc_bg_img',
-            'body_thumb' => 'oxyo_body_bg_img',
-            'payment_thumb' => 'oxyo_payment_img'
+            'body_thumb' => 'oxyo_body_bg_img'
         );
 
         foreach ($image_thumbs as $thumb_key => $image_key) {
@@ -437,10 +436,6 @@ class ControllerExtensionOxyoOxyo extends Controller
             'footer_block_1_full_width',
             'footer_block_1_content_full_width',
             'footer_block_2',
-            'footer_infoline_1',
-            'footer_infoline_2',
-            'footer_infoline_3',
-            'oxyo_payment_img',
             'footer_block_title',
             'oxyo_footer_columns',
             'oxyo_copyright',

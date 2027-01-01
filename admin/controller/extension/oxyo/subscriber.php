@@ -6,11 +6,9 @@ class ControllerExtensionOxyoSubscriber extends Controller
     public function index()
     {
 
-        if ((float)VERSION >= 3.0) {
+
             $token_prefix = 'user_token';
-        } else {
-            $token_prefix = 'token';
-        }
+
 
         $this->load->language('oxyo/subscriber');
 
@@ -24,11 +22,9 @@ class ControllerExtensionOxyoSubscriber extends Controller
     protected function getList()
     {
 
-        if ((float)VERSION >= 3.0) {
+
             $token_prefix = 'user_token';
-        } else {
-            $token_prefix = 'token';
-        }
+
 
         if (isset($this->request->get['page'])) {
             $page = $this->request->get['page'];
@@ -139,11 +135,9 @@ class ControllerExtensionOxyoSubscriber extends Controller
     public function delete()
     {
 
-        if ((float)VERSION >= 3.0) {
+
             $token_prefix = 'user_token';
-        } else {
-            $token_prefix = 'token';
-        }
+
 
         $this->load->language('oxyo/subscriber');
 

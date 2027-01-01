@@ -6,11 +6,9 @@ class ControllerExtensionOxyoQuestion extends Controller
     public function index()
     {
 
-        if ((float)VERSION >= 3.0) {
+
             $token_prefix = 'user_token';
-        } else {
-            $token_prefix = 'token';
-        }
+
 
         $this->load->language('oxyo/question');
 
@@ -24,11 +22,9 @@ class ControllerExtensionOxyoQuestion extends Controller
     public function add()
     {
 
-        if ((float)VERSION >= 3.0) {
+
             $token_prefix = 'user_token';
-        } else {
-            $token_prefix = 'token';
-        }
+
 
         $this->load->language('oxyo/question');
 
@@ -80,11 +76,9 @@ class ControllerExtensionOxyoQuestion extends Controller
     public function edit()
     {
 
-        if ((float)VERSION >= 3.0) {
+
             $token_prefix = 'user_token';
-        } else {
-            $token_prefix = 'token';
-        }
+
 
         $this->load->language('oxyo/question');
 
@@ -136,11 +130,9 @@ class ControllerExtensionOxyoQuestion extends Controller
     public function delete()
     {
 
-        if ((float)VERSION >= 3.0) {
+
             $token_prefix = 'user_token';
-        } else {
-            $token_prefix = 'token';
-        }
+
 
         $this->load->language('oxyo/question');
 
@@ -195,11 +187,9 @@ class ControllerExtensionOxyoQuestion extends Controller
     protected function getList()
     {
 
-        if ((float)VERSION >= 3.0) {
+
             $token_prefix = 'user_token';
-        } else {
-            $token_prefix = 'token';
-        }
+
 
         if (isset($this->request->get['filter_product'])) {
             $filter_product = $this->request->get['filter_product'];
@@ -443,11 +433,9 @@ class ControllerExtensionOxyoQuestion extends Controller
     protected function getForm()
     {
 
-        if ((float)VERSION >= 3.0) {
+
             $token_prefix = 'user_token';
-        } else {
-            $token_prefix = 'token';
-        }
+
 
         $data['heading_title'] = $this->language->get('heading_title');
 

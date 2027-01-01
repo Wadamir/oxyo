@@ -1,0 +1,299 @@
+<?php
+
+if (PHP_SAPI !== 'cli') {
+	http_response_code(404);
+	exit;
+}
+
+$project_root = dirname(__DIR__);
+chdir($project_root);
+
+if (!is_file($project_root . '/admin/config.php') || filesize($project_root . '/admin/config.php') === 0) {
+	fwrite(STDERR, "Error: admin/config.php not found or empty. Run OpenCart installation first.\n");
+	exit(1);
+}
+
+require_once $project_root . '/admin/config.php';
+
+$admin_index = @file_get_contents($project_root . '/admin/index.php');
+if ($admin_index !== false && preg_match("/define\('VERSION',\s*'([^']+)'\)/", $admin_index, $matches)) {
+	define('VERSION', $matches[1]);
+} else {
+	define('VERSION', '3.0.5.1');
+}
+
+require_once DIR_SYSTEM . 'startup.php';
+
+foreach (array(DIR_CACHE, DIR_DOWNLOAD, DIR_LOGS, DIR_MODIFICATION, DIR_SESSION, DIR_UPLOAD) as $directory) {
+	if (!is_dir($directory)) {
+		mkdir($directory, 0775, true);
+	}
+}
+
+$demo_store = isset($argv[1]) ? (int)$argv[1] : 1;
+if ($demo_store < 1) {
+	$demo_store = 1;
+}
+
+$registry = new Registry();
+
+$config = new Config();
+$config->load('default');
+$config->load('admin');
+$registry->set('config', $config);
+
+$log = new Log($config->get('error_filename'));
+$registry->set('log', $log);
+
+$event = new Event($registry);
+$registry->set('event', $event);
+
+$loader = new Loader($registry);
+$registry->set('load', $loader);
+
+$request = new Request();
+$registry->set('request', $request);
+
+$response = new Response();
+$response->addHeader('Content-Type: text/html; charset=utf-8');
+$registry->set('response', $response);
+
+$db = new DB(
+	$config->get('db_engine'),
+	$config->get('db_hostname'),
+	$config->get('db_username'),
+	$config->get('db_password'),
+	$config->get('db_database'),
+	$config->get('db_port')
+);
+$registry->set('db', $db);
+
+$cache = new Cache($config->get('cache_engine'), $config->get('cache_expire'));
+$registry->set('cache', $cache);
+
+$url = new Url($config->get('site_url'), $config->get('site_ssl'));
+$registry->set('url', $url);
+
+$language = new Language($config->get('language_directory'));
+$registry->set('language', $language);
+
+$registry->set('document', new Document());
+
+$session = new Session($config->get('session_engine'), $registry);
+$registry->set('session', $session);
+$session->start(bin2hex(random_bytes(16)));
+$session->data['user_token'] = bin2hex(random_bytes(16));
+
+$db->query("DELETE FROM `" . DB_PREFIX . "extension` WHERE (`code` = 'hpmodel' OR `code` LIKE '%hpmodel%' OR `code` LIKE '%hyper%')");
+$db->query("DELETE FROM `" . DB_PREFIX . "module` WHERE (`code` = 'hpmodel' OR `code` LIKE '%hpmodel%' OR `code` LIKE '%hyper%')");
+$db->query("DELETE FROM `" . DB_PREFIX . "modification` WHERE (`code` = 'hpmodel' OR `code` LIKE '%hpmodel%' OR `code` LIKE '%hyper%' OR `xml` LIKE '%hpmodel%' OR `xml` LIKE '%hyper_multi_product_models%')");
+$db->query("DELETE FROM `" . DB_PREFIX . "event` WHERE (`code` = 'hpmodel' OR `code` LIKE '%hpmodel%' OR `code` LIKE '%hyper%')");
+
+$show_tables = $db->query("SHOW TABLES");
+foreach ($show_tables->rows as $row) {
+	$table_name = reset($row);
+	if (stripos($table_name, DB_PREFIX . 'hpmodel') === 0 || stripos($table_name, DB_PREFIX . 'hyper') === 0) {
+		$db->query("DROP TABLE IF EXISTS `" . $db->escape($table_name) . "`");
+	}
+}
+
+$user_groups = $db->query("SELECT user_group_id, permission FROM `" . DB_PREFIX . "user_group`");
+foreach ($user_groups->rows as $group) {
+	$permission = json_decode($group['permission'], true);
+	if (!is_array($permission)) {
+		continue;
+	}
+	foreach (array('access', 'modify') as $permission_type) {
+		if (!isset($permission[$permission_type]) || !is_array($permission[$permission_type])) {
+			continue;
+		}
+		$permission[$permission_type] = array_values(array_filter(
+			$permission[$permission_type],
+			function ($route) {
+				return stripos($route, 'hpmodel') === false && stripos($route, 'hyper') === false;
+			}
+		));
+	}
+	$db->query(
+		"UPDATE `" . DB_PREFIX . "user_group` SET permission = '" .
+		$db->escape(json_encode($permission)) .
+		"' WHERE user_group_id = '" . (int)$group['user_group_id'] . "'"
+	);
+}
+
+$cache->delete('extension');
+$cache->delete('module');
+
+$hyper_tables = array(
+	'hpmodel_links',
+	'hpmodel_product_hidden',
+	'hpmodel_to_store',
+	'hpmodel_type'
+);
+foreach ($hyper_tables as $table) {
+	$table_name = DB_PREFIX . $table;
+	$table_exists = $db->query("SHOW TABLES LIKE '" . $db->escape($table_name) . "'");
+	if ($table_exists->num_rows) {
+		$db->query("DROP TABLE IF EXISTS `" . $table_name . "`");
+	}
+}
+
+$hyper_paths = array(
+	$project_root . '/admin/controller/extension/module/hpmodel.php',
+	$project_root . '/admin/language/en-gb/extension/module/hpmodel.php',
+	$project_root . '/admin/language/ru-ru/extension/module/hpmodel.php',
+	$project_root . '/admin/language/uk-ua/extension/module/hpmodel.php',
+	$project_root . '/admin/model/extension/module/hpmodel.php',
+	$project_root . '/admin/view/template/extension/module/hpmodel.twig',
+	$project_root . '/admin/view/template/extension/module/hpmodel_edit_type.twig',
+	$project_root . '/admin/view/template/extension/module/hpmodel_list.twig',
+	$project_root . '/catalog/controller/extension/module/hpmodel',
+	$project_root . '/catalog/model/extension/module/hpmodel.php',
+	$project_root . '/catalog/view/javascript/hpmodel',
+	$project_root . '/catalog/view/theme/default/template/extension/module/hpmodel',
+	$project_root . '/admin/view/javascript/hpmodel',
+	$project_root . '/system/hyper_multi_product_models.ocmod.xml'
+);
+foreach ($hyper_paths as $path) {
+	if (is_file($path) || is_link($path)) {
+		unlink($path);
+	} elseif (is_dir($path)) {
+		$iterator = new RecursiveIteratorIterator(
+			new RecursiveDirectoryIterator($path, FilesystemIterator::SKIP_DOTS),
+			RecursiveIteratorIterator::CHILD_FIRST
+		);
+		foreach ($iterator as $item) {
+			if ($item->isDir()) {
+				rmdir($item->getPathname());
+			} else {
+				unlink($item->getPathname());
+			}
+		}
+		rmdir($path);
+	}
+}
+
+$loader->model('setting/extension');
+$extension = $registry->get('model_setting_extension');
+if (!in_array('oxyo', $extension->getInstalled('theme'), true)) {
+	$extension->install('theme', 'oxyo');
+}
+
+$loader->model('setting/setting');
+$setting = $registry->get('model_setting_setting');
+
+$theme_settings = array(
+	'theme_oxyo_directory' => 'oxyo',
+	'theme_oxyo_status' => 1,
+	'theme_oxyo_product_limit' => 24,
+	'theme_oxyo_product_limits_1' => '12,24,48,60',
+	'theme_oxyo_product_limits_2' => '20,40,60,80',
+	'theme_oxyo_product_description_length' => 120,
+	'theme_oxyo_image_category_width' => 100,
+	'theme_oxyo_image_category_height' => 100,
+	'theme_oxyo_image_manufacturer_width' => 140,
+	'theme_oxyo_image_manufacturer_height' => 100,
+	'theme_oxyo_image_thumb_width' => 500,
+	'theme_oxyo_image_thumb_height' => 450,
+	'theme_oxyo_image_popup_width' => 1200,
+	'theme_oxyo_image_popup_height' => 800,
+	'theme_oxyo_image_product_width' => 220,
+	'theme_oxyo_image_product_height' => 230,
+	'theme_oxyo_image_additional_width' => 80,
+	'theme_oxyo_image_additional_height' => 80,
+	'theme_oxyo_image_related_width' => 220,
+	'theme_oxyo_image_related_height' => 230,
+	'theme_oxyo_image_compare_width' => 180,
+	'theme_oxyo_image_compare_height' => 160,
+	'theme_oxyo_image_wishlist_width' => 180,
+	'theme_oxyo_image_wishlist_height' => 160,
+	'theme_oxyo_image_cart_width' => 80,
+	'theme_oxyo_image_cart_height' => 80,
+	'theme_oxyo_image_location_width' => 220,
+	'theme_oxyo_image_location_height' => 200
+);
+
+$setting->editSetting('theme_oxyo', $theme_settings, 0);
+$setting->editSettingValue('config', 'config_theme', 'oxyo');
+$setting->editSetting('theme_default', array(
+	'theme_default_directory' => 'oxyo',
+	'theme_default_status' => 1
+), 0);
+
+$loader->model('setting/modification');
+$modification = $registry->get('model_setting_modification');
+$xml_path = DIR_APPLICATION . 'view/javascript/oxyo/main_ocmod/oxyo_theme_3X.ocmod.xml';
+$xml = is_file($xml_path) ? file_get_contents($xml_path) : '';
+$modification_info = $modification->getModificationByCode('oxyo_theme');
+if (!$modification_info) {
+	$modification->addModification(array(
+		'name' => 'Oxyo Theme',
+		'code' => 'oxyo_theme',
+		'extension_install_id' => 'oxyo_theme',
+		'author' => 'XDomus.ru',
+		'version' => 'v. 1.2.8.0',
+		'link' => '',
+		'xml' => $xml,
+		'status' => 1
+	));
+}
+
+$loader->controller('extension/module/oxyo_installer/createTables');
+
+$loader->model('user/user_group');
+$user_group = $registry->get('model_user_user_group');
+$routes = array(
+	'extension/oxyo/oxyo',
+	'extension/oxyo/product_tabs',
+	'extension/oxyo/productgroups',
+	'extension/oxyo/question',
+	'extension/oxyo/subscriber',
+	'extension/oxyo/testimonial',
+	'extension/blog/blog',
+	'extension/blog/blog_category',
+	'extension/blog/blog_comment',
+	'extension/blog/blog_setting',
+	'extension/module/oxyo_carousel',
+	'extension/module/oxyo_categories',
+	'extension/module/oxyo_content',
+	'extension/module/oxyo_instagram',
+	'extension/module/oxyo_layerslider',
+	'extension/module/oxyo_megamenu',
+	'extension/module/oxyo_products',
+	'extension/module/oxyo_sorting',
+	'extension/module/blog_latest',
+	'extension/module/blog_category',
+	'extension/onepagecheckout'
+);
+foreach ($routes as $route) {
+	$user_group->addPermission(1, 'access', $route);
+	$user_group->addPermission(1, 'modify', $route);
+}
+
+$setting->editSetting('oxyo_assets_version', array('oxyo_assets_version' => time()), 0);
+$loader->model('setting/store');
+$store_ids = $registry->get('model_setting_store')->getStores();
+foreach ($store_ids as $store) {
+	$setting->editSetting('oxyo_assets_version', array('oxyo_assets_version' => time()), (int)$store['store_id']);
+}
+
+$model_name = 'extension/oxyo/demo_stores/' . $demo_store . '/installer';
+$model_path = 'model_extension_oxyo_demo_stores_' . $demo_store . '_installer';
+if (!is_file(DIR_APPLICATION . 'model/extension/oxyo/demo_stores/' . $demo_store . '/installer.php')) {
+	echo 'Error: Demo store #' . $demo_store . ' is not available.' . PHP_EOL;
+	exit(1);
+}
+
+$loader->model($model_name);
+$installer = $registry->get($model_path);
+try {
+	$installer->demoSetup();
+} catch (Throwable $exception) {
+	fwrite(STDERR, 'Error: Demo store #' . $demo_store . ' import failed.' . PHP_EOL);
+	fwrite(STDERR, get_class($exception) . ': ' . $exception->getMessage() . PHP_EOL);
+	fwrite(STDERR, 'File: ' . $exception->getFile() . ':' . $exception->getLine() . PHP_EOL);
+	exit(1);
+}
+
+$session->close();
+echo 'Oxyo demo store #' . $demo_store . ' has been installed.' . PHP_EOL;

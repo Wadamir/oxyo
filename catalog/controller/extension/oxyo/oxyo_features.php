@@ -2,7 +2,7 @@
 class ControllerExtensionOxyoOxyoFeatures extends Controller
 {
 
-    // Lang curr title 
+    // Lang curr title
     public function lang_curr_title()
     {
 
@@ -50,15 +50,11 @@ class ControllerExtensionOxyoOxyoFeatures extends Controller
     public function add_to_cart()
     {
 
-        if ((float)VERSION >= 3.0) {
+
             $extension_load = 'setting/extension';
             $extension_path = 'model_setting_extension';
             $total_prefix = 'total_';
-        } else {
-            $extension_load = 'extension/extension';
-            $extension_path = 'model_extension_extension';
-            $total_prefix = '';
-        }
+
 
         $this->load->language('checkout/cart');
 
@@ -145,7 +141,7 @@ class ControllerExtensionOxyoOxyoFeatures extends Controller
                 $taxes = $this->cart->getTaxes();
                 $total = 0;
 
-                // Because __call can not keep var references so we put them into an array. 			
+                // Because __call can not keep var references so we put them into an array.
                 $total_data = array(
                     'totals' => &$totals,
                     'taxes'  => &$taxes,
@@ -198,15 +194,11 @@ class ControllerExtensionOxyoOxyoFeatures extends Controller
     public function remove_from_cart()
     {
 
-        if ((float)VERSION >= 3.0) {
+
             $extension_load = 'setting/extension';
             $extension_path = 'model_setting_extension';
             $total_prefix = 'total_';
-        } else {
-            $extension_load = 'extension/extension';
-            $extension_path = 'model_extension_extension';
-            $total_prefix = '';
-        }
+
 
         $this->load->language('checkout/cart');
 
@@ -233,7 +225,7 @@ class ControllerExtensionOxyoOxyoFeatures extends Controller
             $taxes = $this->cart->getTaxes();
             $total = 0;
 
-            // Because __call can not keep var references so we put them into an array. 			
+            // Because __call can not keep var references so we put them into an array.
             $total_data = array(
                 'totals' => &$totals,
                 'taxes'  => &$taxes,
@@ -444,15 +436,11 @@ class ControllerExtensionOxyoOxyoFeatures extends Controller
     public function total_amount()
     {
 
-        if ((float)VERSION >= 3.0) {
+
             $extension_load = 'setting/extension';
             $extension_path = 'model_setting_extension';
             $total_prefix = 'total_';
-        } else {
-            $extension_load = 'extension/extension';
-            $extension_path = 'model_extension_extension';
-            $total_prefix = '';
-        }
+
 
         $this->load->model($extension_load);
         $totals = array();
@@ -553,7 +541,7 @@ class ControllerExtensionOxyoOxyoFeatures extends Controller
         imagepng($image);
         unset($image);
     }
-    // Contact Form	
+    // Contact Form
     public function oxyo_send_message()
     {
         $this->load->language('oxyo/oxyo_theme');

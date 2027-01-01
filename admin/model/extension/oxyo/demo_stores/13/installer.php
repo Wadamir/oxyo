@@ -5,11 +5,9 @@ class ModelExtensionOxyoDemoStores13Installer extends Model
     public function demoSetup()
     {
 
-        if ((float)VERSION >= 3.0) {
+
             $token_prefix = 'user_token';
-        } else {
-            $token_prefix = 'token';
-        }
+
 
         $this->load->model('extension/oxyo/demo_stores_base');
 
@@ -416,12 +414,8 @@ class ModelExtensionOxyoDemoStores13Installer extends Model
             array('setting_id' => '21708', 'store_id' => '0', 'code' => 'oxyo', 'key' => 'oxyo_custom_css', 'value' => '', 'serialized' => '0'),
             array('setting_id' => '21709', 'store_id' => '0', 'code' => 'oxyo', 'key' => 'oxyo_custom_js_status', 'value' => '0', 'serialized' => '0'),
             array('setting_id' => '21710', 'store_id' => '0', 'code' => 'oxyo', 'key' => 'oxyo_custom_js', 'value' => '', 'serialized' => '0'),
-            array('setting_id' => '21239', 'store_id' => '0', 'code' => 'oxyo', 'key' => 'footer_infoline_1', 'value' => '{"1":"&lt;i class=&quot;fa fa-location-arrow&quot;&gt;&lt;\\/i&gt; 451 Wall Street, USA, New York","3":"&lt;i class=&quot;fa fa-location-arrow&quot;&gt;&lt;\\/i&gt; 451 Wall Street, USA, New York","2":"&lt;i class=&quot;fa fa-location-arrow&quot;&gt;&lt;\\/i&gt; 451 Wall Street, USA, New York"}', 'serialized' => '1'),
-            array('setting_id' => '21236', 'store_id' => '0', 'code' => 'oxyo', 'key' => 'footer_infoline_3', 'value' => '{"1":"","3":"","2":""}', 'serialized' => '1'),
             array('setting_id' => '21235', 'store_id' => '0', 'code' => 'oxyo', 'key' => 'footer_block_2', 'value' => '{"1":"STORE - worldwide fashion store since 1978. We sell over 1000+ branded products on our web-site.","3":"STORE - worldwide fashion store since 1978. We sell over 1000+ branded products on our web-site.","2":"STORE - worldwide fashion store since 1978. We sell over 1000+ branded products on our web-site."}', 'serialized' => '1'),
             array('setting_id' => '1073', 'store_id' => '0', 'code' => 'oxyo', 'key' => 'oxyo_thumb_swap', 'value' => '1', 'serialized' => '0'),
-            array('setting_id' => '21238', 'store_id' => '0', 'code' => 'oxyo', 'key' => 'footer_infoline_2', 'value' => '{"1":"&lt;i class=&quot;fa fa-mobile&quot;&gt;&lt;\\/i&gt; Phone: (064) 332-1233","3":"&lt;i class=&quot;fa fa-mobile&quot;&gt;&lt;\\/i&gt; Phone: (064) 332-1233","2":"&lt;i class=&quot;fa fa-mobile&quot;&gt;&lt;\\/i&gt; Phone: (064) 332-1233"}', 'serialized' => '1'),
-            array('setting_id' => '21237', 'store_id' => '0', 'code' => 'oxyo', 'key' => 'oxyo_payment_img', 'value' => 'catalog/oxyo-demo/payments.png', 'serialized' => '0')
         );
 
         foreach ($oc_setting as $result) {

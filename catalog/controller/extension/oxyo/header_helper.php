@@ -46,7 +46,11 @@ $data['stylesheet_version'] = is_file($stylesheet_path) ? filemtime($stylesheet_
 $this->document->addStyle('catalog/view/javascript/xd_modules/css/bootstrap-icons.min.css');
 
 // Data for Oxyo Header
-$data['oxyo_header'] = $this->config->get('oxyo_header');
+$oxyo_header = $this->config->get('oxyo_header');
+if (!is_string($oxyo_header) || !preg_match('/^header[1-6]$/', $oxyo_header)) {
+	$oxyo_header = 'header1';
+}
+$data['oxyo_header'] = $oxyo_header;
 $promo_message = $this->config->get('oxyo_promo');
 $promo_message2 = $this->config->get('oxyo_promo2');
 $data['promo_message'] = '';
@@ -426,23 +430,21 @@ if (isset($this->request->get['route'])) {
 }
 
 // For page specific css
-if ((float)VERSION >= 3.0) {
-    if (isset($this->request->get['route'])) {
-        if (isset($this->request->get['product_id'])) {
-            $class = '-' . $this->request->get['product_id'];
-        } elseif (isset($this->request->get['path'])) {
-            $class = '-' . $this->request->get['path'];
-        } elseif (isset($this->request->get['manufacturer_id'])) {
-            $class = '-' . $this->request->get['manufacturer_id'];
-        } elseif (isset($this->request->get['information_id'])) {
-            $class = '-' . $this->request->get['information_id'];
-        } else {
-            $class = '';
-        }
-        $data['class'] = str_replace('/', '-', $this->request->get['route']) . $class;
+if (isset($this->request->get['route'])) {
+    if (isset($this->request->get['product_id'])) {
+        $class = '-' . $this->request->get['product_id'];
+    } elseif (isset($this->request->get['path'])) {
+        $class = '-' . $this->request->get['path'];
+    } elseif (isset($this->request->get['manufacturer_id'])) {
+        $class = '-' . $this->request->get['manufacturer_id'];
+    } elseif (isset($this->request->get['information_id'])) {
+        $class = '-' . $this->request->get['information_id'];
     } else {
-        $data['class'] = 'common-home';
+        $class = '';
     }
+    $data['class'] = str_replace('/', '-', $this->request->get['route']) . $class;
+} else {
+    $data['class'] = 'common-home';
 }
 
 // Top promotion message

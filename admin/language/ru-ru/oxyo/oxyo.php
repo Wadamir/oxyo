@@ -536,13 +536,7 @@ $_['text_column_links']                   = 'Ссылки колонки';
 $_['text_link_target']                    = 'Адрес ссылки';
 $_['help_link_target']                    = 'При ссылке на внешние сайты указывайте полный адрес (включая http:// или https://).';
 
-// Contacts / payment / copyright
-$_['text_contact_details']                = 'Контактные данные';
-$_['help_contact_details']                = 'Линии контактных данных будут показаны под кастомным блоком.';
-
-$_['entry_payment_icons']                 = 'Иконки оплаты';
-$_['help_payment_icons']                  = 'Если загрузить изображение, оно будет показано под контактными данными.';
-
+// Footer copyright
 $_['text_footer_copyright_legend']        = 'Текст копирайта в футере';
 $_['entry_footer_copyright']              = 'Текст копирайта';
 $_['help_footer_copyright']               = 'Используйте {year} для подстановки текущего года.';

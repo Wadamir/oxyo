@@ -6,19 +6,13 @@ class ControllerExtensionModuleOxyoCarousel extends Controller
     public function index()
     {
 
-        if ((float)VERSION >= 3.0) {
+
             $model_module_load = 'setting/module';
             $model_module_path = 'model_setting_module';
             $token_prefix = 'user_token';
             $modules_url = 'marketplace/extension';
             $module_prefix = 'module_';
-        } else {
-            $model_module_load = 'extension/module';
-            $model_module_path = 'model_extension_module';
-            $token_prefix = 'token';
-            $modules_url = 'extension/extension';
-            $module_prefix = '';
-        }
+
 
         $this->load->language('extension/module/oxyo_carousel');
 

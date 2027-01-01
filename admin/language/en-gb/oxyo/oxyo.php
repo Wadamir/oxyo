@@ -530,13 +530,7 @@ $_['text_column_links']                   = 'Column Links';
 $_['text_link_target']                    = 'Link Target';
 $_['help_link_target']                    = 'When linking to external sites, include the full URL (including http:// or https://).';
 
-// Contacts / payment / copyright
-$_['text_contact_details']                = 'Contact Details';
-$_['help_contact_details']                = 'Contact detail lines will appear below the custom block.';
-
-$_['entry_payment_icons']                 = 'Payment Icons';
-$_['help_payment_icons']                  = 'If you upload an image, it will appear below the contact details.';
-
+// Footer copyright
 $_['text_footer_copyright_legend']        = 'Footer Copyright Text';
 $_['entry_footer_copyright']              = 'Footer Copyright Text';
 $_['help_footer_copyright']               = 'Use {year} to insert the current year.';
