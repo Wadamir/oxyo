@@ -1,5 +1,9 @@
 OC_URL ?= https://opencart-russia.ru/down.php?opencart3.0.5.1
 TMP_DIR := .oc_tmp
+AUTO_INSTALL ?= 1
+DEMO_STORE ?= 1
+
+-include .env
 
 DB_HOST ?= localhost
 DB_USER ?= root
@@ -9,19 +13,33 @@ DB_PREFIX ?= oc_
 ADMIN_USER ?= admin
 ADMIN_PASS ?= admin
 ADMIN_EMAIL ?= admin@example.com
-HTTP_SERVER ?= https://oxyo.ru
+HTTP_SERVER ?= https://oxyo.ru/
 
-.PHONY: start core install clean
+HTTP_SERVER := $(strip $(HTTP_SERVER))
+HTTP_SERVER := $(if $(filter %/,$(HTTP_SERVER)),$(HTTP_SERVER),$(HTTP_SERVER)/)
+
+.PHONY: start core install setup clean
 
 start: core
 	cp -n config-dist.php config.php
 	cp -n admin/config-dist.php admin/config.php
 	chmod 666 config.php admin/config.php
-	@echo "Ядро OpenCart 3.0.5.1 (rs.1) развернуто. Откройте сайт в браузере или выполните 'make install'."
+	@if [ "$(AUTO_INSTALL)" = "1" ] && [ -f install/cli_install.php ]; then \
+		$(MAKE) install; \
+	fi
+	@if [ "$(AUTO_INSTALL)" = "1" ] && [ "$(DEMO_STORE)" != "0" ] && [ -s config.php ] && [ -f admin/config.php ] && [ -f tools/oxyo_cli_setup.php ]; then \
+		php tools/oxyo_cli_setup.php "$(DEMO_STORE)"; \
+	fi
+	@echo ""
+	@echo "OpenCart 3.0.5.1 (rs.1) успешно развернут."
+	@echo "Витрина: $(HTTP_SERVER)"
+	@echo "Админка: $(HTTP_SERVER)admin/"
+	@echo "Логин:   $(ADMIN_USER)"
+	@echo "Пароль:  $(ADMIN_PASS)"
 
 core:
 	mkdir -p $(TMP_DIR)
-	curl -fL "$(OC_URL)" -o $(TMP_DIR)/oc.zip
+	curl -fL -e "https://opencart-russia.ru/" "$(OC_URL)" -o $(TMP_DIR)/oc.zip
 	unzip -q $(TMP_DIR)/oc.zip -d $(TMP_DIR)/extracted
 	@SRC_DIR=$$(find $(TMP_DIR)/extracted -maxdepth 2 -type d -name "upload*" | head -n 1); \
 	if [ -n "$$SRC_DIR" ]; then \
@@ -43,7 +61,14 @@ install:
 		--password "$(ADMIN_PASS)" \
 		--email $(ADMIN_EMAIL) \
 		--http_server $(HTTP_SERVER)
+	@if case "$(HTTP_SERVER)" in https://*) true;; *) false;; esac; then \
+		sed -i.bak 's|http://|https://|g' config.php admin/config.php; \
+		rm -f config.php.bak admin/config.php.bak; \
+	fi
 	rm -rf install
+
+setup:
+	php tools/oxyo_cli_setup.php "$(DEMO_STORE)"
 
 clean:
 	rm -rf $(TMP_DIR) config.php admin/config.php
