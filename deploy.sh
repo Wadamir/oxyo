@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -e
 
-OC_URL="${OC_URL:-https://opencart-russia.ru}"
+OC_URL="${OC_URL:-https://opencart-russia.ru/down.php?opencart3.0.5.1}"
 TMP_DIR=".oc_tmp"
 
 DB_HOST="${DB_HOST:-localhost}"
