@@ -24,96 +24,61 @@
     {% endif %}
 
     <div class="container">
-        <div class="row">
+        <div class="row footer-links-holder">
 
-            <div id="footer_informations" class="col-12 col-md-12 col-lg-3 col-xl-3">
-                {% if informations %}
-                    <div class="footer-column eq_height">
-                        <div class="dropdown_mobile">
-                            <h3>{{ text_information }}</h3>
-                            <ul class="list-unstyled">
-                                {% for information in informations %}
-                                    <li><a href="{{ information.href }}">{{ information.title }}</a></li>
-                                {% endfor %}
-                                <li><a href="{{ contact }}">{{ text_contact }}</a></li>
-                            </ul>
-                        </div>
-                    </div>
-                {% endif %}
-            </div>
+            <div class="col-12 col-md-6 col-lg-5 order-md-last">
+                <div class="footer-column">
+                    <h5>{{ text_contact }}</h5>
 
-            <div class="container">
-                {{ position_bottom }}
-            </div>
+                    {% if contact_array is defined %}
+                        {% set footer_lines = ['main_address','directions','working_hours','main_phone','main_email','callback'] %}
+                        {% set footer_icons = ['max','whatsapp','telegram','vkontakte','avito','instagram','tiktok'] %}
 
-            <div id="footer">
-                <div class="container">
-                    {% if footer_block_1 and footer_block_1 != '<p><br></p>' %}
-                        <div class="footer-top-block">
-                            {{ footer_block_1 }}
-                        </div>
-                    {% endif %}
-
-                    <div class="row footer-links-holder test">
-                        <div class="col-12 col-md-6 col-lg-5 order-md-last">
-                            <div class="footer-column">
-                                <h5>{{ text_contact }}</h5>
-
-
-
-{% if contact_array is defined %}
-
-    {% set footer_lines = ['main_address','directions','working_hours','main_phone','main_email','callback'] %}
-    {% set footer_icons = ['max','whatsapp','telegram','vkontakte','avito','instagram','tiktok'] %}
-
-    <ul class="info-lines">
-        {% for contact in contact_array %}
-            {% set flags = contact.footer_flags|default({}) %}
-            {% set show_contact = contact.value and (flags.xs or flags.md or flags.lg or flags.xl) %}
-            {% if show_contact and contact.name in footer_lines %}
-                <li class="{{ contact.footer_class|default('') }}">
-                    {% if contact.link %}
-                        <a href="{{ contact.link }}" class="contact-item info-line" target="_blank" {% if contact.onclick %}onclick="{{ contact.onclick }}"{% endif %}>{% if contact.icon_svg %}{{ contact.icon_svg|raw }}{% elseif contact.icon %}{{ contact.icon|raw }}{% endif %}{{ contact.value }}</a>
-                    {% else %}
-                        <span class="contact-item info-line" {% if contact.onclick %}onclick="{{ contact.onclick }}"{% endif %}>{% if contact.icon_svg %}{{ contact.icon_svg|raw }}{% elseif contact.icon %}{{ contact.icon|raw }}{% endif %}{{ contact.value }}</span>
-                    {% endif %}
-                </li>
-            {% endif %}
-        {% endfor %}
-    </ul>
-
-    <ul class="info-icons">
-        {% for contact in contact_array %}
-            {% set flags = contact.footer_flags|default({}) %}
-            {% set show_contact = contact.value and (flags.xs or flags.md or flags.lg or flags.xl) %}
-            {% if show_contact and contact.name in footer_icons %}
-                <li class="{{ contact.footer_class|default('') }}">
-                    {% if contact.link %}
-                        <a href="{{ contact.link }}" class="contact-item info-icon" target="_blank" {% if contact.onclick %}onclick="{{ contact.onclick }}"{% endif %}>{% if contact.icon %}{{ contact.icon|raw }}{% elseif contact.icon_svg %}{{ contact.icon_svg|raw }}{% endif %}</a>
-                    {% else %}
-                        <span class="contact-item info-icon" {% if contact.onclick %}onclick="{{ contact.onclick }}"{% endif %}>{% if contact.icon %}{{ contact.icon|raw }}{% elseif contact.icon_svg %}{{ contact.icon_svg|raw }}{% endif %}</span>
-                    {% endif %}
-                </li>
-            {% endif %}
-        {% endfor %}
-    </ul>
-
-{% endif %}
-
-
-
-                                {% if footer_block_title is defined and footer_block_title != '' and footer_block_2 and footer_block_2 != '<p><br></p>' %}
-                                    <h5>{{ footer_block_title }}</h5>
-                                    <div class="custom_block">{{ footer_block_2 }}</div>
+                        <ul class="info-lines">
+                            {% for contact_item in contact_array %}
+                                {% set flags = contact_item.footer_flags|default({}) %}
+                                {% set show_contact = contact_item.value and (flags.xs or flags.md or flags.lg or flags.xl) %}
+                                {% if show_contact and contact_item.name in footer_lines %}
+                                    <li class="{{ contact_item.footer_class|default('') }}">
+                                        {% if contact_item.link %}
+                                            <a href="{{ contact_item.link }}" class="contact-item info-line" target="_blank"{% if contact_item.onclick %} onclick="{{ contact_item.onclick }}"{% endif %}>{% if contact_item.icon_svg %}{{ contact_item.icon_svg|raw }}{% elseif contact_item.icon %}{{ contact_item.icon|raw }}{% endif %}{{ contact_item.value }}</a>
+                                        {% else %}
+                                            <span class="contact-item info-line"{% if contact_item.onclick %} onclick="{{ contact_item.onclick }}"{% endif %}>{% if contact_item.icon_svg %}{{ contact_item.icon_svg|raw }}{% elseif contact_item.icon %}{{ contact_item.icon|raw }}{% endif %}{{ contact_item.value }}</span>
+                                        {% endif %}
+                                    </li>
                                 {% endif %}
-                            </div>
-                        </div>
+                            {% endfor %}
+                        </ul>
+
+                        <ul class="info-icons">
+                            {% for contact_item in contact_array %}
+                                {% set flags = contact_item.footer_flags|default({}) %}
+                                {% set show_contact = contact_item.value and (flags.xs or flags.md or flags.lg or flags.xl) %}
+                                {% if show_contact and contact_item.name in footer_icons %}
+                                    <li class="{{ contact_item.footer_class|default('') }}">
+                                        {% if contact_item.link %}
+                                            <a href="{{ contact_item.link }}" class="contact-item info-icon" target="_blank"{% if contact_item.onclick %} onclick="{{ contact_item.onclick }}"{% endif %}>{% if contact_item.icon %}{{ contact_item.icon|raw }}{% elseif contact_item.icon_svg %}{{ contact_item.icon_svg|raw }}{% endif %}</a>
+                                        {% else %}
+                                            <span class="contact-item info-icon"{% if contact_item.onclick %} onclick="{{ contact_item.onclick }}"{% endif %}>{% if contact_item.icon %}{{ contact_item.icon|raw }}{% elseif contact_item.icon_svg %}{{ contact_item.icon_svg|raw }}{% endif %}</span>
+                                        {% endif %}
+                                    </li>
+                                {% endif %}
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+
+                    {% if footer_block_title is defined and footer_block_title != '' and footer_block_2 and footer_block_2 != '<p><br></p>' %}
+                        <h5>{{ footer_block_title }}</h5>
+                        <div class="custom_block">{{ footer_block_2 }}</div>
+                    {% endif %}
+                </div>
+            </div>
 
                         <div class="col-12 col-md-6 col-lg-7 order-md-first">
                             <div class="row">
                                 {% if custom_links %}
                                     {% for column in oxyo_footer_columns %}
-                                        <div class="footer-column col-12 col-sm-6 {{ oxyo_columns_count }} eq_height">
+                                        <div class="footer-column col-12 col-sm-6 {{ oxyo_columns_count|default('') }} eq_height">
                                             <div class="dropdown_mobile">
                                                 {% if column.title %}
                                                     <h5>{{ column.title }}</h5>
@@ -149,8 +114,8 @@
                                             <ul class="list-unstyled">
                                                 <li class="d-none"><a href="{{ manufacturer }}">{{ text_manufacturer }}</a></li>
                                                 <li class="d-none"><a href="{{ affiliate }}">{{ text_affiliate }}</a></li>
-                                                <li class="d-none"><a href="{{ sitemap }}">{{ text_sitemap }}</a></li>                                            
-                                                <li><a href="{{ voucher }}">{{ text_voucher }}</a></li>                                            
+                                                <li class="d-none"><a href="{{ sitemap }}">{{ text_sitemap }}</a></li>
+                                                <li><a href="{{ voucher }}">{{ text_voucher }}</a></li>
                                                 <li><a href="{{ special }}">{{ text_special }}</a></li>
                                             </ul>
                                         </div>
@@ -158,9 +123,9 @@
                                             <h5>{{ text_account }}</h5>
                                             <ul class="list-unstyled">
                                                 <li class="d-none"><a href="{{ return }}">{{ text_return }}</a></li>
-                                                <li class="d-none"><a href="{{ newsletter }}">{{ text_newsletter }}</a></li>                                        
+                                                <li class="d-none"><a href="{{ newsletter }}">{{ text_newsletter }}</a></li>
                                                 <li><a href="{{ account }}">{{ text_account }}</a></li>
-                                                <li><a href="{{ order }}">{{ text_order }}</a></li>                                            
+                                                <li><a href="{{ order }}">{{ text_order }}</a></li>
                                                 <li class="is_wishlist"><a href="{{ wishlist }}">{{ text_wishlist }}</a></li>
                                             </ul>
                                         </div>
@@ -175,13 +140,6 @@
                     {% endif %}
                 </div>
             </div>
-
-            <link href="catalog/view/javascript/font-awesome/css/font-awesome.min.css" rel="stylesheet"/>
-            <link href="catalog/view/theme/oxyo/js/lightgallery/css/lightgallery.css" rel="stylesheet"/>
-            <script src="catalog/view/theme/oxyo/js/jquery.matchHeight.min.js"></script>
-            <script src="catalog/view/theme/oxyo/js/countdown.js"></script>
-            <script src="catalog/view/theme/oxyo/js/live_search.js"></script>
-            <script src="catalog/view/theme/oxyo/js/featherlight.js"></script>
 
             {% if view_popup %}
                 <!-- Popup -->
@@ -287,7 +245,6 @@
                 <!-- JS function to trigger modal -->
                 <script>
                     document.addEventListener('DOMContentLoaded', function () {
-                        console.log('Callback form script loaded');
                         const formEl = document.getElementById('callbackForm');
                         const callbackModalEl = document.getElementById('callbackModal');
                         const callbackSuccessEl = document.getElementById('callbackSuccess');
@@ -299,7 +256,6 @@
                         // console.log(formEl, callbackModalEl, callbackSuccessEl);
 
                         formEl.addEventListener('submit', function (e) {
-                            console.log('Callback form submitted');
                             e.preventDefault();
 
                             const formData = new FormData(formEl);
@@ -312,10 +268,9 @@
                             })
                             .then(response => response.json())
                             .then(data => {
-                                const callbackModal = bootstrap.Modal.getInstance(callbackModalEl);
+                                const callbackModal = bootstrap.Modal.getInstance(callbackModalEl) || new bootstrap.Modal(callbackModalEl);
                                 const callbackSuccess = new bootstrap.Modal(callbackSuccessEl);
 
-                                console.log('Response:', data);
                                 submitButton.disabled = false;
 
                                 if (data.success || (data.error && data.error.surname && data.error.surname.length > 0)) {
@@ -333,7 +288,7 @@
                                         callbackSuccess.show();
 
                                         // Hide the success modal after 3 seconds
-                                        setTimeout(() => {    
+                                        setTimeout(() => {
                                             callbackSuccess.hide();
                                             callbackSuccessTextEl.innerHTML = callbackSuccessTextOld;
                                         }, 3000);
@@ -365,7 +320,7 @@
                                 }, 5000);
                             });
                         });
-                    });                
+                    });
                     function callBackShow(e) {
                         e.preventDefault();
                         const modal = new bootstrap.Modal(document.getElementById('callbackModal'));
@@ -459,7 +414,7 @@
                             })
                             .then(response => response.json())
                             .then(data => {
-                                const modal = bootstrap.Modal.getInstance(modalEl);
+                                const modal = bootstrap.Modal.getInstance(modalEl) || new bootstrap.Modal(modalEl);
                                 const success = new bootstrap.Modal(successEl);
 
                                 submitButton.disabled = false;
@@ -498,7 +453,8 @@
 
                     function buyOneClickShow(e) {
                         e.preventDefault();
-                        const productId = document.querySelector('input[name="product_id"]').value;
+                        const productIdField = document.querySelector('input[name="product_id"]');
+                        const productId = productIdField ? productIdField.value : '';
                         if (!productId) {
                             console.error('Product ID not found');
                             return;
@@ -513,17 +469,24 @@
                         const buyoneclickQuantity = document.querySelector('input[name="buyoneclick_quantity"]');
                         if (productQuantity && buyoneclickQuantity) {
                             buyoneclickQuantity.value = productQuantity.value || 1;
-                        } else {
-                            console.warn('Product quantity input not found, defaulting to 1');
+                        } else if (buyoneclickQuantity) {
                             buyoneclickQuantity.value = 1;
                         }
-                        const modal = new bootstrap.Modal(document.getElementById('buyOneClickModal'));
-                        modal.show();
+                        const modalEl = document.getElementById('buyOneClickModal');
+                        if (!modalEl) return;
+                        new bootstrap.Modal(modalEl).show();
                     }
                 </script>
             {% endif %}
 
         </div><!-- .outer-container ends -->
+
+        {% for style in styles %}
+            <link href="{{ style.href }}" rel="{{ style.rel }}" media="{{ style.media }}"/>
+        {% endfor %}
+        {% for script in scripts %}
+            <script src="{{ script }}"></script>
+        {% endfor %}
 
         <a class="scroll-to-top primary-bg-color hidden-sm hidden-xs" onclick="$('html, body').animate({scrollTop: 0});">
             <i class="icon-arrow-right"></i>
@@ -548,5 +511,6 @@
                 </div>
             </div>
         {% endif %}
+
     </body>
 </html>

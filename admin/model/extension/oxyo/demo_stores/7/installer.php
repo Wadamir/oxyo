@@ -239,10 +239,6 @@ class ModelExtensionOxyoDemoStores7Installer extends Model
 
         $oc_setting = array(
             array('setting_id' => '4529', 'store_id' => '0', 'code' => 'oxyo', 'key' => 'top_line_height', 'value' => '41', 'serialized' => '0'),
-            array('setting_id' => '12098', 'store_id' => '0', 'code' => 'oxyo', 'key' => 'footer_infoline_3', 'value' => '{"1":"","3":"","2":""}', 'serialized' => '1'),
-            array('setting_id' => '12097', 'store_id' => '0', 'code' => 'oxyo', 'key' => 'footer_infoline_1', 'value' => '{"1":"&lt;i class=&quot;fa fa-location-arrow&quot;&gt;&lt;\\/i&gt; 451 Wall Street, USA, New York","3":"&lt;i class=&quot;fa fa-location-arrow&quot;&gt;&lt;\\/i&gt; 451 Wall Street, USA, New York","2":"&lt;i class=&quot;fa fa-location-arrow&quot;&gt;&lt;\\/i&gt; 451 Wall Street, USA, New York"}', 'serialized' => '1'),
-            array('setting_id' => '12095', 'store_id' => '0', 'code' => 'oxyo', 'key' => 'oxyo_payment_img', 'value' => 'catalog/oxyo-demo/payments.png', 'serialized' => '0'),
-            array('setting_id' => '12096', 'store_id' => '0', 'code' => 'oxyo', 'key' => 'footer_infoline_2', 'value' => '{"1":"&lt;i class=&quot;fa fa-mobile&quot;&gt;&lt;\\/i&gt; Phone: (064) 332-1233","3":"&lt;i class=&quot;fa fa-mobile&quot;&gt;&lt;\\/i&gt; Phone: (064) 332-1233","2":"&lt;i class=&quot;fa fa-mobile&quot;&gt;&lt;\\/i&gt; Phone: (064) 332-1233"}', 'serialized' => '1'),
             array('setting_id' => '12690', 'store_id' => '0', 'code' => 'oxyo', 'key' => 'oxyo_custom_js_status', 'value' => '0', 'serialized' => '0'),
             array('setting_id' => '12092', 'store_id' => '0', 'code' => 'oxyo', 'key' => 'quickview_popup_image_width', 'value' => '465', 'serialized' => '0'),
             array('setting_id' => '12691', 'store_id' => '0', 'code' => 'oxyo', 'key' => 'oxyo_custom_js', 'value' => '', 'serialized' => '0'),

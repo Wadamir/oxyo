@@ -19,14 +19,14 @@
  <?php } ?>
 </div>
 
-          
+
 <legend class="sub">Footer Links</legend>
 <div class="form-group">
     <label class="col-sm-2 control-label"><span data-toggle="tooltip" title="Enable to use custom footer links instead of the default ones in Opencart">Overwrite default links</span></label>
     <div class="col-sm-10 toggle-btn">
     <label><input type="radio" name="settings[oxyo][overwrite_footer_links]" class="footer-custom-links-select" value="0" <?php if($overwrite_footer_links == '0'){echo ' checked="checked"';} ?> /><span>Disabled</span></label>
     <label><input type="radio" name="settings[oxyo][overwrite_footer_links]" class="footer-custom-links-select" value="1" <?php if($overwrite_footer_links == '1'){echo ' checked="checked"';} ?> /><span>Enabled</span></label>
-    </div>                   
+    </div>
 </div>
 
 
@@ -35,12 +35,12 @@
 <label class="col-sm-2 control-label"></label>
 <div class="col-sm-10">
 <ul class="nav content-tabs" id="footer-column-tabs">
-    <?php $footer_column_row = 1; ?>    
+    <?php $footer_column_row = 1; ?>
     <?php foreach ($oxyo_footer_columns as $oxyo_footer_column) { ?>
     <li><a href="#footer-column-<?php echo $footer_column_row; ?>" data-toggle="tab"><i class="fa fa-minus-circle" onclick="$('a[href=\'#footer-column-<?php echo $footer_column_row; ?>\']').parent().remove(); $('#footer-column-<?php echo $footer_column_row; ?>').remove(); $('#footer-column-tabs a:first').tab('show');"></i> Column <?php echo $footer_column_row; ?></a></li>
     <?php $footer_column_row++; ?>
     <?php } ?>
-    <li id="column-add" style="cursor:pointer;"><a onclick="addFooterColumn();"><i class="fa fa-plus-circle"></i> Add Column</a></li> 
+    <li id="column-add" style="cursor:pointer;"><a onclick="addFooterColumn();"><i class="fa fa-plus-circle"></i> Add Column</a></li>
 </ul>
 <div class="tab-content" id="footer-columns-holder">
 <?php $footer_column_row = 1; ?>
@@ -121,7 +121,7 @@
 <?php } ?>
 <?php } ?>
 </div>  <!-- #footer-columns-holder-->
-</div>                
+</div>
 </div>
 </div>
 
@@ -149,27 +149,9 @@
 </div>
 </div>
 
-<div class="form-group">
-<label class="col-sm-2 control-label"><span data-toggle="tooltip" title="Contact detail lines will take place below the custom block">Contact details</span></label>
-<div class="col-sm-10">
-  <input class="form-control" name="settings[oxyo][footer_infoline_1][<?php echo $language['language_id']; ?>]" value="<?php echo isset($footer_infoline_1[$language['language_id']]) ? $footer_infoline_1[$language['language_id']] : ''; ?>" />
-  <input class="form-control" name="settings[oxyo][footer_infoline_2][<?php echo $language['language_id']; ?>]" value="<?php echo isset($footer_infoline_2[$language['language_id']]) ? $footer_infoline_2[$language['language_id']] : ''; ?>" />
-  <input class="form-control" name="settings[oxyo][footer_infoline_3][<?php echo $language['language_id']; ?>]" value="<?php echo isset($footer_infoline_3[$language['language_id']]) ? $footer_infoline_3[$language['language_id']] : ''; ?>" />
-</div>
-</div>
-  
  </div>
  <?php } ?>
 </div>
-
-<div class="form-group">
-    <label class="col-sm-2 control-label"><span data-toggle="tooltip" title="If an image is uploaded, it will take place below the contact details">Payment icons</span></label>
-    <div class="col-sm-10">
-    <a href="" id="thumb-payment-img" data-toggle="image" class="img-thumbnail"><img src="<?php echo $payment_thumb; ?>" alt="" title="" data-placeholder="<?php echo $placeholder; ?>" /></a>
-    <input type="hidden" name="settings[oxyo][oxyo_payment_img]" value="<?php echo $oxyo_payment_img; ?>" id="input-payment-img" />
-    </div>                   
-</div>
-
 
 <legend class="sub">Footer Copyright Text</legend>
 <div class="form-group">

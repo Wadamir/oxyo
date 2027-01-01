@@ -85,18 +85,6 @@
                     <?php if ($footer_block_2 && $footer_block_2 != '<p><br></p>') { ?>
                         <div class="custom_block"><?php echo $footer_block_2; ?></div>
                     <?php } ?>
-                    <?php if (!empty($footer_infoline_1)) { ?>
-                        <p class="infoline"><?php echo $footer_infoline_1; ?></p>
-                    <?php } ?>
-                    <?php if (!empty($footer_infoline_2)) { ?>
-                        <p class="infoline"><?php echo $footer_infoline_2; ?></p>
-                    <?php } ?>
-                    <?php if (!empty($footer_infoline_3)) { ?>
-                        <p class="infoline"><?php echo $footer_infoline_3; ?></p>
-                    <?php } ?>
-                    <?php if ($payment_img) { ?>
-                        <img class="payment_img" src="<?php echo $payment_img; ?>" alt="" />
-                    <?php } ?>
                 </div>
             </div>
         </div><!-- .row ends -->

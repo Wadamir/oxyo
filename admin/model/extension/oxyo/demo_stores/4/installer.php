@@ -236,9 +236,7 @@ class ModelExtensionOxyoDemoStores4Installer extends Model
         $oc_setting = array(
             array('setting_id' => '4529', 'store_id' => '0', 'code' => 'oxyo', 'key' => 'top_line_height', 'value' => '41', 'serialized' => '0'),
             array('setting_id' => '925', 'store_id' => '0', 'code' => 'oxyo', 'key' => 'widget_lg_ls', 'value' => '0px', 'serialized' => '0'),
-            array('setting_id' => '893', 'store_id' => '0', 'code' => 'oxyo', 'key' => 'oxyo_payment_img', 'value' => 'catalog/oxyo-demo/payments.png', 'serialized' => '0'),
             array('setting_id' => '1272', 'store_id' => '0', 'code' => 'oxyo', 'key' => 'footer_block_2', 'value' => '{"1":"STORE - worldwide fashion store since 1978. We sell over 1000+ branded products on our web-site.","3":"STORE - worldwide fashion store since 1978. We sell over 1000+ branded products on our web-site.","2":"STORE - worldwide fashion store since 1978. We sell over 1000+ branded products on our web-site."}', 'serialized' => '1'),
-            array('setting_id' => '892', 'store_id' => '0', 'code' => 'oxyo', 'key' => 'footer_infoline_3', 'value' => '{"1":"","3":"","2":""}', 'serialized' => '1'),
             array('setting_id' => '884', 'store_id' => '0', 'code' => 'oxyo', 'key' => 'quickview_popup_image_width', 'value' => '465', 'serialized' => '0'),
             array('setting_id' => '885', 'store_id' => '0', 'code' => 'oxyo', 'key' => 'quickview_popup_image_height', 'value' => '590', 'serialized' => '0'),
             array('setting_id' => '994', 'store_id' => '0', 'code' => 'oxyo', 'key' => 'oxyo_custom_css_status', 'value' => '1', 'serialized' => '0'),
@@ -247,8 +245,6 @@ font-weight:700;
 }', 'serialized' => '0'),
             array('setting_id' => '1867', 'store_id' => '0', 'code' => 'oxyo', 'key' => 'oxyo_custom_js_status', 'value' => '0', 'serialized' => '0'),
             array('setting_id' => '1868', 'store_id' => '0', 'code' => 'oxyo', 'key' => 'oxyo_custom_js', 'value' => '', 'serialized' => '0'),
-            array('setting_id' => '1386', 'store_id' => '0', 'code' => 'oxyo', 'key' => 'footer_infoline_2', 'value' => '{"1":"&lt;i class=&quot;fa fa-mobile&quot;&gt;&lt;\\/i&gt; Phone: (064) 332-1233","3":"&lt;i class=&quot;fa fa-mobile&quot;&gt;&lt;\\/i&gt; Phone: (064) 332-1233","2":"&lt;i class=&quot;fa fa-mobile&quot;&gt;&lt;\\/i&gt; Phone: (064) 332-1233"}', 'serialized' => '1'),
-            array('setting_id' => '1385', 'store_id' => '0', 'code' => 'oxyo', 'key' => 'footer_infoline_1', 'value' => '{"1":"&lt;i class=&quot;fa fa-location-arrow&quot;&gt;&lt;\\/i&gt; 451 Wall Street, USA, New York","3":"&lt;i class=&quot;fa fa-location-arrow&quot;&gt;&lt;\\/i&gt; 451 Wall Street, USA, New York","2":"&lt;i class=&quot;fa fa-location-arrow&quot;&gt;&lt;\\/i&gt; 451 Wall Street, USA, New York"}', 'serialized' => '1'),
             array('setting_id' => '872', 'store_id' => '0', 'code' => 'oxyo', 'key' => 'widget_sm_fam', 'value' => '\'Karla\', sans-serif', 'serialized' => '0'),
             array('setting_id' => '873', 'store_id' => '0', 'code' => 'oxyo', 'key' => 'widget_sm_weight', 'value' => '700', 'serialized' => '0'),
             array('setting_id' => '874', 'store_id' => '0', 'code' => 'oxyo', 'key' => 'widget_sm_size', 'value' => '16px', 'serialized' => '0'),
