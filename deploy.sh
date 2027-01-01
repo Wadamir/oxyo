@@ -103,12 +103,13 @@ cmd_start() {
 		exit 1
 	fi
 	if [ "$AUTO_INSTALL" = "1" ] && [ "$DEMO_STORE" != "0" ] && [ -s config.php ] && [ -f admin/config.php ] && [ -f tools/oxyo_cli_setup.php ]; then
+		rm -rf storage/modification storage/cache
+		mkdir -p storage/modification storage/cache
 		if ! "$PHP_BIN" tools/oxyo_cli_setup.php "$DEMO_STORE"; then
 			echo "Error: Oxyo demo store import failed." >&2
 			exit 1
 		fi
 	fi
-	cmd_cache
 	echo ""
 	echo "OpenCart 3.0.5.1 (rs.1) has been deployed successfully."
 	echo "Storefront: ${HTTP_SERVER}"
@@ -119,9 +120,8 @@ cmd_start() {
 		echo "Demo store #${DEMO_STORE} has been imported."
 	fi
 	echo ""
-	echo "Modification and Twig caches have been cleared."
-	echo "In the admin panel, go to Extensions -> Modifications -> Refresh."
-	echo "Then clear the Oxyo design/template cache if needed."
+	echo "Modification and Twig caches have been rebuilt automatically."
+	echo "No manual modification refresh is required."
 }
 
 cmd_cache() {
@@ -172,10 +172,11 @@ cmd_install() {
 }
 
 cmd_setup() {
+	rm -rf storage/modification storage/cache
+	mkdir -p storage/modification storage/cache
 	"$PHP_BIN" tools/oxyo_cli_setup.php "${DEMO_STORE}"
-	cmd_cache
-	echo "Modification and Twig caches have been cleared."
-	echo "In the admin panel, go to Extensions -> Modifications -> Refresh."
+	echo "Modification and Twig caches have been rebuilt automatically."
+	echo "No manual modification refresh is required."
 }
 
 cmd_clean() {

@@ -52,6 +52,7 @@ $loader = new Loader($registry);
 $registry->set('load', $loader);
 
 $request = new Request();
+$request->server['REMOTE_ADDR'] = '127.0.0.1';
 $registry->set('request', $request);
 
 $response = new Response();
@@ -83,6 +84,10 @@ $session = new Session($config->get('session_engine'), $registry);
 $registry->set('session', $session);
 $session->start(bin2hex(random_bytes(16)));
 $session->data['user_token'] = bin2hex(random_bytes(16));
+$session->data['user_id'] = 1;
+
+require_once DIR_SYSTEM . 'library/cart/user.php';
+$registry->set('user', new \Cart\User($registry));
 
 $db->query("DELETE FROM `" . DB_PREFIX . "extension` WHERE (`code` = 'hpmodel' OR `code` LIKE '%hpmodel%' OR `code` LIKE '%hyper%')");
 $db->query("DELETE FROM `" . DB_PREFIX . "module` WHERE (`code` = 'hpmodel' OR `code` LIKE '%hpmodel%' OR `code` LIKE '%hyper%')");
@@ -245,6 +250,31 @@ if (!$modification_info) {
 		"WHERE `code` = 'oxyo_theme'"
 	);
 }
+
+$unsafe_modifications = $db->query(
+	"SELECT `modification_id`, `xml` FROM `" . DB_PREFIX . "modification` " .
+	"WHERE `xml` LIKE '%category_info%'"
+);
+foreach ($unsafe_modifications->rows as $unsafe_modification) {
+	$unsafe_xml = $unsafe_modification['xml'];
+	$unsafe_xml = str_replace('$category_info[\'name\']', '(is_array($category_info) && isset($category_info[\'name\']) ? (string)$category_info[\'name\'] : \'\')', $unsafe_xml);
+	$unsafe_xml = str_replace('$category_info[\'meta_title\']', '(is_array($category_info) && isset($category_info[\'meta_title\']) ? (string)$category_info[\'meta_title\'] : \'\')', $unsafe_xml);
+	$unsafe_xml = str_replace('$category_info[\'meta_description\']', '(is_array($category_info) && isset($category_info[\'meta_description\']) ? (string)$category_info[\'meta_description\'] : \'\')', $unsafe_xml);
+	$unsafe_xml = str_replace('$category_info[\'meta_keyword\']', '(is_array($category_info) && isset($category_info[\'meta_keyword\']) ? (string)$category_info[\'meta_keyword\'] : \'\')', $unsafe_xml);
+	$unsafe_xml = str_replace('$category_info[\'image\']', '(is_array($category_info) && isset($category_info[\'image\']) ? (string)$category_info[\'image\'] : \'\')', $unsafe_xml);
+	$unsafe_xml = str_replace('$category_info[\'description\']', '(is_array($category_info) && isset($category_info[\'description\']) ? (string)$category_info[\'description\'] : \'\')', $unsafe_xml);
+	$db->query(
+		"UPDATE `" . DB_PREFIX . "modification` SET `xml` = '" .
+		$db->escape($unsafe_xml) .
+		"' WHERE `modification_id` = '" . (int)$unsafe_modification['modification_id'] . "'"
+	);
+}
+
+$loader->model('user/user_group');
+$user_group = $registry->get('model_user_user_group');
+$user_group->addPermission(1, 'access', 'marketplace/modification');
+$user_group->addPermission(1, 'modify', 'marketplace/modification');
+$loader->controller('marketplace/modification/refresh', array('redirect' => 'common/dashboard'));
 
 $loader->controller('extension/module/oxyo_installer/createTables');
 

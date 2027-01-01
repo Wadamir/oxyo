@@ -36,17 +36,17 @@ start: core
 		echo "Error: OpenCart installation did not create a valid config.php."; exit 1; \
 	fi
 	@if [ "$(AUTO_INSTALL)" = "1" ] && [ "$(DEMO_STORE)" != "0" ] && [ -s config.php ] && [ -f admin/config.php ] && [ -f tools/oxyo_cli_setup.php ]; then \
+		rm -rf storage/modification storage/cache; mkdir -p storage/modification storage/cache; \
 		"$(PHP_BIN)" tools/oxyo_cli_setup.php "$(DEMO_STORE)"; \
 	fi
-	@$(MAKE) cache
 	@echo ""
 	@echo "OpenCart 3.0.5.1 (rs.1) has been deployed successfully."
 	@echo "Storefront: $(HTTP_SERVER)"
 	@echo "Admin: $(HTTP_SERVER)admin/"
 	@echo "Login: $(ADMIN_USER)"
 	@echo ""
-	@echo "Modification and Twig caches have been cleared."
-	@echo "In the admin panel, go to Extensions -> Modifications -> Refresh."
+	@echo "Modification and Twig caches have been rebuilt automatically."
+	@echo "No manual modification refresh is required."
 
 core:
 	mkdir -p $(TMP_DIR)
@@ -82,10 +82,11 @@ install:
 	rm -rf install
 
 setup:
+	rm -rf storage/modification storage/cache
+	mkdir -p storage/modification storage/cache
 	"$(PHP_BIN)" tools/oxyo_cli_setup.php "$(DEMO_STORE)"
-	@$(MAKE) cache
-	@echo "Modification and Twig caches have been cleared."
-	@echo "In the admin panel, go to Extensions -> Modifications -> Refresh."
+	@echo "Modification and Twig caches have been rebuilt automatically."
+	@echo "No manual modification refresh is required."
 
 cache:
 	@if [ -d storage/cache ]; then rm -rf storage/cache; mkdir -p storage/cache; fi
