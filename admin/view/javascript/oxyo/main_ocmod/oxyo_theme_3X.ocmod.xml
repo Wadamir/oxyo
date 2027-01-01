@@ -185,6 +185,30 @@
 				$this->document->addLink($this->url->link('product/category', 'path=' . $category_link_id . '&page=' . ($page + 1)), 'next');
 			}]]></add>
 		</operation>
+		<operation error="log">
+		<search><![CDATA[$category_info['name']]]></search>
+		<add position="replace"><![CDATA[(is_array($category_info) && isset($category_info['name']) ? (string)$category_info['name'] : '')]]></add>
+		</operation>
+		<operation error="log">
+		<search><![CDATA[$category_info['meta_title']]]></search>
+		<add position="replace"><![CDATA[(is_array($category_info) && isset($category_info['meta_title']) ? (string)$category_info['meta_title'] : '')]]></add>
+		</operation>
+		<operation error="log">
+		<search><![CDATA[$category_info['meta_description']]]></search>
+		<add position="replace"><![CDATA[(is_array($category_info) && isset($category_info['meta_description']) ? (string)$category_info['meta_description'] : '')]]></add>
+		</operation>
+		<operation error="log">
+		<search><![CDATA[$category_info['meta_keyword']]]></search>
+		<add position="replace"><![CDATA[(is_array($category_info) && isset($category_info['meta_keyword']) ? (string)$category_info['meta_keyword'] : '')]]></add>
+		</operation>
+		<operation error="log">
+		<search><![CDATA[$category_info['image']]]></search>
+		<add position="replace"><![CDATA[(is_array($category_info) && isset($category_info['image']) ? (string)$category_info['image'] : '')]]></add>
+		</operation>
+		<operation error="log">
+		<search><![CDATA[$category_info['description']]]></search>
+		<add position="replace"><![CDATA[(is_array($category_info) && isset($category_info['description']) ? (string)$category_info['description'] : '')]]></add>
+		</operation>
     </file>
 
 	<file path="catalog/controller/product/{category,product,manufacturer,search,special}.php">
