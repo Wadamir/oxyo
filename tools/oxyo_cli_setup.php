@@ -236,6 +236,14 @@ if (!$modification_info) {
 		'xml' => $xml,
 		'status' => 1
 	));
+} else {
+	$db->query(
+		"UPDATE `" . DB_PREFIX . "modification` SET " .
+		"`name` = 'Oxyo Theme', " .
+		"`xml` = '" . $db->escape($xml) . "', " .
+		"`status` = '1' " .
+		"WHERE `code` = 'oxyo_theme'"
+	);
 }
 
 $loader->controller('extension/module/oxyo_installer/createTables');
