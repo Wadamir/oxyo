@@ -83,7 +83,7 @@ class ControllerProductCategory extends Controller {
 
 				$category_info = $this->model_catalog_category->getCategory($path_id);
 
-				if ($category_info) {
+				if (is_array($category_info)) {
 					$data['breadcrumbs'][] = array(
 						'text' => $category_info['name'],
 						'href' => $this->url->link('product/category', 'path=' . $path . $url)
@@ -96,28 +96,34 @@ class ControllerProductCategory extends Controller {
 
 		$category_info = $this->model_catalog_category->getCategory($category_id);
 
-		if ($category_info) {
-			$this->document->setTitle($category_info['meta_title']);
-			$this->document->setDescription($category_info['meta_description']);
-			$this->document->setKeywords($category_info['meta_keyword']);
+		if (is_array($category_info)) {
+			$category_name = isset($category_info['name']) ? (string)$category_info['name'] : '';
+			$category_description = isset($category_info['description']) ? (string)$category_info['description'] : '';
+			$category_image = isset($category_info['image']) ? (string)$category_info['image'] : '';
+			$category_meta_title = isset($category_info['meta_title']) ? (string)$category_info['meta_title'] : '';
+			$category_meta_description = isset($category_info['meta_description']) ? (string)$category_info['meta_description'] : '';
+			$category_meta_keyword = isset($category_info['meta_keyword']) ? (string)$category_info['meta_keyword'] : '';
+			$this->document->setTitle($category_meta_title !== '' ? $category_meta_title : $category_name);
+			$this->document->setDescription($category_meta_description);
+			$this->document->setKeywords($category_meta_keyword);
 
-			$data['heading_title'] = $category_info['name'];
+			$data['heading_title'] = $category_name;
 
 			$data['text_compare'] = sprintf($this->language->get('text_compare'), (isset($this->session->data['compare']) ? count($this->session->data['compare']) : 0));
 
 			// Set the last category breadcrumb
 			$data['breadcrumbs'][] = array(
-				'text' => $category_info['name'],
+				'text' => $category_name,
 				'href' => $this->url->link('product/category', 'path=' . $this->request->get['path'])
 			);
 
-			if ($category_info['image']) {
-				$data['thumb'] = $this->model_tool_image->resize($category_info['image'], $this->config->get('theme_' . $this->config->get('config_theme') . '_image_category_width'), $this->config->get('theme_' . $this->config->get('config_theme') . '_image_category_height'));
+			if ($category_image !== '') {
+				$data['thumb'] = $this->model_tool_image->resize($category_image, $this->config->get('theme_' . $this->config->get('config_theme') . '_image_category_width'), $this->config->get('theme_' . $this->config->get('config_theme') . '_image_category_height'));
 			} else {
 				$data['thumb'] = '';
 			}
 
-			$data['description'] = html_entity_decode($category_info['description'], ENT_QUOTES, 'UTF-8');
+			$data['description'] = html_entity_decode($category_description, ENT_QUOTES, 'UTF-8');
 			$data['compare'] = $this->url->link('product/compare');
 
 			$url = '';
@@ -170,8 +176,8 @@ class ControllerProductCategory extends Controller {
 			// Add pagination number to category meta title and description.
 			$total_pages = ($limit > 0) ? (int)ceil($product_total / $limit) : 1;
 
-			$meta_title = !empty($category_info['meta_title']) ? $category_info['meta_title'] : $category_info['name'];
-			$meta_description = !empty($category_info['meta_description']) ? $category_info['meta_description'] : '';
+			$meta_title = $category_meta_title !== '' ? $category_meta_title : $category_name;
+			$meta_description = $category_meta_description;
 
 			if ($page > 1 && $total_pages > 1) {
 				$page_text = ' - страница ' . (int)$page;
