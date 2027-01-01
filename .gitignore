@@ -11,8 +11,9 @@
 # Allow README files
 !README.md
 
-# Allow Makefile
+# Allow Makefile & deploy.sh
 !Makefile
+!deploy.sh
 
 # Allow utility scripts
 !/tools/
