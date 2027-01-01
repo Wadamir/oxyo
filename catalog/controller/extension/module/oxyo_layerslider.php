@@ -58,16 +58,13 @@ class ControllerExtensionModuleOxyoLayerslider extends Controller
         if (isset($setting['sections'])) {
             $data['sections'] = array();
 
-            //$section_row = 0;
-            function sortSlides($a, $b)
-            {
-                return strcmp($a['sort_order'], $b['sort_order']);
-            }
             foreach ($setting['sections'] as &$section_sort) {
                 $section_sort['sort_order'] = $scalar(isset($section_sort['sort_order']) ? $section_sort['sort_order'] : '0');
             }
             unset($section_sort);
-            usort($setting['sections'], 'sortSlides');
+            usort($setting['sections'], function ($a, $b) {
+                return strcmp((string)$a['sort_order'], (string)$b['sort_order']);
+            });
             foreach ($setting['sections'] as $section) {
 
                 $groups = array();
