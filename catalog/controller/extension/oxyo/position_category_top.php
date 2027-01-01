@@ -4,15 +4,11 @@ class ControllerExtensionOxyoPositionCategoryTop extends Controller
     public function index()
     {
 
-        if ((float)VERSION >= 3.0) {
+
             $module_prefix = 'module_';
             $module_load = 'setting/module';
             $module_path = 'model_setting_module';
-        } else {
-            $module_prefix = '';
-            $module_load = 'extension/module';
-            $module_path = 'model_extension_module';
-        }
+
 
         $this->load->model('design/layout');
 

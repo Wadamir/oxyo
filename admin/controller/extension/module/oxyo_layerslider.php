@@ -5,19 +5,13 @@ class ControllerExtensionModuleOxyoLayerslider extends Controller
     public function index()
     {
 
-        if ((float)VERSION >= 3.0) {
+
             $model_module_load = 'setting/module';
             $model_module_path = 'model_setting_module';
             $token_prefix = 'user_token';
             $modules_url = 'marketplace/extension';
             $module_prefix = 'module_';
-        } else {
-            $model_module_load = 'extension/module';
-            $model_module_path = 'model_extension_module';
-            $token_prefix = 'token';
-            $modules_url = 'extension/extension';
-            $module_prefix = '';
-        }
+
 
         $this->load->language('extension/module/oxyo_layerslider');
         $this->document->setTitle($this->language->get('heading_title'));
@@ -180,7 +174,7 @@ class ControllerExtensionModuleOxyoLayerslider extends Controller
             "Verdana, Geneva, sans-serif" => "Verdana"
         );
 
-        // Transitions In 
+        // Transitions In
         $data['transitions'][] = array();
         $data['transitions'] = array(
             "fade()"                                    => "Fade",
@@ -209,7 +203,7 @@ class ControllerExtensionModuleOxyoLayerslider extends Controller
             "rotateback(300,800,c,true)"               => "Rotate (Back)"
         );
 
-        // Easings 
+        // Easings
         $data['easings'][] = array();
         $data['easings'] = array(
             "linear"            => "linear",
@@ -242,7 +236,7 @@ class ControllerExtensionModuleOxyoLayerslider extends Controller
             "easeOutBack"       => "easeOutBack"
         );
 
-        // Font Weights 
+        // Font Weights
         $data['font_weights'][] = array();
         $data['font_weights'] = array(
             "400"         => "400 (Normal)",
@@ -547,7 +541,7 @@ class ControllerExtensionModuleOxyoLayerslider extends Controller
                     });
                 }
 
-                // Preview styles                
+                // Preview styles
                 $preview_styles = '';
 
                 $preview_width = $data['width'] ? $data['width'] : 1140;

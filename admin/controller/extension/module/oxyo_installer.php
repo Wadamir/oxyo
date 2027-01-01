@@ -6,13 +6,10 @@ class ControllerExtensionModuleOxyoInstaller extends Controller
     public function index()
     {
 
-        if ((float)VERSION >= 3.0) {
+
             $token_prefix = 'user_token';
             $modules_url = 'marketplace/extension';
-        } else {
-            $token_prefix = 'token';
-            $modules_url = 'extension/extension';
-        }
+
 
         $this->load->language('extension/module/oxyo_installer');
 
@@ -51,15 +48,11 @@ class ControllerExtensionModuleOxyoInstaller extends Controller
         // Add Oxyo Modification
         // ##################################
 
-        if ((float)VERSION >= 3.0) {
+
             $this->load->model('setting/modification');
             $modification_prefix = 'model_setting_modification';
             $xml = file_get_contents(DIR_APPLICATION . '/view/javascript/oxyo/main_ocmod/oxyo_theme_3X.ocmod.xml');
-        } else {
-            $this->load->model('extension/modification');
-            $modification_prefix = 'model_extension_modification';
-            $xml = file_get_contents(DIR_APPLICATION . '/view/javascript/oxyo/main_ocmod/oxyo_theme_23.ocmod.xml');
-        }
+
 
         $data = array(
             'name' => 'Oxyo Theme',
@@ -167,29 +160,29 @@ class ControllerExtensionModuleOxyoInstaller extends Controller
 		if($this->is_table_exist(DB_PREFIX . "newsletter")) {
 			$this->session->data['install_error'] = '"INSTALLATION FAILED: You already have a database table named ".DB_PREFIX."newsletter. That table is probably used by a previously installed extension. Please delete the table (and possible related tables) before installing the theme"';
 		}
-		
+
 		if($this->is_table_exist(DB_PREFIX . "testimonial")) {
 			$this->session->data['install_error'] = "INSTALLATION FAILED: You already have a database table named ".DB_PREFIX."testimonial. That table is probably used by a previously installed extension. Please delete the table (and possible related tables) before installing the theme";
 		}
-		
+
 		if($this->is_table_exist(DB_PREFIX . "product_tabs")) {
 			$this->session->data['install_error'] = "INSTALLATION FAILED: You already have a database table named ".DB_PREFIX."product_tabs. That table is probably used by a previously installed extension. Please delete the table (and possible related tables) before installing the theme";
 		}
-		
+
 		if($this->is_table_exist(DB_PREFIX . "question")) {
 			$this->session->data['install_error'] = "INSTALLATION FAILED: You already have a database table named ".DB_PREFIX."question. That table is probably used by a previously installed extension. Please delete the table (and possible related tables) before installing the theme";
 		}
-		
+
 		if($this->is_table_exist(DB_PREFIX . "mega_menu")) {
 			$this->session->data['install_error'] = "INSTALLATION FAILED: You already have a database table named ".DB_PREFIX."mega_menu. That table is probably used by a previously installed extension. Please delete the table (and possible related tables) before installing the theme";
 		}
-		
+
 		if($this->is_table_exist(DB_PREFIX . "blog")) {
 			$this->session->data['install_error'] = "INSTALLATION FAILED: You already have a database table named ".DB_PREFIX."blog. That table is probably used by a previously installed extension. Please delete the table (and possible related tables) before installing the theme";
 		}
-		
+
 		// If everything is ok, run installation
-		if (!$this->session->data['install_error']) 
+		if (!$this->session->data['install_error'])
 		*/
         $this->createTables();
     }
@@ -233,20 +226,20 @@ class ControllerExtensionModuleOxyoInstaller extends Controller
         $this->db->query($sql);
 
         $sql_tab = "CREATE TABLE IF NOT EXISTS `" . DB_PREFIX . "product_tabs` (
-			`tab_id` int(11) NOT NULL AUTO_INCREMENT, 
-			`sort_order` int(3) NOT NULL DEFAULT '0', 
+			`tab_id` int(11) NOT NULL AUTO_INCREMENT,
+			`sort_order` int(3) NOT NULL DEFAULT '0',
 			`status` tinyint(1) NOT NULL,
-			`global` tinyint(1) NOT NULL, 
+			`global` tinyint(1) NOT NULL,
 			PRIMARY KEY (`tab_id`)
 		) ENGINE=MyISAM  DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;";
 
         $this->db->query($sql_tab);
 
         $sql_tab_desc = "CREATE TABLE IF NOT EXISTS `" . DB_PREFIX . "product_tabs_description` (
-			`tab_id` int(11) NOT NULL, 
-			`language_id` int(11) NOT NULL, 
-			`name` varchar(128) COLLATE utf8_general_ci NOT NULL, 
-			`description` text COLLATE utf8_general_ci NOT NULL, 
+			`tab_id` int(11) NOT NULL,
+			`language_id` int(11) NOT NULL,
+			`name` varchar(128) COLLATE utf8_general_ci NOT NULL,
+			`description` text COLLATE utf8_general_ci NOT NULL,
 			PRIMARY KEY (`tab_id`, `language_id`)
 		) ENGINE=MyISAM  DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;";
 

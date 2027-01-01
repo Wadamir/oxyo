@@ -6,13 +6,10 @@ class ControllerExtensionOxyoProductgroups extends Controller
     public function index()
     {
 
-        if ((float)VERSION >= 3.0) {
+
             $token_prefix = 'user_token';
             $modules_url = 'marketplace/extension';
-        } else {
-            $token_prefix = 'token';
-            $modules_url = 'extension/extension';
-        }
+
 
         $this->load->language('oxyo/productgroups');
         $this->document->setTitle($this->language->get('heading_title'));

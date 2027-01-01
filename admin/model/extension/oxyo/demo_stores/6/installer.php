@@ -5,11 +5,9 @@ class ModelExtensionOxyoDemoStores6Installer extends Model
     public function demoSetup()
     {
 
-        if ((float)VERSION >= 3.0) {
+
             $token_prefix = 'user_token';
-        } else {
-            $token_prefix = 'token';
-        }
+
 
         $this->load->model('extension/oxyo/demo_stores_base');
 
