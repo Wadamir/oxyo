@@ -30,6 +30,12 @@ ADMIN_EMAIL=admin@example.com
 ./deploy.sh start
 ```
 
+Для принудительного выбора PHP используйте `PHP_BIN`:
+
+```bash
+PHP_BIN=/usr/local/bin/php8.3 ./deploy.sh start
+```
+
 Скрипт скачает OpenCart, создаст конфигурацию, установит базу данных, активирует тему Oxyo и импортирует демо-магазин №1.
 
 Файл `.env` игнорируется Git и может использоваться как на хостинге, так и в Docker.

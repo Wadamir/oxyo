@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 set -e
 
+PHP_BIN="${PHP_BIN:-$(command -v php8.3 || command -v php83 || command -v php)}"
+
 # Load local environment values before setting defaults.
 if [ -f .env ]; then
 	set -a
@@ -27,7 +29,7 @@ DEMO_STORE="${DEMO_STORE:-1}"
 [[ "$HTTP_SERVER" != */ ]] && HTTP_SERVER="${HTTP_SERVER}/"
 
 require_php() {
-	PHP_VERSION="$(php -r 'echo PHP_MAJOR_VERSION . "." . PHP_MINOR_VERSION;' 2>/dev/null || true)"
+	PHP_VERSION="$("$PHP_BIN" -r 'echo PHP_MAJOR_VERSION . "." . PHP_MINOR_VERSION;' 2>/dev/null || true)"
 	PHP_MAJOR="${PHP_VERSION%%.*}"
 	PHP_MINOR="${PHP_VERSION#*.}"
 	if [ -z "$PHP_MAJOR" ] || [ "$PHP_MAJOR" -lt 8 ] || { [ "$PHP_MAJOR" -eq 8 ] && [ "${PHP_MINOR:-0}" -lt 1 ]; }; then
@@ -74,7 +76,7 @@ cmd_start() {
 		exit 1
 	fi
 	if [ "$AUTO_INSTALL" = "1" ] && [ "$DEMO_STORE" != "0" ] && [ -s config.php ] && [ -f admin/config.php ] && [ -f tools/oxyo_cli_setup.php ]; then
-		php tools/oxyo_cli_setup.php "$DEMO_STORE"
+		"$PHP_BIN" tools/oxyo_cli_setup.php "$DEMO_STORE"
 	fi
 	echo ""
 	echo "OpenCart 3.0.5.1 (rs.1) успешно развернут."
@@ -96,7 +98,7 @@ cmd_install() {
 		echo "Error: HTTP_SERVER must be set in .env or environment." >&2
 		exit 1
 	fi
-	if ! php install/cli_install.php install \
+	if ! "$PHP_BIN" install/cli_install.php install \
 		--db_hostname "$DB_HOST" \
 		--db_username "$DB_USER" \
 		--db_password "$DB_PASS" \
@@ -118,7 +120,7 @@ cmd_install() {
 }
 
 cmd_setup() {
-	php tools/oxyo_cli_setup.php "${DEMO_STORE}"
+	"$PHP_BIN" tools/oxyo_cli_setup.php "${DEMO_STORE}"
 }
 
 cmd_clean() {

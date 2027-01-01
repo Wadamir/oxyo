@@ -2,6 +2,7 @@ OC_URL ?= https://opencart-russia.ru/down.php?opencart3.0.5.1
 TMP_DIR := .oc_tmp
 AUTO_INSTALL ?= 1
 DEMO_STORE ?= 1
+PHP_BIN ?= $(shell command -v php8.3 2>/dev/null || command -v php83 2>/dev/null || command -v php 2>/dev/null)
 
 -include .env
 
@@ -21,7 +22,7 @@ HTTP_SERVER := $(if $(filter %/,$(HTTP_SERVER)),$(HTTP_SERVER),$(HTTP_SERVER)/)
 .PHONY: start core install setup clean
 
 start: core
-	@php -r 'exit(version_compare(PHP_VERSION, "8.1.0", ">=") ? 0 : 1);' || { echo "Error: PHP 8.1 or newer is required."; exit 1; }
+	@"$(PHP_BIN)" -r 'exit(version_compare(PHP_VERSION, "8.1.0", ">=") ? 0 : 1);' || { echo "Error: PHP 8.1 or newer is required."; exit 1; }
 	cp -n config-dist.php config.php
 	cp -n admin/config-dist.php admin/config.php
 	chmod 666 config.php admin/config.php
@@ -35,7 +36,7 @@ start: core
 		echo "Error: OpenCart installation did not create a valid config.php."; exit 1; \
 	fi
 	@if [ "$(AUTO_INSTALL)" = "1" ] && [ "$(DEMO_STORE)" != "0" ] && [ -s config.php ] && [ -f admin/config.php ] && [ -f tools/oxyo_cli_setup.php ]; then \
-		php tools/oxyo_cli_setup.php "$(DEMO_STORE)"; \
+		"$(PHP_BIN)" tools/oxyo_cli_setup.php "$(DEMO_STORE)"; \
 	fi
 	@echo ""
 	@echo "OpenCart 3.0.5.1 (rs.1) успешно развернут."
@@ -56,7 +57,7 @@ core:
 	rm -rf $(TMP_DIR)
 
 install:
-	php install/cli_install.php install \
+	"$(PHP_BIN)" install/cli_install.php install \
 		--db_hostname $(DB_HOST) \
 		--db_username $(DB_USER) \
 		--db_password "$(DB_PASS)" \
@@ -74,7 +75,7 @@ install:
 	rm -rf install
 
 setup:
-	php tools/oxyo_cli_setup.php "$(DEMO_STORE)"
+	"$(PHP_BIN)" tools/oxyo_cli_setup.php "$(DEMO_STORE)"
 
 clean:
 	rm -rf $(TMP_DIR) config.php admin/config.php
