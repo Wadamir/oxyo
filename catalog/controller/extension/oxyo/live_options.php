@@ -8,8 +8,12 @@
  */
 class ControllerExtensionOxyoLiveOptions extends Controller
 {
-    private $error = array();
-    private $data  = array();
+	private $error = array();
+	private $data  = array();
+	private $options_container = '';
+	private $special_price_container = '';
+	private $price_container = '';
+	private $tax_price_container = '';
 
     public function __construct($params)
     {
