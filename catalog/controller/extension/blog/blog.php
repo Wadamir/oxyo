@@ -109,10 +109,26 @@ class ControllerExtensionBlogBlog extends Controller
                 $data['rel_thumb_status'] = $this->config->get('blog_setting_rel_thumb');
                 $data['rel_per_row'] = $this->config->get('blog_setting_rel_blog_per_row');
                 $data['rel_prod_per_row'] = $this->config->get('blog_setting_rel_prod_per_row');
-                $rel_img_width = $this->config->get('blog_setting_rel_thumbs_w');
-                $rel_img_height = $this->config->get('blog_setting_rel_thumbs_h');
-                $rel_prod_img_height = $this->config->get('blog_setting_rel_prod_height');
-                $rel_prod_img_width = $this->config->get('blog_setting_rel_prod_width');
+                $rel_img_width = (int)$this->config->get('blog_setting_rel_thumbs_w');
+                $rel_img_height = (int)$this->config->get('blog_setting_rel_thumbs_h');
+                $rel_prod_img_height = (int)$this->config->get('blog_setting_rel_prod_height');
+                $rel_prod_img_width = (int)$this->config->get('blog_setting_rel_prod_width');
+                $rel_characters = (int)$this->config->get('blog_setting_rel_characters');
+                if ($rel_img_width < 1) {
+                    $rel_img_width = 570;
+                }
+                if ($rel_img_height < 1) {
+                    $rel_img_height = 350;
+                }
+                if ($rel_prod_img_height < 1) {
+                    $rel_prod_img_height = 334;
+                }
+                if ($rel_prod_img_width < 1) {
+                    $rel_prod_img_width = 262;
+                }
+                if ($rel_characters < 1) {
+                    $rel_characters = 100;
+                }
 
                 // Related posts
                 $data['related_blogs'] = array();
@@ -130,7 +146,7 @@ class ControllerExtensionBlogBlog extends Controller
                     $data['related_blogs'][] = array(
                         'title' => $result['title'],
                         'count_read' => $result['count_read'],
-                        'short_description' => utf8_substr(strip_tags(html_entity_decode($result['short_description'], ENT_QUOTES, 'UTF-8')), 0, $this->config->get('blog_setting_rel_characters')) . '..',
+                        'short_description' => utf8_substr(strip_tags(html_entity_decode($result['short_description'], ENT_QUOTES, 'UTF-8')), 0, $rel_characters) . '..',
                         'tags'     => $tags,
                         'author' => $result['author'],
                         'comment_total' => $this->model_extension_blog_blog->getTotalCommentsByBlogId($result['blog_id']),
@@ -402,7 +418,10 @@ class ControllerExtensionBlogBlog extends Controller
 
         $comment_total = $this->model_extension_blog_blog->getTotalCommentsByBlogId($this->request->get['blog_id']);
 
-        $limit = $this->config->get('blog_setting_comment_per_page');
+        $limit = (int)$this->config->get('blog_setting_comment_per_page');
+        if ($limit < 1) {
+            $limit = 5;
+        }
         if (empty($limit)) {
             $limit = 5;
         }

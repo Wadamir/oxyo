@@ -4,30 +4,19 @@ class ControllerExtensionModuleBlogLatest extends Controller {
 
 	public function index() {
 		
-		if ((float)VERSION >= 3.0) {
-			$model_module_load = 'setting/module';
-			$model_module_path = 'model_setting_module';
-			$token_prefix = 'user_token';
-			$modules_url = 'marketplace/extension';
-			$module_prefix = 'module_';
-		} else {
-			$model_module_load = 'extension/module';
-			$model_module_path = 'model_extension_module';
-			$token_prefix = 'token';
-			$modules_url = 'extension/extension';
-			$module_prefix = '';
-		}
+		$model_module_load = 'setting/module';
+		$model_module_path = 'model_setting_module';
+		$token_prefix = 'user_token';
+		$modules_url = 'marketplace/extension';
+		$module_prefix = 'module_';
 		
 		$this->load->language('extension/module/blog_latest');
 
 		$this->document->setTitle($this->language->get('heading_title'));
 
-<<<<<<< Updated upstream
-		$this->load->model($model_module_load);
-=======
         $this->load->language('extension/module/blog_latest');
         $this->load->language('blog/blog_setting');
->>>>>>> Stashed changes
+        $this->load->model($model_module_load);
 
 		if (($this->request->server['REQUEST_METHOD'] == 'POST') && $this->validate()) {
 			if (!isset($this->request->get['module_id'])) {
@@ -103,19 +92,6 @@ class ControllerExtensionModuleBlogLatest extends Controller {
 			'href' => $this->url->link($modules_url, $token_prefix . '=' . $this->session->data[$token_prefix] . '&type=module', true)
 		);
 
-<<<<<<< Updated upstream
-		if (!isset($this->request->get['module_id'])) {
-			$data['breadcrumbs'][] = array(
-				'text' => $this->language->get('heading_title'),
-				'href' => $this->url->link('extension/module/blog_latest', $token_prefix . '=' . $this->session->data[$token_prefix], true)
-			);
-		} else {
-			$data['breadcrumbs'][] = array(
-				'text' => $this->language->get('heading_title'),
-				'href' => $this->url->link('extension/module/blog_latest', $token_prefix . '=' . $this->session->data[$token_prefix] . '&module_id=' . $this->request->get['module_id'], true)
-			);			
-		}
-=======
         $data['heading_title'] = $this->language->get('heading_title');
         $data['entry_status'] = $this->language->get('entry_status');
         $data['text_edit'] = $this->language->get('text_edit');
@@ -157,7 +133,6 @@ class ControllerExtensionModuleBlogLatest extends Controller {
         $data['entry_blog_setting_author'] = $this->language->get('entry_blog_setting_author');
         $data['text_yes'] = $this->language->get('text_yes');
         $data['text_no'] = $this->language->get('text_no');
->>>>>>> Stashed changes
 
 		if (!isset($this->request->get['module_id'])) {
 			$data['action'] = $this->url->link('extension/module/blog_latest', $token_prefix . '=' . $this->session->data[$token_prefix], true);
@@ -331,28 +306,6 @@ class ControllerExtensionModuleBlogLatest extends Controller {
 			$data['margin'] = '60px';
 		}
 		
-
-		$data['header'] = $this->load->controller('common/header');
-		$data['column_left'] = $this->load->controller('common/column_left');
-		$data['footer'] = $this->load->controller('common/footer');
-
-		$this->response->setOutput($this->load->view('extension/module/blog_latest', $data));
-	}
-
-<<<<<<< Updated upstream
-	protected function validate() {
-		if (!$this->user->hasPermission('modify', 'extension/module/blog_latest')) {
-			$this->error['warning'] = $this->language->get('error_permission');
-		}
-		
-		if ((utf8_strlen($this->request->post['name']) < 3) || (utf8_strlen($this->request->post['name']) > 64)) {
-			$this->error['name'] = $this->language->get('error_name');
-		}
-		
-		return !$this->error;
-	}
-}
-=======
         $data['breadcrumbs'] = array();
 
         $data['breadcrumbs'][] = array(
@@ -611,4 +564,3 @@ class ControllerExtensionModuleBlogLatest extends Controller {
         return !$this->error;
     }
 }
->>>>>>> Stashed changes

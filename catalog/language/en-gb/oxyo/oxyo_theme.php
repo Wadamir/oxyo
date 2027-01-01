@@ -62,12 +62,14 @@ $_['oxyo_text_category']            = 'All Categories';
 // Contact Form
 $_['oxyo_text_name']                = 'Your Name';
 $_['oxyo_text_email']               = 'Your Email';
+$_['oxyo_text_telephone']           = 'Your Phone';
 $_['oxyo_text_message']             = 'Your Message';
 $_['oxyo_text_agree']               = 'By clicking "Send Message", you agree to the <a href="%s" class="inline-accent-link" target="_blank">%s</a>';
 $_['oxyo_text_captcha']             = 'Answer The Question Below';
 $_['oxyo_text_submit']              = 'Send Message';
 $_['oxyo_error_name']               = 'Your name must be between 2 and 30 characters';
 $_['oxyo_error_email']              = 'Invalid or missing email address';
+$_['oxyo_error_telephone']          = 'Invalid or missing phone number';
 $_['oxyo_error_message']            = 'Message is missing';
 $_['oxyo_error_captcha']            = 'The verification answer was wrong';
 $_['oxyo_error_agreement']          = 'You must agree to the %s';

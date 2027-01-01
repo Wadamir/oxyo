@@ -105,7 +105,8 @@
                     </div>
                 </div>
             {% endif %}
-            {% include 'oxyo/template/common/headers/' ~ oxyo_header ~ '.twig' %}
+            {% set oxyo_header_template = oxyo_header in ['header1', 'header2', 'header3', 'header4', 'header5', 'header6'] ? oxyo_header : 'header1' %}
+            {% include 'oxyo/template/common/headers/' ~ oxyo_header_template ~ '.twig' ignore missing %}
             <!-- breadcrumb -->
             <div class="breadcrumb-holder">
                 <div class="container">

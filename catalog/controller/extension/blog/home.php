@@ -12,14 +12,26 @@ class ControllerExtensionBlogHome extends Controller
 
         $this->load->model('tool/image');
 
-        $limit = $this->config->get('blog_setting_blogs_per_page');
-        $img_width = $this->config->get('blog_setting_thumbs_w');
-        $img_height = $this->config->get('blog_setting_thumbs_h');
+        $limit = (int)$this->config->get('blog_setting_blogs_per_page');
+        if ($limit < 1) {
+            $limit = 5;
+        }
+        $img_width = (int)$this->config->get('blog_setting_thumbs_w');
+        $img_height = (int)$this->config->get('blog_setting_thumbs_h');
+        if ($img_width < 1) {
+            $img_width = 1140;
+        }
+        if ($img_height < 1) {
+            $img_height = 700;
+        }
         $data['date_added_status'] = $this->config->get('blog_setting_date_added');
         $data['comments_count_status'] = $this->config->get('blog_setting_comments_count');
         $data['page_view_status'] = $this->config->get('blog_setting_page_view');
         $data['author_status'] = $this->config->get('blog_setting_author');
-        $data['list_columns'] = $this->config->get('blog_setting_layout');
+        $data['list_columns'] = (int)$this->config->get('blog_setting_layout');
+        if ($data['list_columns'] < 1) {
+            $data['list_columns'] = 1;
+        }
 
         $data['breadcrumbs'] = array();
 
@@ -88,27 +100,29 @@ class ControllerExtensionBlogHome extends Controller
         }
 
         // Home page title
+        $language_id = (int)$this->config->get('config_language_id');
         $blog_page_title = $this->config->get('blog_setting_home_page_title');
-        if (!empty($blog_page_title[$this->config->get('config_language_id')])) {
-            $this->document->setTitle($blog_page_title[$this->config->get('config_language_id')]);
+        if (is_array($blog_page_title) && !empty($blog_page_title[$language_id])) {
+            $this->document->setTitle($blog_page_title[$language_id]);
         } else {
             $this->document->setTitle($this->language->get('text_blog'));
         }
 
         // Home title
         $blog_title = $this->config->get('blog_setting_home_title');
-        if (!empty($blog_title[$this->config->get('config_language_id')])) {
-            $data['heading_title'] = $blog_title[$this->config->get('config_language_id')];
+        if (is_array($blog_title) && !empty($blog_title[$language_id])) {
+            $data['heading_title'] = $blog_title[$language_id];
         } else {
             $data['heading_title'] = $this->language->get('text_blog');
         }
 
         // Home description
         $blog_description = $this->config->get('blog_setting_home_description');
-        if (empty($blog_description[$this->config->get('config_language_id')]) || ($blog_description[$this->config->get('config_language_id')] == '&lt;p&gt;&lt;br&gt;&lt;/p&gt;')) {
+        $description_text = is_array($blog_description) && isset($blog_description[$language_id]) ? $blog_description[$language_id] : '';
+        if (empty($description_text) || ($description_text == '&lt;p&gt;&lt;br&gt;&lt;/p&gt;')) {
             $data['description'] = false;
         } else {
-            $data['description'] = html_entity_decode(($blog_description[$this->config->get('config_language_id')]), ENT_QUOTES, 'UTF-8');
+            $data['description'] = html_entity_decode($description_text, ENT_QUOTES, 'UTF-8');
         }
 
         // If searched on a blog tag
@@ -119,13 +133,13 @@ class ControllerExtensionBlogHome extends Controller
         }
 
         $blog_page_meta_description = $this->config->get('blog_setting_home_meta_description');
-        if ($blog_page_meta_description[$this->config->get('config_language_id')]) {
-            $this->document->setDescription($blog_page_meta_description[$this->config->get('config_language_id')]);
+        if (is_array($blog_page_meta_description) && !empty($blog_page_meta_description[$language_id])) {
+            $this->document->setDescription($blog_page_meta_description[$language_id]);
         }
 
         $blog_page_meta_keyword = $this->config->get('blog_setting_home_meta_keyword');
-        if ($blog_page_meta_keyword[$this->config->get('config_language_id')]) {
-            $this->document->setKeywords($blog_page_meta_keyword[$this->config->get('config_language_id')]);
+        if (is_array($blog_page_meta_keyword) && !empty($blog_page_meta_keyword[$language_id])) {
+            $this->document->setKeywords($blog_page_meta_keyword[$language_id]);
         }
 
         $data['text_posted_on'] = $this->language->get('text_posted_on');
