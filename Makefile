@@ -19,7 +19,7 @@ HTTP_SERVER ?= https://example.com/
 HTTP_SERVER := $(strip $(HTTP_SERVER))
 HTTP_SERVER := $(if $(filter %/,$(HTTP_SERVER)),$(HTTP_SERVER),$(HTTP_SERVER)/)
 
-.PHONY: start core install setup clean
+.PHONY: start core install setup cache clean
 
 start: core
 	@"$(PHP_BIN)" -r 'exit(version_compare(PHP_VERSION, "8.1.0", ">=") ? 0 : 1);' || { echo "Error: PHP 8.1 or newer is required."; exit 1; }
@@ -38,11 +38,15 @@ start: core
 	@if [ "$(AUTO_INSTALL)" = "1" ] && [ "$(DEMO_STORE)" != "0" ] && [ -s config.php ] && [ -f admin/config.php ] && [ -f tools/oxyo_cli_setup.php ]; then \
 		"$(PHP_BIN)" tools/oxyo_cli_setup.php "$(DEMO_STORE)"; \
 	fi
+	@$(MAKE) cache
 	@echo ""
 	@echo "OpenCart 3.0.5.1 (rs.1) успешно развернут."
 	@echo "Витрина: $(HTTP_SERVER)"
 	@echo "Админка: $(HTTP_SERVER)admin/"
 	@echo "Логин:   $(ADMIN_USER)"
+	@echo ""
+	@echo "Кеши модификаторов и Twig очищены."
+	@echo "В админке выполните: Расширения -> Модификаторы -> Обновить."
 
 core:
 	mkdir -p $(TMP_DIR)
@@ -79,6 +83,15 @@ install:
 
 setup:
 	"$(PHP_BIN)" tools/oxyo_cli_setup.php "$(DEMO_STORE)"
+	@$(MAKE) cache
+	@echo "Кеши модификаторов и Twig очищены."
+	@echo "В админке выполните: Расширения -> Модификаторы -> Обновить."
+
+cache:
+	@if [ -d storage/cache ]; then rm -rf storage/cache; mkdir -p storage/cache; fi
+	@if [ -d storage/modification ]; then rm -rf storage/modification; mkdir -p storage/modification; fi
+	@if [ -d ../storage/cache ]; then rm -rf ../storage/cache; mkdir -p ../storage/cache; fi
+	@if [ -d ../storage/modification ]; then rm -rf ../storage/modification; mkdir -p ../storage/modification; fi
 
 clean:
 	rm -rf $(TMP_DIR) config.php admin/config.php

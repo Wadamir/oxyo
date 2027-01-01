@@ -108,6 +108,7 @@ cmd_start() {
 			exit 1
 		fi
 	fi
+	cmd_cache
 	echo ""
 	echo "OpenCart 3.0.5.1 (rs.1) успешно развернут."
 	echo "Витрина: ${HTTP_SERVER}"
@@ -117,6 +118,23 @@ cmd_start() {
 	if [ "$AUTO_INSTALL" = "1" ] && [ "$DEMO_STORE" != "0" ]; then
 		echo "Импортирован демо-магазин №${DEMO_STORE}."
 	fi
+	echo ""
+	echo "Кеши модификаторов и Twig очищены."
+	echo "В админке также выполните: Расширения -> Модификаторы -> Обновить."
+	echo "Затем очистите кеш дизайна/шаблона Oxyo при необходимости."
+}
+
+cmd_cache() {
+	for storage_dir in storage ../storage; do
+		if [ -d "$storage_dir/cache" ]; then
+			rm -rf "$storage_dir/cache"
+			mkdir -p "$storage_dir/cache"
+		fi
+		if [ -d "$storage_dir/modification" ]; then
+			rm -rf "$storage_dir/modification"
+			mkdir -p "$storage_dir/modification"
+		fi
+	done
 }
 
 cmd_install() {
@@ -155,6 +173,9 @@ cmd_install() {
 
 cmd_setup() {
 	"$PHP_BIN" tools/oxyo_cli_setup.php "${DEMO_STORE}"
+	cmd_cache
+	echo "Кеши модификаторов и Twig очищены."
+	echo "В админке выполните: Расширения -> Модификаторы -> Обновить."
 }
 
 cmd_clean() {
@@ -166,6 +187,7 @@ case "${1:-start}" in
 	core)    cmd_core ;;
 	install) cmd_install ;;
 	setup)   cmd_setup ;;
+	cache)   cmd_cache ;;
 	clean)   cmd_clean ;;
-	*)       echo "Использование: $0 {start|core|install|setup|clean}" ;;
+	*)       echo "Использование: $0 {start|core|install|setup|cache|clean}" ;;
 esac
