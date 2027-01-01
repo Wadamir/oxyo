@@ -126,6 +126,60 @@ $theme_settings = array(
 
 $setting->editSetting('theme_oxyo', $theme_settings, 0);
 $setting->editSettingValue('config', 'config_theme', 'oxyo');
+$setting->editSetting('theme_default', array(
+	'theme_default_directory' => 'oxyo',
+	'theme_default_status' => 1
+), 0);
+
+$loader->model('setting/modification');
+$modification = $registry->get('model_setting_modification');
+$xml_path = DIR_APPLICATION . 'view/javascript/oxyo/main_ocmod/oxyo_theme_3X.ocmod.xml';
+$xml = is_file($xml_path) ? file_get_contents($xml_path) : '';
+$modification_info = $modification->getModificationByCode('oxyo_theme');
+if (!$modification_info) {
+	$modification->addModification(array(
+		'name' => 'Oxyo Theme',
+		'code' => 'oxyo_theme',
+		'extension_install_id' => 'oxyo_theme',
+		'author' => 'XDomus.ru',
+		'version' => 'v. 1.2.8.0',
+		'link' => '',
+		'xml' => $xml,
+		'status' => 1
+	));
+}
+
+$loader->controller('extension/module/oxyo_installer/createTables');
+
+$loader->model('user/user_group');
+$user_group = $registry->get('model_user_user_group');
+$routes = array(
+	'extension/oxyo/oxyo',
+	'extension/oxyo/product_tabs',
+	'extension/oxyo/productgroups',
+	'extension/oxyo/question',
+	'extension/oxyo/subscriber',
+	'extension/oxyo/testimonial',
+	'extension/blog/blog',
+	'extension/blog/blog_category',
+	'extension/blog/blog_comment',
+	'extension/blog/blog_setting',
+	'extension/module/oxyo_carousel',
+	'extension/module/oxyo_categories',
+	'extension/module/oxyo_content',
+	'extension/module/oxyo_instagram',
+	'extension/module/oxyo_layerslider',
+	'extension/module/oxyo_megamenu',
+	'extension/module/oxyo_products',
+	'extension/module/oxyo_sorting',
+	'extension/module/blog_latest',
+	'extension/module/blog_category',
+	'extension/onepagecheckout'
+);
+foreach ($routes as $route) {
+	$user_group->addPermission(1, 'access', $route);
+	$user_group->addPermission(1, 'modify', $route);
+}
 
 $setting->editSetting('oxyo_assets_version', array('oxyo_assets_version' => time()), 0);
 $loader->model('setting/store');
