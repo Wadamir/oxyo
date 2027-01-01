@@ -110,18 +110,18 @@ cmd_start() {
 	fi
 	cmd_cache
 	echo ""
-	echo "OpenCart 3.0.5.1 (rs.1) успешно развернут."
-	echo "Витрина: ${HTTP_SERVER}"
-	echo "Админка: ${HTTP_SERVER}admin/"
-	echo "Логин:   ${ADMIN_USER}"
-	echo "Пароль:  установлен из переменной ADMIN_PASS в .env"
+	echo "OpenCart 3.0.5.1 (rs.1) has been deployed successfully."
+	echo "Storefront: ${HTTP_SERVER}"
+	echo "Admin: ${HTTP_SERVER}admin/"
+	echo "Login: ${ADMIN_USER}"
+	echo "Password: set from the ADMIN_PASS variable in .env"
 	if [ "$AUTO_INSTALL" = "1" ] && [ "$DEMO_STORE" != "0" ]; then
-		echo "Импортирован демо-магазин №${DEMO_STORE}."
+		echo "Demo store #${DEMO_STORE} has been imported."
 	fi
 	echo ""
-	echo "Кеши модификаторов и Twig очищены."
-	echo "В админке также выполните: Расширения -> Модификаторы -> Обновить."
-	echo "Затем очистите кеш дизайна/шаблона Oxyo при необходимости."
+	echo "Modification and Twig caches have been cleared."
+	echo "In the admin panel, go to Extensions -> Modifications -> Refresh."
+	echo "Then clear the Oxyo design/template cache if needed."
 }
 
 cmd_cache() {
@@ -174,8 +174,8 @@ cmd_install() {
 cmd_setup() {
 	"$PHP_BIN" tools/oxyo_cli_setup.php "${DEMO_STORE}"
 	cmd_cache
-	echo "Кеши модификаторов и Twig очищены."
-	echo "В админке выполните: Расширения -> Модификаторы -> Обновить."
+	echo "Modification and Twig caches have been cleared."
+	echo "In the admin panel, go to Extensions -> Modifications -> Refresh."
 }
 
 cmd_clean() {
@@ -189,5 +189,5 @@ case "${1:-start}" in
 	setup)   cmd_setup ;;
 	cache)   cmd_cache ;;
 	clean)   cmd_clean ;;
-	*)       echo "Использование: $0 {start|core|install|setup|cache|clean}" ;;
+	*)       echo "Usage: $0 {start|core|install|setup|cache|clean}" ;;
 esac

@@ -40,13 +40,13 @@ start: core
 	fi
 	@$(MAKE) cache
 	@echo ""
-	@echo "OpenCart 3.0.5.1 (rs.1) успешно развернут."
-	@echo "Витрина: $(HTTP_SERVER)"
-	@echo "Админка: $(HTTP_SERVER)admin/"
-	@echo "Логин:   $(ADMIN_USER)"
+	@echo "OpenCart 3.0.5.1 (rs.1) has been deployed successfully."
+	@echo "Storefront: $(HTTP_SERVER)"
+	@echo "Admin: $(HTTP_SERVER)admin/"
+	@echo "Login: $(ADMIN_USER)"
 	@echo ""
-	@echo "Кеши модификаторов и Twig очищены."
-	@echo "В админке выполните: Расширения -> Модификаторы -> Обновить."
+	@echo "Modification and Twig caches have been cleared."
+	@echo "In the admin panel, go to Extensions -> Modifications -> Refresh."
 
 core:
 	mkdir -p $(TMP_DIR)
@@ -84,8 +84,8 @@ install:
 setup:
 	"$(PHP_BIN)" tools/oxyo_cli_setup.php "$(DEMO_STORE)"
 	@$(MAKE) cache
-	@echo "Кеши модификаторов и Twig очищены."
-	@echo "В админке выполните: Расширения -> Модификаторы -> Обновить."
+	@echo "Modification and Twig caches have been cleared."
+	@echo "In the admin panel, go to Extensions -> Modifications -> Refresh."
 
 cache:
 	@if [ -d storage/cache ]; then rm -rf storage/cache; mkdir -p storage/cache; fi
