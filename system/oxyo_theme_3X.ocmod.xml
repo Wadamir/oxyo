@@ -149,7 +149,7 @@
             ]]></search>
             <add position="before"><![CDATA[
                 //Oxyo start
-                if ($result['image']) {
+                if (is_array($result) && !empty($result['image'])) {
                     $image = $this->model_tool_image->resize($result['image'], $this->config->get('subcat_image_width'), $this->config->get('subcat_image_height'));
                 } else {
                     $image = $this->model_tool_image->resize('placeholder.png', $this->config->get('subcat_image_width'), $this->config->get('subcat_image_height'));
@@ -202,6 +202,43 @@
         </operation>
         <operation error="log">
             <search><![CDATA[
+                $this->document->addLink($this->url->link('product/category', 'path=' . $category_info['category_id']), 'canonical');
+            } else {
+                $this->document->addLink($this->url->link('product/category', 'path=' . $category_info['category_id'] . '&page=' . $page), 'canonical');
+            ]]></search>
+            <add position="replace"><![CDATA[
+                $category_link_id = isset($category_info['category_id']) ? (int)$category_info['category_id'] : 0;
+                if ($category_link_id > 0) {
+                    if ($page == 1) {
+                        $this->document->addLink($this->url->link('product/category', 'path=' . $category_link_id), 'canonical');
+                    } else {
+                        $this->document->addLink($this->url->link('product/category', 'path=' . $category_link_id . '&page=' . $page), 'canonical');
+                    }
+                }
+            ]]></add>
+        </operation>
+        <operation error="log">
+            <search><![CDATA[
+                if ($page > 1) {
+                    $this->document->addLink($this->url->link('product/category', 'path=' . $category_info['category_id'] . (($page - 2) ? '&page=' . ($page - 1) : '')), 'prev');
+                }
+
+                if ($limit && ceil($product_total / $limit) > $page) {
+                    $this->document->addLink($this->url->link('product/category', 'path=' . $category_info['category_id'] . '&page=' . ($page + 1)), 'next');
+                }
+            ]]></search>
+            <add position="replace"><![CDATA[
+                if ($page > 1 && $category_link_id > 0) {
+                    $this->document->addLink($this->url->link('product/category', 'path=' . $category_link_id . (($page - 2) ? '&page=' . ($page - 1) : '')), 'prev');
+                }
+
+                if ($limit > 0 && ceil($product_total / $limit) > $page && $category_link_id > 0) {
+                    $this->document->addLink($this->url->link('product/category', 'path=' . $category_link_id . '&page=' . ($page + 1)), 'next');
+                }
+            ]]></add>
+        </operation>
+        <operation error="log">
+            <search><![CDATA[
                 $results = $this->model_catalog_category->getCategories($category_id);
 
                 foreach ($results as $result) {
@@ -240,6 +277,50 @@
                     $configured_limit = 25;
                 }
                 $limits = array_unique(array($configured_limit, 25, 50, 75, 100));
+            ]]></add>
+        </operation>
+        <operation error="log">
+            <search><![CDATA[
+                $this->document->addLink($this->url->link('product/category', 'path=' . $category_info['category_id']), 'canonical');
+            ]]></search>
+            <add position="replace"><![CDATA[
+                $category_link_id = isset($category_info['category_id']) ? (int)$category_info['category_id'] : 0;
+                if ($category_link_id > 0) {
+                    $this->document->addLink($this->url->link('product/category', 'path=' . $category_link_id), 'canonical');
+                }
+            ]]></add>
+        </operation>
+        <operation error="log">
+            <search><![CDATA[
+                $this->document->addLink($this->url->link('product/category', 'path=' . $category_info['category_id'] . '&page=' . $page), 'canonical');
+            ]]></search>
+            <add position="replace"><![CDATA[
+                $category_link_id = isset($category_info['category_id']) ? (int)$category_info['category_id'] : 0;
+                if ($category_link_id > 0) {
+                    $this->document->addLink($this->url->link('product/category', 'path=' . $category_link_id . '&page=' . $page), 'canonical');
+                }
+            ]]></add>
+        </operation>
+        <operation error="log">
+            <search><![CDATA[
+                $this->document->addLink($this->url->link('product/category', 'path=' . $category_info['category_id'] . (($page - 2) ? '&page=' . ($page - 1) : '')), 'prev');
+            ]]></search>
+            <add position="replace"><![CDATA[
+                $category_link_id = isset($category_info['category_id']) ? (int)$category_info['category_id'] : 0;
+                if ($category_link_id > 0) {
+                    $this->document->addLink($this->url->link('product/category', 'path=' . $category_link_id . (($page - 2) ? '&page=' . ($page - 1) : '')), 'prev');
+                }
+            ]]></add>
+        </operation>
+        <operation error="log">
+            <search><![CDATA[
+                $this->document->addLink($this->url->link('product/category', 'path=' . $category_info['category_id'] . '&page=' . ($page + 1)), 'next');
+            ]]></search>
+            <add position="replace"><![CDATA[
+                $category_link_id = isset($category_info['category_id']) ? (int)$category_info['category_id'] : 0;
+                if ($category_link_id > 0) {
+                    $this->document->addLink($this->url->link('product/category', 'path=' . $category_link_id . '&page=' . ($page + 1)), 'next');
+                }
             ]]></add>
         </operation>
     </file>
