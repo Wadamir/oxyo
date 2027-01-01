@@ -7,14 +7,14 @@ class ModelExtensionOxyoQuestion extends Model
 
         $question_status = $this->config->get('questions_new_status');
 
-        $this->db->query("INSERT INTO " . DB_PREFIX . "question SET 
-		author = '" . $this->db->escape($data['name']) . "', 
-		email = '" . $this->db->escape($data['email']) . "', 
-		customer_id = '" . (int)$this->customer->getId() . "', 
-		product_id = '" . (int)$product_id . "', 
+        $this->db->query("INSERT INTO " . DB_PREFIX . "question SET
+		author = '" . $this->db->escape($data['name']) . "',
+		email = '" . $this->db->escape($data['email']) . "',
+		customer_id = '" . (int)$this->customer->getId() . "',
+		product_id = '" . (int)$product_id . "',
 		status = '" . $question_status . "',
-		text = '" . $this->db->escape($data['text']) . "', 
-		
+		text = '" . $this->db->escape($data['text']) . "',
+
 		date_added = NOW()");
 
         $question_id = $this->db->getLastId();
@@ -38,11 +38,9 @@ class ModelExtensionOxyoQuestion extends Model
         $mail = new Mail();
         $mail->protocol = $this->config->get('config_mail_protocol');
         $mail->parameter = $this->config->get('config_mail_parameter');
-        if ((float)VERSION >= 3.0) {
+
             $mail->smtp_hostname = $this->config->get('config_mail_smtp_host');
-        } else {
-            $mail->smtp_hostname = $this->config->get('config_mail_smtp_hostname');
-        }
+
         $mail->smtp_username = $this->config->get('config_mail_smtp_username');
         $mail->smtp_password = html_entity_decode($this->config->get('config_mail_smtp_password'), ENT_QUOTES, 'UTF-8');
         $mail->smtp_port = $this->config->get('config_mail_smtp_port');

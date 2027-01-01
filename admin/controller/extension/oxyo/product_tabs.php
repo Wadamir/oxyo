@@ -18,11 +18,9 @@ class ControllerExtensionOxyoProductTabs extends Controller
     public function add()
     {
 
-        if ((float)VERSION >= 3.0) {
+
             $token_prefix = 'user_token';
-        } else {
-            $token_prefix = 'token';
-        }
+
 
         $this->load->language('oxyo/product_tabs');
 
@@ -58,11 +56,9 @@ class ControllerExtensionOxyoProductTabs extends Controller
     public function edit()
     {
 
-        if ((float)VERSION >= 3.0) {
+
             $token_prefix = 'user_token';
-        } else {
-            $token_prefix = 'token';
-        }
+
 
         $this->load->language('oxyo/product_tabs');
 
@@ -98,11 +94,9 @@ class ControllerExtensionOxyoProductTabs extends Controller
     public function delete()
     {
 
-        if ((float)VERSION >= 3.0) {
+
             $token_prefix = 'user_token';
-        } else {
-            $token_prefix = 'token';
-        }
+
 
         $this->load->language('oxyo/product_tabs');
 
@@ -140,11 +134,9 @@ class ControllerExtensionOxyoProductTabs extends Controller
     protected function getList()
     {
 
-        if ((float)VERSION >= 3.0) {
+
             $token_prefix = 'user_token';
-        } else {
-            $token_prefix = 'token';
-        }
+
 
         if (isset($this->request->get['filter_name'])) {
             $filter_name = $this->request->get['filter_name'];
@@ -323,11 +315,9 @@ class ControllerExtensionOxyoProductTabs extends Controller
     protected function getForm()
     {
 
-        if ((float)VERSION >= 3.0) {
+
             $token_prefix = 'user_token';
-        } else {
-            $token_prefix = 'token';
-        }
+
 
         $ocb_languages_form = array(
             'heading_title',

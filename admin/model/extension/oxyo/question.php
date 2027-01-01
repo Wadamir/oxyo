@@ -5,13 +5,13 @@ class ModelExtensionOxyoQuestion extends Model
     {
         // $this->event->trigger('pre.admin.question.add', $data);
 
-        $this->db->query("INSERT INTO " . DB_PREFIX . "question SET 
+        $this->db->query("INSERT INTO " . DB_PREFIX . "question SET
 		author = '" . $this->db->escape($data['author']) . "',
-		email = '" . $this->db->escape($data['email']) . "', 
-		product_id = '" . (int)$data['product_id'] . "', 
-		text = '" . $this->db->escape(strip_tags($data['text'])) . "', 
-		answer = '" . $this->db->escape(strip_tags($data['answer'])) . "', 
-		status = '" . (int)$data['status'] . "', 
+		email = '" . $this->db->escape($data['email']) . "',
+		product_id = '" . (int)$data['product_id'] . "',
+		text = '" . $this->db->escape(strip_tags($data['text'])) . "',
+		answer = '" . $this->db->escape(strip_tags($data['answer'])) . "',
+		status = '" . (int)$data['status'] . "',
 		date_added = NOW()");
 
         $question_id = $this->db->getLastId();
@@ -27,14 +27,14 @@ class ModelExtensionOxyoQuestion extends Model
     {
         // $this->event->trigger('pre.admin.question.edit', $data);
 
-        $this->db->query("UPDATE " . DB_PREFIX . "question SET 
-		author = '" . $this->db->escape($data['author']) . "', 
-		email = '" . $this->db->escape($data['email']) . "', 
-		product_id = '" . (int)$data['product_id'] . "', 
-		text = '" . $this->db->escape(strip_tags($data['text'])) . "', 
-		answer = '" . $this->db->escape(strip_tags($data['answer'])) . "', 
-		status = '" . (int)$data['status'] . "', 
-		notify = '" . (int)$data['notify'] . "', 
+        $this->db->query("UPDATE " . DB_PREFIX . "question SET
+		author = '" . $this->db->escape($data['author']) . "',
+		email = '" . $this->db->escape($data['email']) . "',
+		product_id = '" . (int)$data['product_id'] . "',
+		text = '" . $this->db->escape(strip_tags($data['text'])) . "',
+		answer = '" . $this->db->escape(strip_tags($data['answer'])) . "',
+		status = '" . (int)$data['status'] . "',
+		notify = '" . (int)$data['notify'] . "',
 		date_modified = NOW() WHERE question_id = '" . (int)$question_id . "'");
 
         $this->cache->delete('product');
@@ -52,11 +52,9 @@ class ModelExtensionOxyoQuestion extends Model
             $mail = new Mail();
             $mail->protocol = $this->config->get('config_mail_protocol');
             $mail->parameter = $this->config->get('config_mail_parameter');
-            if ((float)VERSION >= 3.0) {
+
                 $mail->smtp_hostname = $this->config->get('config_mail_smtp_host');
-            } else {
-                $mail->smtp_hostname = $this->config->get('config_mail_smtp_hostname');
-            }
+
             $mail->smtp_username = $this->config->get('config_mail_smtp_username');
             $mail->smtp_password = html_entity_decode($this->config->get('config_mail_smtp_password'), ENT_QUOTES, 'UTF-8');
             $mail->smtp_port = $this->config->get('config_mail_smtp_port');

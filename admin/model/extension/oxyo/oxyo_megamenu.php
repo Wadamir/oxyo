@@ -5,11 +5,9 @@ class ModelExtensionOxyoOxyoMegamenu extends Model
     public function generate_nestable_list($lang_id)
     {
 
-        if ((float)VERSION >= 3.0) {
+
             $token_prefix = 'user_token';
-        } else {
-            $token_prefix = 'token';
-        }
+
 
         $module_id = (isset($this->request->get['module_id']) && $this->request->get['module_id']) ? $this->request->get['module_id'] : 0;
         $query = $this->db->query("SELECT * FROM " . DB_PREFIX . "mega_menu WHERE parent_id='0' AND module_id='" . $module_id . "' ORDER BY rang");
@@ -49,11 +47,9 @@ class ModelExtensionOxyoOxyoMegamenu extends Model
 
     public function menu_showNested($parentID, $lang_id)
     {
-        if ((float)VERSION >= 3.0) {
+
             $token_prefix = 'user_token';
-        } else {
-            $token_prefix = 'token';
-        }
+
         $query = $this->db->query("SELECT * FROM " . DB_PREFIX . "mega_menu WHERE parent_id='" . $parentID . "' ORDER BY rang");
         if (!isset($this->request->get['module_id'])) {
             $action = $this->url->link('extension/module/oxyo_megamenu&', $token_prefix . '=' . $this->session->data[$token_prefix], true);

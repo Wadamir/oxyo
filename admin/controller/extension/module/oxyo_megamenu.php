@@ -5,19 +5,13 @@ class ControllerExtensionModuleOxyoMegamenu extends Controller
     public function index()
     {
 
-        if ((float)VERSION >= 3.0) {
+
             $model_module_load = 'setting/module';
             $model_module_path = 'model_setting_module';
             $token_prefix = 'user_token';
             $modules_url = 'marketplace/extension';
             $module_prefix = 'module_';
-        } else {
-            $model_module_load = 'extension/module';
-            $model_module_path = 'model_extension_module';
-            $token_prefix = 'token';
-            $modules_url = 'extension/extension';
-            $module_prefix = '';
-        }
+
 
         $data[$token_prefix] = $this->session->data[$token_prefix];
         if (isset($_GET['edit'])) $data['edit'] = $_GET['edit'];
@@ -491,11 +485,9 @@ class ControllerExtensionModuleOxyoMegamenu extends Controller
 
     public function install()
     {
-        if ((float)VERSION >= 3.0) {
+
             $model_module_load = 'setting/module';
-        } else {
-            $model_module_load = 'extension/module';
-        }
+
         $this->load->model('setting/setting');
         $this->load->model($model_module_load);
         $this->load->model('extension/oxyo/oxyo_megamenu');

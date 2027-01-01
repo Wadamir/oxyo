@@ -6,7 +6,7 @@ class ModelExtensionBlogBlog extends Model
         $this->db->query("INSERT INTO " . DB_PREFIX . "blog SET 
             sort_order = '" . $this->db->escape($data['image']) . "', 
             image = '" . $this->db->escape($data['image']) . "', 
-            vk_video = '" . $this->db->escape($data['vk_video']) . "',
+            vk_video = '" . $this->db->escape(isset($data['vk_video']) ? $data['vk_video'] : '') . "',
             status = '" . (int)$data['status'] . "', 
             author = '" . $this->db->escape($data['author']) . "',
             allow_comment = '" . (int)$data['allow_comment'] . "', 
@@ -104,7 +104,7 @@ class ModelExtensionBlogBlog extends Model
         $this->db->query("UPDATE " . DB_PREFIX . "blog SET 
 		sort_order = '" . (int)$data['sort_order'] . "', 
 		image = '" . $this->db->escape($data['image']) . "', 
-        vk_video = '" . $this->db->escape($data['vk_video']) . "',
+        vk_video = '" . $this->db->escape(isset($data['vk_video']) ? $data['vk_video'] : '') . "',
 		allow_comment = '" . (int)$data['allow_comment'] . "' , 
 		author = '" . $this->db->escape($data['author']) . "',
 		status = '" . (int)$data['status'] . "'

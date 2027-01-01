@@ -6,11 +6,9 @@ class ControllerExtensionOxyoTestimonial extends Controller
     public function index()
     {
 
-        if ((float)VERSION >= 3.0) {
+
             $token_prefix = 'user_token';
-        } else {
-            $token_prefix = 'token';
-        }
+
 
         $this->load->language('oxyo/testimonial');
 
@@ -26,11 +24,9 @@ class ControllerExtensionOxyoTestimonial extends Controller
     public function insert()
     {
 
-        if ((float)VERSION >= 3.0) {
+
             $token_prefix = 'user_token';
-        } else {
-            $token_prefix = 'token';
-        }
+
 
         $this->load->language('oxyo/testimonial');
 
@@ -52,11 +48,9 @@ class ControllerExtensionOxyoTestimonial extends Controller
     public function update()
     {
 
-        if ((float)VERSION >= 3.0) {
+
             $token_prefix = 'user_token';
-        } else {
-            $token_prefix = 'token';
-        }
+
 
         $this->load->language('oxyo/testimonial');
 
@@ -78,11 +72,9 @@ class ControllerExtensionOxyoTestimonial extends Controller
     public function delete()
     {
 
-        if ((float)VERSION >= 3.0) {
+
             $token_prefix = 'user_token';
-        } else {
-            $token_prefix = 'token';
-        }
+
 
         $this->load->language('oxyo/testimonial');
 
@@ -105,11 +97,9 @@ class ControllerExtensionOxyoTestimonial extends Controller
     protected function getList()
     {
 
-        if ((float)VERSION >= 3.0) {
+
             $token_prefix = 'user_token';
-        } else {
-            $token_prefix = 'token';
-        }
+
 
         $data['button_edit'] = $this->language->get('button_edit');
         $data['text_list'] = $this->language->get('text_list');
@@ -198,11 +188,9 @@ class ControllerExtensionOxyoTestimonial extends Controller
     private function getForm($is_edit)
     {
 
-        if ((float)VERSION >= 3.0) {
+
             $token_prefix = 'user_token';
-        } else {
-            $token_prefix = 'token';
-        }
+
 
         $data['is_edit'] = $is_edit;
         $data['heading_title'] = $this->language->get('heading_title');
