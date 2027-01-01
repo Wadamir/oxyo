@@ -46,7 +46,11 @@ $data['stylesheet_version'] = is_file($stylesheet_path) ? filemtime($stylesheet_
 $this->document->addStyle('catalog/view/javascript/xd_modules/css/bootstrap-icons.min.css');
 
 // Data for Oxyo Header
-$data['oxyo_header'] = $this->config->get('oxyo_header');
+$oxyo_header = $this->config->get('oxyo_header');
+if (!is_string($oxyo_header) || !preg_match('/^header[1-6]$/', $oxyo_header)) {
+	$oxyo_header = 'header1';
+}
+$data['oxyo_header'] = $oxyo_header;
 $promo_message = $this->config->get('oxyo_promo');
 $promo_message2 = $this->config->get('oxyo_promo2');
 $data['promo_message'] = '';
