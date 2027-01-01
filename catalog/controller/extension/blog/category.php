@@ -9,9 +9,18 @@ class ControllerExtensionBlogCategory extends Controller {
 	
 	$this->load->model('extension/blog/blog');
 
-	$limit = $this->config->get('blog_setting_blogs_per_page');
-	$img_width = $this->config->get('blog_setting_thumbs_w');
-	$img_height = $this->config->get('blog_setting_thumbs_h');
+	$limit = (int)$this->config->get('blog_setting_blogs_per_page');
+	if ($limit < 1) {
+		$limit = 5;
+	}
+	$img_width = (int)$this->config->get('blog_setting_thumbs_w');
+	$img_height = (int)$this->config->get('blog_setting_thumbs_h');
+	if ($img_width < 1) {
+		$img_width = 1140;
+	}
+	if ($img_height < 1) {
+		$img_height = 700;
+	}
 	$data['date_added_status'] = $this->config->get('blog_setting_date_added');
 	$data['comments_count_status'] = $this->config->get('blog_setting_comments_count');
 	$data['page_view_status'] = $this->config->get('blog_setting_page_view');
