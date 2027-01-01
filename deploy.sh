@@ -19,17 +19,35 @@ DB_PREFIX="${DB_PREFIX:-oc_}"
 ADMIN_USER="${ADMIN_USER:-admin}"
 ADMIN_PASS="${ADMIN_PASS:-admin}"
 ADMIN_EMAIL="${ADMIN_EMAIL:-admin@example.com}"
-HTTP_SERVER="${HTTP_SERVER:-https://oxyo.ru}"
+HTTP_SERVER="${HTTP_SERVER:-https://example.com}"
 AUTO_INSTALL="${AUTO_INSTALL:-1}"
 DEMO_STORE="${DEMO_STORE:-1}"
 
 # OpenCart CLI installation expects an HTTP_SERVER URL with a trailing slash.
 [[ "$HTTP_SERVER" != */ ]] && HTTP_SERVER="${HTTP_SERVER}/"
 
+require_php() {
+	PHP_VERSION="$(php -r 'echo PHP_MAJOR_VERSION . "." . PHP_MINOR_VERSION;' 2>/dev/null || true)"
+	PHP_MAJOR="${PHP_VERSION%%.*}"
+	PHP_MINOR="${PHP_VERSION#*.}"
+	if [ -z "$PHP_MAJOR" ] || [ "$PHP_MAJOR" -lt 8 ] || { [ "$PHP_MAJOR" -eq 8 ] && [ "${PHP_MINOR:-0}" -lt 1 ]; }; then
+		echo "Error: PHP 8.1 or newer is required. Current PHP: ${PHP_VERSION:-unknown}." >&2
+		exit 1
+	fi
+}
+
 cmd_core() {
+	require_php
     mkdir -p "$TMP_DIR"
-    curl -fL -e "https://opencart-russia.ru/" "$OC_URL" -o "$TMP_DIR/oc.zip"
-    unzip -q "$TMP_DIR/oc.zip" -d "$TMP_DIR/extracted"
+    if ! curl -fL -e "https://opencart-russia.ru/" "$OC_URL" -o "$TMP_DIR/oc.zip"; then
+		echo "Error: Could not download OpenCart archive." >&2
+		exit 1
+	fi
+	if ! unzip -tq "$TMP_DIR/oc.zip" >/dev/null 2>&1; then
+		echo "Error: Downloaded OpenCart archive is invalid." >&2
+		exit 1
+	fi
+	unzip -q "$TMP_DIR/oc.zip" -d "$TMP_DIR/extracted"
     SRC_DIR=$(find "$TMP_DIR/extracted" -maxdepth 2 -type d -name "upload*" | head -n 1)
     if [ -n "$SRC_DIR" ]; then
         cp -rn "$SRC_DIR"/. .
@@ -44,8 +62,16 @@ cmd_start() {
 	cp -n config-dist.php config.php
 	cp -n admin/config-dist.php admin/config.php
 	chmod 666 config.php admin/config.php
-	if [ "$AUTO_INSTALL" = "1" ] && [ -f install/cli_install.php ]; then
+	if [ "$AUTO_INSTALL" = "1" ]; then
+		if [ ! -f install/cli_install.php ]; then
+			echo "Error: OpenCart archive does not contain install/cli_install.php." >&2
+			exit 1
+		fi
 		cmd_install
+	fi
+	if [ "$AUTO_INSTALL" = "1" ] && [ ! -s config.php ]; then
+		echo "Error: OpenCart installation did not create a valid config.php." >&2
+		exit 1
 	fi
 	if [ "$AUTO_INSTALL" = "1" ] && [ "$DEMO_STORE" != "0" ] && [ -s config.php ] && [ -f admin/config.php ] && [ -f tools/oxyo_cli_setup.php ]; then
 		php tools/oxyo_cli_setup.php "$DEMO_STORE"
@@ -55,14 +81,22 @@ cmd_start() {
 	echo "Витрина: ${HTTP_SERVER}"
 	echo "Админка: ${HTTP_SERVER}admin/"
 	echo "Логин:   ${ADMIN_USER}"
-	echo "Пароль:  ${ADMIN_PASS}"
+	echo "Пароль:  установлен из переменной ADMIN_PASS в .env"
 	if [ "$AUTO_INSTALL" = "1" ] && [ "$DEMO_STORE" != "0" ]; then
 		echo "Импортирован демо-магазин №${DEMO_STORE}."
 	fi
 }
 
 cmd_install() {
-	php install/cli_install.php install \
+	if [ -z "$DB_USER" ] || [ -z "$DB_NAME" ]; then
+		echo "Error: DB_USER and DB_NAME must be set in .env or environment." >&2
+		exit 1
+	fi
+	if [ -z "$HTTP_SERVER" ]; then
+		echo "Error: HTTP_SERVER must be set in .env or environment." >&2
+		exit 1
+	fi
+	if ! php install/cli_install.php install \
 		--db_hostname "$DB_HOST" \
 		--db_username "$DB_USER" \
 		--db_password "$DB_PASS" \
@@ -72,7 +106,10 @@ cmd_install() {
 		--username "$ADMIN_USER" \
 		--password "$ADMIN_PASS" \
 		--email "$ADMIN_EMAIL" \
-		--http_server "$HTTP_SERVER"
+		--http_server "$HTTP_SERVER"; then
+		echo "Error: OpenCart CLI installation failed." >&2
+		exit 1
+	fi
 	if [[ "$HTTP_SERVER" == https://* ]]; then
 		sed -i.bak 's|http://|https://|g' config.php admin/config.php
 		rm -f config.php.bak admin/config.php.bak

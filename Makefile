@@ -13,7 +13,7 @@ DB_PREFIX ?= oc_
 ADMIN_USER ?= admin
 ADMIN_PASS ?= admin
 ADMIN_EMAIL ?= admin@example.com
-HTTP_SERVER ?= https://oxyo.ru/
+HTTP_SERVER ?= https://example.com/
 
 HTTP_SERVER := $(strip $(HTTP_SERVER))
 HTTP_SERVER := $(if $(filter %/,$(HTTP_SERVER)),$(HTTP_SERVER),$(HTTP_SERVER)/)
@@ -21,11 +21,18 @@ HTTP_SERVER := $(if $(filter %/,$(HTTP_SERVER)),$(HTTP_SERVER),$(HTTP_SERVER)/)
 .PHONY: start core install setup clean
 
 start: core
+	@php -r 'exit(version_compare(PHP_VERSION, "8.1.0", ">=") ? 0 : 1);' || { echo "Error: PHP 8.1 or newer is required."; exit 1; }
 	cp -n config-dist.php config.php
 	cp -n admin/config-dist.php admin/config.php
 	chmod 666 config.php admin/config.php
 	@if [ "$(AUTO_INSTALL)" = "1" ] && [ -f install/cli_install.php ]; then \
 		$(MAKE) install; \
+	fi
+	@if [ "$(AUTO_INSTALL)" = "1" ] && [ ! -f install/cli_install.php ]; then \
+		echo "Error: OpenCart archive does not contain install/cli_install.php."; exit 1; \
+	fi
+	@if [ "$(AUTO_INSTALL)" = "1" ] && [ ! -s config.php ]; then \
+		echo "Error: OpenCart installation did not create a valid config.php."; exit 1; \
 	fi
 	@if [ "$(AUTO_INSTALL)" = "1" ] && [ "$(DEMO_STORE)" != "0" ] && [ -s config.php ] && [ -f admin/config.php ] && [ -f tools/oxyo_cli_setup.php ]; then \
 		php tools/oxyo_cli_setup.php "$(DEMO_STORE)"; \
@@ -35,7 +42,6 @@ start: core
 	@echo "Витрина: $(HTTP_SERVER)"
 	@echo "Админка: $(HTTP_SERVER)admin/"
 	@echo "Логин:   $(ADMIN_USER)"
-	@echo "Пароль:  $(ADMIN_PASS)"
 
 core:
 	mkdir -p $(TMP_DIR)
