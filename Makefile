@@ -2,7 +2,7 @@ OC_URL ?= https://opencart-russia.ru/down.php?opencart3.0.5.1
 TMP_DIR := .oc_tmp
 AUTO_INSTALL ?= 1
 DEMO_STORE ?= 1
-PHP_BIN ?= $(shell command -v php8.3 2>/dev/null || command -v php83 2>/dev/null || command -v php 2>/dev/null)
+PHP_BIN ?= $(shell if [ -x /usr/local/bin/php8.3 ]; then echo /usr/local/bin/php8.3; elif [ -x /usr/local/bin/php8.2 ]; then echo /usr/local/bin/php8.2; elif command -v php8.3 >/dev/null 2>&1; then command -v php8.3; elif command -v php83 >/dev/null 2>&1; then command -v php83; else command -v php; fi)
 
 -include .env
 
@@ -68,6 +68,9 @@ install:
 		--password "$(ADMIN_PASS)" \
 		--email $(ADMIN_EMAIL) \
 		--http_server $(HTTP_SERVER)
+	@if [ ! -s config.php ] || [ ! -s admin/config.php ]; then \
+		echo "Error: OpenCart CLI installation produced empty configuration files."; exit 1; \
+	fi
 	@if case "$(HTTP_SERVER)" in https://*) true;; *) false;; esac; then \
 		sed -i.bak 's|http://|https://|g' config.php admin/config.php; \
 		rm -f config.php.bak admin/config.php.bak; \

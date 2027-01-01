@@ -1,7 +1,19 @@
 #!/usr/bin/env bash
 set -e
 
-PHP_BIN="${PHP_BIN:-$(command -v php8.3 || command -v php83 || command -v php)}"
+if [ -z "${PHP_BIN:-}" ]; then
+	if [ -x /usr/local/bin/php8.3 ]; then
+		PHP_BIN=/usr/local/bin/php8.3
+	elif [ -x /usr/local/bin/php8.2 ]; then
+		PHP_BIN=/usr/local/bin/php8.2
+	elif command -v php8.3 >/dev/null 2>&1; then
+		PHP_BIN="$(command -v php8.3)"
+	elif command -v php83 >/dev/null 2>&1; then
+		PHP_BIN="$(command -v php83)"
+	else
+		PHP_BIN="$(command -v php)"
+	fi
+fi
 
 # Load local environment values before setting defaults.
 if [ -f .env ]; then
@@ -76,7 +88,10 @@ cmd_start() {
 		exit 1
 	fi
 	if [ "$AUTO_INSTALL" = "1" ] && [ "$DEMO_STORE" != "0" ] && [ -s config.php ] && [ -f admin/config.php ] && [ -f tools/oxyo_cli_setup.php ]; then
-		"$PHP_BIN" tools/oxyo_cli_setup.php "$DEMO_STORE"
+		if ! "$PHP_BIN" tools/oxyo_cli_setup.php "$DEMO_STORE"; then
+			echo "Error: Oxyo demo store import failed." >&2
+			exit 1
+		fi
 	fi
 	echo ""
 	echo "OpenCart 3.0.5.1 (rs.1) успешно развернут."
@@ -115,6 +130,10 @@ cmd_install() {
 	if [[ "$HTTP_SERVER" == https://* ]]; then
 		sed -i.bak 's|http://|https://|g' config.php admin/config.php
 		rm -f config.php.bak admin/config.php.bak
+	fi
+	if [ ! -s config.php ] || [ ! -s admin/config.php ]; then
+		echo "Error: OpenCart CLI installation produced empty configuration files." >&2
+		exit 1
 	fi
 	rm -rf install
 }
