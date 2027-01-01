@@ -313,9 +313,15 @@ class ControllerExtensionModuleOxyoInstaller extends Controller
         $sql .= "`author` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin DEFAULT NULL, ";
         $sql .= "`date_added` datetime NOT NULL DEFAULT '0000-00-00 00:00:00', ";
         $sql .= "`image` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin DEFAULT NULL, ";
+        $sql .= "`vk_video` text COLLATE utf8_bin DEFAULT NULL, ";
         $sql .= "PRIMARY KEY (`blog_id`) ";
         $sql .= ") ENGINE=MyISAM  DEFAULT CHARSET=latin1 AUTO_INCREMENT=16 ; ";
         $this->db->query($sql);
+
+        $column = $this->db->query("SHOW COLUMNS FROM `" . DB_PREFIX . "blog` LIKE 'vk_video'");
+        if (!$column->num_rows) {
+            $this->db->query("ALTER TABLE `" . DB_PREFIX . "blog` ADD `vk_video` text COLLATE utf8_bin DEFAULT NULL AFTER `image`");
+        }
 
         $sql = "CREATE TABLE IF NOT EXISTS `" . DB_PREFIX . "blog_category` ( ";
         $sql .= "`blog_category_id` int(11) NOT NULL AUTO_INCREMENT, ";
