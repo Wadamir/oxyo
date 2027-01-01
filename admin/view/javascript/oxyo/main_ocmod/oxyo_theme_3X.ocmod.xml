@@ -82,6 +82,52 @@
 		'thumb' => $image,
 		]]></add>
 		</operation>
+		<operation error="log">
+		<search><![CDATA[$category_info = $this->model_catalog_category->getCategory($path_id);
+
+				if ($category_info) {]]></search>
+		<add position="replace"><![CDATA[$category_info = $this->model_catalog_category->getCategory($path_id);
+
+				if (is_array($category_info)) {]]></add>
+		</operation>
+		<operation error="log">
+		<search><![CDATA[$category_info = $this->model_catalog_category->getCategory($category_id);
+
+		if ($category_info) {]]></search>
+		<add position="replace"><![CDATA[$category_info = $this->model_catalog_category->getCategory($category_id);
+
+		if (is_array($category_info)) {]]></add>
+		</operation>
+		<operation error="log">
+		<search><![CDATA[$results = $this->model_catalog_category->getCategories($category_id);
+
+			foreach ($results as $result) {]]></search>
+		<add position="replace"><![CDATA[$results = $this->model_catalog_category->getCategories($category_id);
+
+			foreach (is_array($results) ? $results : array() as $result) {
+				if (!is_array($result)) {
+					continue;
+				}]]></add>
+		</operation>
+		<operation error="log">
+		<search><![CDATA[$results = $this->model_catalog_product->getProducts($filter_data);
+
+			foreach ($results as $result) {]]></search>
+		<add position="replace"><![CDATA[$results = $this->model_catalog_product->getProducts($filter_data);
+
+			foreach (is_array($results) ? $results : array() as $result) {
+				if (!is_array($result)) {
+					continue;
+				}]]></add>
+		</operation>
+		<operation error="log">
+		<search><![CDATA[$limits = array_unique(array($this->config->get('theme_' . $this->config->get('config_theme') . '_product_limit'), 25, 50, 75, 100));]]></search>
+		<add position="replace"><![CDATA[$configured_limit = (int)$this->config->get('theme_' . $this->config->get('config_theme') . '_product_limit');
+			if ($configured_limit < 1) {
+				$configured_limit = 25;
+			}
+			$limits = array_unique(array($configured_limit, 25, 50, 75, 100));]]></add>
+		</operation>
     </file>
 
 	<file path="catalog/controller/product/{category,product,manufacturer,search,special}.php">
