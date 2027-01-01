@@ -84,6 +84,58 @@ $registry->set('session', $session);
 $session->start(bin2hex(random_bytes(16)));
 $session->data['user_token'] = bin2hex(random_bytes(16));
 
+$db->query("DELETE FROM `" . DB_PREFIX . "extension` WHERE `type` = 'module' AND (`code` = 'hpmodel' OR `code` LIKE '%hyper%')");
+$db->query("DELETE FROM `" . DB_PREFIX . "module` WHERE `code` = 'hpmodel'");
+
+$hyper_tables = array(
+	'hpmodel_links',
+	'hpmodel_product_hidden',
+	'hpmodel_to_store',
+	'hpmodel_type'
+);
+foreach ($hyper_tables as $table) {
+	$table_name = DB_PREFIX . $table;
+	$table_exists = $db->query("SHOW TABLES LIKE '" . $db->escape($table_name) . "'");
+	if ($table_exists->num_rows) {
+		$db->query("DROP TABLE IF EXISTS `" . $table_name . "`");
+	}
+}
+
+$hyper_paths = array(
+	$project_root . '/admin/controller/extension/module/hpmodel.php',
+	$project_root . '/admin/language/en-gb/extension/module/hpmodel.php',
+	$project_root . '/admin/language/ru-ru/extension/module/hpmodel.php',
+	$project_root . '/admin/language/uk-ua/extension/module/hpmodel.php',
+	$project_root . '/admin/model/extension/module/hpmodel.php',
+	$project_root . '/admin/view/template/extension/module/hpmodel.twig',
+	$project_root . '/admin/view/template/extension/module/hpmodel_edit_type.twig',
+	$project_root . '/admin/view/template/extension/module/hpmodel_list.twig',
+	$project_root . '/catalog/controller/extension/module/hpmodel',
+	$project_root . '/catalog/model/extension/module/hpmodel.php',
+	$project_root . '/catalog/view/javascript/hpmodel',
+	$project_root . '/catalog/view/theme/default/template/extension/module/hpmodel',
+	$project_root . '/admin/view/javascript/hpmodel',
+	$project_root . '/system/hyper_multi_product_models.ocmod.xml'
+);
+foreach ($hyper_paths as $path) {
+	if (is_file($path) || is_link($path)) {
+		unlink($path);
+	} elseif (is_dir($path)) {
+		$iterator = new RecursiveIteratorIterator(
+			new RecursiveDirectoryIterator($path, FilesystemIterator::SKIP_DOTS),
+			RecursiveIteratorIterator::CHILD_FIRST
+		);
+		foreach ($iterator as $item) {
+			if ($item->isDir()) {
+				rmdir($item->getPathname());
+			} else {
+				unlink($item->getPathname());
+			}
+		}
+		rmdir($path);
+	}
+}
+
 $loader->model('setting/extension');
 $extension = $registry->get('model_setting_extension');
 if (!in_array('oxyo', $extension->getInstalled('theme'), true)) {

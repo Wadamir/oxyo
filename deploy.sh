@@ -73,6 +73,21 @@ cmd_core() {
 
 cmd_start() {
 	cmd_core
+	rm -rf \
+		admin/controller/extension/module/hpmodel.php \
+		admin/language/en-gb/extension/module/hpmodel.php \
+		admin/language/ru-ru/extension/module/hpmodel.php \
+		admin/language/uk-ua/extension/module/hpmodel.php \
+		admin/model/extension/module/hpmodel.php \
+		admin/view/template/extension/module/hpmodel.twig \
+		admin/view/template/extension/module/hpmodel_edit_type.twig \
+		admin/view/template/extension/module/hpmodel_list.twig \
+		admin/view/javascript/hpmodel \
+		catalog/controller/extension/module/hpmodel \
+		catalog/model/extension/module/hpmodel.php \
+		catalog/view/javascript/hpmodel \
+		catalog/view/theme/default/template/extension/module/hpmodel \
+		system/hyper_multi_product_models.ocmod.xml
 	cp -n config-dist.php config.php
 	cp -n admin/config-dist.php admin/config.php
 	chmod 666 config.php admin/config.php
