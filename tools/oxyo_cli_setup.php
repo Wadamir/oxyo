@@ -84,8 +84,45 @@ $registry->set('session', $session);
 $session->start(bin2hex(random_bytes(16)));
 $session->data['user_token'] = bin2hex(random_bytes(16));
 
-$db->query("DELETE FROM `" . DB_PREFIX . "extension` WHERE `type` = 'module' AND (`code` = 'hpmodel' OR `code` LIKE '%hyper%')");
-$db->query("DELETE FROM `" . DB_PREFIX . "module` WHERE `code` = 'hpmodel'");
+$db->query("DELETE FROM `" . DB_PREFIX . "extension` WHERE (`code` = 'hpmodel' OR `code` LIKE '%hpmodel%' OR `code` LIKE '%hyper%')");
+$db->query("DELETE FROM `" . DB_PREFIX . "module` WHERE (`code` = 'hpmodel' OR `code` LIKE '%hpmodel%' OR `code` LIKE '%hyper%')");
+$db->query("DELETE FROM `" . DB_PREFIX . "modification` WHERE (`code` = 'hpmodel' OR `code` LIKE '%hpmodel%' OR `code` LIKE '%hyper%' OR `xml` LIKE '%hpmodel%' OR `xml` LIKE '%hyper_multi_product_models%')");
+$db->query("DELETE FROM `" . DB_PREFIX . "event` WHERE (`code` = 'hpmodel' OR `code` LIKE '%hpmodel%' OR `code` LIKE '%hyper%')");
+
+$show_tables = $db->query("SHOW TABLES");
+foreach ($show_tables->rows as $row) {
+	$table_name = reset($row);
+	if (stripos($table_name, DB_PREFIX . 'hpmodel') === 0 || stripos($table_name, DB_PREFIX . 'hyper') === 0) {
+		$db->query("DROP TABLE IF EXISTS `" . $db->escape($table_name) . "`");
+	}
+}
+
+$user_groups = $db->query("SELECT user_group_id, permission FROM `" . DB_PREFIX . "user_group`");
+foreach ($user_groups->rows as $group) {
+	$permission = json_decode($group['permission'], true);
+	if (!is_array($permission)) {
+		continue;
+	}
+	foreach (array('access', 'modify') as $permission_type) {
+		if (!isset($permission[$permission_type]) || !is_array($permission[$permission_type])) {
+			continue;
+		}
+		$permission[$permission_type] = array_values(array_filter(
+			$permission[$permission_type],
+			function ($route) {
+				return stripos($route, 'hpmodel') === false && stripos($route, 'hyper') === false;
+			}
+		));
+	}
+	$db->query(
+		"UPDATE `" . DB_PREFIX . "user_group` SET permission = '" .
+		$db->escape(json_encode($permission)) .
+		"' WHERE user_group_id = '" . (int)$group['user_group_id'] . "'"
+	);
+}
+
+$cache->delete('extension');
+$cache->delete('module');
 
 $hyper_tables = array(
 	'hpmodel_links',

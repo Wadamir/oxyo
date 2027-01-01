@@ -391,7 +391,6 @@
 /catalog/model/extension/module/*
 !/catalog/model/extension/module/
 !/catalog/model/extension/module/digitalElephantFilter.php
-!/catalog/model/extension/module/hpmodel.php
 !/catalog/model/extension/module/xd_before_after.php
 
 !/catalog/model/extension/oxyo/
@@ -417,9 +416,6 @@
 
 # !/catalog/view/javascript/digitalElephantFilter/
 # !/catalog/view/javascript/digitalElephantFilter/**
-
-# !/catalog/view/javascript/hpmodel/
-# !/catalog/view/javascript/hpmodel/**
 
 # /catalog/view/javascript/jquery/*
 # !/catalog/view/javascript/jquery/
@@ -492,7 +488,6 @@
 !/system/oxyo_theme_3X.ocmod.xml
 !/system/oxyo_video_support.ocmod.xml
 !/system/tweak.ocmod.xml
-!/system/hyper_multi_product_models.ocmod.xml
 !/system/yandex_metrika.ocmod.xml
 !/system/schema_merchant_pro.ocmod.xml
 
