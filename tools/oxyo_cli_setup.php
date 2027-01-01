@@ -1,9 +1,17 @@
 <?php
 
+if (PHP_SAPI !== 'cli') {
+	http_response_code(404);
+	exit;
+}
+
 define('VERSION', '3.0.3.9');
 
-require_once 'config.php';
-require_once 'admin/config.php';
+$project_root = dirname(__DIR__);
+chdir($project_root);
+
+require_once $project_root . '/config.php';
+require_once $project_root . '/admin/config.php';
 require_once DIR_SYSTEM . 'startup.php';
 
 $demo_store = isset($argv[1]) ? (int)$argv[1] : 1;

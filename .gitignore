@@ -8,15 +8,17 @@
 # Allow .gitignore itself
 !.gitignore
 
+# Local deployment credentials
+/.env
+/.env.*
+!/.env.example
+
 # Allow README files
 !README.md
 
 # Allow Makefile & deploy.sh
 !Makefile
 !deploy.sh
-
-# Allow Oxyo CLI setup helper
-!/oxyo_cli_setup.php
 
 # Allow utility scripts
 !/tools/

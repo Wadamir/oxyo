@@ -1,6 +1,13 @@
 #!/usr/bin/env bash
 set -e
 
+# Load local environment values before setting defaults.
+if [ -f .env ]; then
+	set -a
+	source .env
+	set +a
+fi
+
 OC_URL="${OC_URL:-https://opencart-russia.ru/down.php?opencart3.0.5.1}"
 TMP_DIR=".oc_tmp"
 
@@ -16,9 +23,12 @@ HTTP_SERVER="${HTTP_SERVER:-https://oxyo.ru}"
 AUTO_INSTALL="${AUTO_INSTALL:-1}"
 DEMO_STORE="${DEMO_STORE:-1}"
 
+# OpenCart CLI installation expects an HTTP_SERVER URL with a trailing slash.
+[[ "$HTTP_SERVER" != */ ]] && HTTP_SERVER="${HTTP_SERVER}/"
+
 cmd_core() {
     mkdir -p "$TMP_DIR"
-    curl -fL "$OC_URL" -o "$TMP_DIR/oc.zip"
+    curl -fL -e "https://opencart-russia.ru/" "$OC_URL" -o "$TMP_DIR/oc.zip"
     unzip -q "$TMP_DIR/oc.zip" -d "$TMP_DIR/extracted"
     SRC_DIR=$(find "$TMP_DIR/extracted" -maxdepth 2 -type d -name "upload*" | head -n 1)
     if [ -n "$SRC_DIR" ]; then
@@ -34,22 +44,20 @@ cmd_start() {
 	cp -n config-dist.php config.php
 	cp -n admin/config-dist.php admin/config.php
 	chmod 666 config.php admin/config.php
-	if [ "$AUTO_INSTALL" = "1" ]; then
-		if [ -f install/cli_install.php ]; then
-			cmd_install
-		fi
+	if [ "$AUTO_INSTALL" = "1" ] && [ -f install/cli_install.php ]; then
+		cmd_install
 	fi
-	if [ "$AUTO_INSTALL" = "1" ] && [ "$DEMO_STORE" != "0" ] && [ -f config.php ] && [ -f admin/config.php ] && [ -f oxyo_cli_setup.php ]; then
-		php oxyo_cli_setup.php "$DEMO_STORE"
+	if [ "$AUTO_INSTALL" = "1" ] && [ "$DEMO_STORE" != "0" ] && [ -s config.php ] && [ -f admin/config.php ] && [ -f tools/oxyo_cli_setup.php ]; then
+		php tools/oxyo_cli_setup.php "$DEMO_STORE"
 	fi
 	echo ""
 	echo "OpenCart 3.0.5.1 (rs.1) успешно развернут."
-	echo "Витрина: $HTTP_SERVER"
-	echo "Админка: $HTTP_SERVER/admin"
-	echo "Логин: $ADMIN_USER"
-	echo "Пароль: $ADMIN_PASS"
+	echo "Витрина: ${HTTP_SERVER}"
+	echo "Админка: ${HTTP_SERVER}admin/"
+	echo "Логин:   ${ADMIN_USER}"
+	echo "Пароль:  ${ADMIN_PASS}"
 	if [ "$AUTO_INSTALL" = "1" ] && [ "$DEMO_STORE" != "0" ]; then
-		echo "Импортирован демо-магазин №$DEMO_STORE."
+		echo "Импортирован демо-магазин №${DEMO_STORE}."
 	fi
 }
 
@@ -65,11 +73,15 @@ cmd_install() {
 		--password "$ADMIN_PASS" \
 		--email "$ADMIN_EMAIL" \
 		--http_server "$HTTP_SERVER"
+	if [[ "$HTTP_SERVER" == https://* ]]; then
+		sed -i.bak 's|http://|https://|g' config.php admin/config.php
+		rm -f config.php.bak admin/config.php.bak
+	fi
 	rm -rf install
 }
 
 cmd_setup() {
-	php oxyo_cli_setup.php "${DEMO_STORE}"
+	php tools/oxyo_cli_setup.php "${DEMO_STORE}"
 }
 
 cmd_clean() {
