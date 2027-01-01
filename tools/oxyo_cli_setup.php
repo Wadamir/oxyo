@@ -286,9 +286,14 @@ if (!is_file(DIR_APPLICATION . 'model/extension/oxyo/demo_stores/' . $demo_store
 
 $loader->model($model_name);
 $installer = $registry->get($model_path);
-ob_start();
-$installer->demoSetup();
-ob_end_clean();
+try {
+	$installer->demoSetup();
+} catch (Throwable $exception) {
+	fwrite(STDERR, 'Error: Demo store #' . $demo_store . ' import failed.' . PHP_EOL);
+	fwrite(STDERR, get_class($exception) . ': ' . $exception->getMessage() . PHP_EOL);
+	fwrite(STDERR, 'File: ' . $exception->getFile() . ':' . $exception->getLine() . PHP_EOL);
+	exit(1);
+}
 
 $session->close();
 echo 'Oxyo demo store #' . $demo_store . ' has been installed.' . PHP_EOL;
