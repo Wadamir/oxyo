@@ -5,14 +5,30 @@ if (PHP_SAPI !== 'cli') {
 	exit;
 }
 
-define('VERSION', '3.0.3.9');
-
 $project_root = dirname(__DIR__);
 chdir($project_root);
 
-require_once $project_root . '/config.php';
+if (!is_file($project_root . '/admin/config.php') || filesize($project_root . '/admin/config.php') === 0) {
+	fwrite(STDERR, "Error: admin/config.php not found or empty. Run OpenCart installation first.\n");
+	exit(1);
+}
+
 require_once $project_root . '/admin/config.php';
+
+$admin_index = @file_get_contents($project_root . '/admin/index.php');
+if ($admin_index !== false && preg_match("/define\('VERSION',\s*'([^']+)'\)/", $admin_index, $matches)) {
+	define('VERSION', $matches[1]);
+} else {
+	define('VERSION', '3.0.5.1');
+}
+
 require_once DIR_SYSTEM . 'startup.php';
+
+foreach (array(DIR_CACHE, DIR_DOWNLOAD, DIR_LOGS, DIR_MODIFICATION, DIR_SESSION, DIR_UPLOAD) as $directory) {
+	if (!is_dir($directory)) {
+		mkdir($directory, 0775, true);
+	}
+}
 
 $demo_store = isset($argv[1]) ? (int)$argv[1] : 1;
 if ($demo_store < 1) {
@@ -68,6 +84,12 @@ $registry->set('session', $session);
 $session->start(bin2hex(random_bytes(16)));
 $session->data['user_token'] = bin2hex(random_bytes(16));
 
+$loader->model('setting/extension');
+$extension = $registry->get('model_setting_extension');
+if (!in_array('oxyo', $extension->getInstalled('theme'), true)) {
+	$extension->install('theme', 'oxyo');
+}
+
 $loader->model('setting/setting');
 $setting = $registry->get('model_setting_setting');
 
@@ -105,6 +127,13 @@ $theme_settings = array(
 $setting->editSetting('theme_oxyo', $theme_settings, 0);
 $setting->editSettingValue('config', 'config_theme', 'oxyo');
 
+$setting->editSetting('oxyo_assets_version', array('oxyo_assets_version' => time()), 0);
+$loader->model('setting/store');
+$store_ids = $registry->get('model_setting_store')->getStores();
+foreach ($store_ids as $store) {
+	$setting->editSetting('oxyo_assets_version', array('oxyo_assets_version' => time()), (int)$store['store_id']);
+}
+
 $model_name = 'extension/oxyo/demo_stores/' . $demo_store . '/installer';
 $model_path = 'model_extension_oxyo_demo_stores_' . $demo_store . '_installer';
 if (!is_file(DIR_APPLICATION . 'model/extension/oxyo/demo_stores/' . $demo_store . '/installer.php')) {
@@ -114,7 +143,9 @@ if (!is_file(DIR_APPLICATION . 'model/extension/oxyo/demo_stores/' . $demo_store
 
 $loader->model($model_name);
 $installer = $registry->get($model_path);
+ob_start();
 $installer->demoSetup();
+ob_end_clean();
 
 $session->close();
 echo 'Oxyo demo store #' . $demo_store . ' has been installed.' . PHP_EOL;
