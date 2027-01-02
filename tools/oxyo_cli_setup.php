@@ -8,6 +8,72 @@ if (PHP_SAPI !== 'cli') {
 $project_root = dirname(__DIR__);
 chdir($project_root);
 
+function oxyo_load_env($env_file) {
+	if (!is_file($env_file)) {
+		return;
+	}
+
+	$lines = file($env_file, FILE_IGNORE_NEW_LINES);
+	if ($lines === false) {
+		return;
+	}
+
+	foreach ($lines as $line) {
+		$line = trim($line);
+		if ($line === '' || $line[0] === '#' || strpos($line, '=') === false) {
+			continue;
+		}
+
+		list($name, $value) = explode('=', $line, 2);
+		$name = trim($name);
+		$value = trim($value);
+
+		if ($name === '') {
+			continue;
+		}
+
+		if (strlen($value) >= 2) {
+			$first = $value[0];
+			$last = substr($value, -1);
+			if (($first === '"' && $last === '"') || ($first === "'" && $last === "'")) {
+				$value = substr($value, 1, -1);
+			}
+		}
+
+		if (getenv($name) === false) {
+			putenv($name . '=' . $value);
+			$_ENV[$name] = $value;
+		}
+	}
+}
+
+oxyo_load_env($project_root . '/.env');
+
+$demo_store = isset($argv[1]) ? (int)$argv[1] : (int)getenv('DEMO_STORE');
+if ($demo_store < 1) {
+	$demo_store = 1;
+}
+
+if (!is_file($project_root . '/admin/config.php') || !is_file($project_root . '/config.php')) {
+	$deploy_script = $project_root . '/deploy.sh';
+	if (!is_file($deploy_script)) {
+		fwrite(STDERR, "Error: OpenCart is not installed and deploy.sh was not found.\n");
+		fwrite(STDERR, "Run the OpenCart installer or place deploy.sh in the project root.\n");
+		exit(1);
+	}
+
+	if (getenv('OXYO_CLI_BOOTSTRAPPED') === '1') {
+		fwrite(STDERR, "Error: deploy.sh did not create a valid OpenCart installation.\n");
+		exit(1);
+	}
+
+	putenv('OXYO_CLI_BOOTSTRAPPED=1');
+	putenv('DEMO_STORE=' . $demo_store);
+	putenv('PHP_BIN=' . PHP_BINARY);
+	passthru('bash ' . escapeshellarg($deploy_script) . ' start', $bootstrap_status);
+	exit($bootstrap_status);
+}
+
 if (!is_file($project_root . '/admin/config.php') || filesize($project_root . '/admin/config.php') === 0) {
 	fwrite(STDERR, "Error: admin/config.php not found or empty. Run OpenCart installation first.\n");
 	exit(1);
@@ -32,11 +98,6 @@ foreach (array(DIR_CACHE, DIR_DOWNLOAD, DIR_LOGS, DIR_MODIFICATION, DIR_SESSION,
 	if (!is_dir($directory)) {
 		mkdir($directory, 0775, true);
 	}
-}
-
-$demo_store = isset($argv[1]) ? (int)$argv[1] : 1;
-if ($demo_store < 1) {
-	$demo_store = 1;
 }
 
 $registry = new Registry();

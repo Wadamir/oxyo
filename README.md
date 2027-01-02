@@ -30,6 +30,15 @@ ADMIN_EMAIL=admin@example.com
 ./deploy.sh start
 ```
 
+Альтернативно можно запустить автоматическую установку напрямую:
+
+```bash
+php tools/oxyo_cli_setup.php
+```
+
+При отсутствии установленного ядра OpenCart скрипт автоматически выполнит
+`deploy.sh start`, используя параметры из `.env`.
+
 Для принудительного выбора PHP используйте `PHP_BIN`:
 
 ```bash
