@@ -305,7 +305,24 @@ $user_group->addPermission(1, 'access', 'marketplace/modification');
 $user_group->addPermission(1, 'modify', 'marketplace/modification');
 $loader->controller('marketplace/modification/refresh', array('redirect' => 'common/dashboard'));
 
-$loader->controller('extension/module/oxyo_installer/createTables');
+$installer_controller_file = DIR_APPLICATION . 'controller/extension/module/oxyo_installer.php';
+if (is_file($installer_controller_file)) {
+	require_once $installer_controller_file;
+	$installer_controller = new \ControllerExtensionModuleOxyoInstaller($registry);
+	$installer_controller->createTables();
+} else {
+	$table_sql = array(
+		"CREATE TABLE IF NOT EXISTS `" . DB_PREFIX . "newsletter` (`id` int(11) NOT NULL AUTO_INCREMENT, `email` varchar(96) DEFAULT NULL, PRIMARY KEY (`id`)) ENGINE=MyISAM DEFAULT CHARSET=utf8",
+		"CREATE TABLE IF NOT EXISTS `" . DB_PREFIX . "testimonial` (`testimonial_id` int(11) NOT NULL AUTO_INCREMENT, `name` varchar(64) NOT NULL, `image` varchar(255) NOT NULL, `org` varchar(64) DEFAULT NULL, `status` int(1) NOT NULL DEFAULT '0', PRIMARY KEY (`testimonial_id`)) ENGINE=MyISAM DEFAULT CHARSET=utf8",
+		"CREATE TABLE IF NOT EXISTS `" . DB_PREFIX . "product_tabs` (`tab_id` int(11) NOT NULL AUTO_INCREMENT, `sort_order` int(3) NOT NULL DEFAULT '0', `status` tinyint(1) NOT NULL, `global` tinyint(1) NOT NULL, PRIMARY KEY (`tab_id`)) ENGINE=MyISAM DEFAULT CHARSET=utf8",
+		"CREATE TABLE IF NOT EXISTS `" . DB_PREFIX . "question` (`question_id` int(11) NOT NULL AUTO_INCREMENT, `product_id` int(11) NOT NULL, `customer_id` int(11) NOT NULL, `author` varchar(255) NOT NULL, `email` varchar(255) NOT NULL, `text` text NOT NULL, `answer` text NOT NULL, `status` tinyint(1) NOT NULL, `notify` tinyint(1) NOT NULL DEFAULT '1', `date_added` datetime DEFAULT NULL, `date_modified` datetime DEFAULT NULL, PRIMARY KEY (`question_id`)) ENGINE=MyISAM DEFAULT CHARSET=utf8",
+		"CREATE TABLE IF NOT EXISTS `" . DB_PREFIX . "mega_menu` (`id` int(11) unsigned NOT NULL AUTO_INCREMENT, `parent_id` int(11) NOT NULL, `rang` int(11) NOT NULL, `icon` varchar(255) NOT NULL DEFAULT '', `name` text, `module_id` int(11), `link` text, `description` text, `new_window` int(11) NOT NULL DEFAULT '0', `status` int(11) NOT NULL DEFAULT '0', PRIMARY KEY (`id`)) ENGINE=MyISAM DEFAULT CHARSET=utf8",
+		"CREATE TABLE IF NOT EXISTS `" . DB_PREFIX . "blog` (`blog_id` int(11) NOT NULL AUTO_INCREMENT, `allow_comment` int(1) NOT NULL DEFAULT '1', `count_read` int(11) NOT NULL DEFAULT '0', `sort_order` int(3) NOT NULL, `status` int(1) NOT NULL DEFAULT '1', `author` varchar(255) DEFAULT NULL, `date_added` datetime NOT NULL DEFAULT '0000-00-00 00:00:00', `image` varchar(255) DEFAULT NULL, `vk_video` text DEFAULT NULL, PRIMARY KEY (`blog_id`)) ENGINE=MyISAM DEFAULT CHARSET=utf8"
+	);
+	foreach ($table_sql as $sql) {
+		$db->query($sql);
+	}
+}
 
 $loader->model('user/user_group');
 $user_group = $registry->get('model_user_user_group');
@@ -349,6 +366,25 @@ $model_path = 'model_extension_oxyo_demo_stores_' . $demo_store . '_installer';
 if (!is_file(DIR_APPLICATION . 'model/extension/oxyo/demo_stores/' . $demo_store . '/installer.php')) {
 	echo 'Error: Demo store #' . $demo_store . ' is not available.' . PHP_EOL;
 	exit(1);
+}
+
+$loader->model('catalog/product');
+$loader->model('catalog/category');
+$loader->model('catalog/manufacturer');
+$product_model = $registry->get('model_catalog_product');
+$category_model = $registry->get('model_catalog_category');
+$manufacturer_model = $registry->get('model_catalog_manufacturer');
+$product_ids = $db->query("SELECT `product_id` FROM `" . DB_PREFIX . "product`");
+foreach ($product_ids->rows as $product) {
+	$product_model->deleteProduct((int)$product['product_id']);
+}
+$category_ids = $db->query("SELECT `category_id` FROM `" . DB_PREFIX . "category`");
+foreach ($category_ids->rows as $category) {
+	$category_model->deleteCategory((int)$category['category_id']);
+}
+$manufacturer_ids = $db->query("SELECT `manufacturer_id` FROM `" . DB_PREFIX . "manufacturer`");
+foreach ($manufacturer_ids->rows as $manufacturer) {
+	$manufacturer_model->deleteManufacturer((int)$manufacturer['manufacturer_id']);
 }
 
 $loader->model($model_name);
