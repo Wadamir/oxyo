@@ -170,6 +170,7 @@ cmd_install() {
 cmd_setup() {
 	rm -rf storage/modification storage/cache
 	mkdir -p storage/modification storage/cache
+	require_php
 	"$PHP_BIN" tools/oxyo_cli_setup.php "${DEMO_STORE}"
 	echo "Modification and Twig caches have been rebuilt automatically."
 	echo "No manual modification refresh is required."
