@@ -49,15 +49,6 @@ PHP_BIN=/usr/local/bin/php8.3 ./deploy.sh start
 
 Файл `.env` игнорируется Git и может использоваться как на хостинге, так и в Docker.
 
-## Миграция вкладок товара
-
-Полная схема вкладок Oxyo создаётся автоматически при запуске `tools/oxyo_cli_setup.php`.
-Для ручного применения миграции в Docker используйте:
-
-```bash
-cd docker_files && docker compose exec -T mysql sh -lc 'MYSQL_PWD=root mysql -uroot oxyo_db' < ../html/public_html/tools/migrations/2027_01_02_create_product_tabs.sql
-```
-
 После завершения скрипт очищает кеши `storage/cache` и `storage/modification`. Для применения OCMOD:
 
 ```bash

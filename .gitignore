@@ -29,8 +29,6 @@
 # Allow utility scripts
 !/tools/
 !/tools/*.php
-!/tools/migrations/
-!/tools/migrations/*.sql
 # !robots.txt
 
 # Allow legacy
