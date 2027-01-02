@@ -271,6 +271,10 @@
 !/catalog/controller/product/product.php
 !/catalog/controller/product/category.php
 
+# Allow third-party catalog tool controller fixes
+!/catalog/controller/tool/
+!/catalog/controller/tool/reward_customer_sv.php
+
 /catalog/controller/extension/*
 !/catalog/controller/extension/
 

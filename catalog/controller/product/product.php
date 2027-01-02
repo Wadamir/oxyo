@@ -281,15 +281,28 @@ class ControllerProductProduct extends Controller {
 
             $this->load->model('tool/image');
 
+            $theme_popup_width = (int)$this->config->get('theme_' . $this->config->get('config_theme') . '_image_popup_width');
+            $theme_popup_height = (int)$this->config->get('theme_' . $this->config->get('config_theme') . '_image_popup_height');
+            $theme_thumb_width = (int)$this->config->get('theme_' . $this->config->get('config_theme') . '_image_thumb_width');
+            $theme_thumb_height = (int)$this->config->get('theme_' . $this->config->get('config_theme') . '_image_thumb_height');
+            $theme_additional_width = (int)$this->config->get('theme_default_image_additional_width');
+            $theme_additional_height = (int)$this->config->get('theme_default_image_additional_height');
+            $theme_popup_width = $theme_popup_width > 0 ? $theme_popup_width : 1200;
+            $theme_popup_height = $theme_popup_height > 0 ? $theme_popup_height : 800;
+            $theme_thumb_width = $theme_thumb_width > 0 ? $theme_thumb_width : 500;
+            $theme_thumb_height = $theme_thumb_height > 0 ? $theme_thumb_height : 450;
+            $theme_additional_width = $theme_additional_width > 0 ? $theme_additional_width : 80;
+            $theme_additional_height = $theme_additional_height > 0 ? $theme_additional_height : 80;
+
             if ($product_info['image']) {
-                $data['popup'] = $this->model_tool_image->resize($product_info['image'], $this->config->get('theme_' . $this->config->get('config_theme') . '_image_popup_width'), $this->config->get('theme_' . $this->config->get('config_theme') . '_image_popup_height'));
+                $data['popup'] = $this->model_tool_image->resize($product_info['image'], $theme_popup_width, $theme_popup_height);
             } else {
                 $data['popup'] = '';
             }
 
             if ($product_info['image']) {
-                $data['thumb_sm'] = $this->model_tool_image->resize($product_info['image'], $this->config->get('theme_default_image_additional_width'), $this->config->get('theme_default_image_additional_height'));
-                $data['thumb'] = $this->model_tool_image->resize($product_info['image'], $this->config->get('theme_' . $this->config->get('config_theme') . '_image_thumb_width'), $this->config->get('theme_' . $this->config->get('config_theme') . '_image_thumb_height'));
+                $data['thumb_sm'] = $this->model_tool_image->resize($product_info['image'], $theme_additional_width, $theme_additional_height);
+                $data['thumb'] = $this->model_tool_image->resize($product_info['image'], $theme_thumb_width, $theme_thumb_height);
             } else {
                 $data['thumb'] = '';
             }
