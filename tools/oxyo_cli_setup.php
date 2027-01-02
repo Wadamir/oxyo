@@ -320,7 +320,7 @@ try {
 		"CREATE TABLE IF NOT EXISTS `" . DB_PREFIX . "testimonial_to_store` (`testimonial_id` int(11) NOT NULL, `store_id` int(11) NOT NULL, PRIMARY KEY (`testimonial_id`,`store_id`)) ENGINE=MyISAM DEFAULT CHARSET=utf8",
 		"CREATE TABLE IF NOT EXISTS `" . DB_PREFIX . "product_tabs` (`tab_id` int(11) NOT NULL AUTO_INCREMENT, `sort_order` int(3) NOT NULL DEFAULT '0', `status` tinyint(1) NOT NULL, `global` tinyint(1) NOT NULL, PRIMARY KEY (`tab_id`)) ENGINE=MyISAM DEFAULT CHARSET=utf8",
 		"CREATE TABLE IF NOT EXISTS `" . DB_PREFIX . "question` (`question_id` int(11) NOT NULL AUTO_INCREMENT, `product_id` int(11) NOT NULL, `customer_id` int(11) NOT NULL, `author` varchar(255) NOT NULL, `email` varchar(255) NOT NULL, `text` text NOT NULL, `answer` text NOT NULL, `status` tinyint(1) NOT NULL, `notify` tinyint(1) NOT NULL DEFAULT '1', `date_added` datetime DEFAULT NULL, `date_modified` datetime DEFAULT NULL, PRIMARY KEY (`question_id`)) ENGINE=MyISAM DEFAULT CHARSET=utf8",
-		"CREATE TABLE IF NOT EXISTS `" . DB_PREFIX . "mega_menu` (`id` int(11) unsigned NOT NULL AUTO_INCREMENT, `parent_id` int(11) NOT NULL, `rang` int(11) NOT NULL, `icon` varchar(255) NOT NULL DEFAULT '', `name` text, `module_id` int(11), `link` text, `description` text, `new_window` int(11) NOT NULL DEFAULT '0', `status` int(11) NOT NULL DEFAULT '0', PRIMARY KEY (`id`)) ENGINE=MyISAM DEFAULT CHARSET=utf8",
+		"CREATE TABLE IF NOT EXISTS `" . DB_PREFIX . "mega_menu` (`id` int(11) unsigned NOT NULL AUTO_INCREMENT, `parent_id` int(11) NOT NULL, `rang` int(11) NOT NULL, `icon` varchar(255) NOT NULL DEFAULT '', `name` text, `module_id` int(11), `link` text, `description` text, `new_window` int(11) NOT NULL DEFAULT '0', `status` int(11) NOT NULL DEFAULT '0', `disp_mobile_item` int(11) NOT NULL DEFAULT '1', `item_type` int(11) NOT NULL DEFAULT '1', `show_title` int(11) NOT NULL DEFAULT '0', `position` text, `submenu_width` text, `submenu_type` int(11) NOT NULL DEFAULT '0', `content_width` int(11) NOT NULL DEFAULT '12', `content_type` int(11) NOT NULL DEFAULT '0', `content` text, `icon_font` varchar(255) NOT NULL DEFAULT '', `class_menu` varchar(255), PRIMARY KEY (`id`)) ENGINE=MyISAM DEFAULT CHARSET=utf8",
 		"CREATE TABLE IF NOT EXISTS `" . DB_PREFIX . "blog` (`blog_id` int(11) NOT NULL AUTO_INCREMENT, `allow_comment` int(1) NOT NULL DEFAULT '1', `count_read` int(11) NOT NULL DEFAULT '0', `sort_order` int(3) NOT NULL, `status` int(1) NOT NULL DEFAULT '1', `author` varchar(255) DEFAULT NULL, `date_added` datetime NOT NULL DEFAULT '0000-00-00 00:00:00', `image` varchar(255) DEFAULT NULL, `vk_video` text DEFAULT NULL, PRIMARY KEY (`blog_id`)) ENGINE=MyISAM DEFAULT CHARSET=utf8",
 		"CREATE TABLE IF NOT EXISTS `" . DB_PREFIX . "blog_description` (`blog_id` int(11) NOT NULL, `language_id` int(11) NOT NULL, `title` varchar(128) NOT NULL, `page_title` varchar(255) NOT NULL, `meta_keyword` varchar(255) NOT NULL, `meta_description` varchar(255) NOT NULL, `short_description` text NOT NULL, `description` text NOT NULL, `tags` varchar(255) NOT NULL) ENGINE=MyISAM DEFAULT CHARSET=utf8",
 		"CREATE TABLE IF NOT EXISTS `" . DB_PREFIX . "blog_category` (`blog_category_id` int(11) NOT NULL AUTO_INCREMENT, `parent_id` int(11) NOT NULL DEFAULT '0', `sort_order` int(3) NOT NULL DEFAULT '0', `date_added` datetime NOT NULL DEFAULT '0000-00-00 00:00:00', `status` int(1) NOT NULL DEFAULT '1', PRIMARY KEY (`blog_category_id`)) ENGINE=MyISAM DEFAULT CHARSET=utf8",
@@ -336,6 +336,25 @@ try {
 	);
 	foreach ($table_sql as $sql) {
 		$db->query($sql);
+	}
+	$mega_columns = array(
+		'disp_mobile_item' => "ALTER TABLE `" . DB_PREFIX . "mega_menu` ADD `disp_mobile_item` int(11) NOT NULL DEFAULT '1'",
+		'item_type' => "ALTER TABLE `" . DB_PREFIX . "mega_menu` ADD `item_type` int(11) NOT NULL DEFAULT '1'",
+		'show_title' => "ALTER TABLE `" . DB_PREFIX . "mega_menu` ADD `show_title` int(11) NOT NULL DEFAULT '0'",
+		'position' => "ALTER TABLE `" . DB_PREFIX . "mega_menu` ADD `position` text",
+		'submenu_width' => "ALTER TABLE `" . DB_PREFIX . "mega_menu` ADD `submenu_width` text",
+		'submenu_type' => "ALTER TABLE `" . DB_PREFIX . "mega_menu` ADD `submenu_type` int(11) NOT NULL DEFAULT '0'",
+		'content_width' => "ALTER TABLE `" . DB_PREFIX . "mega_menu` ADD `content_width` int(11) NOT NULL DEFAULT '12'",
+		'content_type' => "ALTER TABLE `" . DB_PREFIX . "mega_menu` ADD `content_type` int(11) NOT NULL DEFAULT '0'",
+		'content' => "ALTER TABLE `" . DB_PREFIX . "mega_menu` ADD `content` text",
+		'icon_font' => "ALTER TABLE `" . DB_PREFIX . "mega_menu` ADD `icon_font` varchar(255) NOT NULL DEFAULT ''",
+		'class_menu' => "ALTER TABLE `" . DB_PREFIX . "mega_menu` ADD `class_menu` varchar(255)"
+	);
+	foreach ($mega_columns as $column => $alter_sql) {
+		$column_exists = $db->query("SHOW COLUMNS FROM `" . DB_PREFIX . "mega_menu` LIKE '" . $db->escape($column) . "'");
+		if (!$column_exists->num_rows) {
+			$db->query($alter_sql);
+		}
 	}
 	echo 'Oxyo core tables created.' . PHP_EOL;
 } catch (Throwable $exception) {
