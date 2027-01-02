@@ -45,13 +45,13 @@
 		<operation error="log">
 		<search><![CDATA[$data['thumb'] = $]]></search>
 		<add position="before"><![CDATA[
-		$data['thumb_sm'] = $this->model_tool_image->resize($product_info['image'], $this->config->get('theme_default_image_additional_width'), $this->config->get('theme_default_image_additional_height'));
+		$data['thumb_sm'] = $this->model_tool_image->resize($product_info['image'], $this->config->get('theme_oxyo_image_additional_width'), $this->config->get('theme_oxyo_image_additional_height'));
 		]]></add>
 		</operation>
 		<operation error="log">
 		<search><![CDATA['thumb' => $]]></search>
 		<add position="before"><![CDATA[
-		'thumb_lg' => $this->model_tool_image->resize($result['image'], $this->config->get('theme_default_image_thumb_width'), $this->config->get('theme_default_image_thumb_height')),
+		'thumb_lg' => $this->model_tool_image->resize($result['image'], $this->config->get('theme_oxyo_image_thumb_width'), $this->config->get('theme_oxyo_image_thumb_height')),
 		]]></add>
 		</operation>
     </file>
@@ -254,9 +254,9 @@
 		$image2 = $this->model_catalog_product->getProductImages($result['product_id']);
 		if(isset($image2[0]['image']) && !empty($image2[0]['image']) && $this->config->get('oxyo_thumb_swap')){
 			if (isset($this->request->get['route']) == 'product/product' && isset($this->request->get['product_id'])) {
-			$image2 = $this->model_tool_image->resize($image2[0]['image'], $this->config->get('theme_default_image_related_width'), $this->config->get('theme_default_image_related_height'));
+			$image2 = $this->model_tool_image->resize($image2[0]['image'], $this->config->get('theme_oxyo_image_related_width'), $this->config->get('theme_oxyo_image_related_height'));
 			} else {
-			$image2 = $this->model_tool_image->resize($image2[0]['image'], $this->config->get('theme_default_image_product_width'), $this->config->get('theme_default_image_product_height'));
+			$image2 = $this->model_tool_image->resize($image2[0]['image'], $this->config->get('theme_oxyo_image_product_width'), $this->config->get('theme_oxyo_image_product_height'));
 			}
 		} else {
 			$image2 = false;
