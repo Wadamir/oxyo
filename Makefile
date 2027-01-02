@@ -90,9 +90,7 @@ setup:
 
 cache:
 	@if [ -d storage/cache ]; then rm -rf storage/cache; mkdir -p storage/cache; fi
-	@if [ -d storage/modification ]; then rm -rf storage/modification; mkdir -p storage/modification; fi
 	@if [ -d ../storage/cache ]; then rm -rf ../storage/cache; mkdir -p ../storage/cache; fi
-	@if [ -d ../storage/modification ]; then rm -rf ../storage/modification; mkdir -p ../storage/modification; fi
 
 clean:
 	rm -rf $(TMP_DIR) config.php admin/config.php

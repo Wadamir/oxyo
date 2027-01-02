@@ -130,10 +130,6 @@ cmd_cache() {
 			rm -rf "$storage_dir/cache"
 			mkdir -p "$storage_dir/cache"
 		fi
-		if [ -d "$storage_dir/modification" ]; then
-			rm -rf "$storage_dir/modification"
-			mkdir -p "$storage_dir/modification"
-		fi
 	done
 }
 
