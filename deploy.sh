@@ -23,6 +23,7 @@ if [ -f .env ]; then
 fi
 
 OC_URL="${OC_URL:-https://opencart-russia.ru/down.php?opencart3.0.5.1}"
+OC_VERSION="${OC_VERSION:-}"
 TMP_DIR=".oc_tmp"
 
 DB_HOST="${DB_HOST:-localhost}"
@@ -63,10 +64,25 @@ cmd_core() {
 	fi
 	unzip -q "$TMP_DIR/oc.zip" -d "$TMP_DIR/extracted"
     SRC_DIR=$(find "$TMP_DIR/extracted" -maxdepth 2 -type d -name "upload*" | head -n 1)
+    ARCHIVE_ROOT="$TMP_DIR/extracted"
     if [ -n "$SRC_DIR" ]; then
+        ARCHIVE_ROOT="$SRC_DIR"
         cp -rn "$SRC_DIR"/. .
     else
         cp -rn "$TMP_DIR/extracted"/. .
+    fi
+    if [ -z "$OC_VERSION" ]; then
+        OC_VERSION=$(grep -m 1 -o "define('VERSION', '[^']*')" "$ARCHIVE_ROOT/index.php" | sed "s/.*'\\([^']*\\)'.*/\\1/")
+    fi
+    if [ -n "$OC_VERSION" ]; then
+        for entry in index.php admin/index.php; do
+            if [ -f "$entry" ]; then
+                "$PHP_BIN" -r '$file=$argv[1];$version=$argv[2];$content=file_get_contents($file);if($content===false){exit(1);} $updated=preg_replace("/define\([\x27]VERSION[\x27],\s*[\x27][^\x27]+[\x27]\)/","define(\x27VERSION\x27, \x27".$version."\x27)",$content,1);if($updated===null||$updated===false||$updated===$content){exit(1);}exit(file_put_contents($file,$updated)===false?1:0);' "$entry" "$OC_VERSION" || {
+                    echo "Error: Could not set OpenCart VERSION in $entry." >&2
+                    exit 1
+                }
+            fi
+        done
     fi
     rm -rf "$TMP_DIR"
 }

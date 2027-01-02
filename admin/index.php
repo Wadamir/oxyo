@@ -5,7 +5,7 @@ ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
 
 // Version
-define('VERSION', '3.0.3.9');
+define('VERSION', '3.0.5.1');
 
 // Configuration
 if (is_file('config.php')) {
