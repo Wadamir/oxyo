@@ -23,6 +23,10 @@ if ($admin_index !== false && preg_match("/define\('VERSION',\s*'([^']+)'\)/", $
 }
 
 require_once DIR_SYSTEM . 'startup.php';
+if (PHP_MAJOR_VERSION < 8 || (PHP_MAJOR_VERSION === 8 && PHP_MINOR_VERSION < 1)) {
+	fwrite(STDERR, "PHP8.1+ Required\n");
+	exit(1);
+}
 
 foreach (array(DIR_CACHE, DIR_DOWNLOAD, DIR_LOGS, DIR_MODIFICATION, DIR_SESSION, DIR_UPLOAD) as $directory) {
 	if (!is_dir($directory)) {
@@ -56,7 +60,6 @@ $request->server['REMOTE_ADDR'] = '127.0.0.1';
 $registry->set('request', $request);
 
 $response = new Response();
-$response->addHeader('Content-Type: text/html; charset=utf-8');
 $registry->set('response', $response);
 
 $db = new DB(
@@ -307,20 +310,6 @@ $loader->model('user/user_group');
 $user_group = $registry->get('model_user_user_group');
 $user_group->addPermission(1, 'access', 'marketplace/modification');
 $user_group->addPermission(1, 'modify', 'marketplace/modification');
-$cli_response = $registry->get('response');
-$registry->set('response', new class {
-	public function redirect($url, $status = 302) {
-		return;
-	}
-});
-try {
-	$loader->controller('marketplace/modification/refresh', array('redirect' => 'common/dashboard'));
-	echo 'Oxyo modification cache rebuilt.' . PHP_EOL;
-} catch (Throwable $exception) {
-	fwrite(STDERR, 'Error: Modification cache rebuild failed.' . PHP_EOL);
-	fwrite(STDERR, get_class($exception) . ': ' . $exception->getMessage() . PHP_EOL);
-}
-$registry->set('response', $cli_response);
 
 $installer_controller_file = DIR_APPLICATION . 'controller/extension/module/oxyo_installer.php';
 try {
@@ -341,6 +330,8 @@ try {
 	fwrite(STDERR, get_class($exception) . ': ' . $exception->getMessage() . PHP_EOL);
 	exit(1);
 }
+
+$db->query("UPDATE `" . DB_PREFIX . "modification` SET `status` = '0' WHERE `code` IN ('seogenerator-pro-oc3', 'RCSV OC3.0', 'RCSV simple (floor)')");
 
 $loader->model('user/user_group');
 $user_group = $registry->get('model_user_user_group');
@@ -415,6 +406,12 @@ try {
 $loader->model($model_name);
 $installer = $registry->get($model_path);
 try {
+	$cli_response = $registry->get('response');
+	$registry->set('response', new class {
+		public function redirect($url, $status = 302) {
+			return;
+		}
+	});
 	$installer->demoSetup();
 } catch (Throwable $exception) {
 	fwrite(STDERR, 'Error: Demo store #' . $demo_store . ' import failed.' . PHP_EOL);
