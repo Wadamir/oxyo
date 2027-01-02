@@ -91,6 +91,8 @@ $registry->set('user', new \Cart\User($registry));
 
 $db->query("DELETE FROM `" . DB_PREFIX . "extension` WHERE (`code` = 'hpmodel' OR `code` LIKE '%hpmodel%' OR `code` LIKE '%hyper%')");
 $db->query("DELETE FROM `" . DB_PREFIX . "module` WHERE (`code` = 'hpmodel' OR `code` LIKE '%hpmodel%' OR `code` LIKE '%hyper%')");
+$db->query("DELETE FROM `" . DB_PREFIX . "extension` WHERE `type` = 'module' AND `code` = 'oxyo_installer'");
+$db->query("DELETE FROM `" . DB_PREFIX . "module` WHERE `code` = 'oxyo_installer'");
 $db->query("DELETE FROM `" . DB_PREFIX . "modification` WHERE (`code` = 'hpmodel' OR `code` LIKE '%hpmodel%' OR `code` LIKE '%hyper%' OR `xml` LIKE '%hpmodel%' OR `xml` LIKE '%hyper_multi_product_models%')");
 $db->query("DELETE FROM `" . DB_PREFIX . "event` WHERE (`code` = 'hpmodel' OR `code` LIKE '%hpmodel%' OR `code` LIKE '%hyper%')");
 
@@ -224,6 +226,33 @@ $setting->editSetting('theme_default', array(
 	'theme_default_directory' => 'oxyo',
 	'theme_default_status' => 1
 ), 0);
+$blog_settings = array(
+	'blog_setting_post_date_added' => '1',
+	'blog_setting_post_comments_count' => '1',
+	'blog_setting_post_page_view' => '1',
+	'blog_setting_post_author' => '1',
+	'blog_setting_share' => '1',
+	'blog_setting_post_thumb' => '1',
+	'blog_setting_date_added' => '1',
+	'blog_setting_comments_count' => '1',
+	'blog_setting_page_view' => '1',
+	'blog_setting_author' => '1',
+	'blog_setting_rel_thumb' => '0',
+	'blog_setting_rel_blog_per_row' => '2',
+	'blog_setting_rel_prod_per_row' => '3',
+	'blog_setting_rel_thumbs_w' => '570',
+	'blog_setting_rel_thumbs_h' => '350',
+	'blog_setting_rel_prod_height' => '334',
+	'blog_setting_rel_prod_width' => '262',
+	'blog_setting_blogs_per_page' => '5',
+	'blog_setting_thumbs_w' => '1140',
+	'blog_setting_thumbs_h' => '700',
+	'blog_setting_layout' => '1'
+);
+foreach ($blog_settings as $key => $value) {
+	$db->query("DELETE FROM `" . DB_PREFIX . "setting` WHERE `store_id` = '0' AND `code` = 'blogsetting' AND `key` = '" . $db->escape($key) . "'");
+	$db->query("INSERT INTO `" . DB_PREFIX . "setting` SET `store_id` = '0', `code` = 'blogsetting', `key` = '" . $db->escape($key) . "', `value` = '" . $db->escape($value) . "', `serialized` = '0'");
+}
 
 $loader->model('setting/modification');
 $modification = $registry->get('model_setting_modification');
@@ -332,6 +361,9 @@ try {
 	fwrite(STDERR, 'File: ' . $exception->getFile() . ':' . $exception->getLine() . PHP_EOL);
 	exit(1);
 }
+
+$db->query("DELETE FROM `" . DB_PREFIX . "extension` WHERE `type` = 'module' AND `code` = 'oxyo_installer'");
+$db->query("DELETE FROM `" . DB_PREFIX . "module` WHERE `code` = 'oxyo_installer'");
 
 $session->close();
 echo 'Oxyo demo store #' . $demo_store . ' has been installed.' . PHP_EOL;

@@ -64,7 +64,7 @@ class ModelExtensionOxyoDemoStores4Installer extends Model
 	--------------------------------------------*/
     public function alterExtensionTable()
     {
-        $query = $this->db->query("DELETE FROM `" . DB_PREFIX . "extension` WHERE type='module' AND code != 'digitalElephantFilter' AND code != 'oxyo_installer'");
+        $query = $this->db->query("DELETE FROM `" . DB_PREFIX . "extension` WHERE type='module' AND code != 'digitalElephantFilter'");
 
         $oc_extension = array(
             array('extension_id' => '56', 'type' => 'module', 'code' => 'oxyo_instagram'),
