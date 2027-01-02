@@ -395,6 +395,24 @@ foreach ($routes as $route) {
 	$user_group->addPermission(1, 'modify', $route);
 }
 
+$user_groups = $db->query("SELECT user_group_id, permission FROM `" . DB_PREFIX . "user_group`");
+foreach ($user_groups->rows as $group) {
+	$permission = json_decode($group['permission'], true);
+	if (!is_array($permission)) {
+		continue;
+	}
+	foreach (array('access', 'modify') as $permission_type) {
+		if (isset($permission[$permission_type]) && is_array($permission[$permission_type])) {
+			$permission[$permission_type] = array_values(array_unique($permission[$permission_type]));
+		}
+	}
+	$db->query(
+		"UPDATE `" . DB_PREFIX . "user_group` SET permission = '" .
+		$db->escape(json_encode($permission)) .
+		"' WHERE user_group_id = '" . (int)$group['user_group_id'] . "'"
+	);
+}
+
 $setting->editSetting('oxyo_assets_version', array('oxyo_assets_version' => time()), 0);
 $loader->model('setting/store');
 $store_ids = $registry->get('model_setting_store')->getStores();
