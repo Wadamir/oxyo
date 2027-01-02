@@ -130,11 +130,9 @@
 !/admin/language/ru-ru/extension/feed/
 !/admin/language/ru-ru/extension/feed/yamarket_fusion.php
 
-!/admin/language/ru-ru/extension/payment/
-!/admin/language/ru-ru/extension/payment/bank_transfer.php
-
 !/admin/language/ru-ru/extension/module/
 !/admin/language/ru-ru/extension/module/**
+/admin/language/ru-ru/extension/module/sms_alert.php
 /admin/language/ru-ru/extension/theme/*
 !/admin/language/ru-ru/extension/theme/
 !/admin/language/ru-ru/extension/theme/oxyo.php
@@ -288,6 +286,7 @@
 
 !/catalog/controller/extension/module/
 !/catalog/controller/extension/module/**
+/catalog/controller/extension/module/paypal_smart_button.php
 
 !/catalog/controller/extension/oxyo/
 !/catalog/controller/extension/oxyo/**
@@ -367,9 +366,6 @@
 !/catalog/language/ru-ru/extension/module/
 !/catalog/language/ru-ru/extension/module/**
 
-!/catalog/language/ru-ru/extension/payment/
-!/catalog/language/ru-ru/extension/payment/bank_transfer.php
-
 !/catalog/language/ru-ru/oxyo/
 !/catalog/language/ru-ru/oxyo/**
 
@@ -421,24 +417,17 @@
 
 !/catalog/view/javascript/
 !/catalog/view/javascript/**
+/catalog/view/javascript/common.js
+/catalog/view/javascript/paypal/
 /catalog/view/javascript/**/*.bak
 
-# !/catalog/view/javascript/bootstrap/
-# !/catalog/view/javascript/bootstrap/**
-
-# !/catalog/view/javascript/digitalElephantFilter/
-# !/catalog/view/javascript/digitalElephantFilter/**
-
-# /catalog/view/javascript/jquery/*
-# !/catalog/view/javascript/jquery/
-
-# /catalog/view/javascript/jquery/ui/*
-# !/catalog/view/javascript/jquery/ui/
-# !/catalog/view/javascript/jquery/ui/**
-
-# !/catalog/view/javascript/oxyo_megamenu/
-# !/catalog/view/javascript/oxyo_megamenu/**
-
+/catalog/view/javascript/bootstrap/css/bootstrap.css
+/catalog/view/javascript/bootstrap/css/bootstrap.css.map
+/catalog/view/javascript/bootstrap/css/bootstrap.min.css
+/catalog/view/javascript/bootstrap/css/bootstrap.min.css.map
+/catalog/view/javascript/bootstrap/js/bootstrap.js
+/catalog/view/javascript/bootstrap/js/bootstrap.min.js
+/catalog/view/javascript/bootstrap/js/npm.js
 
 /catalog/view/theme/*
 !/catalog/view/theme/
@@ -451,6 +440,7 @@
 
 !/catalog/view/theme/default/stylesheet/
 !/catalog/view/theme/default/stylesheet/**
+/catalog/view/theme/default/stylesheet/paypal/
 
 /catalog/view/theme/default/template/*
 !/catalog/view/theme/default/template/
