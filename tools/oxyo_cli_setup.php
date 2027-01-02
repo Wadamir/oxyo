@@ -287,9 +287,6 @@ if (!$modification_info) {
 	);
 }
 
-$db->query("UPDATE `" . DB_PREFIX . "modification` SET `status` = '0' WHERE `code` = 'seogenerator-pro-oc3'");
-
-$db->query("UPDATE `" . DB_PREFIX . "modification` SET `status` = '0' WHERE `code` = 'seogenerator-pro-oc3'");
 
 $loader->model('user/user_group');
 $user_group = $registry->get('model_user_user_group');
