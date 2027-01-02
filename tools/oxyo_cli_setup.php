@@ -306,11 +306,7 @@ $user_group->addPermission(1, 'modify', 'marketplace/modification');
 $loader->controller('marketplace/modification/refresh', array('redirect' => 'common/dashboard'));
 
 $installer_controller_file = DIR_APPLICATION . 'controller/extension/module/oxyo_installer.php';
-if (is_file($installer_controller_file)) {
-	require_once $installer_controller_file;
-	$installer_controller = new \ControllerExtensionModuleOxyoInstaller($registry);
-	$installer_controller->createTables();
-} else {
+try {
 	$table_sql = array(
 		"CREATE TABLE IF NOT EXISTS `" . DB_PREFIX . "newsletter` (`id` int(11) NOT NULL AUTO_INCREMENT, `email` varchar(96) DEFAULT NULL, PRIMARY KEY (`id`)) ENGINE=MyISAM DEFAULT CHARSET=utf8",
 		"CREATE TABLE IF NOT EXISTS `" . DB_PREFIX . "testimonial` (`testimonial_id` int(11) NOT NULL AUTO_INCREMENT, `name` varchar(64) NOT NULL, `image` varchar(255) NOT NULL, `org` varchar(64) DEFAULT NULL, `status` int(1) NOT NULL DEFAULT '0', PRIMARY KEY (`testimonial_id`)) ENGINE=MyISAM DEFAULT CHARSET=utf8",
@@ -322,6 +318,11 @@ if (is_file($installer_controller_file)) {
 	foreach ($table_sql as $sql) {
 		$db->query($sql);
 	}
+	echo 'Oxyo core tables created.' . PHP_EOL;
+} catch (Throwable $exception) {
+	fwrite(STDERR, 'Error: Oxyo table creation failed.' . PHP_EOL);
+	fwrite(STDERR, get_class($exception) . ': ' . $exception->getMessage() . PHP_EOL);
+	exit(1);
 }
 
 $loader->model('user/user_group');
@@ -368,23 +369,30 @@ if (!is_file(DIR_APPLICATION . 'model/extension/oxyo/demo_stores/' . $demo_store
 	exit(1);
 }
 
-$loader->model('catalog/product');
-$loader->model('catalog/category');
-$loader->model('catalog/manufacturer');
-$product_model = $registry->get('model_catalog_product');
-$category_model = $registry->get('model_catalog_category');
-$manufacturer_model = $registry->get('model_catalog_manufacturer');
-$product_ids = $db->query("SELECT `product_id` FROM `" . DB_PREFIX . "product`");
-foreach ($product_ids->rows as $product) {
-	$product_model->deleteProduct((int)$product['product_id']);
-}
-$category_ids = $db->query("SELECT `category_id` FROM `" . DB_PREFIX . "category`");
-foreach ($category_ids->rows as $category) {
-	$category_model->deleteCategory((int)$category['category_id']);
-}
-$manufacturer_ids = $db->query("SELECT `manufacturer_id` FROM `" . DB_PREFIX . "manufacturer`");
-foreach ($manufacturer_ids->rows as $manufacturer) {
-	$manufacturer_model->deleteManufacturer((int)$manufacturer['manufacturer_id']);
+try {
+	$loader->model('catalog/product');
+	$loader->model('catalog/category');
+	$loader->model('catalog/manufacturer');
+	$product_model = $registry->get('model_catalog_product');
+	$category_model = $registry->get('model_catalog_category');
+	$manufacturer_model = $registry->get('model_catalog_manufacturer');
+	$product_ids = $db->query("SELECT `product_id` FROM `" . DB_PREFIX . "product`");
+	foreach ($product_ids->rows as $product) {
+		$product_model->deleteProduct((int)$product['product_id']);
+	}
+	$category_ids = $db->query("SELECT `category_id` FROM `" . DB_PREFIX . "category`");
+	foreach ($category_ids->rows as $category) {
+		$category_model->deleteCategory((int)$category['category_id']);
+	}
+	$manufacturer_ids = $db->query("SELECT `manufacturer_id` FROM `" . DB_PREFIX . "manufacturer`");
+	foreach ($manufacturer_ids->rows as $manufacturer) {
+		$manufacturer_model->deleteManufacturer((int)$manufacturer['manufacturer_id']);
+	}
+	echo 'Default catalog cleaned.' . PHP_EOL;
+} catch (Throwable $exception) {
+	fwrite(STDERR, 'Error: Default catalog cleanup failed.' . PHP_EOL);
+	fwrite(STDERR, get_class($exception) . ': ' . $exception->getMessage() . PHP_EOL);
+	exit(1);
 }
 
 $loader->model($model_name);
