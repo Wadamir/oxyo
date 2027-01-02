@@ -290,6 +290,31 @@ $setting->editSetting('theme_default', array(
 	'theme_default_directory' => 'oxyo',
 	'theme_default_status' => 1
 ), 0);
+$store_logo = 'catalog/oxyo-demo/sample-logo.png';
+$edit_store_logo = function ($store_id) use ($db, $store_logo) {
+	$logo_setting = $db->query(
+		"SELECT `setting_id` FROM `" . DB_PREFIX . "setting` " .
+		"WHERE `store_id` = '" . (int)$store_id . "' " .
+		"AND `code` = 'config' " .
+		"AND `key` = 'config_logo'"
+	);
+	if ($logo_setting->num_rows) {
+		$db->query(
+			"UPDATE `" . DB_PREFIX . "setting` " .
+			"SET `value` = '" . $db->escape($store_logo) . "', `serialized` = '0' " .
+			"WHERE `store_id` = '" . (int)$store_id . "' " .
+			"AND `code` = 'config' " .
+			"AND `key` = 'config_logo'"
+		);
+	} else {
+		$db->query(
+			"INSERT INTO `" . DB_PREFIX . "setting` " .
+			"SET `store_id` = '" . (int)$store_id . "', `code` = 'config', " .
+			"`key` = 'config_logo', `value` = '" . $db->escape($store_logo) . "', `serialized` = '0'"
+		);
+	}
+};
+$edit_store_logo(0);
 $blog_settings = array(
 	'blog_setting_post_date_added' => '1',
 	'blog_setting_post_comments_count' => '1',
@@ -497,6 +522,7 @@ $loader->model('setting/store');
 $store_ids = $registry->get('model_setting_store')->getStores();
 foreach ($store_ids as $store) {
 	$setting->editSetting('oxyo_assets_version', array('oxyo_assets_version' => time()), (int)$store['store_id']);
+	$edit_store_logo((int)$store['store_id']);
 }
 
 $model_name = 'extension/oxyo/demo_stores/' . $demo_store . '/installer';
