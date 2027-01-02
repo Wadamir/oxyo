@@ -315,7 +315,6 @@ $user_group = $registry->get('model_user_user_group');
 $user_group->addPermission(1, 'access', 'marketplace/modification');
 $user_group->addPermission(1, 'modify', 'marketplace/modification');
 
-$installer_controller_file = DIR_APPLICATION . 'controller/extension/module/oxyo_installer.php';
 try {
 	$table_sql = array(
 		"CREATE TABLE IF NOT EXISTS `" . DB_PREFIX . "newsletter` (`id` int(11) NOT NULL AUTO_INCREMENT, `email` varchar(96) DEFAULT NULL, PRIMARY KEY (`id`)) ENGINE=MyISAM DEFAULT CHARSET=utf8",
