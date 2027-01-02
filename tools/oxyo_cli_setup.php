@@ -286,12 +286,14 @@ $unsafe_modifications = $db->query(
 );
 foreach ($unsafe_modifications->rows as $unsafe_modification) {
 	$unsafe_xml = $unsafe_modification['xml'];
-	$unsafe_xml = str_replace('$category_info[\'name\']', '(is_array($category_info) && isset($category_info[\'name\']) ? (string)$category_info[\'name\'] : \'\')', $unsafe_xml);
-	$unsafe_xml = str_replace('$category_info[\'meta_title\']', '(is_array($category_info) && isset($category_info[\'meta_title\']) ? (string)$category_info[\'meta_title\'] : \'\')', $unsafe_xml);
-	$unsafe_xml = str_replace('$category_info[\'meta_description\']', '(is_array($category_info) && isset($category_info[\'meta_description\']) ? (string)$category_info[\'meta_description\'] : \'\')', $unsafe_xml);
-	$unsafe_xml = str_replace('$category_info[\'meta_keyword\']', '(is_array($category_info) && isset($category_info[\'meta_keyword\']) ? (string)$category_info[\'meta_keyword\'] : \'\')', $unsafe_xml);
-	$unsafe_xml = str_replace('$category_info[\'image\']', '(is_array($category_info) && isset($category_info[\'image\']) ? (string)$category_info[\'image\'] : \'\')', $unsafe_xml);
-	$unsafe_xml = str_replace('$category_info[\'description\']', '(is_array($category_info) && isset($category_info[\'description\']) ? (string)$category_info[\'description\'] : \'\')', $unsafe_xml);
+	if (strpos($unsafe_xml, '(is_array($category_info)') === false) {
+		$unsafe_xml = str_replace('$category_info[\'name\']', '(is_array($category_info) && isset($category_info[\'name\']) ? (string)$category_info[\'name\'] : \'\')', $unsafe_xml);
+		$unsafe_xml = str_replace('$category_info[\'meta_title\']', '(is_array($category_info) && isset($category_info[\'meta_title\']) ? (string)$category_info[\'meta_title\'] : \'\')', $unsafe_xml);
+		$unsafe_xml = str_replace('$category_info[\'meta_description\']', '(is_array($category_info) && isset($category_info[\'meta_description\']) ? (string)$category_info[\'meta_description\'] : \'\')', $unsafe_xml);
+		$unsafe_xml = str_replace('$category_info[\'meta_keyword\']', '(is_array($category_info) && isset($category_info[\'meta_keyword\']) ? (string)$category_info[\'meta_keyword\'] : \'\')', $unsafe_xml);
+		$unsafe_xml = str_replace('$category_info[\'image\']', '(is_array($category_info) && isset($category_info[\'image\']) ? (string)$category_info[\'image\'] : \'\')', $unsafe_xml);
+		$unsafe_xml = str_replace('$category_info[\'description\']', '(is_array($category_info) && isset($category_info[\'description\']) ? (string)$category_info[\'description\'] : \'\')', $unsafe_xml);
+	}
 	$db->query(
 		"UPDATE `" . DB_PREFIX . "modification` SET `xml` = '" .
 		$db->escape($unsafe_xml) .
@@ -299,11 +301,26 @@ foreach ($unsafe_modifications->rows as $unsafe_modification) {
 	);
 }
 
+$db->query("UPDATE `" . DB_PREFIX . "modification` SET `status` = '0' WHERE `code` = 'seogenerator-pro-oc3'");
+
 $loader->model('user/user_group');
 $user_group = $registry->get('model_user_user_group');
 $user_group->addPermission(1, 'access', 'marketplace/modification');
 $user_group->addPermission(1, 'modify', 'marketplace/modification');
-$loader->controller('marketplace/modification/refresh', array('redirect' => 'common/dashboard'));
+$cli_response = $registry->get('response');
+$registry->set('response', new class {
+	public function redirect($url, $status = 302) {
+		return;
+	}
+});
+try {
+	$loader->controller('marketplace/modification/refresh', array('redirect' => 'common/dashboard'));
+	echo 'Oxyo modification cache rebuilt.' . PHP_EOL;
+} catch (Throwable $exception) {
+	fwrite(STDERR, 'Error: Modification cache rebuild failed.' . PHP_EOL);
+	fwrite(STDERR, get_class($exception) . ': ' . $exception->getMessage() . PHP_EOL);
+}
+$registry->set('response', $cli_response);
 
 $installer_controller_file = DIR_APPLICATION . 'controller/extension/module/oxyo_installer.php';
 try {
