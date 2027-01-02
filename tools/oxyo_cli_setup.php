@@ -411,6 +411,8 @@ $loader->model('user/user_group');
 $user_group = $registry->get('model_user_user_group');
 $user_group->addPermission(1, 'access', 'marketplace/modification');
 $user_group->addPermission(1, 'modify', 'marketplace/modification');
+$setting->editSettingValue('config', 'config_limit_admin', 20);
+$config->set('config_limit_admin', 20);
 $modification_statuses = array();
 $active_modifications = $db->query("SELECT `modification_id`, `code`, `status` FROM `" . DB_PREFIX . "modification`");
 foreach ($active_modifications->rows as $active_modification) {
@@ -425,12 +427,16 @@ $registry->set('response', new class {
 	public function redirect($url, $status = 302) {
 		return;
 	}
+	public function setOutput($output) {
+		return;
+	}
 });
 try {
 	$loader->controller('marketplace/modification/refresh', array('redirect' => 'common/dashboard'));
 	echo 'Oxyo modification cache rebuilt.' . PHP_EOL;
 } catch (Throwable $exception) {
 	fwrite(STDERR, 'Warning: Automatic modification rebuild failed: ' . get_class($exception) . ': ' . $exception->getMessage() . PHP_EOL);
+	fwrite(STDERR, 'Location: ' . $exception->getFile() . ':' . $exception->getLine() . PHP_EOL);
 }
 $registry->set('response', $cli_response);
 foreach ($modification_statuses as $modification_id => $status) {
@@ -529,6 +535,9 @@ try {
 	$cli_response = $registry->get('response');
 	$registry->set('response', new class {
 		public function redirect($url, $status = 302) {
+			return;
+		}
+		public function setOutput($output) {
 			return;
 		}
 	});
