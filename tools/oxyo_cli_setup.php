@@ -261,6 +261,10 @@ $loader->model('setting/modification');
 $modification = $registry->get('model_setting_modification');
 $xml_path = DIR_APPLICATION . 'view/javascript/oxyo/main_ocmod/oxyo_theme_3X.ocmod.xml';
 $xml = is_file($xml_path) ? file_get_contents($xml_path) : '';
+$system_ocmod = DIR_SYSTEM . 'oxyo_theme_3X.ocmod.xml';
+if (is_file($system_ocmod)) {
+	unlink($system_ocmod);
+}
 $modification_info = $modification->getModificationByCode('oxyo_theme');
 if (!$modification_info) {
 	$modification->addModification(array(
