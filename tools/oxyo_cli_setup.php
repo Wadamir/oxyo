@@ -287,26 +287,7 @@ if (!$modification_info) {
 	);
 }
 
-$unsafe_modifications = $db->query(
-	"SELECT `modification_id`, `xml` FROM `" . DB_PREFIX . "modification` " .
-	"WHERE `xml` LIKE '%category_info%'"
-);
-foreach ($unsafe_modifications->rows as $unsafe_modification) {
-	$unsafe_xml = $unsafe_modification['xml'];
-	if (strpos($unsafe_xml, '(is_array($category_info)') === false) {
-		$unsafe_xml = str_replace('$category_info[\'name\']', '(is_array($category_info) && isset($category_info[\'name\']) ? (string)$category_info[\'name\'] : \'\')', $unsafe_xml);
-		$unsafe_xml = str_replace('$category_info[\'meta_title\']', '(is_array($category_info) && isset($category_info[\'meta_title\']) ? (string)$category_info[\'meta_title\'] : \'\')', $unsafe_xml);
-		$unsafe_xml = str_replace('$category_info[\'meta_description\']', '(is_array($category_info) && isset($category_info[\'meta_description\']) ? (string)$category_info[\'meta_description\'] : \'\')', $unsafe_xml);
-		$unsafe_xml = str_replace('$category_info[\'meta_keyword\']', '(is_array($category_info) && isset($category_info[\'meta_keyword\']) ? (string)$category_info[\'meta_keyword\'] : \'\')', $unsafe_xml);
-		$unsafe_xml = str_replace('$category_info[\'image\']', '(is_array($category_info) && isset($category_info[\'image\']) ? (string)$category_info[\'image\'] : \'\')', $unsafe_xml);
-		$unsafe_xml = str_replace('$category_info[\'description\']', '(is_array($category_info) && isset($category_info[\'description\']) ? (string)$category_info[\'description\'] : \'\')', $unsafe_xml);
-	}
-	$db->query(
-		"UPDATE `" . DB_PREFIX . "modification` SET `xml` = '" .
-		$db->escape($unsafe_xml) .
-		"' WHERE `modification_id` = '" . (int)$unsafe_modification['modification_id'] . "'"
-	);
-}
+$db->query("UPDATE `" . DB_PREFIX . "modification` SET `status` = '0' WHERE `code` = 'seogenerator-pro-oc3'");
 
 $db->query("UPDATE `" . DB_PREFIX . "modification` SET `status` = '0' WHERE `code` = 'seogenerator-pro-oc3'");
 
